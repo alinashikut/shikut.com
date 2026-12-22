@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Alina Shikut Spatial Experience</title>
+<meta name="claude:search" content="Portfolio and services page for spatial experience design for hotels. Shows interiors, porcelain, installations and books, service prices and a payback calculator. Light page with thin uppercase headings.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Spatial Experience for Hotels. Design and guest-experience reviews, design and advisory, worldwide.">
+<meta property="og:title" content="Alina Shikut · Spatial Experience for hotels">
+<meta property="og:image" content="https://shikut.ru/img/porc-window.jpg">
+<meta property="og:url" content="https://shikut.ru/">
+
+<style>
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(fonts/jost-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+:root{--paper:#F4F5F5;--white:#fff;--ink:#23272A;--soft:#565D62;--line:#D3D7D9;--f:'Jost','Futura','Century Gothic',sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+figure{margin:0;min-width:0}
+p{margin:0}a{color:inherit}
+h1,h2,h3{margin:0;font-weight:200;text-transform:uppercase;letter-spacing:.01em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7.6vw,6.6rem)}
+h2{font-size:clamp(2.2rem,5.6vw,4.6rem)}
+h3{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:300}
+.label{font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(64px,9vw,128px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;justify-content:center;padding:1.05rem 2rem;font:500 .8rem/1.2 var(--f);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--white);border:1px solid var(--ink)}
+.btn:hover{background:transparent;color:var(--ink)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;max-width:none}
+.brand{text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-weight:400;font-size:1.05rem;line-height:1.2}
+.brand span{display:block;font-size:.66rem;letter-spacing:.2em;color:var(--soft)}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;text-transform:uppercase;font-size:.76rem;letter-spacing:.2em;padding-block:6px;border-bottom:1px solid transparent}
+.nav ul a:hover,.nav ul a.on{border-color:var(--ink)}
+.nav .btn{padding:.75rem 1.1rem}
+/* hero A */
+.heroA{position:relative;min-height:max(620px,calc(100vh - 70px));display:flex;align-items:flex-end;overflow:hidden}
+.heroA>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.heroA::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(244,245,245,.97) 0%,rgba(244,245,245,.86) 30%,rgba(244,245,245,0) 62%)}
+.heroA .wrap{position:relative;z-index:1;width:100%;padding-block:40px 56px}
+.heroA h1{max-width:13ch}
+.lead{font-size:clamp(1.15rem,2vw,1.6rem);font-weight:300;margin-bottom:12px}
+.under{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;margin-top:28px}
+.under p{max-width:44ch}
+/* hero B */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);height:min(74vh,760px);gap:4px}
+.trio img{width:100%;height:100%;object-fit:cover;min-height:0}
+.trio figure{min-height:0;overflow:hidden}
+.heroB{text-align:center;padding-block:clamp(40px,6vw,80px)}
+.heroB h1{max-width:16ch;margin:0 auto}
+.heroB .under{justify-content:center;flex-direction:column}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--white)}
+.split>figure img{width:100%;height:100%;object-fit:cover}
+.split>figure{min-height:420px}
+.split .txt{padding:clamp(32px,6vw,96px);display:flex;flex-direction:column;justify-content:center;gap:22px}
+.split .txt p{max-width:44ch;color:var(--soft)}
+/* stats + calc */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:48px}
+.stat .n{font-weight:200;font-size:clamp(3.4rem,8vw,6.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat p{border-top:1px solid var(--line);padding-top:12px;margin-top:10px;max-width:30ch}
+.src{margin-top:24px;font-size:.82rem;color:var(--soft);max-width:90ch}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:56px;background:var(--white);padding:clamp(24px,4vw,56px)}
+.calc h3{margin-bottom:22px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{display:flex;justify-content:space-between;gap:12px}
+.field output{color:var(--soft);font-variant-numeric:tabular-nums}
+input[type=number]{width:100%;padding:.6rem .75rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 1rem var(--f);border-radius:0}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.result .big{font-weight:200;font-size:clamp(3rem,6.6vw,5.4rem);line-height:1.1;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.result .row{display:flex;justify-content:space-between;gap:12px;padding-block:10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.result .row b{font-weight:500}
+.result .fine{margin-top:12px;font-size:.78rem;color:var(--soft)}
+/* work */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.head p{color:var(--soft);max-width:40ch}
+.work{padding-block:clamp(36px,5vw,64px)}
+.work h3{margin-bottom:18px}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.row>figure{flex:var(--r) 1 0}
+.sheet{background:var(--white)}
+.sheet img{mix-blend-mode:multiply}
+.small{gap:18px;flex-wrap:wrap}
+.small>figure{flex:1 1 240px}
+.small img{aspect-ratio:4/3;object-fit:cover}
+figcaption{margin-top:8px;font-size:.85rem;color:var(--soft);line-height:1.4}
+.dark{background:var(--ink);color:var(--white)}
+.dark .head p{color:#C3C8CB}
+/* how */
+.steps{display:grid;gap:26px;margin:0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--line);padding-top:14px}
+.steps b{display:block;font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:.9rem;margin-bottom:4px}
+/* services */
+.svcs{border-top:1px solid var(--ink)}
+details.svc{border-bottom:1px solid var(--ink)}
+details.svc>summary{display:grid;grid-template-columns:100px minmax(0,1fr) auto 24px;gap:18px;align-items:baseline;padding-block:28px;cursor:pointer;list-style:none}
+details.svc>summary::-webkit-details-marker{display:none}
+details.svc>summary::after{content:"+";font-weight:200;font-size:2.2rem;line-height:1;justify-self:end}
+details.svc[open]>summary::after{content:"–"}
+.svc .tag{display:inline-block;margin-left:12px;vertical-align:middle;border:1px solid var(--ink);padding:.3rem .6rem;font-size:.62rem}
+.svc .price{font-weight:300;font-size:clamp(1.3rem,2.6vw,2rem);white-space:nowrap}
+.svc .body{display:grid;grid-template-columns:100px minmax(0,1fr);gap:18px;padding-bottom:36px}
+.svc .body>div{grid-column:2;max-width:70ch;display:grid;gap:16px}
+.svc .lead{font-size:1.25rem;margin:0}
+.svc .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.svc .cols b{display:block;font-weight:500;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.svc ul{margin:0;padding-left:1.05rem;color:var(--soft)}
+.svc .pay{font-size:.92rem;color:var(--soft)}
+.onsite{margin-top:28px;max-width:72ch;color:var(--soft)}
+.onsite b{color:var(--ink);font-weight:500}
+/* close */
+.close{display:grid;gap:28px;justify-items:start}
+.close h2{max-width:18ch}
+.close .btn{background:var(--white);color:var(--ink);border-color:var(--white)}
+.close .btn:hover{background:transparent;color:var(--white)}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%}
+.terms div{border-top:1px solid #6A7175;padding-top:14px}
+.terms b{display:block;font-weight:500}
+footer{padding-block:28px 40px;font-size:.85rem;color:var(--soft)}
+@media(max-width:860px){
+ .nav ul,.nav .btn{display:none}
+ .split,.calc,.stats,.terms{grid-template-columns:1fr}
+ .split>figure{min-height:0}
+ .trio{height:52vh}
+ .row{flex-wrap:wrap}
+ .row>figure{flex:1 1 calc(var(--r)*200px)}
+ .small>figure{flex:1 1 140px}
+ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 22px;gap:8px 14px}
+ details.svc>summary .mode{grid-column:1/-1}
+ .svc .body,.svc .cols{grid-template-columns:1fr}.svc .body>div{grid-column:1}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* accent */
+:root{--accent:#243261}
+:root[data-accent="red"]{--accent:#761B28}
+:root[data-accent="magenta"]{--accent:#B0176A}
+.btn{background:var(--accent);border-color:var(--accent)}
+.btn:hover{color:var(--accent)}
+.lead,.stat .n,.result .big,.svc .price,.steps b,details.svc>summary::after,.onsite b{color:var(--accent)}
+.stat p,.steps li{border-top-color:var(--accent)}
+.svcs,details.svc{border-color:var(--accent)}
+.svc .tag{border-color:var(--accent);color:var(--accent)}
+.nav ul a:hover,.nav ul a.on{border-color:var(--accent)}
+input[type=range]{accent-color:var(--accent)}
+.work h3{color:var(--accent)}
+.dark .work h3{color:var(--white)}
+.head h2::after,.split h2::after{content:"";display:block;width:72px;height:3px;background:var(--accent);margin-top:18px}
+.dark .head h2::after{background:var(--white)}
+#get{background:var(--accent)}
+.close .btn:hover{color:var(--white);background:transparent}
+.terms div{border-top-color:rgba(255,255,255,.55)}
+.heroA .btn:hover{background:var(--white)}
+/* preview switcher */
+[data-hero="b"] .hA,[data-hero="a"] .hB{display:none}
+.pick{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;background:var(--white);border:1px solid var(--ink);padding:10px 12px;display:grid;gap:8px;font-size:.82rem;max-width:calc(100vw - 24px)}
+.pick div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pick span{width:92px;color:var(--soft)}
+.pick button{font:400 .82rem var(--f);padding:.35rem .6rem;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.pick .x{justify-self:end}
+
+@media(min-width:861px){.heroA::after{background:linear-gradient(to right,rgba(244,245,245,.97) 0%,rgba(244,245,245,.93) 40%,rgba(244,245,245,.55) 56%,rgba(244,245,245,0) 76%)}.heroA{align-items:center}.heroA h1{max-width:10ch;font-size:clamp(3rem,6.4vw,6rem)}.heroA .under{flex-direction:column;align-items:flex-start}}
+
+@media(max-width:860px){.heroA{display:block;min-height:0}.heroA>img{position:static;height:48vh}.heroA::after{display:none}.heroA .wrap{padding-block:28px 40px}.pick{font-size:.74rem;padding:8px;gap:5px}.pick span{width:auto}.pick button{font-size:.74rem;padding:.25rem .45rem}}
+
+.trio{grid-template-columns:1fr 1.7fr 1fr}
+.trio .c img{object-position:38% 50%}
+@media(max-width:860px){.trio{grid-template-columns:1fr 1fr;height:auto}.trio figure{height:38vh}.trio .c{grid-column:1/-1;order:-1;height:34vh}}
+
+.help ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px;border-top:1px solid var(--accent)}
+.help li{padding:18px 0;border-bottom:1px solid var(--line);font-weight:300;font-size:clamp(1.15rem,2vw,1.6rem)}
+@media(max-width:860px){.help ul{grid-template-columns:1fr}}
+
+.feel>figure{position:relative;min-height:640px}
+.feel>figure img{position:absolute;inset:0;object-position:60% 60%}
+@media(max-width:860px){.feel>figure{min-height:460px}}
+
+footer{font-size:.75rem;display:grid;gap:10px}
+.legal{display:flex;gap:6px 20px;flex-wrap:wrap}
+.legal button{background:none;border:0;padding:4px 0;font:400 .72rem var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);cursor:pointer;border-bottom:1px solid transparent}
+.legal button:hover{color:var(--accent);border-color:var(--accent)}
+.doc{max-width:min(640px,calc(100vw - 32px));max-height:82vh;border:1px solid var(--line);padding:clamp(20px,4vw,44px);color:var(--ink);background:var(--white);font-size:.95rem}
+.doc::backdrop{background:rgba(35,39,42,.6)}
+.doc h2{font-size:1.9rem;margin-bottom:18px}
+.doc h4{margin:18px 0 4px;font-weight:500;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.doc .upd{margin-top:22px;color:var(--soft);font-size:.82rem}
+.doc form{float:right;margin:0}
+.shut{font:500 .72rem var(--f);letter-spacing:.18em;text-transform:uppercase;background:none;border:1px solid var(--ink);padding:.45rem .8rem;cursor:pointer;color:var(--ink)}
+.doc h2{clear:both}
+
+.trio{grid-template-columns:repeat(3,1fr);height:auto}
+.trio figure,.trio .c{aspect-ratio:2/3;height:auto;grid-column:auto;order:0}
+.trio .c img,.trio img{object-position:50% 50%}
+.contacts{display:flex;gap:12px;flex-wrap:wrap}
+.contacts .btn{text-transform:none;letter-spacing:.04em;font-size:.95rem}
+@media(max-width:860px){.trio{grid-template-columns:repeat(3,1fr);gap:2px}.trio figure,.trio .c{height:auto}}
+
+.book{margin-bottom:36px}
+.cap{margin-top:6px;color:var(--soft);font-size:.95rem}
+.cap b{font-weight:500;color:var(--ink)}
+.steps.three{grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px)}
+.howpic{margin-top:clamp(36px,5vw,64px)}
+.whyme{background:var(--white)}
+.whyme .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.whyme p{font-size:1.25rem;font-weight:300;margin-bottom:16px}
+@media(max-width:860px){.steps.three,.whyme .wrap{grid-template-columns:1fr}}
+
+.work h3.next{margin-top:clamp(36px,5vw,64px)}
+
+.artme{max-width:240px;margin-top:24px}
+
+#cases{background:var(--white)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,56px)}
+.cases article{border-top:1px solid var(--accent);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.cases .when{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.cases h3{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.cases .what{color:var(--soft);font-size:1rem}
+.cases ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:14px}
+.cases li b{display:block;font-weight:200;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1.05;color:var(--accent)}
+.cases li span{font-size:.95rem}
+@media(max-width:860px){.cases{grid-template-columns:1fr}}
+
+.casepic{margin-top:10px}
+
+.evgal{margin-top:clamp(40px,6vw,72px)}
+.evgal h3{margin-bottom:18px;color:var(--accent)}
+
+/* smaller photos everywhere below the first screen */
+.wrap.work{max-width:840px}
+.evgal{max-width:800px;margin-left:auto;margin-right:auto}
+.howpic{max-width:680px;margin-left:auto;margin-right:auto}
+.casepic{max-width:230px}
+.artme{max-width:180px}
+@media(min-width:861px){.split.feel{grid-template-columns:2fr 3fr}.feel>figure{min-height:460px}}
+@media(max-width:860px){.row>figure{flex:1 1 calc(var(--r)*130px)}.feel>figure{min-height:320px}.casepic{max-width:200px}.howpic{max-width:100%}}
+
+.row.k2,.row.k3{flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px}
+.row.k2>figure{flex:0 0 calc(50% - 3px)}
+.row.k3>figure{flex:0 0 calc(33.333% - 4px)}
+.row.k2 img{aspect-ratio:3/2;width:100%;height:auto;object-fit:cover}
+.row.k3 img{aspect-ratio:3/4;width:100%;height:auto;object-fit:cover}
+.row.fit img{object-fit:contain;background:#fff}
+.book .row.k3{margin-bottom:6px}
+img[src$="vj-snack.jpg"]{object-position:50% 82%}
+img[src$="vj-roof.jpg"]{object-position:50% 70%}
+img[src$="bar-hall.jpg"].x,.row img[src$="bar-hall.jpg"]{object-position:50% 58%}
+img[src$="ev-street.jpg"]{object-position:45% 40%}
+img[src$="art-canvas1.jpg"]{object-position:55% 50%}
+
+.thumbs{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.thumbs button{flex:1 1 0;min-width:0;padding:0;border:0;background:#111;cursor:zoom-in;height:96px;overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.zoom{width:96vw;max-width:96vw;max-height:92vh;padding:0;border:0;background:#111}
+.zoom::backdrop{background:rgba(10,12,14,.85)}
+.zoom form{position:sticky;top:0;left:0;display:flex;justify-content:flex-end;padding:8px;background:#111;z-index:1}
+.zoom .shut{color:#fff;border-color:#fff}
+.zoom div{overflow:auto;max-height:calc(92vh - 52px)}
+.zoom img{display:block;width:auto;height:auto;max-width:100%;margin:0 auto;cursor:zoom-out}
+@media(max-width:860px){.zoom div img{max-width:none;width:220vw}}
+
+.wrap.work{max-width:1200px}
+.evgal{max-width:1200px}
+.row.line{display:flex;flex-wrap:nowrap;gap:6px;align-items:flex-start}
+.row.line>figure{flex:var(--r) 1 0;min-width:0}
+.row.line img{width:100%;height:auto;aspect-ratio:auto;cursor:zoom-in}
+.sheet .row.line{background:transparent}
+@media(max-width:860px){.row.line{overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}.row.line>figure{flex:0 0 calc(var(--r)*210px);scroll-snap-align:start}}
+
+.row.line img,.thumbs button,.thumbs img{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2744%27%20height%3D%2744%27%20viewBox%3D%270%200%2044%2044%27%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%2719%27%20fill%3D%27%23243261%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M22%2012v20M12%2022h20%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") 22 22,zoom-in}
+
+.ba{margin-bottom:clamp(36px,5vw,64px);border-top:1px solid var(--accent);padding-top:18px}
+.ba h3{margin-bottom:18px}
+.bagrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3.5vw,56px)}
+.bagrid b{display:block;font-weight:500;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.bagrid p{font-size:1rem;color:var(--soft)}
+.roots{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,48px);margin-bottom:clamp(28px,4vw,48px)}
+.roots p{font-weight:300;font-size:clamp(1.15rem,1.8vw,1.45rem)}
+.sample{background:none;border:1px solid var(--accent);color:var(--accent);padding:.6rem 1rem;font:500 .72rem var(--f);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.sample:hover{background:var(--accent);color:var(--white)}
+.doc em{font-style:normal;font-weight:500}
+@media(max-width:860px){.bagrid,.roots{grid-template-columns:1fr}}
+
+.insight{margin-top:24px;font-weight:300;font-size:clamp(1.2rem,2vw,1.6rem);max-width:60ch}
+.more{margin-top:32px}
+
+.swipe{display:none;width:64px;height:4px;margin:8px auto 4px;background:rgba(127,134,140,.35);border-radius:2px;overflow:hidden}
+.swipe i{display:block;height:4px;background:var(--accent);border-radius:2px}
+.dark .swipe i{background:#fff}
+.row.line{scrollbar-width:none}
+.row.line::-webkit-scrollbar{display:none}
+@media(max-width:860px){.row.line{padding-bottom:0}}
+
+/* thumbnails show the whole picture */
+.thumbs{align-items:flex-start}
+.thumbs button{flex:var(--r,1) 1 0;height:auto;background:transparent;overflow:hidden}
+.thumbs img{width:100%;height:auto;object-fit:contain}
+
+/* ===== 13.12 redesign after comments ===== */
+h1,h2,h3,h4{margin-left:-.045em;text-wrap:balance}
+p,li,figcaption,span,em{text-wrap:pretty}
+h4{margin-block:0;font-weight:300;font-size:1.45rem;line-height:1.15;text-transform:uppercase}
+h1{line-height:.96}
+section{padding-block:clamp(56px,7vw,100px)}
+.head{margin-bottom:28px}
+.head h2::after,.split h2::after,.whypic h2::after,.facts h2::after{content:"";display:block;width:72px;height:3px;background:var(--accent);margin-top:18px}
+.dark .head h2::after,.facts h2::after{background:#fff}
+.say{display:flex;gap:18px;align-items:flex-start;max-width:62ch;margin:8px 0}
+.say .face{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover}
+.say p{font-weight:300;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.45;color:var(--ink)}
+.split .txt .say p{color:var(--ink)}
+.say span{display:block;margin-top:6px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.say.big .face{width:96px;height:96px}
+.say.big p{font-size:clamp(1.3rem,2vw,1.7rem)}
+/* hero */
+.heroB{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;text-align:left}
+.heroB h1{max-width:12ch;margin:0 0 0 -.045em;font-size:clamp(2.7rem,6.2vw,5.6rem)}
+.heroB .lead{font-size:clamp(1rem,1.5vw,1.25rem);margin-bottom:22px}
+.hside{display:grid;gap:22px;justify-items:start}
+.hside .say{background:var(--white);padding:24px;margin:0}
+[data-hero="2"] .heroB{grid-template-columns:1fr;gap:28px}
+[data-hero="3"] .heroB{grid-template-columns:1fr;justify-items:center;text-align:center;gap:28px}
+[data-hero="3"] .heroB h1{max-width:16ch;margin:0 auto}
+[data-hero="3"] .hside{justify-items:center}
+[data-hero="3"] .hside .say{flex-direction:column;align-items:center;background:none;padding:0}
+/* why me */
+.why .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,80px);align-items:start}
+.whypic h2{margin-bottom:28px}
+.whypic figure img{width:100%;height:auto}
+.whytxt{display:grid;gap:20px;justify-items:start;padding-top:8px}
+ul.nums{list-style:none;margin:0;padding:0;display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap}
+.nums b{display:block;font-weight:200;font-size:clamp(2.6rem,4.5vw,4rem);line-height:1;color:var(--accent)}
+.nums span{display:block;font-size:.95rem;line-height:1.35;max-width:22ch;margin-top:4px}
+.get3{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.get3 b,.obs b{display:block;font-weight:500}
+.get3 span,.obs span{display:block;color:var(--soft);line-height:1.4}
+/* what I can help with */
+.help{background:var(--white);position:relative}
+.help ul{border-top:1px solid var(--line)}
+.help li{display:grid;grid-template-columns:minmax(0,1fr);column-gap:16px;cursor:default;transition:opacity .2s,color .2s}
+.help li b{font-weight:300;font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.3}
+.help li em{font-style:normal;font-size:.95rem;line-height:1.35;color:var(--soft);max-height:0;overflow:hidden;opacity:0;transition:max-height .25s,opacity .25s}
+.help li .pic{display:none;background-size:cover;background-position:center;border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.help li.hot b{font-weight:500;color:var(--accent)}
+.help li.hot em{max-height:3em;opacity:1}
+.help ul:has(li.hot) li:not(.hot){opacity:.55}
+.float{position:fixed;z-index:40;width:270px;height:270px;pointer-events:none;background-size:cover;background-position:center;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;opacity:0;transform:scale(.85);transition:opacity .2s,transform .25s,border-radius .5s}
+.float.on{opacity:1;transform:scale(1)}
+.float.alt{border-radius:45% 55% 42% 58%/56% 44% 58% 42%}
+@media(hover:none),(max-width:860px){
+ .help .hint,.float{display:none}
+ .help li{grid-template-columns:76px minmax(0,1fr);align-items:center}
+ .help li .pic{display:block;width:76px;height:76px;grid-row:span 2}
+ .help li em{max-height:none;opacity:1}
+}
+/* payback */
+#payback.dark{background:var(--ink);color:#fff}
+.pay2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.facts h2{font-size:clamp(2rem,3.6vw,3.2rem);margin-bottom:28px}
+.facts .stat{margin-bottom:22px}
+.facts .stat .n{color:#fff;font-size:clamp(3rem,5vw,4.4rem)}
+.facts .stat p{border:0;padding:0;margin-top:2px;line-height:1.35;max-width:34ch;color:#C9CED4}
+.facts .src{color:#9AA1A7;line-height:1.45}
+.calc{display:block;margin:0;background:#31373D;padding:clamp(22px,3vw,40px);border-radius:14px}
+.calc h3{margin-bottom:20px;font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.tagc{display:inline-block;background:#fff;color:var(--ink);padding:.3rem .7rem;border-radius:20px;margin-bottom:14px}
+.calc .field output{color:#fff;font-size:1.2rem;font-weight:500}
+.calc input[type=range]{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:#59616A;cursor:pointer}
+.calc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.18);cursor:grab}
+.calc input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;cursor:grab}
+.calc .result{margin-top:26px;background:#fff;color:var(--ink);padding:22px;border-radius:10px}
+.calc .result .fine{line-height:1.45}
+/* projects */
+.group{margin:64px 0 22px;color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;grid-auto-flow:row dense;align-items:start}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+.cards.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;gap:8px;cursor:pointer;align-self:stretch}
+.card figure,.nda{aspect-ratio:4/5;overflow:hidden;background:#dfe2e3}
+.cards.two .card figure,.cards.two .nda{aspect-ratio:4/3}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover figure img{transform:scale(1.05)}
+.nda{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--accent);color:#fff}
+.nda b{font-weight:200;font-size:6rem;line-height:1}
+.when{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);line-height:1.4}
+.card .tl{color:var(--soft);font-size:.98rem;line-height:1.4}
+.card .peek{font-size:.92rem;line-height:1.35;color:var(--accent);opacity:0;transition:opacity .25s}
+.card:hover .peek,.card:focus-within .peek,.card.is-open .peek{opacity:1}
+@media(hover:none){.card .peek{opacity:1}}
+.open{align-self:flex-start;background:none;border:0;padding:4px 0;font:500 .74rem var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);cursor:pointer}
+.open::after{content:" +"}
+.open[aria-expanded="true"]::after{content:" –"}
+.card .open{margin-top:auto}
+.pbody{display:none;grid-column:1/-1;background:var(--white);padding:clamp(18px,3vw,40px);min-width:0;scroll-margin-top:80px}
+.pbody.on{display:block}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.pbody .what{max-width:66ch;color:var(--soft);margin-bottom:18px}
+.pbody ul.nums{margin-bottom:22px}
+.pbody .sub{margin:22px 0 10px}
+.pbody .thumbs{max-width:760px}
+.pbody .book{margin-bottom:24px}
+.vfeat{display:grid;gap:22px}
+.vfeat .pbody{border:1px solid var(--line)}
+.vhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vhead p{color:var(--soft)}
+.cmps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cmp{position:relative;overflow:hidden;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp img.top{clip-path:inset(0 0 0 var(--cut))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4)}
+.cmp .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);font:400 1.1rem/42px var(--f);text-align:center;white-space:nowrap}
+.cmp span{position:absolute;top:12px;padding:.25rem .65rem;background:rgba(255,255,255,.92);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+.cmp .t1{left:12px}.cmp .t2{right:12px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-one figcaption{font-size:1rem}.ba-one figcaption b{font-weight:500;color:var(--ink)}
+.bagrid b{color:var(--accent)}
+/* field notes strip */
+.notes{background:var(--white)}
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:28px;height:clamp(220px,32vw,400px)}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;height:100%;padding:0;border:0;background:#ddd;cursor:zoom-in}
+.strip img{height:100%;width:auto;max-width:none}
+/* how */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px)}
+.pillar{display:flex;flex-direction:column;gap:10px}
+.pillar .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pillar .duo figure,.pillar .solo{aspect-ratio:auto;height:clamp(220px,26vw,340px);overflow:hidden}
+.pillar img{width:100%;height:100%;object-fit:cover}
+.pillar p{color:var(--soft);line-height:1.45}
+.flow{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);counter-reset:s}
+.flow li{counter-increment:s}
+.flow li::before{content:counter(s);display:block;font-weight:200;font-size:3.4rem;line-height:1;color:var(--accent)}
+.flow b{display:block;font-weight:400;text-transform:uppercase;letter-spacing:.16em;font-size:.9rem;margin:6px 0 4px}
+.flow p{font-size:1rem;line-height:1.45;color:var(--soft)}
+#how .howpic{max-width:100%;margin-top:44px}
+/* services */
+#services{background:var(--white)}
+.svcs,details.svc{border-color:var(--line)}
+details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:end}
+.sname{display:grid;gap:4px}
+.sname .mode{color:var(--soft);font-size:.68rem}
+.svc .body{grid-template-columns:1fr}.svc .body>div{grid-column:1}
+/* closing */
+.close2{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,72px);align-items:center}
+.ctapic img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.close h2{font-size:clamp(2rem,4.2vw,3.6rem);max-width:none}
+.obs{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%;counter-reset:o}
+.obs li{counter-increment:o;background:rgba(255,255,255,.1);padding:14px 18px 14px 62px;position:relative}
+.obs li::before{content:counter(o);position:absolute;left:20px;top:8px;font-weight:200;font-size:2.4rem}
+.obs span{color:#D5D9E6}
+.close2 .terms{grid-column:1/-1}
+.terms div{border:0;padding:0}
+.stat p,.steps li,.ba,.cases article{border:0}
+.row.line{margin-bottom:8px}
+@media(max-width:1100px){.cards,.cards.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+ .heroB,.why .wrap,.pay2,.close2,.cmps,.pillars,.flow{grid-template-columns:1fr}
+ .cards,.cards.five{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .cards.two{grid-template-columns:1fr}
+ .bagrid{grid-template-columns:1fr}
+ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 22px}
+ .say{gap:12px}.say .face,.say.big .face{width:52px;height:52px}
+ .hside .say{padding:18px}
+ .ctapic img{aspect-ratio:4/3}
+}
+.s8{margin-bottom:64px}.s8 .pbody .row.line{max-width:760px}
+.s8-cover{margin:0;aspect-ratio:2/1;overflow:hidden}.s8-cover img{width:100%;height:100%;object-fit:cover}
+.s8 .what{max-width:66ch;color:var(--soft)}
+.rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.room{margin:0}.room button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:#dfe2e3;overflow:hidden;cursor:zoom-in}
+.room img{width:100%;height:100%;object-fit:cover;display:block}
+.room.plan button{background:#fff;border:1px solid var(--line)}.room.plan img{object-fit:contain}
+.room figcaption{font-size:.95rem;line-height:1.4;color:var(--soft);padding-top:10px}
+.room figcaption span{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+.room figcaption b{display:block;font-weight:500;font-size:1.1rem;color:var(--ink);margin:2px 0 4px}
+@media(max-width:860px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.s8-cover{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<header class="nav" id="top"><div class="wrap">
+<a class="brand" href="#top">Alina Shikut<span>Hotels and Colivings · Worldwide</span></a>
+<ul id="links"><li><a href="#work">Projects</a></li><li><a href="#how">How I work</a></li><li><a href="#services">Services</a></li></ul>
+<a class="btn" href="#get">3 free observations</a>
+</div></header>
+<main>
+<div class="trio">
+<figure><img src="img/wave-hero.jpg" alt="Mirror and light installation in water"></figure>
+<figure class="c"><img src="img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps"></figure>
+<figure><img src="img/porc-bowl.jpg" alt="White porcelain bowl with cobalt glaze"></figure>
+</div>
+<div class="wrap heroB">
+<div class="htitle">
+<p class="lead">Spatial Experience for Hotels and Colivings · Worldwide</p>
+<h1>Your hotel can feel better and book more</h1>
+</div>
+<div class="hside">
+<div class="say big"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I see your hotel the way a guest does, show you what costs you bookings, and what to fix first.</p><span>Alina Shikut</span></div></div>
+<a class="btn" href="#get">Get 3 free observations</a>
+</div>
+</div>
+
+<div class="split feel">
+<figure><img src="img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" loading="lazy"></figure>
+<div class="txt">
+<h2>Guests book a feeling, not a list of amenities</h2>
+<p>When every listing shows the same pool and the same white bed, guests compare price. A place with its own point of view gives them another reason to choose it, and to book it directly.</p>
+<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I shape that point of view through space, light, objects and the story they tell together.</p><span>Alina Shikut</span></div></div>
+</div>
+</div>
+
+<section class="why" id="why"><div class="wrap">
+<div class="whypic"><h2>Why me</h2><figure><img width="1466" height="2200" src="img/u-1797156384941.jpg" alt="Alina smiling next to a mural of peony branches she painted" loading="lazy"></figure></div>
+<div class="whytxt">
+<ul class="nums"><li><b>10</b><span>years as an art director</span></li><li><b>7</b><span>years designing spaces</span></li></ul>
+<p>Curator and designer, trained at HSE Art and Design School. I also paint: murals, art and street art.</p>
+<p class="label">What you get</p>
+<ol class="get3">
+<li><b>A clear order of work</b><span>What to fix first, by cost and effect</span></li>
+<li><b>Changes you can see</b><span>Marked on your own photos and plans</span></li>
+<li><b>A person to talk to</b><span>A call with your team to go through it</span></li>
+</ol>
+<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I work on what guests notice and rate: comfort, clarity and feeling. Remote first, and I can travel to your property by agreement.</p><span>Alina Shikut</span></div></div>
+<a class="btn" href="#get">Get 3 free observations</a>
+</div>
+</div></section>
+
+<section class="help" id="help"><div class="wrap">
+<div class="head"><h2>What I can help with</h2><p>One project, or an extra creative mind next to your team.<span class="hint"> Move over a line to see it.</span></p></div>
+<ul>
+<li tabindex="0" data-pic="img/help-01.jpg"><span class="pic" style="background-image:url(img/help-01.jpg)" aria-hidden="true"></span><b>Positioning and story of the place</b><em>Guests know why to choose you</em></li>
+<li tabindex="0" data-pic="img/help-02.jpg"><span class="pic" style="background-image:url(img/help-02.jpg)" aria-hidden="true"></span><b>Interiors, light and styling</b><em>Rooms that look as good as they feel</em></li>
+<li tabindex="0" data-pic="img/help-03.jpg"><span class="pic" style="background-image:url(img/help-03.jpg)" aria-hidden="true"></span><b>Tableware, objects and printed pieces</b><em>Details people remember and photograph</em></li>
+<li tabindex="0" data-pic="img/help-04.jpg"><span class="pic" style="background-image:url(img/help-04.jpg)" aria-hidden="true"></span><b>Art installations and guest moments</b><em>A spot guests want to share</em></li>
+<li tabindex="0" data-pic="img/help-05.jpg"><span class="pic" style="background-image:url(img/help-05.jpg)" aria-hidden="true"></span><b>Photo and video direction</b><em>Pictures that show the real place</em></li>
+<li tabindex="0" data-pic="img/help-06.jpg"><span class="pic" style="background-image:url(img/help-06.jpg)" aria-hidden="true"></span><b>Website and listing review</b><em>Fewer reasons to close the tab</em></li>
+<li tabindex="0" data-pic="img/help-07.jpg"><span class="pic" style="background-image:url(img/help-07.jpg)" aria-hidden="true"></span><b>Guest journey, arrival to check-out</b><em>Nobody gets lost or stuck</em></li>
+<li tabindex="0" data-pic="img/help-08.jpg"><span class="pic" style="background-image:url(img/help-08.jpg)" aria-hidden="true"></span><b>Opening a new property</b><em>Mistakes caught before they are built</em></li>
+<li tabindex="0" data-pic="img/help-09.jpg"><span class="pic" style="background-image:url(img/help-09.jpg)" aria-hidden="true"></span><b>Sound, noise and acoustics</b><em>Quieter nights, softer rooms</em></li>
+<li tabindex="0" data-pic="img/help-10.jpg"><span class="pic" style="background-image:url(img/help-10.jpg)" aria-hidden="true"></span><b>Scent, touch and materials</b><em>A place the body remembers</em></li>
+<li tabindex="0" data-pic="img/help-11.jpg"><span class="pic" style="background-image:url(img/help-11.jpg)" aria-hidden="true"></span><b>Online training for your team</b><em>A team that keeps the standard</em></li>
+<li tabindex="0" data-pic="img/help-12.jpg"><span class="pic" style="background-image:url(img/help-12.jpg)" aria-hidden="true"></span><b>Colivings: shared spaces and community life</b><em>Shared rooms people really use</em></li>
+</ul>
+<div class="float" aria-hidden="true"></div>
+</div></section>
+
+<section id="payback" class="dark"><div class="wrap pay2">
+<div class="facts">
+<h2>A better rating lets you charge more</h2>
+<div class="stat"><div class="n">+11.2%</div><p>higher price for one extra rating point, with the same occupancy</p></div>
+<div class="stat"><div class="n">+0.89%</div><p>higher nightly rate for each 1% rise in the review index</p></div>
+<div class="stat"><div class="n">+1.42%</div><p>more revenue per available room for each 1% rise</p></div>
+<p class="src">Source: Cornell Center for Hospitality Research, online reviews and hotel performance (Anderson, 2012). Strongest for midscale and upper-midscale hotels. Results vary by hotel and market.</p>
+</div>
+<div class="calc" aria-label="Payback calculator">
+<p class="label tagc">Calculator · move the sliders</p>
+<h3>What could it mean for your hotel?</h3>
+<div class="field"><label for="rooms">Rooms <output id="o-rooms">20</output></label><input id="rooms" type="range" min="1" max="300" value="20"></div><div class="field"><label for="adr">Nightly rate, USD <output id="o-adr">120</output></label><input id="adr" type="range" min="20" max="800" step="5" value="120"></div><div class="field"><label for="occ">Occupancy <output id="o-occ">60%</output></label><input id="occ" type="range" min="20" max="95" value="60"></div><div class="field"><label for="lift">Rating improvement <output id="o-lift">+0.2</output></label><input id="lift" type="range" min="0.1" max="0.6" step="0.1" value="0.2"></div><div class="field"><label for="share">How much of the published effect to count <output id="o-share">50%</output></label><input id="share" type="range" min="10" max="100" step="10" value="50"></div>
+<div class="result" aria-live="polite">
+<p class="label">Extra revenue per year</p>
+<div class="big" id="gain">$0</div>
+<div class="row"><span>Nightly rate rises by</span><b id="adrUp">0%</b></div>
+<div class="row"><span>Extra per month</span><b id="perMonth">$0</b></div>
+<div class="row"><span>Room-by-Room Review pays back in</span><b id="pb1">0</b></div>
+<div class="row"><span>Audit ($1,500) pays back in</span><b id="pb2">0</b></div>
+<p class="fine">Rooms × 365 × occupancy × rate × 11.2% × rating lift × share counted. A planning estimate, not a promise.</p>
+</div>
+</div>
+</div></section>
+
+<section id="work"><div class="wrap">
+<div class="head"><h2>Projects</h2></div>
+<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I built these spaces and experiences from zero. The figures come from my own project records.</p><span>Alina Shikut</span></div></div>
+
+<h3 class="group">Hotels and hospitality</h3>
+<div class="vfeat s8">
+<div class="vhead"><h4>Sense 8 · a sensory hotel by the hour</h4><p>2024 · my concept and creative direction · not built</p></div>
+<figure class="s8-cover"><img src="img/s8-terrace.jpg" alt="Glass terrace with string lights, a hot tub and a city view at dusk" width="1600" height="1420" loading="lazy"></figure>
+<p class="what">A developer had an empty wing on the 32nd floor and wanted an hourly hotel. I turned the format people are shy about into a place for intimacy that guests want to stay in: seven rooms, each with its own mood. The pictures are the architects’ visualisation of my concept.</p>
+<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>Not a motel where you do your thing and leave. A place where you want to stay.</p><span>Alina Shikut, to the architects</span></div></div>
+<div class="rooms">
+<figure class="room"><button type="button" data-zoom="img/s8-art.jpg"><img src="img/s8-art.jpg" alt="Art room with round ceiling lights, pink glass block wall and a curved lounge chair" width="1427" height="1600" loading="lazy"></button><figcaption><span>Room 1 · 30 m²</span><b>Art room</b>1980s pop. Glass block, a heart-shaped hot tub, blue art. Surfaces that wipe clean.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="img/s8-burgundy-a.jpg"><img src="img/s8-burgundy-a.jpg" alt="Dark red room with a black four-poster frame bed and a clear bathtub" width="1600" height="899" loading="lazy"></button><figcaption><span>Room 2 · 41 m²</span><b>Burgundy</b>The bold one. A black 2 × 2 m steel bed frame for restraint play, a clear bathtub, devices in open lit storage.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="img/s8-wabi.jpg"><img src="img/s8-wabi.jpg" alt="Light room with white curtains, a copper bathtub and hanging lamps" width="1600" height="1144" loading="lazy"></button><figcaption><span>Room 3 · 25 m²</span><b>Wabi-sabi</b>Japan meets Bali. Linen, wood, a tea ceremony instead of a desk, devices in a hidden cupboard.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="img/s8-blue.jpg"><img src="img/s8-blue.jpg" alt="Blue and white room with a drawn mural above the bed" width="1360" height="1600" loading="lazy"></button><figcaption><span>Room 4 · 20 m²</span><b>Ultramarine</b>Deep blue after Yves Klein, soft curves, brass and a golden cage with a swing.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="img/s8-sensory.jpg"><img src="img/s8-sensory.jpg" alt="Pale pink room with a round bed and soft rounded furniture" width="1386" height="1600" loading="lazy"></button><figcaption><span>Room 5 · 31 m²</span><b>Sensory</b>For learning touch. Soft forms after Ernesto Neto, hammocks, and a sound piece that plays when two people kiss.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="img/s8-girls.jpg"><img src="img/s8-girls.jpg" alt="Pink and teal boudoir with a carved bed, a chandelier and a dance pole" width="1121" height="1600" loading="lazy"></button><figcaption><span>Room 6 · 48 m²</span><b>Girls’ night</b>To feel like a queen, alone or with friends. Rose and gold, stained-glass bath light, a dance pole.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="img/s8-den-a.jpg"><img src="img/s8-den-a.jpg" alt="Dark lounge with candles, a fire line and a red artwork" width="1182" height="1600" loading="lazy"></button><figcaption><span>Room 7 · 63 m²</span><b>Terrace suite</b>The most expensive. Dark and calm: fire, sauna, a rain shower with a city view and its own terrace.</figcaption></figure>
+<figure class="room plan"><button type="button" data-zoom="img/s8-plan.jpg"><img src="img/s8-plan.jpg" alt="Floor plan with seven rooms, a restaurant and a kitchen" width="1600" height="1315" loading="lazy"></button><figcaption><span>The floor</span><b>Seven rooms and a restaurant</b>The numbers on the plan match the rooms.</figcaption></figure>
+</div>
+<figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:1600/899"><img src="img/s8-burgundy-a.jpg" alt="Burgundy room, calm light" width="1600" height="899" loading="lazy"><img src="img/s8-burgundy-b.jpg" alt="Burgundy room, red night light" width="1600" height="899" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Calm</span><span class="t2">Night</span><input type="range" min="0" max="100" value="50" aria-label="Compare two lighting scenes of the burgundy room"></div><figcaption><b>Light is part of the room.</b> Drag the line: the guest changes the mood, the room stays the same.</figcaption></figure>
+<button type="button" class="open more" aria-expanded="false" aria-controls="p-sense8">How it works</button>
+<div class="pbody" id="p-sense8"><div class="ptop"><h4>Sense 8 · how it works</h4><button type="button" class="shut" data-close>Close</button></div>
+<div class="bagrid">
+<div><b>In every room</b><p>Three layers of light the guest can tune, sound in the room and the bathroom, a projector, blackout curtains, mirrors, a wide bed, and a call button designed as care, not alarm.</p></div>
+<div><b>Behind the pictures</b><p>Surfaces that can be steamed, wiped or swapped between guests. Safety and space for intimate practices written out for the architects. Rooms good enough to book for a photo shoot or tea, not only for sex.</p></div>
+<div><b>My part</b><p>Concept, seven room scenarios, guest experience, references and a live presentation to the client and architects. Visualisations and drawings: the architects’ team.</p></div>
+</div>
+<div class="row line">
+<figure style="--r:0.701"><img src="img/s8-girls-bath.jpg" alt="Bath in a candle-lit niche with statues, in the girls’ night room" width="1120" height="1600" loading="lazy"></figure>
+<figure style="--r:0.739"><img src="img/s8-den-b.jpg" alt="Terrace suite lounge with the evening light turned down" width="1182" height="1600" loading="lazy"></figure>
+</div></div>
+</div>
+<div class="vfeat">
+<div class="vhead"><h4>Vajra House · before and plan</h4><p>Drag the line across the photo.</p></div>
+<div class="cmps">
+<figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:900/1008"><img src="img/vh-kitchen-before.jpg" alt="Kitchen corner, before" width="900" height="1008" loading="lazy"><img src="img/vh-kitchen-plan.jpg" alt="Kitchen corner, drawn plan" width="900" height="1008" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Before</span><span class="t2">Plan</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and plan: Kitchen storage."></div><figcaption><b>Kitchen storage.</b> Water and boxes on the floor become one cabinet and open shelves.</figcaption></figure><figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:900/972"><img src="img/vh-tea-before.jpg" alt="Tea corner, before" width="900" height="972" loading="lazy"><img src="img/vh-tea-plan.jpg" alt="Tea corner, drawn plan" width="900" height="972" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Before</span><span class="t2">Plan</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and plan: Tea corner."></div><figcaption><b>Tea corner.</b> A paper note on the wall becomes shelves a guest can use.</figcaption></figure>
+</div>
+<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>In person this house is far better than it looked in photos. Photos often fail because they do not show how people actually use a place.</p><span>Alina Shikut</span></div></div>
+<button type="button" class="open more" aria-expanded="false" aria-controls="p-vajra">The whole story</button>
+<div class="pbody" id="p-vajra"><div class="ptop"><h4>Vajra House · what changed</h4><button type="button" class="shut" data-close>Close</button></div>
+<div class="bagrid">
+<div><b>Before</b><p>A small family guesthouse. The shared kitchen had no clear place for things, and guests missed small everyday comforts.</p></div>
+<div><b>What we did</b><p>A hygiene guide, storage and a task board for the team. Fruit, coffee and a compact washer for guests. Measured the Wi-Fi and started changing router models and placement for one seamless network. Tracked how reliable the hot shower is, never a given here. New positioning, and an Instagram that shows the place as guests really find it. Furniture drawings and a carpentry guide.</p></div>
+<div><b>Now</b><p>The shared kitchen is noticeably cleaner. In progress: infographics for guests, a direct booking website to cut commission, furniture for the new house and a new hotel.</p></div>
+</div>
+<p class="sub">Staging and hospitality</p>
+<div class="row line">
+<figure style="--r:0.563"><img src="img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" width="1000" height="1777" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="img/vj-window.jpg" alt="Tea and an open book on a wooden table by a window" width="1400" height="1867" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="img/vj-floor.jpg" alt="Low table with a cup and a book on a green carpet" width="1400" height="1867" loading="lazy"></figure>
+<figure style="--r:1.333"><img src="img/vj-shelf.jpg" alt="Books, a small statue and objects on a wooden ledge" width="1400" height="1050" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="img/vj-snack.jpg" alt="Bowl of apples with a handwritten card" width="1400" height="1867" loading="lazy"></figure>
+</div></div>
+</div>
+<div class="cards two">
+<div class="card" data-open="p-bar"><figure><img src="img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps" width="953" height="1728" loading="lazy"></figure><p class="when">interior</p><h4>Meyerhold Bar</h4><p class="tl">Brass, red velvet and low light.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-bar">See the project</button></div>
+<div class="pbody" id="p-bar"><div class="ptop"><h4>Meyerhold Bar · interior</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:1.283"><img src="img/bar-counter.jpg" alt="Brass bar counter with stools and bottle shelves" width="1600" height="1247" loading="lazy"></figure>
+<figure class="c"><img src="img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps"></figure>
+<figure style="--r:0.743"><img src="img/bar-door.jpg" alt="Opening into the bar hall with red chairs" width="1142" height="1536" loading="lazy"></figure>
+<figure style="--r:1.928"><img src="img/bar-table.jpg" alt="Two glasses of wine and a brass lamp" width="1184" height="614" loading="lazy"></figure>
+</div></div>
+</div>
+
+<h3 class="group">Events and installations</h3>
+<div class="cards">
+<div class="card" data-open="p-community"><figure><img src="img/case-map.jpg" alt="Illustrated venue map with zones for guests" width="2400" height="1083" loading="lazy"></figure><p class="when">2019–2023 · visual communication director</p><h4>Wellness event community</h4><p class="tl">Identity, maps and routes for large events.</p><p class="peek">6,000+ guests · ×2 fewer of them lost on site</p><button type="button" class="open" aria-expanded="false" aria-controls="p-community">See the project</button></div>
+<div class="pbody" id="p-community"><div class="ptop"><h4>Wellness event community</h4><button type="button" class="shut" data-close>Close</button></div><p class="what">Name and identity, venue zoning, guest routes, maps, art installations and the build of large wellness events.</p><ul class="nums"><li><b>6,000+</b><span>unique guests</span></li><li><b>×20</b><span>average VIP ticket</span></li><li><b>×2</b><span>fewer guests lost on site after I designed the maps</span></li></ul><div class="thumbs"><button style="--r:2.216" type="button" data-zoom="img/case-map.jpg" aria-label="Enlarge the venue map"><img src="img/case-map.jpg" width="2400" height="1083" alt="Illustrated venue map with zones for guests" loading="lazy"></button></div></div>
+<div class="card" data-open="p-evenings"><figure><img src="img/case-mt-coin.jpg" alt="Copper token with an engraved eye" width="1400" height="1273" loading="lazy"></figure><p class="when">2022–2025 · CEO and design lead</p><h4>Premium wellness evenings</h4><p class="tl">From an idea to a brand in 21 days.</p><p class="peek">95% guest satisfaction · ×3 average ticket</p><button type="button" class="open" aria-expanded="false" aria-controls="p-evenings">See the project</button></div>
+<div class="pbody" id="p-evenings"><div class="ptop"><h4>Premium wellness evenings</h4><button type="button" class="shut" data-close>Close</button></div><p class="what">Small-format evenings for entrepreneurs: idea, brand, service design, pricing and a team of 70.</p><ul class="nums"><li><b>95%</b><span>guest satisfaction</span></li><li><b>21</b><span>days from idea to a launched brand and first event</span></li><li><b>×3</b><span>average ticket, 2023 to 2025</span></li></ul><div class="thumbs"><button style="--r:1.100" type="button" data-zoom="img/case-mt-coin.jpg" aria-label="Enlarge the token"><img src="img/case-mt-coin.jpg" width="1400" height="1273" alt="Copper token with an engraved eye, made as the event currency" loading="lazy"></button><button style="--r:1.414" type="button" data-zoom="img/case-mt-map.jpg" aria-label="Enlarge the venue map"><img src="img/case-mt-map.jpg" width="2000" height="1414" alt="Illustrated venue map of the evening" loading="lazy"></button></div></div>
+<div class="card" data-open="p-spaces"><figure><img src="img/ev-vault.jpg" alt="Vaulted brick hall with green light projections" width="1400" height="933" loading="lazy"></figure><p class="when">spaces</p><h4>Event spaces</h4><p class="tl">Light and sound that change a room.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-spaces">See the project</button></div>
+<div class="pbody" id="p-spaces"><div class="ptop"><h4>Event spaces and installations</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:1.501"><img src="img/ev-vault.jpg" alt="Vaulted brick hall with green light projections" width="1400" height="933" loading="lazy"></figure>
+<figure style="--r:1.501"><img src="img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" width="1400" height="933" loading="lazy"></figure>
+<figure style="--r:1.392"><img src="img/ev-tea.jpg" alt="Tea ceremony under a white canopy" width="1400" height="1006" loading="lazy"></figure>
+<figure style="--r:1.478"><img src="img/ev-organ.jpg" alt="Installation of metal pipes like an organ" width="1280" height="866" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="img/case-hall.jpg" alt="Candlelit table in a tall hall with stained-glass windows" width="900" height="1200" loading="lazy"></figure>
+<figure style="--r:0.666"><img src="img/ev-table.jpg" alt="Fruit and candle table among plants" width="1333" height="2000" loading="lazy"></figure>
+</div></div>
+<div class="card" data-open="p-mirrors"><figure><img src="img/mirror-path.jpg" alt="Mirror columns along a park path, visualisation" width="1067" height="800" loading="lazy"></figure><p class="when">installations</p><h4>Mirrors in landscape</h4><p class="tl">Water, forest and reflection.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-mirrors">See the project</button></div>
+<div class="pbody" id="p-mirrors"><div class="ptop"><h4>Installations</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:2.732"><img src="img/wave-wide.jpg" alt="Rows of mirrors on rods in the water by a sandy shore" width="1123" height="411" loading="lazy"></figure>
+<figure style="--r:1.485"><img src="img/wave-mid.jpg" alt="Rows of mirrors against the water" width="554" height="373" loading="lazy"></figure>
+<figure style="--r:1.504"><img src="img/wave-close.jpg" alt="Close view of one mirror and light" width="561" height="373" loading="lazy"></figure>
+</div>
+<div class="row line">
+<figure style="--r:1.334"><img src="img/mirror-path.jpg" alt="Mirror columns along a park path, visualisation" width="1067" height="800" loading="lazy"></figure>
+<figure style="--r:1.334"><img src="img/mirror-close.jpg" alt="Mirror columns reflecting a forest, visualisation" width="1067" height="800" loading="lazy"></figure>
+</div></div>
+</div>
+
+<h3 class="group">Objects and art</h3>
+<div class="cards five">
+<div class="card" data-open="p-porcelain"><figure><img src="img/porc-shadow.jpg" alt="Porcelain plate under a palm leaf shadow" width="337" height="313" loading="lazy"></figure><p class="when">objects</p><h4>Porcelain</h4><p class="tl">Cobalt glaze on white.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-porcelain">See the project</button></div>
+<div class="pbody" id="p-porcelain"><div class="ptop"><h4>Porcelain</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:1.676"><img src="img/porc-window.jpg" alt="Porcelain bowls with irises on yellow" width="1123" height="670" loading="lazy"></figure>
+<figure style="--r:1.077"><img src="img/porc-shadow.jpg" alt="Porcelain plate under a palm leaf shadow" width="337" height="313" loading="lazy"></figure>
+<figure style="--r:0.824"><img src="img/porc-drink.jpg" alt="A woman drinking from a porcelain bowl" width="552" height="670" loading="lazy"></figure>
+<figure><img src="img/porc-bowl.jpg" alt="White porcelain bowl with cobalt glaze"></figure>
+<figure style="--r:0.813"><img src="img/porc-stack.jpg" alt="Stack of white porcelain bowls on blue" width="514" height="632" loading="lazy"></figure>
+</div></div>
+<div class="card" data-open="p-light"><figure><img src="img/pendant.jpg" alt="Pendant lamp made of three open frames" width="560" height="794" loading="lazy"></figure><p class="when">objects</p><h4>Light</h4><p class="tl">Lamps that draw with shadow.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-light">See the project</button></div>
+<div class="pbody" id="p-light"><div class="ptop"><h4>Light</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:0.705"><img src="img/pendant.jpg" alt="Pendant lamp made of three open frames" width="560" height="794" loading="lazy"><figcaption>Frame pendant · after Sol LeWitt</figcaption></figure>
+<figure><img src="img/pendant-room.jpg" alt="Living room with a pendant light made of open frames" loading="lazy"></figure>
+<figure style="--r:0.986"><img src="img/lamp.jpg" alt="Cut-out lantern lit from inside" width="1588" height="1610" loading="lazy"><figcaption>Cut-out lantern · interlocking panels</figcaption></figure>
+<figure style="--r:1.441"><img src="img/lamp-drawing.jpg" alt="Technical drawing of the lantern panels" width="850" height="590" loading="lazy"><figcaption>Lantern · drawing of the panels</figcaption></figure>
+</div></div>
+<div class="card" data-open="p-furniture"><figure><img src="img/chair-girl.jpg" alt="Alina sitting in the folded cardboard chair" width="1600" height="969" loading="lazy"></figure><p class="when">objects</p><h4>Furniture</h4><p class="tl">One sheet of cardboard becomes a chair.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-furniture">See the project</button></div>
+<div class="pbody" id="p-furniture"><div class="ptop"><h4>Furniture</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:1.333"><img src="img/chair-expo.jpg" alt="Cardboard furniture shown at an exhibition, with the hexahedron chair in front" width="1400" height="1050" loading="lazy"><figcaption>Cardboard lounge chair · exhibition, 2016</figcaption></figure>
+<figure style="--r:1.651"><img src="img/chair-girl.jpg" alt="Alina sitting in the folded cardboard chair" width="1600" height="969" loading="lazy"><figcaption>Cardboard lounge chair · in use</figcaption></figure>
+<figure style="--r:1.186"><img src="img/chair-drawing.jpg" alt="Unfolded drawing of a cardboard chair" width="670" height="565" loading="lazy"><figcaption>Cardboard lounge chair · unfolded drawing</figcaption></figure>
+</div>
+<div class="row line">
+<figure style="--r:2.829"><img src="img/tetra-render.jpg" alt="Black pyramid with four built-in seats" width="1123" height="397" loading="lazy"><figcaption>Tetra · four-seat street object</figcaption></figure>
+<figure style="--r:1.414"><img src="img/tetra-detail.jpg" alt="One seat of the pyramid beside its drawing" width="1123" height="794" loading="lazy"><figcaption>Tetra · seat and its drawing</figcaption></figure>
+</div></div>
+<div class="card" data-open="p-books"><figure><img src="img/china-hand.jpg" alt="Hand holding a dark blue spiral-bound book" width="1120" height="1580" loading="lazy"></figure><p class="when">research</p><h4>Books</h4><p class="tl">Visual studies you can leaf through.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-books">See the project</button></div>
+<div class="pbody" id="p-books"><div class="ptop"><h4>Books</h4><button type="button" class="shut" data-close>Close</button></div><div class="book">
+ <div class="row line"><figure style="--r:1.414"><img src="img/china-flip.jpg" alt="Hands leafing through a book about blue and white ceramics" width="1123" height="794" loading="lazy"></figure><figure style="--r:1.414"><img src="img/china-pages.jpg" alt="Spread with blue floral tile paintings" width="1123" height="794" loading="lazy"></figure><figure style="--r:0.709"><img src="img/china-hand.jpg" alt="Hand holding a dark blue spiral-bound book" width="1120" height="1580" loading="lazy"></figure><figure style="--r:1.414"><img src="img/china-tabs.jpg" alt="Close view of the section pages" width="1123" height="794" loading="lazy"></figure></div>
+ <p class="cap"><b>Made in China.</b> A visual study of how China shaped cobalt-blue ceramics around the world. Book design.</p>
+ </div><div class="book">
+ <div class="row line"><figure style="--r:1.500"><img src="img/luk-cover.jpg" alt="White book with a circle on the cover" width="1600" height="1067" loading="lazy"></figure><figure style="--r:1.500"><img src="img/luk-hands.jpg" alt="Hands leafing through a book of painted manhole covers" width="1600" height="1067" loading="lazy"></figure><figure style="--r:1.500"><img src="img/luk-detail.jpg" alt="Close-up of the cover and screws" width="1600" height="1067" loading="lazy"></figure></div>
+ <p class="cap"><b>Manhole (Люк).</b> A visual study of manhole covers in Japan and beyond. Book design.</p>
+ </div></div>
+<div class="card" data-open="p-painting"><figure><img src="img/art-canvas2.jpg" alt="A blue figure being painted in the studio" width="1080" height="1620" loading="lazy"></figure><p class="when">art</p><h4>Painting and murals</h4><p class="tl">Canvas, walls and city benches.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-painting">See the project</button></div>
+<div class="pbody" id="p-painting"><div class="ptop"><h4>Painting and murals</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:0.750"><img src="img/art-canvas1.jpg" alt="Alina painting a canvas with a blue figure" width="1080" height="1440" loading="lazy"></figure>
+<figure style="--r:0.667"><img src="img/art-canvas2.jpg" alt="A blue figure framed by leaves being painted in the studio" width="1080" height="1620" loading="lazy"></figure>
+<figure style="--r:0.562"><img src="img/art-momo.jpg" alt="Alina painting a stencil mural" width="1080" height="1920" loading="lazy"></figure>
+<figure style="--r:1.501"><img src="img/art-paint.jpg" alt="Alina priming a park bench with a brush" width="1400" height="933" loading="lazy"></figure>
+<figure style="--r:1.499"><img src="img/art-yard.jpg" alt="Painting a bench in a courtyard with residents nearby" width="1300" height="867" loading="lazy"></figure>
+<figure style="--r:1.335"><img src="img/art-detail.jpg" alt="Close-up of the painted bench" width="1400" height="1049" loading="lazy"></figure>
+</div></div>
+</div>
+</div></section>
+
+<section class="notes" id="notes">
+<div class="wrap"><div class="head"><h2>Field notes</h2><p>I collect ideas from nature, then bring what I notice into rooms.</p></div></div>
+<div class="strip"><button type="button" data-zoom="tx/044.webp" aria-label="Enlarge"><img src="tx/044s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/101.webp" aria-label="Enlarge"><img src="tx/101s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/056.webp" aria-label="Enlarge"><img src="tx/056s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="tx/077.webp" aria-label="Enlarge"><img src="tx/077s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="tx/103.webp" aria-label="Enlarge"><img src="tx/103s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/033.webp" aria-label="Enlarge"><img src="tx/033s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/125.webp" aria-label="Enlarge"><img src="tx/125s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/121.webp" aria-label="Enlarge"><img src="tx/121s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/054.webp" aria-label="Enlarge"><img src="tx/054s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/026.webp" aria-label="Enlarge"><img src="tx/026s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/113.webp" aria-label="Enlarge"><img src="tx/113s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/096.webp" aria-label="Enlarge"><img src="tx/096s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/075.webp" aria-label="Enlarge"><img src="tx/075s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="tx/066.webp" aria-label="Enlarge"><img src="tx/066s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="tx/128.webp" aria-label="Enlarge"><img src="tx/128s.webp" alt="Field note" loading="lazy" width="480" height="720"></button><button type="button" data-zoom="tx/000.webp" aria-label="Enlarge"><img src="tx/000s.webp" alt="Field note" loading="lazy" width="1000" height="718"></button><button type="button" data-zoom="tx/052.webp" aria-label="Enlarge"><img src="tx/052s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/037.webp" aria-label="Enlarge"><img src="tx/037s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/087.webp" aria-label="Enlarge"><img src="tx/087s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="tx/067.webp" aria-label="Enlarge"><img src="tx/067s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/102.webp" aria-label="Enlarge"><img src="tx/102s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/040.webp" aria-label="Enlarge"><img src="tx/040s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/084.webp" aria-label="Enlarge"><img src="tx/084s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/111.webp" aria-label="Enlarge"><img src="tx/111s.webp" alt="Field note" loading="lazy" width="540" height="720"></button></div>
+<div class="wrap"><a class="btn" href="textures.html">See all field notes</a></div>
+</section>
+
+<section id="how"><div class="wrap">
+<div class="head"><h2>How I work</h2></div>
+<div class="pillars">
+<div class="pillar"><div class="duo"><figure><img src="tx/114s.webp" alt="Alina gathering in a pine forest" loading="lazy"></figure><figure><img src="tx/115s.webp" alt="Alina in a pine forest with a basket" loading="lazy"></figure></div><h4>Nature</h4><p>I collect ideas from nature: forest textures, light, bark, moss, water.</p></div>
+<div class="pillar"><figure class="solo"><img src="img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" loading="lazy"></figure><h4>People</h4><p>I study human behaviour and neurophysiology: how the body and the mind respond to a space.</p></div>
+<div class="pillar"><figure class="solo"><img src="img/case-mt-map.jpg" alt="Illustrated venue map of an evening" loading="lazy"></figure><h4>Journey</h4><p>I map the guest journey with what I know about how physics and the psyche work.</p></div>
+</div>
+<ol class="flow">
+<li><b>Find</b><p>I read your reviews and go through your photos, website and listings as a guest choosing where to stay.</p></li>
+<li><b>Fix</b><p>Layout, light, styling and details. I mark the changes on your own photos and plans.</p></li>
+<li><b>Agree</b><p>You get a ranked action list and a call with your team to go through it.</p></li>
+</ol>
+<figure class="howpic"><img src="img/me.jpg" alt="Alina studying building plans by a window" loading="lazy"></figure>
+</div></section>
+
+<section id="services"><div class="wrap">
+<div class="head"><h2>Services</h2><p>Three ways to start. Fixed scope, fixed price.</p></div>
+<div class="svcs">
+        <details class="svc" open>
+          <summary><div class="sname"><span class="label mode">Remote · Best first step</span><h3>Room-by-Room Review</h3></div><span class="price">from $490</span></summary>
+          <div class="body"><div>
+            <p class="lead">I go through your website, photos, listings and guest reviews, and show you what costs you bookings and what to fix first.</p>
+            <div class="cols">
+              <div><b>What I do</b><ul><li>Read your reviews for what guests say about the space</li><li>Check your photos, website, booking pages and Instagram as a guest would</li></ul></div>
+              <div><b>What you get</b><ul><li>A written review of 6–8 pages with proof from your own reviews and photos</li><li>Fixes ranked by cost: this week, this month, later</li></ul></div>
+            </div>
+            <p class="pay">5 working days · paid upfront</p><p><button type="button" class="sample" data-doc="sample">See a sample page</button></p>
+          </div></div>
+        </details>
+        <details class="svc">
+          <summary><div class="sname"><span class="label mode">Remote</span><h3>Design &amp; Experience Audit</h3></div><span class="price">$1,500–2,500</span></summary>
+          <div class="body"><div>
+            <p class="lead">A full analysis of your spaces, visuals and guest journey, for an open hotel or a project before opening.</p>
+            <div class="cols">
+              <div><b>What I do</b><ul><li>Study the materials your team sends: photos, a video walkthrough, floor plans, renders, guest feedback</li><li>Walk the guest journey from arrival to check-out</li></ul></div>
+              <div><b>What you get</b><ul><li>A written audit with changes ranked by cost and impact</li><li>A presentation and a call with your team</li></ul></div>
+            </div>
+            <p class="pay">7 working days · price by project size · paid upfront</p>
+          </div></div>
+        </details>
+        <details class="svc">
+          <summary><div class="sname"><span class="label mode">Remote</span><h3>Ongoing Advisory</h3></div><span class="price">$600–800 / mo</span></summary>
+          <div class="body"><div>
+            <p class="lead">A part-time design and marketing mind for your hotel, without a hire.</p>
+            <div class="cols">
+              <div><b>$600 a month</b><ul><li>2 calls a month</li><li>Written recommendations after each</li></ul></div>
+              <div><b>$800 a month</b><ul><li>4 calls a month</li><li>Written recommendations and chat answers on working days</li></ul></div>
+            </div>
+            <p class="pay">Paid monthly in advance</p>
+          </div></div>
+        </details>
+      </div>
+      <p class="onsite"><b>Want me on site?</b> Styling days and short design residencies can be discussed on a call, where local rules allow.</p>
+</div></section>
+
+<div class="dark" id="get">
+<section class="wrap close2">
+<figure class="ctapic"><img src="tx/105.webp" alt="Alina looking closely at a leaf" loading="lazy"></figure>
+<div class="close">
+<h2>Send me your hotel’s link.<br>I send back<br>3&nbsp;observations.</h2>
+<p>Free, short and honest. This is what they look at:</p>
+<ol class="obs">
+<li><b>Why guests scroll past</b><span>Your photos and listing through a guest’s eyes</span></li>
+<li><b>Where guests get lost or annoyed</b><span>The way from booking to check-out</span></li>
+<li><b>What reviews keep repeating</b><span>About the rooms, noise, light and comfort</span></li>
+</ol>
+<div class="contacts">
+<a class="btn" href="mailto:shikutphoto@gmail.com">shikutphoto@gmail.com</a>
+<a class="btn" href="https://t.me/ashikut" target="_blank" rel="noopener">Telegram @ashikut</a>
+<a class="btn" href="https://wa.me/79056345608" target="_blank" rel="noopener">WhatsApp +7 905 634 56 08</a>
+</div>
+</div>
+<div class="terms">
+<div><b>1. You send</b>Materials and context about your hotel.</div>
+<div><b>2. I deliver</b>The review or audit remotely, in the agreed time.</div>
+<div><b>3. We talk</b>Next steps on a call. Payment by bank transfer.</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="wrap"><p>Alina Shikut · Spatial Experience for Hotels · Worldwide, remote and on site by agreement · Prices in USD</p><nav class="legal" aria-label="Legal"><button type="button" data-doc="privacy">Privacy policy</button><button type="button" data-doc="cookies">Cookie policy</button><button type="button" data-doc="terms">Terms of use</button><button type="button" data-doc="copyright">Copyright</button></nav><p class="c">© 2026 Alina Shikut. All rights reserved.</p></footer>
+<dialog class="doc" id="doc-sample" aria-labelledby="h-sample"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-sample">Sample page</h2><p>An illustration of the format, based on a small guesthouse. Name removed.</p><h4>Shared kitchen</h4><p><em>Guest:</em> Sponges and cloths have no marked place, so guests doubt what is clean.<br><em>Fix:</em> Labels for clean and used, and a drying spot.<br><em>When:</em> This week · low cost</p><h4>Rooms at night</h4><p><em>Guest:</em> Cold light makes a room feel like an office.<br><em>Fix:</em> Warm bulbs in every room.<br><em>When:</em> This week · low cost</p><h4>Rooftop</h4><p><em>Guest:</em> The best spot for sunsets has no sign, so many guests never find it.<br><em>Fix:</em> One sign at the stairs.<br><em>When:</em> This month · low cost</p><h4>Kitchen storage</h4><p><em>Guest:</em> Bottles and boxes stand on the floor, and the room looks temporary.<br><em>Fix:</em> One cabinet that is also a prep surface, with a drawing.<br><em>When:</em> Later · medium cost</p><p class="upd">A full review runs 6–8 pages, with proof from your own reviews and photos.</p></dialog><dialog class="doc" id="doc-privacy" aria-labelledby="h-privacy"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-privacy">Privacy policy</h2><h4>Who is responsible</h4><p>Alina Shikut ("I"), working under the name Spatial Experience for hotels, is the controller of the data described here. To reach me about your data, write to shikutphoto@gmail.com.</p><h4>What this page collects</h4><p>I have not added any forms, accounts, analytics or advertising trackers to this page. The payback calculator runs in your browser, and the numbers you enter are not sent to me.</p><h4>Third parties</h4><p>This page is hosted on GitHub Pages, a service of GitHub, Inc., which may log technical data such as your IP address under its own privacy policy. Fonts are served from this site. If you contact me by email, Telegram or WhatsApp, that provider also processes your message under its own terms.</p><h4>When you write to me</h4><p>I use your name, contact details, messages and materials to answer you, prepare a proposal and do the work we agree on. The legal basis is taking steps at your request before a contract and performing it, and my legitimate interest in replying to business enquiries. I do not sell your data or share it for marketing. I use email, messaging and cloud service providers to do this work.</p><h4>International transfers</h4><p>I work remotely, and my service providers may process data in countries other than yours, including countries whose data protection rules differ from those where you are.</p><h4>Please do not send guest data</h4><p>Remove names, faces, booking details and other personal data of guests and staff from materials unless we have agreed otherwise in writing.</p><h4>How long I keep it</h4><p>Enquiries that do not become a project are deleted within 12 months. Project files and invoices are kept as long as the project and accounting or legal rules require.</p><h4>Your rights</h4><p>You can ask for access to your data, a copy of it, its correction or deletion, or limits on its use, and you can object to processing based on legitimate interest. Where processing is based on consent, you can withdraw it. You can also complain to your local data protection authority.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-cookies" aria-labelledby="h-cookies"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-cookies">Cookie policy</h2><h4>Cookies</h4><p>I have not added any cookies, tracking or advertising tools to this page.</p><h4>The hosting platform</h4><p>The platform that hosts the page may set its own cookies or similar technologies, governed by its own policy.</p><h4>Your control</h4><p>You can block or delete cookies in your browser settings. Blocking them may affect how the platform works.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-terms" aria-labelledby="h-terms"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-terms">Terms of use</h2><h4>Information only</h4><p>This page describes services and prices. It is not a contract or a binding offer. Scope, price, timing and payment are agreed in writing for each project. Prices are in US dollars and may change until agreed in writing. Taxes and bank fees are set out in the agreement.</p><h4>Estimates</h4><p>The payback calculator and the research figures are planning estimates. Results vary by hotel and market, and no increase in rating, rate or revenue is guaranteed. They are not financial or investment advice. Check the assumptions against your own data before making decisions.</p><h4>Scope of advice</h4><p>My reviews and designs concern design and guest experience. They are not architectural, engineering, fire safety, accessibility, legal or tax advice. The hotel is responsible for checking any change with qualified local professionals before carrying it out.</p><h4>Visualisations</h4><p>Some works are shown as visualisations of design proposals, not completed buildings. Some visualisations are created with the help of AI tools.</p><h4>On-site work</h4><p>On-site work is offered only by separate written agreement, and only where local law allows it and all required work authorizations are in place beforehand.</p><h4>Your materials</h4><p>Materials you send remain yours. You confirm that you have the right to share them. I treat non-public information as confidential, use it only for your project and do not publish it or show it in a portfolio without your written permission.</p><h4>Deliverables</h4><p>Rights to use the work I prepare for you are set out in our written agreement and pass after full payment.</p><h4>Liability</h4><p>This page is provided as is. To the extent the law allows, I am not liable for losses arising from reliance on it. Liability for paid work is set out in the written agreement.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-copyright" aria-labelledby="h-copyright"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-copyright">Copyright</h2><h4>Ownership</h4><p>© 2026 Alina Shikut. All rights reserved. Unless stated otherwise, the text, designs and original images on this page may not be copied, reused or published without written permission.</p><h4>Research books</h4><p>Historical and reference images reproduced inside the research books belong to their respective owners. If you are a rights holder and have a concern, write to shikutphoto@gmail.com and I will respond promptly.</p><p class="upd">Last updated: December 2026</p></dialog><script>document.querySelectorAll("[data-doc]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("doc-"+b.dataset.doc).showModal()})});document.querySelectorAll("dialog.doc").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});</script><dialog class="zoom" id="zoom"><form method="dialog"><button class="shut">Close</button></form><div><img alt=""></div></dialog><script>(function(){var d=document.getElementById("zoom"),i=d.querySelector("img");document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){i.src=b.getAttribute("data-zoom");i.alt=b.querySelector("img").alt;d.showModal()})});d.addEventListener("click",function(e){if(e.target===d||e.target===i)d.close()})})();</script><script>(function(){var d=document.getElementById("zoom"),b=d.querySelector("img");document.querySelectorAll(".row img").forEach(function(i){i.tabIndex=0;i.setAttribute("role","button");function o(){b.src=i.getAttribute("src");b.alt=i.alt;d.showModal()}i.addEventListener("click",o);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();o()}})})})();</script><script>(function(){[].forEach.call(document.querySelectorAll(".row.line"),function(r){var h=document.createElement("div");h.className="swipe";h.setAttribute("aria-hidden","true");h.innerHTML="<i></i>";r.parentNode.insertBefore(h,r.nextSibling);var i=h.firstChild;function u(){var max=r.scrollWidth-r.clientWidth;h.style.display=max>4?"block":"none";if(max>4){var w=Math.max(.2,r.clientWidth/r.scrollWidth)*64;i.style.width=w+"px";i.style.transform="translateX("+(r.scrollLeft/max)*(64-w)+"px)"}}r.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);window.addEventListener("load",u);[].forEach.call(r.querySelectorAll("img"),function(m){m.addEventListener("load",u)});u()})})();</script>
+<script>(function(){
+var editing=function(){return !!document.getElementById('ed-panel')};
+var v=new URLSearchParams(location.search).get('hero');if(v)document.body.setAttribute('data-hero',v);
+/* project panels */
+function setOpen(id,on){var p=document.getElementById(id);p.classList.toggle('on',on);[].forEach.call(document.querySelectorAll('[aria-controls="'+id+'"]'),function(b){b.setAttribute('aria-expanded',on);var c=b.closest('.card');if(c)c.classList.toggle('is-open',on)});if(on){window.dispatchEvent(new Event('resize'));p.scrollIntoView({block:'nearest'})}}
+function toggle(id){var p=document.getElementById(id),on=!p.classList.contains('on');[].forEach.call(document.querySelectorAll('.pbody.on'),function(o){if(o!==p)setOpen(o.id,false)});setOpen(id,on)}
+[].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('click',function(){toggle(c.dataset.open)})});
+[].forEach.call(document.querySelectorAll('.open.more'),function(m){m.addEventListener('click',function(){toggle(m.getAttribute('aria-controls'))})});
+[].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){setOpen(b.closest('.pbody').id,false)})});
+/* before / plan */
+[].forEach.call(document.querySelectorAll('.cmp input'),function(i){i.addEventListener('input',function(){i.parentNode.style.setProperty('--cut',i.value+'%')})});
+/* help list */
+var items=[].slice.call(document.querySelectorAll('.help li')),fl=document.querySelector('.float'),fine=matchMedia('(hover:hover) and (min-width:861px)').matches,touched=false;
+function hot(li,x,y){items.forEach(function(o){o.classList.toggle('hot',o===li)});if(!li||!fine){fl.classList.remove('on');return}fl.style.backgroundImage='url('+li.dataset.pic+')';fl.classList.toggle('alt',items.indexOf(li)%2===1);place(x,y);fl.classList.add('on')}
+function place(x,y){var w=270;fl.style.left=Math.min(innerWidth-w-12,Math.max(12,x+36))+'px';fl.style.top=Math.min(innerHeight-w-12,Math.max(80,y-w/2))+'px'}
+function near(li){var r=li.getBoundingClientRect();return[r.left+r.width*.55,r.top+r.height/2]}
+items.forEach(function(li){
+ li.addEventListener('mouseenter',function(e){touched=true;hot(li,e.clientX,e.clientY)});
+ li.addEventListener('mousemove',function(e){if(fine)place(e.clientX,e.clientY)});
+ li.addEventListener('mouseleave',function(){hot(null)});
+ li.addEventListener('focus',function(){var p=near(li);hot(li,p[0],p[1])});li.addEventListener('blur',function(){hot(null)});
+});
+if(fine&&'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ var shown=false,io=new IntersectionObserver(function(es){if(shown||!es[0].isIntersecting)return;shown=true;[0,3,4,7].forEach(function(n,k){setTimeout(function(){var b=items[n].getBoundingClientRect();if(touched||editing()||b.top<80||b.bottom>innerHeight){hot(null);return}var p=near(items[n]);hot(items[n],p[0],p[1])},500+k*700)});setTimeout(function(){if(!touched)hot(null)},3400)},{threshold:.6});io.observe(document.querySelector('.help ul'));
+ window.addEventListener('scroll',function(){if(fl.classList.contains('on'))hot(null)},{passive:true});
+}
+/* field notes strip: drifts by itself and moves with page scroll */
+var s=document.querySelector('.strip'),dir=1,hold=false,pos=0,lastY=scrollY,seen=false;
+if(s&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ ['pointerenter','touchstart','focusin'].forEach(function(n){s.addEventListener(n,function(){hold=true},{passive:true})});
+ ['pointerleave','touchend','focusout'].forEach(function(n){s.addEventListener(n,function(){hold=false;pos=s.scrollLeft},{passive:true})});
+ if('IntersectionObserver'in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(s);else seen=true;
+ var move=function(d){var max=s.scrollWidth-s.clientWidth;pos+=d*dir;if(pos>=max){pos=max;dir=-1}if(pos<=0){pos=0;dir=1}s.scrollLeft=pos};
+ window.addEventListener('scroll',function(){var d=Math.abs(scrollY-lastY);lastY=scrollY;if(seen&&!hold&&!editing())move(d*.6)},{passive:true});
+ (function tick(){if(seen&&!hold&&!editing())move(.5);requestAnimationFrame(tick)})();
+}
+})();</script>
+<script>(function(){
+function $(i){return document.getElementById(i)}
+var links=document.querySelectorAll('#links a'),map={};
+links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-45% 0px -50% 0px'});Object.keys(map).forEach(function(id){var el=$(id);if(el)io.observe(el)})}
+  function fmt(n){return '$'+Math.round(n).toLocaleString('en-US')}
+  function months(cost,pm){ if(pm<=0) return '–'; var m=cost/pm; if(m<1) return Math.max(1,Math.round(m*30))+' days'; return m.toFixed(1)+' months'; }
+  function calc(){
+    var rooms=Math.max(1,+$('rooms').value||0), adr=Math.max(0,+$('adr').value||0), occ=(+$('occ').value)/100, lift=+$('lift').value, share=(+$('share').value)/100;
+    $('o-rooms').textContent=rooms; $('o-adr').textContent=adr; $('o-occ').textContent=Math.round(occ*100)+'%'; $('o-lift').textContent='+'+lift.toFixed(1); $('o-share').textContent=Math.round(share*100)+'%';
+    var up=0.112*lift*share, gain=rooms*365*occ*adr*up;
+    $('gain').textContent=fmt(gain); $('adrUp').textContent='+'+(up*100).toFixed(1)+'%'; $('perMonth').textContent=fmt(gain/12);
+    $('pb1').textContent=months(490,gain/12); $('pb2').textContent=months(1500,gain/12);
+  }
+  ['rooms','adr','occ','lift','share'].forEach(function(i){ $(i).addEventListener('input',calc); });
+  calc();
+})();
+</script>
+
+</body>
+</html>
