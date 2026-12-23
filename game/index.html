@@ -88,7 +88,11 @@
   .hud .stars { color:var(--gold); letter-spacing:1px; }
   .stage { position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#1d1219; }
   canvas { image-rendering:pixelated; image-rendering:crisp-edges; display:block; touch-action:none; cursor:pointer; }
-  .tip { padding:10px 14px; font-size:15px; text-align:center; background:#fbf3e6; color:var(--wine); min-height:46px; font-weight:700; margin:6px 9px 9px; box-shadow:0 -3px 0 #dccab2, 0 3px 0 #dccab2, -3px 0 0 #dccab2, 3px 0 0 #dccab2; }
+  .tip { display:flex; align-items:center; gap:10px; text-align:left !important; padding:8px 12px; font-size:15px; background:#fbf3e6; color:var(--wine); min-height:46px; font-weight:700; margin:6px 9px 9px; box-shadow:0 -3px 0 #dccab2, 0 3px 0 #dccab2, -3px 0 0 #dccab2, 3px 0 0 #dccab2; }
+  .tip-av { width:34px; height:34px; flex:none; border-radius:50%; border:2px solid #d6a84a; background:#efe1cf center/86% no-repeat; image-rendering:pixelated; }
+  .tip-tx { flex:1; line-height:1.25; }
+  .tip.empty .tip-av { visibility:hidden; }
+  .tip.pop .tip-av { animation:slotpop .35s; }
   .btn.pxb { border-radius:0; letter-spacing:1px; box-shadow:0 -3px 0 #8f6a22, 0 3px 0 #8f6a22, -3px 0 0 #8f6a22, 3px 0 0 #8f6a22, 0 8px 0 rgba(0,0,0,.25); margin-left:3px; margin-right:3px; width:calc(100% - 6px); }
   #lab { position:absolute; pointer-events:none; }
   .lb { position:absolute; transform:translate(-50%,-100%); white-space:nowrap; pointer-events:none; }
@@ -277,6 +281,8 @@
   .rulecard { animation:rulein .45s cubic-bezier(.2,.9,.3,1.15); }
   @keyframes rulein { 0% { transform:translateY(24px) scale(.96); opacity:0; } 100% { transform:none; opacity:1; } }
   .rule { text-align:center; padding:8px 4px 14px; }
+  .rl-who { display:flex; align-items:center; justify-content:center; gap:8px; font:600 13px Inter, sans-serif; color:#6b5260; margin-bottom:10px; }
+  .rl-who img { width:34px; height:34px; border-radius:50%; border:2px solid #d6a84a; image-rendering:pixelated; }
   .rl-tag { display:inline-block; font:700 11px Inter, sans-serif; letter-spacing:2px; text-transform:uppercase; color:#7b2d43; border-top:1px solid #c9a04a; border-bottom:1px solid #c9a04a; padding:5px 10px; }
   .rl-num { font:400 52px/1 "DM Serif Display", Georgia, serif; color:#7b2d43; margin:14px 0 6px; }
   .rl-text { font:400 17px/1.35 Inter, sans-serif; color:#2a1a24; max-width:280px; margin:0 auto; }
@@ -372,7 +378,7 @@
       <div class="brand px" style="background:rgba(42,26,36,.75);padding:6px;border-radius:4px;align-self:center">GRAND HOTEL · DAY SHIFT</div>
       <div style="flex:none;height:clamp(120px, calc(100dvh - 500px), calc(min(100vw,560px) * 0.74))"></div>
       <div class="chatbox" id="note">
-        <div class="chat-head"><span class="av">🛎</span><div><b>The Manager</b><small id="mgr-st">online</small></div></div>
+        <div class="chat-head"><span class="av" id="mgr-av"></span><div><b>Mr. Brass, manager</b><small id="mgr-st">online</small></div></div>
         <div class="chat" id="chat"></div>
       </div>
       <div class="after" id="after"></div>
@@ -391,7 +397,7 @@
       <div class="shopv" id="shopv"></div>
       <div class="overlay" id="ov"><div class="card" id="ov-card"></div></div>
     </div>
-    <div class="tip" id="tip"></div>
+    <div class="tip" id="tipbox"><span class="tip-av" id="tip-av"></span><span class="tip-tx" id="tip"></span></div>
   </section>
 
   <section class="screen" id="s-calc">
@@ -775,7 +781,7 @@ function startLevel(){
   S.t = 0; S.missed = 0; S.fixed = 0; S.gx = L.floor === 0 ? 6 : 86; S.gFace = 1; S.gWalk = false; S.gPause = 0.5; S.prevLv = 0; S.partyAt = 0; parts = []; S.p.fixing = null; S.speech = null; S.queue = []; S.route = L.probs.slice().sort((a, b) => a.at - b.at).map(q => ({ ...q, s: SPOT(L.floor, q.r), state: 'wait' })); S.probs = []; S.fx = []; S.play = true;
   S.tutorial = S.lv === 0;
   $('h-guest').textContent = 'Guest ' + (S.lv + 1) + ' of 4'; $('h-clock').textContent = L.clock;
-  tip(`👀 Fix things before ${L.name.split(' ').pop()} gets there`);
+  tip(`${L.name.split(' ').pop()} is on the way. Get there first!`);
   S.run = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
 }
 function mood(){ // 0..1 from the most urgent open problem
@@ -794,7 +800,7 @@ cv.addEventListener('pointerdown', e => {
   const guestFloors = LEVELS.slice(0, S.lv + 1).map(G => G.floor).filter(x => x > 0);
   if(guestFloors.includes(f) && (q.x < 66 || q.x > 124)){
     S.p.target = { f, x: q.x < 66 ? 64 : 96 }; ring(q.x < 66 ? 70 : 120, FLOORS[f] - 20);
-    tip('🚪 A guest’s room — go in only when they ask'); return;
+    tip('Not without an invitation! Wait until the guest asks.'); return;
   }
   S.p.target = { f, x: Math.max(6, Math.min(W - 30, q.x - 12)) }; ring(q.x, q.y);
 });
@@ -815,7 +821,7 @@ function update(dt){
         cur.life = life; cur.left = life; cur.speed = dist / Math.min(life, 1e6) || 0;
         think(cur.th);
         if(isStopped(cur.id)){ cur.state = 'prep'; }
-        else { cur.state = 'open'; const pr = { ...cur, life, left: life, route: cur }; cur.pr = pr; S.probs.push(pr); tip(`⚠ ${cur.do}! · Room ${L.room}`); }
+        else { cur.state = 'open'; const pr = { ...cur, life, left: life, route: cur }; cur.pr = pr; S.probs.push(pr); tip(`Quick — ${cur.do.toLowerCase()} in ${L.room}!`); }
       }
       if(S.tutorial && S.fixed === 0 && cur.state === 'open'){ S.gWalk = false; }          // tutorial: guest waits until the first fix
       else {
@@ -828,7 +834,7 @@ function update(dt){
           if(cur.state === 'prep'){ S.fixed++; S.prevLv++; S.prevented++; say('✓ ' + SAY[cur.id][1]); S.fx.push({ id: ++fxId, x: sx + 8, y: cur.s.y, t: 1.4, txt: '✓ prepared in advance' }); burst(sx + 8, cur.s.y + 8, 12, ['#7be08f','#fff2bf']); }
           else if(cur.state === 'fixed'){ say(SAY[cur.id][1]); }
           else if(cur.state === 'open' && cur.pr && S.probs.includes(cur.pr)){
-            beep(SFX.miss); say(SAY[cur.id][0]); S.missed++; S.fx.push({ id: ++fxId, x: sx + 8, y: cur.s.y, t: 1.2, txt: '✗ MISSED', bad: true }); tip('✗ Too late: ' + cur.t);
+            beep(SFX.miss); say(SAY[cur.id][0]); S.missed++; S.fx.push({ id: ++fxId, x: sx + 8, y: cur.s.y, t: 1.2, txt: '✗ MISSED', bad: true }); tip('Too late… ' + L.name.split(' ').pop() + ' noticed. Next time, faster!');
             if(P.fixing && P.fixing.pr === cur.pr) P.fixing = null; S.probs = S.probs.filter(x => x !== cur.pr);
           }
           cur.state = 'done';
@@ -851,13 +857,13 @@ function update(dt){
   }
   // fix / miss
   S.probs = S.probs.filter(pr => {
-    if(!P.fixing && P.mode !== 'lift' && P.f === pr.s.f && Math.abs((P.x + 14) - (pr.s.x + 8)) < 16){ P.fixing = { pr, t: 0.75 }; P.target = null; tip('🔧 ' + (pr.do || pr.t) + '…'); }
+    if(!P.fixing && P.mode !== 'lift' && P.f === pr.s.f && Math.abs((P.x + 14) - (pr.s.x + 8)) < 16){ P.fixing = { pr, t: 0.75 }; P.target = null; tip('Good, ' + (pr.do || pr.t).toLowerCase() + '…'); }
     if(P.fixing && P.fixing.pr === pr){
       P.fixing.t -= dt; if(Math.random() < 0.3) burst(pr.s.x + 8, pr.s.y + 14, 1, ['#fff2bf','#d6a84a']);
       if(P.fixing.t > 0) return true;
       P.fixing = null; S.placed.push({ id: pr.id, f: pr.s.f, x: pr.s.x }); if(pr.route) pr.route.state = 'fixed';
       beep(SFX.fix); S.fixed++; S.fx.push({ id: ++fxId, x: pr.s.x + 8, y: pr.s.y, t: 0.9, txt: '✓ FIXED' }); burst(pr.s.x + 8, pr.s.y + 8, 14, ['#ffe27a','#fff2bf','#7be08f']); if(navigator.vibrate) navigator.vibrate(15);
-      tip(S.tutorial && S.fixed === 1 ? '✓ Nice! Now watch the ring ⏱' : ['✓ Good catch','✓ Guest noticed nothing','✓ Smooth'][S.fixed % 3]);
+      tip(S.tutorial && S.fixed === 1 ? 'Nice! The ring shows how much time you have.' : ['Good catch!','They noticed nothing. Perfect.','Smooth, very smooth.'][S.fixed % 3]);
       return false;
     }
     return true;
@@ -867,7 +873,7 @@ function update(dt){
   if(S.thought && (S.thought.t -= dt) <= 0) S.thought = null;
   parts = parts.filter(q => { q.t -= dt; q.x += q.vx * dt; q.y += q.vy * dt; if(!q.conf) q.vy += 90 * dt; else q.x += Math.sin(q.ph + q.t * 6) * 0.4; return q.t > 0 && q.y < H + 10; });
   // level done?
-  if(S.play && S.route.every(it => it.state === 'done') && !S.probs.length){ S.play = false; if(S.missed === 0){ party(); tip('🎉 ' + LEVELS[S.lv].name + ' is delighted!'); setTimeout(finishLevel, 1800); } else setTimeout(finishLevel, 900); }
+  if(S.play && S.route.every(it => it.state === 'done') && !S.probs.length){ S.play = false; if(S.missed === 0){ party(); tip('Bravo! ' + LEVELS[S.lv].name + ' is delighted.'); setTimeout(finishLevel, 1800); } else setTimeout(finishLevel, 900); }
   const stars = S.missed === 0 ? 5 : S.missed === 1 ? 4 : 3;
   $('h-stars').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
 }
@@ -945,7 +951,7 @@ function party(){
   if(navigator.vibrate) navigator.vibrate([20, 40, 20]); beep(SFX.party);
 }
 let tipAt = 0;
-function tip(s){ $('tip').textContent = s; tipAt = performance.now(); }
+function tip(s){ $('tip').textContent = s; $('tipbox').classList.toggle('empty', !s); if(s){ $('tipbox').classList.remove('pop'); void $('tipbox').offsetWidth; $('tipbox').classList.add('pop'); } tipAt = performance.now(); }
 
 // ---------- render ----------
 function render(){
@@ -1053,7 +1059,7 @@ function render(){
 
   S.fx.forEach((f, i) => { if(!f.ring) items.push({ key: 'fx' + f.id, text: f.txt, x: f.x, y: f.y - 6 - (1 - f.t) * 16, cls: 'pop' + (f.bad ? ' bad' : '') }); });
   syncLabels(items);
-  if(now - tipAt > 4000 && S.play){ if(S.probs.length) tip('👆 Tap a problem'); else if($('tip').textContent.includes('Tap a problem')) tip(''); }
+  if(now - tipAt > 4000 && S.play){ if(S.probs.length) tip('Tap the problem — I’ll send you there!'); else if($('tip').textContent.includes('Tap the problem')) tip(''); }
 }
 
 function loop(now){ if(!S.run) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); render(); raf = requestAnimationFrame(loop); }
@@ -1085,7 +1091,7 @@ function finishLevel(){
 }
 function rule(L){
   beep(SFX.fix);
-  card(`<div class="rule"><div class="rl-tag">Hotel rule ${S.lv + 1} of 4</div><div class="rl-num">${L.num}</div><div class="rl-text">${L.fact}</div></div>`,
+  card(`<div class="rule"><div class="rl-who"><img src="${brassFace()}" alt=""><span>Mr. Brass: “Remember this one”</span></div><div class="rl-tag">Hotel rule ${S.lv + 1} of 4</div><div class="rl-num">${L.num}</div><div class="rl-text">${L.fact}</div></div>`,
     S.lv < 3 ? 'Next guest →' : 'See the day\'s results →', () => { $('ov-card').classList.remove('rulecard'); S.lv++; if(S.lv < 4) intro(); else end(); });
   $('ov-card').classList.add('rulecard');
 }
@@ -1182,7 +1188,7 @@ function shop(){
   let line = L.brass, flash = null, sel = UPGRADES.find(u => needIds.some(i => u.stops.includes(i)) && !S.owned.has(u.id))?.id || UPGRADES[0].id;
   const uFor = id => UPGRADES.find(u => u.stops.includes(id)); const box = $('shopv'); box.classList.add('on'); $('h-guest').textContent = 'Shopping'; $('h-clock').textContent = ''; hudCoins(S.coins); $('s-game').classList.add('calm');
   const short = { lights:'Lamps', usb:'Sockets', black:'Curtains', seals:'Quiet doors', signs:'Signs', shower:'Shower', photos:'Photos' };
-  let msg = S.lv === 1 ? 'Fixing by hand is slow. Pick supplies — they fix things before guests arrive.' : 'Pick what you need. You can change your mind until you pay.';
+  let msg = S.lv === 1 ? `“Running around fixing things? Let’s prepare instead. Pick what ${who} will need.”` : `“${L.brass} Pick what you need — you can change your mind until you pay.”`;
   let shake = null; const cart = new Set();
   const total = () => [...cart].reduce((t, id) => t + UPGRADES.find(u => u.id === id).price, 0);
   const render_ = () => {
@@ -1297,8 +1303,10 @@ function buildReception(){
   }
   // banisters
 }
+function brassFace(){ return pix(SHOPKEEP, 2, '#efe1cf'); }
 function setStartBG(){ buildReception(); $('startbg').style.backgroundImage = `url(${RC.toDataURL()})`; }
 setStartBG();
+{ const f = brassFace(); const a = document.getElementById('mgr-av'); if(a){ a.style.background = `#efe1cf url(${f}) center/90% no-repeat`; a.style.imageRendering = 'pixelated'; } const t = document.getElementById('tip-av'); if(t) t.style.backgroundImage = `url(${f})`; }
 const MGR = [ ['Hi! Today 4 guests check in 🛎'], ['They won\'t complain. They\'ll write reviews.'], ['Keep every one at ⭐️⭐️⭐️⭐️⭐️'] ];
 let chatTimers = [];
 function chatPlay(box, msgs, done, opt){
