@@ -303,8 +303,9 @@
   .keyline small { font-size:13px; color:#6b5260; }
   .keyring { display:flex; gap:10px; justify-content:center; margin:14px 0 4px; }
   .keyring img { width:48px; height:90px; image-rendering:pixelated; }
-  .startkeys { position:relative; height:96px; margin:8px 0 -22px; padding-top:8px; background:linear-gradient(#7a4428, #5a2e1a); box-shadow:0 -3px 0 #3a1a0e, 0 3px 0 #3a1a0e, -3px 0 0 #3a1a0e, 3px 0 0 #3a1a0e, inset 0 3px 0 #8a4e2e; gap:8px; z-index:3; flex:none; }
+  .startkeys { position:relative; height:92px; margin:14px 3px 14px; padding-top:6px; background:linear-gradient(#7a4428, #5a2e1a); box-shadow:0 -3px 0 #3a1a0e, 0 3px 0 #3a1a0e, -3px 0 0 #3a1a0e, 3px 0 0 #3a1a0e, inset 0 3px 0 #8a4e2e; gap:8px; z-index:3; flex:none; }
   .startkeys img { cursor:pointer; }
+  @media (max-height:700px){ .startkeys { height:76px !important; margin:12px 3px 10px !important; } .startkeys img { width:48px !important; height:64px !important; } #b-start { padding:14px 12px !important; } }
   .startkeys::before { content:'CHECK-IN KEYS'; position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#7a4428; color:#ffe27a; font:11px Silkscreen, monospace; letter-spacing:1px; padding:3px 10px; box-shadow:0 -2px 0 #d6a84a, 0 2px 0 #d6a84a, -2px 0 0 #d6a84a, 2px 0 0 #d6a84a; white-space:nowrap; z-index:2; }
   .startkeys.on img.jig { animation:jig .5s cubic-bezier(.3,1.8,.5,1); }
   @keyframes jig { 0% { transform:rotate(0) scale(1); } 30% { transform:translateY(-10px) rotate(-14deg) scale(1.18); } 60% { transform:translateY(-4px) rotate(10deg) scale(1.08); } 100% { transform:rotate(-8deg) scale(1); } }
@@ -369,7 +370,7 @@
     <div class="startbg" id="startbg"></div>
     <div class="page" style="position:relative">
       <div class="brand px" style="background:rgba(42,26,36,.75);padding:6px;border-radius:4px;align-self:center">GRAND HOTEL · DAY SHIFT</div>
-      <div style="flex:none;height:clamp(170px, calc(100dvh - 466px), calc(min(100vw,560px) * 0.74))"></div>
+      <div style="flex:none;height:clamp(120px, calc(100dvh - 500px), calc(min(100vw,560px) * 0.74))"></div>
       <div class="chatbox" id="note">
         <div class="chat-head"><span class="av">🛎</span><div><b>The Manager</b><small id="mgr-st">online</small></div></div>
         <div class="chat" id="chat"></div>
@@ -377,7 +378,7 @@
       <div class="after" id="after"></div>
       <div class="grow"></div>
       <div class="keyring startkeys" id="s-keys"></div>
-      <button class="btn pxb" id="b-start" style="margin-top:0;padding:28px 12px 12px">🔑 TAKE THE KEYS →</button>
+      <button class="btn pxb" id="b-start" style="margin-top:0;padding:18px 12px;font-size:19px">🔑 TAKE THE KEYS →</button>
       <p class="mut" style="text-align:center;font-size:12px">About 2 minutes · Spatial Experience by Alina Shikut</p>
     </div>
   </section>
