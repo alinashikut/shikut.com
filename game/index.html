@@ -573,7 +573,7 @@ const LEVELS = [
     floor:1, gx:40, look:'tanaka', room:'101', brass:'Mr. Tanaka works here. A charger and a lamp.', fob:'#7b2d43',
     probs:[ { id:'plug', t:'No charger', do:'Bring a charger', r:0, at:0, th:'Must charge my phone…' }, { id:'coffee', t:'Wants coffee', do:'Bring coffee', r:1, at:5, th:'Coffee before the call…' }, { id:'lamp', t:'No desk light', do:'Bring a desk lamp', r:3, at:9, th:'Time to prep my slides.' } ],
     good:'Everything just worked.', bad:'Charged my phone in the bathroom.',
-    num:'$5', fact:'A bedside USB point — the cheapest 5★ fix.' },
+    num:'$5', fact:'A bedside charger — the cheapest 5★ fix.' },
   { clock:'16:15', emo:'😴', name:'Ana', pr:'her', tag:'night-shift nurse', quote:'I sleep in the day. Dark and quiet, please.', needs:['🤫 Silence','🌑 Real darkness'],
     floor:2, gx:40, look:'ana', room:'201', brass:'Ana sleeps by day. Dark and quiet.', fob:'#6b5590',
     probs:[ { id:'noise', t:'Humming pipes', do:'Fix the pipes', r:2, at:0, th:'A quick wash after my shift…' }, { id:'sun', t:'Light leak', do:'Close the curtains', r:0, at:7, th:'I need real darkness.' }, { id:'water', t:'Thirsty', do:'Bring water', r:3, at:10, th:'So thirsty…' }, { id:'noise', t:'Slamming door', do:'Fix the door closer', r:1, at:14, th:'Please, no slamming…' } ],
@@ -1041,7 +1041,7 @@ function render(){
   if(pa < 2.2){
     const fy = FLOORS[L.floor]; g.fillStyle = `rgba(255,214,90,${0.25 * (1 - pa / 2.2)})`; g.fillRect(2, fy - 60, W - 4, 60);
     for(let i = 0; i < 5; i++){ const hx = S.gx + 4 + i * 4, hy = fy - 44 - ((pa * 30 + i * 9) % 30); g.fillStyle = '#ff6b8a'; g.fillRect(hx, hy, 2, 2); g.fillRect(hx + 3, hy, 2, 2); g.fillRect(hx, hy + 1, 5, 2); g.fillRect(hx + 1, hy + 3, 3, 1); g.fillRect(hx + 2, hy + 4, 1, 1); }
-    txt(g, '★★★★★', W / 2, fy - 66 + Math.sin(now / 120) * 2, '#ffe27a', 12, 'center');
+
   }
   parts.forEach(q => { g.fillStyle = q.c; g.fillRect(q.x, q.y, q.sz, q.conf ? q.sz + 1 : q.sz); });
   // hostess + "YOU" label
