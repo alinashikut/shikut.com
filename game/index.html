@@ -95,7 +95,9 @@
   .tip.pop .tip-av { animation:slotpop .35s; }
   .btn.pxb { border-radius:0; letter-spacing:1px; box-shadow:0 -3px 0 #8f6a22, 0 3px 0 #8f6a22, -3px 0 0 #8f6a22, 3px 0 0 #8f6a22, 0 8px 0 rgba(0,0,0,.25); margin-left:3px; margin-right:3px; width:calc(100% - 6px); }
   #lab { position:absolute; pointer-events:none; }
-  .lb { position:absolute; transform:translate(-50%,-100%); white-space:nowrap; pointer-events:none; }
+  .lb { position:absolute; transform:translate(-50%,-100%); white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .25s ease, top .22s ease; }
+  .lb.in { opacity:1; }
+  .lb.out { opacity:0 !important; transition:opacity .25s ease; }
   .lb.prob { background:#24141d; color:#fff; font:700 13px/1 Inter, sans-serif; padding:5px 8px; border-radius:6px; box-shadow:0 2px 0 rgba(0,0,0,.3); }
   .lb.prob.urgent { background:#c9343e; }
   .lb.bub { background:#fff; color:#24141d; font:600 14px/1.2 Inter, sans-serif; padding:7px 11px; border-radius:14px; border:2px solid #24141d; box-shadow:0 3px 0 rgba(0,0,0,.25); }
@@ -307,7 +309,8 @@
   .keyline img { width:44px; height:82px; image-rendering:pixelated; transform:rotate(-12deg); }
   .keyline b { display:block; font:400 22px "DM Serif Display", Georgia, serif; color:#7b2d43; }
   .keyline small { font-size:13px; color:#6b5260; }
-  .keyring { display:flex; gap:10px; justify-content:center; margin:14px 0 4px; }
+  .keyring { display:flex; gap:10px; justify-content:center; margin:8px 0 2px; }
+  #e-keys img { width:40px !important; height:75px !important; }
   .keyring img { width:48px; height:90px; image-rendering:pixelated; }
   .startkeys { position:relative; height:92px; margin:14px 3px 14px; padding-top:6px; background:linear-gradient(#7a4428, #5a2e1a); box-shadow:0 -3px 0 #3a1a0e, 0 3px 0 #3a1a0e, -3px 0 0 #3a1a0e, 3px 0 0 #3a1a0e, inset 0 3px 0 #8a4e2e; gap:8px; z-index:3; flex:none; }
   .startkeys img { cursor:pointer; }
@@ -349,7 +352,7 @@
   .endpage .src { color:#9a8a94; }
   .hero { text-align:center; font:400 26px/1.2 "DM Serif Display", Georgia, serif; margin:6px 0 4px; }
   .hero .st { display:block; font-size:30px; letter-spacing:4px; color:#d6a84a; margin-top:4px; }
-  .verdict .quote { font:italic 400 21px/1.3 "DM Serif Display", Georgia, serif; color:#2a1a24; margin:0 0 6px; }
+  .verdict .quote { font:400 19px/1.3 "DM Serif Display", Georgia, serif; color:#2a1a24; margin:0 0 6px; }
   .verdict .sig { font-size:13px; color:#6b5260; }
   .btn.alt2 { background:#fff; color:#7b2d43; box-shadow:0 5px 0 #e0cdb5; border:2px solid #e0cdb5; margin-top:10px; }
   .calc label { display:block; font-size:14px; color:#6b5260; margin-top:12px; }
@@ -414,23 +417,22 @@
       <div class="res" id="c-res"></div>
       <a class="btn" href="https://t.me/ashikut" target="_blank" rel="noopener">Show me what to fix first</a>
       <button class="linkbtn" id="b-calc-back">← Back to the game results</button>
-      <p class="src">Based on Anderson (Cornell Center for Hospitality Research, 2012): +1 point on a 5-point review scale ≈ 5–11% higher price at the same occupancy. Real results vary by market and segment.</p>
+
     </div>
   </section>
 
   <section class="screen" id="s-end">
     <div class="page endpage">
-      <div class="time" style="text-align:center">Checkout · 19:00</div>
       <h1 id="e-title" style="text-align:center">A perfect day</h1>
       <div class="keyring" id="e-keys"></div>
       <div class="hero" id="e-hero"></div>
       <div class="verdict" id="e-verdict"></div>
       <a class="btn" href="https://t.me/ashikut" target="_blank" rel="noopener">Get 3 free observations for my hotel</a>
       <button class="btn alt2" id="b-calc">🧮 Count it for my real hotel</button>
-      <p class="mut" style="text-align:center;margin:6px 0 18px">Telegram @ashikut · a real eye on your real hotel</p>
-      <details class="learned"><summary>What today taught (4 lessons)</summary><ul id="e-lessons"></ul></details>
+      <p class="mut" style="text-align:center;margin:6px 0 10px">Telegram @ashikut · a real eye on your real hotel</p>
+      <details class="learned"><summary>What today taught (4 lessons)</summary><ul id="e-lessons"></ul><p class="src">Based on Anderson (Cornell Center for Hospitality Research, 2012): +1 point on a 5-point review scale ≈ 5–11% higher price at the same occupancy. Real results vary by market and segment.</p><p class="src">Estimate: one point higher on a 5-point review scale is linked to about 5–11% higher prices at the same occupancy (Anderson, Cornell 2012). 70% occupancy assumed. Facts: SERVQUAL study of 37,207 negative hotel reviews (tangibles 83%); J.D. Power (43% report noise to staff). A game, not an audit.</p></details>
       <button class="linkbtn" id="b-again">↻ Play again</button>
-      <p class="src">Estimate: one point higher on a 5-point review scale is linked to about 5–11% higher prices at the same occupancy (Anderson, Cornell 2012). 70% occupancy assumed. Facts: SERVQUAL study of 37,207 negative hotel reviews (tangibles 83%); J.D. Power (43% report noise to staff). A game, not an audit.</p>
+
     </div>
   </section>
 
@@ -449,8 +451,9 @@ function syncLabels(items){
   const k = cv.clientWidth / W, seen = new Set(), placed = [], H2 = cv.clientHeight;
   const pri = it => it.pri != null ? it.pri : ({ tap: 5, prob: 4, 'prob urgent': 4, you: 3, bub: 2, pop: 1, 'pop bad': 1 })[it.cls] || 0;
   items.slice().sort((a, b) => pri(b) - pri(a)).forEach(it => {
-    let el = LABS.get(it.key); if(!el){ el = document.createElement('div'); $('lab').appendChild(el); LABS.set(it.key, el); }
-    if(el._t !== it.text){ el.textContent = it.text; el._t = it.text; } const c = 'lb ' + it.cls; if(el.className !== c) el.className = c;
+    let el = LABS.get(it.key); if(el && el._dying){ clearTimeout(el._dying); el._dying = null; el.classList.remove('out'); }
+    if(!el){ el = document.createElement('div'); $('lab').appendChild(el); LABS.set(it.key, el); el._new = true; }
+    if(el._t !== it.text){ el.textContent = it.text; el._t = it.text; } const c = 'lb ' + it.cls + (el._new ? '' : ' in'); if(el.className !== c) el.className = c; if(el._new){ el._new = false; requestAnimationFrame(() => el.classList.add('in')); }
     const w = el.offsetWidth || 0, h = el.offsetHeight || 0, below = it.cls === 'tap';
     let ax = it.x * k + (it.side === 'l' ? w / 2 - 16 : it.side === 'r' ? -(w / 2 - 16) : 0);
     let cx = Math.max(w / 2 + 4, Math.min(cv.clientWidth - w / 2 - 4, ax)), top = below ? it.y * k : it.y * k - h;
@@ -464,7 +467,7 @@ function syncLabels(items){
     placed.push({ l: cx - w / 2, r: cx + w / 2, t: top, b: top + h });
     el.style.left = cx + 'px'; el.style.top = (below ? top : top + h) + 'px'; seen.add(it.key);
   });
-  LABS.forEach((el, key) => { if(!seen.has(key)){ el.remove(); LABS.delete(key); } });
+  LABS.forEach((el, key) => { if(!seen.has(key) && !el._dying){ el.classList.add('out'); el._dying = setTimeout(() => { el.remove(); LABS.delete(key); }, 260); } });
 }
 addEventListener('resize', fit);
 
@@ -547,8 +550,8 @@ function avatar(look){
   const x = c.getContext('2d'); x.fillStyle = '#efe1cf'; x.fillRect(0, 0, 16, 12); draw(x, sp, 2, 1, false, 1);
   return AV[look] = c.toDataURL();
 }
-function say(text){ S.speech = { text, t: 2.2 }; S.thought = null; }
-function think(text){ if(text) S.thought = { text, t: 2.8 }; }
+function say(text){ S.speech = { text, t: 3.2 }; S.thought = null; }
+function think(text){ if(!text) return; if(S.speech && S.speech.t > 1.6){ setTimeout(() => think(text), (S.speech.t - 1.4) * 1000); return; } S.thought = { text, t: 3.2 }; }
 const TOOL_FOR = { coffee:'coffee', water:'water', towel:'towel', bulb:'bulb', lost:'sign', plug:'cable', lamp:'bulb', noise:'wrench', sun:'curtain', photo:'camera', shower:'wrench' };
 function drawO(c, sp, x, y, flip, k){ k = k || 1; c.fillStyle = '#1a0e14'; for(let j=0;j<sp.length;j++) for(let i=0;i<sp[j].length;i++){ const ch = sp[j][flip ? sp[j].length-1-i : i]; if(ch !== '.'){ const X = Math.round(x)+i*k, Y = Math.round(y)+j*k; c.fillRect(X-1, Y, k+2, k); c.fillRect(X, Y-1, k, k+2); } } draw(c, sp, x, y, flip, k); }
 function draw(c, sp, x, y, flip, k, over){ k = k || 1; for(let j=0;j<sp.length;j++) for(let i=0;i<sp[j].length;i++){ const ch = sp[j][flip ? sp[j].length-1-i : i]; const col = (over && over[ch]) || PAL[ch]; if(col){ c.fillStyle = col; c.fillRect(Math.round(x)+i*k, Math.round(y)+j*k, k, k);} } }
@@ -951,7 +954,7 @@ function party(){
   if(navigator.vibrate) navigator.vibrate([20, 40, 20]); beep(SFX.party);
 }
 let tipAt = 0;
-function tip(s){ $('tip').textContent = s; $('tipbox').classList.toggle('empty', !s); if(s){ $('tipbox').classList.remove('pop'); void $('tipbox').offsetWidth; $('tipbox').classList.add('pop'); } tipAt = performance.now(); }
+function tip(s){ if($('tip').textContent === s){ tipAt = performance.now(); return; } $('tip').textContent = s; $('tipbox').classList.toggle('empty', !s); if(s){ $('tipbox').classList.remove('pop'); void $('tipbox').offsetWidth; $('tipbox').classList.add('pop'); } tipAt = performance.now(); }
 
 // ---------- render ----------
 function render(){
@@ -1252,7 +1255,7 @@ function end(){
   $('e-title').textContent = happy === 4 ? 'A perfect day' : 'End of the shift';
   $('e-keys').innerHTML = LEVELS.map((L, i) => `<img src="${keyFob(L.room, L.fob, S.results[i].stars < 5)}" alt="Room ${L.room}">`).join('');
   $('e-hero').innerHTML = `${happy} of 4 guests left happy<span class="st">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))}</span>`;
-  $('e-verdict').innerHTML = `<p class="quote">“It's a game. But in a real hotel, exactly these small things — a lamp, a socket, a quiet door — decide how a guest feels, and what they write.”</p><div class="sig">— Alina Shikut, spatial experience designer</div>`;
+  $('e-verdict').innerHTML = `<p class="quote">“A lamp, a socket, a quiet door — small things decide what guests write.”</p><div class="sig">— Alina Shikut, spatial experience designer</div>`;
   $('e-lessons').innerHTML = (S.owned.size ? `<li>🛡 <b>${S.owned.size} upgrades installed.</b> Preparing the space beats running after complaints.</li>` : '')
     + LESSONS.map((l, i) => `<li>${S.results[i].stars === 5 ? '✓' : '✗'} ${l}</li>`).join('');
   show('s-end');
