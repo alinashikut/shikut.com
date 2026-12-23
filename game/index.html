@@ -89,7 +89,10 @@
   .lb.prob { background:#24141d; color:#fff; font:700 13px/1 Inter, sans-serif; padding:5px 8px; border-radius:6px; box-shadow:0 2px 0 rgba(0,0,0,.3); }
   .lb.prob.urgent { background:#c9343e; }
   .lb.bub { background:#fff; color:#24141d; font:600 14px/1.2 Inter, sans-serif; padding:7px 11px; border-radius:14px; border:2px solid #24141d; box-shadow:0 3px 0 rgba(0,0,0,.25); }
-  .lb.bub::after { content:''; position:absolute; left:50%; bottom:-8px; margin-left:-6px; border:6px solid transparent; border-top-color:#24141d; border-bottom:0; }
+  .lb.bub::after { content:''; position:absolute; left:50%; bottom:-9px; margin-left:-7px; border:7px solid transparent; border-top-color:#24141d; border-bottom:0; }
+  .lb.bub::before { content:''; position:absolute; left:50%; bottom:-5px; margin-left:-5px; border:5px solid transparent; border-top-color:#fff; border-bottom:0; z-index:1; }
+  .lb.bub.tl::after { left:16px; } .lb.bub.tl::before { left:16px; }
+  .lb.bub.tr::after { left:auto; right:2px; } .lb.bub.tr::before { left:auto; right:4px; }
   .lb.you { background:#d6a84a; color:#24141d; font:700 11px/1 Inter, sans-serif; padding:3px 6px; border-radius:4px; letter-spacing:1px; }
   .lb.tap { background:#24141d; color:#ffe27a; font:800 13px/1 Inter, sans-serif; letter-spacing:1px; padding:6px 10px; border-radius:6px; border:2px solid #ffe27a; box-shadow:0 3px 0 rgba(0,0,0,.35); transform:translate(-50%,0); animation:tapPulse .9s ease-in-out infinite; }
   @keyframes tapPulse { 50% { transform:translate(-50%,0) scale(1.08); } }
@@ -414,7 +417,8 @@ function syncLabels(items){
     let el = LABS.get(it.key); if(!el){ el = document.createElement('div'); $('lab').appendChild(el); LABS.set(it.key, el); }
     if(el._t !== it.text){ el.textContent = it.text; el._t = it.text; } const c = 'lb ' + it.cls; if(el.className !== c) el.className = c;
     const w = el.offsetWidth || 0, h = el.offsetHeight || 0, below = it.cls === 'tap';
-    let cx = Math.max(w / 2 + 4, Math.min(cv.clientWidth - w / 2 - 4, it.x * k)), top = below ? it.y * k : it.y * k - h;
+    let ax = it.x * k + (it.side === 'l' ? w / 2 - 16 : it.side === 'r' ? -(w / 2 - 16) : 0);
+    let cx = Math.max(w / 2 + 4, Math.min(cv.clientWidth - w / 2 - 4, ax)), top = below ? it.y * k : it.y * k - h;
     for(let tries = 0; tries < 8; tries++){
       const hit = placed.find(r => cx - w / 2 < r.r && cx + w / 2 > r.l && top < r.b && top + h > r.t);
       if(!hit) break;
@@ -483,6 +487,15 @@ const SAY = {
 };
 const HAND = spr(["...ww.....","..wsw.....","..wsw.....","..wswww...","..wswswww.",".wwsssswsw","wswsssssw.","wsssssssw.",".wssssssw.","..wsssssw.","...wwwww.."]);
 const WF = {};
+const MF = {};
+function moodFace(sp, lvl, key){ // lvl 2 happy, 1 so-so, 0 upset
+  const id = key + lvl; if(MF[id]) return MF[id];
+  const rows = sp.map(r => r.slice()), mr = rows[6], cr = rows[7], er = rows[5];
+  if(lvl === 2){ mr[5] = 'k'; mr[8] = 'k'; mr[6] = 'n'; mr[7] = 'n'; cr[6] = 'k'; cr[7] = 'k'; }
+  else if(lvl === 1){ mr[6] = 'k'; mr[7] = 'k'; }
+  else { mr[6] = 'k'; mr[7] = 'k'; cr[5] = 'k'; cr[8] = 'k'; if(er[4] !== '.') er[4] = 'c'; rows[3] = rows[3].map((ch, i) => (i === 5 || i === 8) && ch !== '.' ? 'k' : ch); }
+  return MF[id] = rows;
+}
 function walkFrame(look, alt){
   if(!alt) return GUESTS[look];
   if(WF[look]) return WF[look];
@@ -628,7 +641,7 @@ function buildBG(){
   R('#9c4a5b', 2, 33, W - 4, H - 33); R('#4a1d2b', 0, 30, 3, H - 30); R('#4a1d2b', W - 3, 30, 3, H - 30);
   const WALL  = ['#2f5d62', '#b9a3c8', '#c98a9b', '#e8d6b9'];
   const PATT  = ['rgba(214,168,74,0.18)', 'rgba(74,29,43,0.10)', 'rgba(74,29,43,0.10)', 'rgba(74,29,43,0.08)'];
-  const LABEL = ['LOBBY', 'ROOM 101', 'ROOM 201', 'SUITE'];
+  const LABEL = ['LOBBY', 'ROOM 101', 'ROOM 201', 'ROOM 301'];
   FLOORS.forEach((fy, f) => {
     const top = fy - 60;
     [[5, 62], [67, 58], [125, 62]].forEach(([x, w], bay) => {
@@ -715,7 +728,8 @@ function buildBG(){
         R('#5a2d22', 74, fy - 10, 12, 10); R('#24141d', 75, fy - 13, 10, 3); R('#c9343e', 79, fy - 12, 2, 1); R('#d6a84a', 83, fy - 15, 1, 3); }
     }
     R('#4a1d2b', 2, fy, W - 4, 3); R('#d6a84a', 2, fy + 3, W - 4, 1);
-    { const lb = LABEL[f].replace('ROOM ', ''), pw = ptw(lb) + 6; { const ox = f === 0 ? 8 : 9; R('#7a5a20', ox, top + 9, pw, 9); R('#d6a84a', ox + 1, top + 10, pw - 2, 7); R('#f0c860', ox + 1, top + 10, pw - 2, 1); ptext(c, lb, ox + 3, top + 11, '#4a1d2b'); } }
+    { const lb = LABEL[f].replace('ROOM ', ''), pw = ptw(lb) + 6; { const ox = f === 0 ? 8 : 9; R('#7a5a20', ox, top + 9, pw, 9); R('#d6a84a', ox + 1, top + 10, pw - 2, 7); R('#f0c860', ox + 1, top + 10, pw - 2, 1); ptext(c, lb, ox + 3, top + 11, '#4a1d2b'); }
+      if(f === 0){ const pw2 = ptw('104') + 6, ox2 = 9, oy2 = top + 21; R('#7a5a20', ox2, oy2, pw2, 9); R('#d6a84a', ox2 + 1, oy2 + 1, pw2 - 2, 7); R('#f0c860', ox2 + 1, oy2 + 1, pw2 - 2, 1); ptext(c, '104', ox2 + 3, oy2 + 2, '#4a1d2b'); } }
   });
   R('#7b2d43', 74, FLOORS[0] + 4, 44, 12); R('#5a4a52', 0, FLOORS[0] + 4, 74, 12); R('#5a4a52', 118, FLOORS[0] + 4, 74, 12);
 }
@@ -878,9 +892,10 @@ function musicTick(){
     musStep++; musNext += step;
   }
 }
-function startMusic(){ try{ audio(); if(AC.state === 'suspended') AC.resume(); if(musOn) return; musOn = true; musNext = AC.currentTime + .2; musTimer = setInterval(musicTick, 120); musicTick(); }catch(e){} }
+function startMusic(){ try{ audio(); if(AC.state === 'suspended') AC.resume(); if(musOn) return; if(muted) return; musOn = true; musNext = AC.currentTime + .2; musTimer = setInterval(musicTick, 120); musicTick(); }catch(e){} }
 function setMute(m){ muted = m; localStorage.setItem('nsMute', m ? '1' : '0'); if(MASTER) MASTER.gain.setTargetAtTime(m ? 0 : 1, AC.currentTime, .1); const b = document.getElementById('mute'); if(b) b.textContent = m ? '🔇' : '🎵'; if(!m) startMusic(); }
-addEventListener('pointerdown', e => { if(e.target.id !== 'mute' && !muted) startMusic(); }, { once:true });
+['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, e => { if(e.target && e.target.id === 'mute') return; if(!muted) startMusic(); else if(AC && AC.state === 'suspended') AC.resume(); }));
+document.addEventListener('visibilitychange', () => { if(AC){ if(document.hidden) AC.suspend(); else if(musOn) AC.resume(); } });
 { const mb = document.getElementById('mute'); if(mb){ mb.onclick = e => { e.stopPropagation(); setMute(!muted); }; mb.textContent = muted ? '🔇' : '🎵'; } }
 const SFX = { fix: () => SND.fix(), miss: () => SND.miss(), party: () => SND.party(), coin: () => SND.coin(), tap: () => SND.tap(), msg: () => SND.msg(), keys: () => SND.keys() };
 let parts = [], fxId = 0;
@@ -938,7 +953,8 @@ function render(){
   g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(S.gx - 2, FLOORS[L.floor] - 2, 26, 2);
   const bounce = (S.partyAt && (now - S.partyAt) < 2200) ? -Math.abs(Math.sin(now / 110)) * 6 : 0;
   const step = S.gWalk ? -Math.abs(Math.sin(now / 180)) * 1.5 : 0;
-  drawO(g, walkFrame(L.look, S.gWalk && Math.floor(now / 180) % 2), S.gx - 4, gy - 10 + bounce + step, S.gFace < 0, 2);
+  const alt = S.gWalk && Math.floor(now / 180) % 2, lvl = m > 0.6 ? 2 : m > 0.3 ? 1 : 0;
+  drawO(g, moodFace(walkFrame(L.look, alt), lvl, L.look + (alt ? 'a' : '')), S.gx - 4, gy - 10 + bounce + step, S.gFace < 0, 2);
   { const hx = S.gFace < 0 ? S.gx - 6 : S.gx + 22, hy = gy + 8 + bounce + step;
     if(L.look === 'tanaka'){ const charged = !S.probs.some(p => p.id === 'plug') && (S.placed.some(o => o.id === 'plug' && o.f === 1) || isStopped('plug'));
       g.fillStyle = '#24141d'; g.fillRect(hx, hy, 5, 8); g.fillStyle = charged ? '#5aa36e' : (Math.floor(now / 300) % 2 ? '#c9343e' : '#5a2034'); g.fillRect(hx + 1, hy + 1, 3, charged ? 6 : 2); }
@@ -946,13 +962,6 @@ function render(){
       if(!S.gWalk && Math.floor(now / 1400) % 3 === 0 && (now % 1400) < 120){ g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.arc(hx + 2, hy + 2, 9, 0, 7); g.fill(); } }
     if(L.look === 'mia'){ g.fillStyle = '#b5622e'; g.fillRect(S.gFace < 0 ? S.gx + 22 : S.gx - 10, FLOORS[L.floor] - 12, 8, 10); g.fillStyle = '#7a3e22'; g.fillRect(S.gFace < 0 ? S.gx + 22 : S.gx - 10, FLOORS[L.floor] - 12, 8, 1); g.fillStyle = '#24141d'; g.fillRect(S.gFace < 0 ? S.gx + 23 : S.gx - 9, FLOORS[L.floor] - 2, 2, 2); g.fillRect(S.gFace < 0 ? S.gx + 27 : S.gx - 5, FLOORS[L.floor] - 2, 2, 2); }
   }
-  const face = m > 0.6 ? '#5aa36e' : m > 0.3 ? '#e0a030' : '#c9343e';
-  g.fillStyle = '#24141d'; g.beginPath(); g.arc(S.gx + 10, gy - 23, 6.5, 0, 7); g.fill();
-  g.fillStyle = face; g.beginPath(); g.arc(S.gx + 10, gy - 23, 5, 0, 7); g.fill();
-  g.fillStyle = '#24141d'; g.fillRect(S.gx + 8, gy - 25, 1, 1); g.fillRect(S.gx + 12, gy - 25, 1, 1);
-  if(m > 0.6){ g.fillRect(S.gx + 8, gy - 21, 5, 1); g.fillRect(S.gx + 7, gy - 22, 1, 1); g.fillRect(S.gx + 13, gy - 22, 1, 1); }
-  else if(m > 0.3) g.fillRect(S.gx + 8, gy - 21, 5, 1);
-  else { g.fillRect(S.gx + 8, gy - 20, 5, 1); g.fillRect(S.gx + 7, gy - 19, 1, 1); g.fillRect(S.gx + 13, gy - 19, 1, 1); }
   // problems: glowing tile + countdown ring + label
   S.probs.forEach(pr => {
     const x = pr.s.x, y = pr.s.y, frac = pr.left / pr.life, urgent = frac < 0.35 && pr.life < 99;
@@ -992,7 +1001,7 @@ function render(){
   }
   const items = [];
   S.probs.forEach((pr, i) => items.push({ key: 'p' + pr.s.f + pr.s.x, text: '🔧 ' + (pr.do || pr.t), x: pr.s.x + 8, y: pr.s.y - 6, cls: 'prob' + (pr.left / pr.life < 0.35 && pr.life < 99 ? ' urgent' : '') }));
-  if(S.speech) items.push({ key: 'say', text: S.speech.text, x: S.gx + 10, y: FLOORS[L.floor] - 74, cls: 'bub' });
+  if(S.speech){ const right = S.gx + 10 > W / 2; items.push({ key: 'say', text: S.speech.text, x: S.gx + 10, y: FLOORS[L.floor] - 46, cls: 'bub ' + (right ? 'tr' : 'tl'), side: right ? 'r' : 'l', pri: 6 }); }
   if(!P.fixing) items.push({ key: 'you', text: 'YOU', x: P.x + 14, y: P.y - 3, cls: 'you' });
   
 
