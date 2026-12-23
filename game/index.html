@@ -778,7 +778,7 @@ function newGame(){
 }
 function startLevel(){
   const L = LEVELS[S.lv];
-  S.t = 0; S.missed = 0; S.fixed = 0; S.gx = L.floor === 0 ? 6 : 86; S.gFace = 1; S.gWalk = false; S.gPause = 0.5; S.prevLv = 0; S.partyAt = 0; parts = []; S.p.fixing = null; S.speech = null; S.queue = []; S.route = L.probs.slice().sort((a, b) => a.at - b.at).map(q => ({ ...q, s: SPOT(L.floor, q.r), state: 'wait' })); S.probs = []; S.fx = []; S.play = true;
+  S.t = 0; S.missed = 0; S.fixed = 0; S.gx = L.floor === 0 ? 6 : 86; S.gFace = 1; S.gWalk = false; S.gPause = 0.3; S.prevLv = 0; S.partyAt = 0; parts = []; S.p.fixing = null; S.speech = null; S.queue = []; S.route = L.probs.slice().sort((a, b) => a.at - b.at).map(q => ({ ...q, s: SPOT(L.floor, q.r), state: 'wait' })); S.probs = []; S.fx = []; S.play = true;
   S.tutorial = S.lv === 0;
   $('h-guest').textContent = 'Guest ' + (S.lv + 1) + ' of 4'; $('h-clock').textContent = L.clock;
   tip(`${L.name.split(' ').pop()} is on the way. Get there first!`);
@@ -807,7 +807,7 @@ cv.addEventListener('pointerdown', e => {
 function ring(x, y){ S.fx.push({ x, y, t: 0.4, ring: true }); beep(SFX.tap); }
 
 // ---------- update ----------
-const SPEED = 80, LIFT = 140;
+const SPEED = 115, LIFT = 190;
 function update(dt){
   const L = LEVELS[S.lv], P = S.p;
   if(S.play){
@@ -817,7 +817,7 @@ function update(dt){
     if(cur && S.gPause <= 0){
       const tx = Math.max(4, Math.min(W - 30, cur.s.x - 6));
       if(cur.state === 'wait'){                                   // guest turns toward the next thing → it appears now
-        const dist = Math.abs(tx - S.gx), life = S.tutorial && S.fixed === 0 ? 1e9 : Math.max(6, dist / 24);
+        const dist = Math.abs(tx - S.gx), life = S.tutorial && S.fixed === 0 ? 1e9 : Math.max(5, dist / 34);
         cur.life = life; cur.left = life; cur.speed = dist / Math.min(life, 1e6) || 0;
         think(cur.th);
         if(isStopped(cur.id)){ cur.state = 'prep'; }
@@ -825,11 +825,11 @@ function update(dt){
       }
       if(S.tutorial && S.fixed === 0 && cur.state === 'open'){ S.gWalk = false; }          // tutorial: guest waits until the first fix
       else {
-        if(S.tutorial && cur.life > 1e8){ const dist = Math.abs(tx - S.gx); cur.life = Math.max(6, dist / 24); cur.left = cur.life; cur.speed = dist / cur.life; if(cur.pr){ cur.pr.life = cur.life; cur.pr.left = cur.life; } }
+        if(S.tutorial && cur.life > 1e8){ const dist = Math.abs(tx - S.gx); cur.life = Math.max(5, dist / 34); cur.left = cur.life; cur.speed = dist / cur.life; if(cur.pr){ cur.pr.life = cur.life; cur.pr.left = cur.life; } }
         const d = tx - S.gx, sp = Math.max(8, cur.speed || 16);
         if(Math.abs(d) > 1){ S.gx += Math.sign(d) * Math.min(Math.abs(d), sp * dt); S.gFace = Math.sign(d); S.gWalk = true; if(cur.pr){ cur.pr.left = Math.abs(d) / sp; } }
         else {                                                    // guest arrives
-          S.gWalk = false; S.gPause = 1.1;
+          S.gWalk = false; S.gPause = 0.6;
           const sx = cur.s.x;
           if(cur.state === 'prep'){ S.fixed++; S.prevLv++; S.prevented++; say('✓ ' + SAY[cur.id][1]); S.fx.push({ id: ++fxId, x: sx + 8, y: cur.s.y, t: 1.4, txt: '✓ prepared in advance' }); burst(sx + 8, cur.s.y + 8, 12, ['#7be08f','#fff2bf']); }
           else if(cur.state === 'fixed'){ say(SAY[cur.id][1]); }
