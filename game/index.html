@@ -375,10 +375,10 @@
   <section class="screen on" id="s-start">
     <div class="startbg" id="startbg"></div>
     <div class="page" style="position:relative">
-      <div class="brand px" style="background:rgba(42,26,36,.75);padding:6px;border-radius:4px;align-self:center">GRAND HOTEL · DAY SHIFT</div>
+      <div class="brand px" style="background:rgba(42,26,36,.75);padding:6px;border-radius:4px;align-self:center">YOUR HOTEL · OPENING DAY</div>
       <div style="flex:none;height:clamp(120px, calc(100dvh - 500px), calc(min(100vw,560px) * 0.74))"></div>
       <div class="chatbox" id="note">
-        <div class="chat-head"><span class="av" id="mgr-av"></span><div><b>Mr. Brass, manager</b><small id="mgr-st">online</small></div></div>
+        <div class="chat-head"><span class="av" id="mgr-av"></span><div><b>Mr. Brass, your manager</b><small id="mgr-st">online</small></div></div>
         <div class="chat" id="chat"></div>
       </div>
       <div class="after" id="after"></div>
@@ -781,7 +781,7 @@ function startLevel(){
   S.t = 0; S.missed = 0; S.fixed = 0; S.gx = L.floor === 0 ? 6 : 86; S.gFace = 1; S.gWalk = false; S.gPause = 0.3; S.prevLv = 0; S.partyAt = 0; parts = []; S.p.fixing = null; S.speech = null; S.queue = []; S.route = L.probs.slice().sort((a, b) => a.at - b.at).map(q => ({ ...q, s: SPOT(L.floor, q.r), state: 'wait' })); S.probs = []; S.fx = []; S.play = true;
   S.tutorial = S.lv === 0;
   $('h-guest').textContent = 'Guest ' + (S.lv + 1) + ' of 4'; $('h-clock').textContent = L.clock;
-  tip(`${L.name.split(' ').pop()} is on the way. Get there first!`);
+  tip(`Boss, ${L.name.split(' ').pop()} is on the way — get there first!`);
   S.run = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
 }
 function mood(){ // 0..1 from the most urgent open problem
@@ -800,7 +800,7 @@ cv.addEventListener('pointerdown', e => {
   const guestFloors = LEVELS.slice(0, S.lv + 1).map(G => G.floor).filter(x => x > 0);
   if(guestFloors.includes(f) && (q.x < 66 || q.x > 124)){
     S.p.target = { f, x: q.x < 66 ? 64 : 96 }; ring(q.x < 66 ? 70 : 120, FLOORS[f] - 20);
-    tip('Not without an invitation! Wait until the guest asks.'); return;
+    tip('Boss, even owners knock! Wait until the guest asks.'); return;
   }
   S.p.target = { f, x: Math.max(6, Math.min(W - 30, q.x - 12)) }; ring(q.x, q.y);
 });
@@ -873,7 +873,7 @@ function update(dt){
   if(S.thought && (S.thought.t -= dt) <= 0) S.thought = null;
   parts = parts.filter(q => { q.t -= dt; q.x += q.vx * dt; q.y += q.vy * dt; if(!q.conf) q.vy += 90 * dt; else q.x += Math.sin(q.ph + q.t * 6) * 0.4; return q.t > 0 && q.y < H + 10; });
   // level done?
-  if(S.play && S.route.every(it => it.state === 'done') && !S.probs.length){ S.play = false; if(S.missed === 0){ party(); tip('Bravo! ' + LEVELS[S.lv].name + ' is delighted.'); setTimeout(finishLevel, 1800); } else setTimeout(finishLevel, 900); }
+  if(S.play && S.route.every(it => it.state === 'done') && !S.probs.length){ S.play = false; if(S.missed === 0){ party(); tip('Bravo, boss! ' + LEVELS[S.lv].name + ' is delighted.'); setTimeout(finishLevel, 1800); } else setTimeout(finishLevel, 900); }
   const stars = S.missed === 0 ? 5 : S.missed === 1 ? 4 : 3;
   $('h-stars').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
 }
@@ -1177,7 +1177,7 @@ function cabinetImg(rows, cols){
 let SIGN = null;
 function shopSign(){
   if(SIGN) return SIGN;
-  const t = 'SUPPLY ROOM', w = ptw(t, 2) + 16, c = document.createElement('canvas'); c.width = w; c.height = 22; const x = c.getContext('2d');
+  const t = 'HOTEL SHOP', w = ptw(t, 2) + 16, c = document.createElement('canvas'); c.width = w; c.height = 22; const x = c.getContext('2d');
   x.fillStyle = '#3a2216'; x.fillRect(0, 0, w, 22); x.fillStyle = '#9c6a46'; x.fillRect(2, 2, w - 4, 18); x.fillStyle = '#c08a5e'; x.fillRect(2, 2, w - 4, 2); x.fillStyle = '#6e4630'; x.fillRect(2, 18, w - 4, 2);
   x.fillStyle = '#d6a84a'; [[4, 4], [w - 6, 4], [4, 16], [w - 6, 16]].forEach(([a, b]) => x.fillRect(a, b, 2, 2));
   ptext(x, t, 8, 6, '#2a1209', 2); ptext(x, t, 8, 5, '#fff2bf', 2);
@@ -1186,9 +1186,9 @@ function shopSign(){
 function shop(){
   const L = LEVELS[S.lv], who = L.name.split(' ').pop(), needIds = [...new Set(L.probs.map(q => q.id))];
   let line = L.brass, flash = null, sel = UPGRADES.find(u => needIds.some(i => u.stops.includes(i)) && !S.owned.has(u.id))?.id || UPGRADES[0].id;
-  const uFor = id => UPGRADES.find(u => u.stops.includes(id)); const box = $('shopv'); box.classList.add('on'); $('h-guest').textContent = 'Shopping'; $('h-clock').textContent = ''; hudCoins(S.coins); $('s-game').classList.add('calm');
+  const uFor = id => UPGRADES.find(u => u.stops.includes(id)); const box = $('shopv'); box.classList.add('on'); $('h-guest').textContent = 'Your cash'; $('h-clock').textContent = ''; hudCoins(S.coins); $('s-game').classList.add('calm');
   const short = { lights:'Lamps', usb:'Sockets', black:'Curtains', seals:'Quiet doors', signs:'Signs', shower:'Shower', photos:'Photos' };
-  let msg = S.lv === 1 ? `“Running around fixing things? Let’s prepare instead. Pick what ${who} will need.”` : `“${L.brass} Pick what you need — you can change your mind until you pay.”`;
+  let msg = S.lv === 1 ? `“Boss, it’s your hotel and your money. Fixing things by hand is slow — upgrade the rooms before ${who} arrives. Prepared rooms earn bigger tips.”` : `“Boss, ${L.brass} Worth upgrading?”`;
   let shake = null; const cart = new Set();
   const total = () => [...cart].reduce((t, id) => t + UPGRADES.find(u => u.id === id).price, 0);
   const render_ = () => {
@@ -1205,21 +1205,21 @@ function shop(){
       + Array(Math.max(0, 4 - cart.size)).fill('<span class="slot"></span>').join('');
     const t = total();
     box.innerHTML = `
-      <div class="sv-top"><span class="emo"><img src="${pix(SHOPKEEP, 1, '#efe1cf')}" alt=""></span><img class="sv-sign" src="${shopSign()}" alt="Supply room"></div>
+      <div class="sv-top"><span class="emo"><img src="${pix(SHOPKEEP, 1, '#efe1cf')}" alt=""></span><img class="sv-sign" src="${shopSign()}" alt="Hotel shop"></div>
       <div class="sv-msg px">${msg}</div>
-      <div class="sv-h">Supplies</div><div class="tiles">${sale}${inst}</div>
+      <div class="sv-h">Upgrades for your hotel</div><div class="tiles">${sale}${inst}</div>
       <div class="bagrow px" id="sv-bag"><span class="bagic"></span><div style="flex:1;min-width:0"><div class="baglbl">Your bag</div><div class="slots">${bag}</div>
         <div class="bagsum">${cart.size ? `${cart.size} item${cart.size > 1 ? 's' : ''} · Total ${t} ${coinImg()} · ${left} left` : 'Tap an item to put it in the bag'}</div></div></div>
-      ${t ? `<button class="btn pay pxg" id="b-open">Pay ${t} ${coinImg()} · open the doors</button>` : `<button class="btn alt2" id="b-open">Open the doors without buying</button>`}`;
+      ${t ? `<button class="btn pay pxg" id="b-open">Buy for my hotel · ${t} ${coinImg()}</button>` : `<button class="btn alt2" id="b-open">No upgrades — open the doors</button>`}`;
     box.querySelectorAll('.tile').forEach(btn => btn.onclick = () => {
       const u = UPGRADES.find(x => x.id === btn.dataset.u);
       if(S.owned.has(u.id)) return;
-      if(cart.has(u.id)){ cart.delete(u.id); flash = null; beep(SFX.tap); msg = 'Put back on the shelf.'; render_(); return; }
-      if(S.coins - total() < u.price){ shake = u.id; flash = null; msg = 'Not enough coins. Put something back first.'; beep(SFX.miss); render_(); shake = null; return; }
+      if(cart.has(u.id)){ cart.delete(u.id); flash = null; beep(SFX.tap); msg = '“Back on the shelf.”'; render_(); return; }
+      if(S.coins - total() < u.price){ shake = u.id; flash = null; msg = '“Not enough cash, boss. Put something back.”'; beep(SFX.miss); render_(); shake = null; return; }
       cart.add(u.id); flash = u.id; beep(SFX.tap);
-      msg = u.stops.some(i => needIds.includes(i)) ? `In the bag. ${who} needs this.` : 'In the bag — useful for later guests.'; render_();
+      msg = u.stops.some(i => needIds.includes(i)) ? `“Good choice, boss — ${who} will notice.”` : '“Nice upgrade for later guests.”'; render_();
     });
-    box.querySelectorAll('.slot[data-r]').forEach(sl => sl.onclick = () => { cart.delete(sl.dataset.r); flash = null; beep(SFX.tap); msg = 'Put back on the shelf.'; render_(); });
+    box.querySelectorAll('.slot[data-r]').forEach(sl => sl.onclick = () => { cart.delete(sl.dataset.r); flash = null; beep(SFX.tap); msg = '“Back on the shelf.”'; render_(); });
     $('b-open').onclick = () => {
       const go = () => { box.classList.remove('on'); $('s-game').classList.remove('calm'); hudCoins(S.coins); startLevel(); };
       if(!cart.size) return go();
@@ -1307,7 +1307,7 @@ function brassFace(){ return pix(SHOPKEEP, 2, '#efe1cf'); }
 function setStartBG(){ buildReception(); $('startbg').style.backgroundImage = `url(${RC.toDataURL()})`; }
 setStartBG();
 { const f = brassFace(); const a = document.getElementById('mgr-av'); if(a){ a.style.background = `#efe1cf url(${f}) center/90% no-repeat`; a.style.imageRendering = 'pixelated'; } const t = document.getElementById('tip-av'); if(t) t.style.backgroundImage = `url(${f})`; }
-const MGR = [ ['Hi! Today 4 guests check in 🛎'], ['They won\'t complain. They\'ll write reviews.'], ['Keep every one at ⭐️⭐️⭐️⭐️⭐️'] ];
+const MGR = [ ['Morning, boss! Your hotel opens 🛎'], ['4 guests today. They\'ll write reviews.'], ['Keep them all at ⭐️⭐️⭐️⭐️⭐️'] ];
 let chatTimers = [];
 function chatPlay(box, msgs, done, opt){
   opt = opt || {}; chatTimers.forEach(clearTimeout); chatTimers = []; box.innerHTML = ''; let t = opt.delay || 300;
