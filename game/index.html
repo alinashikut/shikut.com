@@ -176,7 +176,7 @@
   .sv-hint { margin:0; font-size:12px; color:#6b5260; text-align:center; }
   .shopv .btn { margin-top:auto; }
   .sv-msg { background:#fff; border-radius:12px; padding:9px 12px; margin:0 3px; font:500 14px/1.25 Inter, sans-serif; color:#2a1a24; box-shadow:0 2px 0 #e6d6c2; }
-  .tiles { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px 12px; padding:0 3px; }
+  .tiles { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px 9px; padding:0 3px; }
   .px { border:0 !important; border-radius:0 !important; --pb:#dccab2; --pf:#fffaf2; background:var(--pf) !important;
         box-shadow:0 -3px 0 var(--pb), 0 3px 0 var(--pb), -3px 0 0 var(--pb), 3px 0 0 var(--pb), 0 7px 0 rgba(90,58,38,.18) !important; }
   .sv-h { font:12px Silkscreen, monospace; letter-spacing:1px; color:#9c6a46; text-transform:uppercase; margin:6px 2px 8px; }
@@ -186,12 +186,16 @@
         box-shadow:0 -3px 0 #c9b25a, 0 3px 0 #c9b25a, -3px 0 0 #c9b25a, 3px 0 0 #c9b25a, inset 0 0 0 3px #5f7a2a, 0 8px 0 rgba(0,0,0,.2) !important; margin:6px 3px 0; width:calc(100% - 6px); }
   .tile { position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; background:#fff; border:2px solid #e6d6c2; border-bottom-width:5px; border-radius:12px; padding:10px 4px 8px; cursor:pointer; font-family:Inter, sans-serif; color:#2a1a24; transition:transform .1s; }
   .tile:active { transform:translateY(3px); border-bottom-width:2px; }
-  .tile img { width:52px; height:52px; image-rendering:pixelated; }
-  .tile b { font-size:13px; line-height:1.1; }
+  .tile img { width:40px; height:40px; image-rendering:pixelated; }
+  .tile b { font-size:11.5px; line-height:1.1; white-space:nowrap; }
+  .tile { padding:9px 2px 7px !important; gap:2px !important; }
+  .tile .price { font-size:11.5px !important; padding:3px 7px !important; }
+  .shopv { overflow-y:auto !important; }
+  @media (max-height:660px){ .sv-sign { height:30px !important; } .sv-top .emo { width:34px !important; height:34px !important; } .sv-msg { padding:6px 10px !important; } .shopv { gap:6px !important; } }
   .tile .price { margin-top:2px; background:#2a1a24; color:#ffe27a; font:700 13px Inter, sans-serif; padding:4px 9px; border-radius:20px; display:inline-flex; align-items:center; gap:3px; }
   .tile .price .coin { width:14px; height:14px; }
   .tile.hot { --pb:#e0b85a; animation:tilebob 1.6s ease-in-out infinite; }
-  .tile .flag { position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#c9343e; color:#fff; font:10px Silkscreen, monospace; border-radius:0 !important; box-shadow:0 -2px 0 #9a2830, 0 2px 0 #9a2830, -2px 0 0 #9a2830, 2px 0 0 #9a2830; letter-spacing:.5px; padding:3px 6px; border-radius:6px; white-space:nowrap; }
+  .tile .flag { position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:#c9343e; color:#fff; font:8px Silkscreen, monospace; border-radius:0 !important; box-shadow:0 -2px 0 #9a2830, 0 2px 0 #9a2830, -2px 0 0 #9a2830, 2px 0 0 #9a2830; letter-spacing:.5px; padding:3px 6px; border-radius:6px; white-space:nowrap; }
   .tile.own { --pf:#e7efdc; --pb:#b9cfa3; cursor:default; }
   .tile.own img { opacity:.75 !important; } .tile.own b { color:#6b7a5a; } .tile.own .price { background:#8fae78 !important; }
   .tile.own img { opacity:.45; } .tile.own .price { background:#3f7a4c; color:#fff; }
@@ -1188,7 +1192,7 @@ function shop(){
       return `<button class="tile px${own ? ' own' : ''}${inc ? ' inc' : ''}${hot ? ' hot' : ''}${!own && !inc && !can ? ' poor' : ''}${shake === u.id ? ' shake' : ''}" data-u="${u.id}">
         ${hot ? `<span class="flag">FOR ${who.toUpperCase()}</span>` : ''}
         <img src="${pix(UPICON[u.id], 3)}" alt=""><b>${short[u.id]}</b>
-        <span class="price">${own ? '✓ Installed' : inc ? '✓ In bag' : u.price + ' ' + coinImg()}</span></button>`; };
+        <span class="price">${own ? '✓ Have' : inc ? '✓ In bag' : u.price + ' ' + coinImg()}</span></button>`; };
     const sale = order.filter(u => !S.owned.has(u.id)).map(tileOf).join(''), inst = order.filter(u => S.owned.has(u.id)).map(tileOf).join('');
     const bag = [...cart].map(id => `<button class="slot full inc${flash === id ? ' pop' : ''}" data-r="${id}"><img src="${pix(UPICON[id], 2)}" alt=""><i>×</i></button>`).join('')
       + Array(Math.max(0, 4 - cart.size)).fill('<span class="slot"></span>').join('');
@@ -1196,8 +1200,7 @@ function shop(){
     box.innerHTML = `
       <div class="sv-top"><span class="emo"><img src="${pix(SHOPKEEP, 1, '#efe1cf')}" alt=""></span><img class="sv-sign" src="${shopSign()}" alt="Supply room"></div>
       <div class="sv-msg px">${msg}</div>
-      ${sale ? `<div class="sv-h">Items for sale</div><div class="tiles">${sale}</div>` : ''}
-      ${inst ? `<div class="sv-h">Installed</div><div class="tiles">${inst}</div>` : ''}
+      <div class="sv-h">Supplies</div><div class="tiles">${sale}${inst}</div>
       <div class="bagrow px" id="sv-bag"><span class="bagic"></span><div style="flex:1;min-width:0"><div class="baglbl">Your bag</div><div class="slots">${bag}</div>
         <div class="bagsum">${cart.size ? `${cart.size} item${cart.size > 1 ? 's' : ''} · Total ${t} ${coinImg()} · ${left} left` : 'Tap an item to put it in the bag'}</div></div></div>
       ${t ? `<button class="btn pay pxg" id="b-open">Pay ${t} ${coinImg()} · open the doors</button>` : `<button class="btn alt2" id="b-open">Open the doors without buying</button>`}`;
