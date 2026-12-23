@@ -91,6 +91,11 @@
   .lb.bub { background:#fff; color:#24141d; font:600 14px/1.2 Inter, sans-serif; padding:7px 11px; border-radius:14px; border:2px solid #24141d; box-shadow:0 3px 0 rgba(0,0,0,.25); }
   .lb.bub::after { content:''; position:absolute; left:50%; bottom:-9px; margin-left:-7px; border:7px solid transparent; border-top-color:#24141d; border-bottom:0; }
   .lb.bub::before { content:''; position:absolute; left:50%; bottom:-5px; margin-left:-5px; border:5px solid transparent; border-top-color:#fff; border-bottom:0; z-index:1; }
+  .lb.thk { background:#fff; color:#4a3442; font:italic 500 14px/1.2 Inter, sans-serif; padding:8px 13px; border-radius:22px; border:2px solid #b9a3c8; box-shadow:0 3px 0 rgba(0,0,0,.18); }
+  .lb.thk::before, .lb.thk::after { content:''; position:absolute; background:#fff; border:2px solid #b9a3c8; border-radius:50%; }
+  .lb.thk::before { width:10px; height:10px; bottom:-14px; } .lb.thk::after { width:6px; height:6px; bottom:-22px; }
+  .lb.thk.tl::before { left:14px; } .lb.thk.tl::after { left:10px; }
+  .lb.thk.tr::before { right:14px; } .lb.thk.tr::after { right:10px; }
   .lb.bub.tl::after { left:16px; } .lb.bub.tl::before { left:16px; }
   .lb.bub.tr::after { left:auto; right:2px; } .lb.bub.tr::before { left:auto; right:4px; }
   .lb.you { background:#d6a84a; color:#24141d; font:700 11px/1 Inter, sans-serif; padding:3px 6px; border-radius:4px; letter-spacing:1px; }
@@ -237,7 +242,7 @@
   .rv-hd { font:700 12px Inter, sans-serif; letter-spacing:1px; text-transform:uppercase; color:#7b2d43; margin-bottom:8px; }
   .review { background:#fff; border:1px solid #e6d6c2; border-radius:12px; padding:12px 14px; box-shadow:0 2px 6px rgba(42,26,36,.08); }
   .rv-top { display:flex; align-items:center; gap:10px; }
-  .rv-top .emo { width:40px !important; height:40px !important; flex:none; }
+  .rv-top .emo { width:64px !important; height:64px !important; flex:none; border-radius:50%; border:3px solid #d6a84a; overflow:hidden; background:#efe1cf; }
   .rv-top .emo img { width:100%; height:100%; }
   .rv-who { flex:1; min-width:0; } .rv-who b { display:block; font:700 15px Inter, sans-serif; color:#2a1a24; } .rv-who small { font:400 12px Inter, sans-serif; color:#6b5260; }
   .rv-score { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
@@ -444,7 +449,7 @@ const HOST = [
 ];
 const GUESTS = {
   mia: spr(["....oooooo....", "...oOOOOooo...", "..oOoooooooo..", "..ooSssssSoo..", "..ooskssksoo..", "..ooqssssqoo..", "...ossnnsso...", "....SssssS....", "....twwwwt....", "...ttttttttt..", "..tTttaatttT..", "..sTttttttTs..", "..sTttttttTsaa", "...TttttttT.nn", "...tttttttt.nn", "....bbbbbb..nn", "....bb..bb..aa", "....bb..bb....", "...kkk..kkk..."]),
-  tanaka: spr(["....hhhhhh....", "...hHHhhhhh...", "..hhhhhhhhhh..", "..hhSssssShh..", "..hhmkmmkmhh..", "...hssssssh...", "....ssnnss....", ".....SSSS.....", "....bwrrwb....", "...bbwrrwbbb..", "..bbbbrrbbbb..", "..sbbbbbbbbs..", "..mmmmmmmmbs..", "..mcccccccmb..", "...bbbbbbbb...", "....bbbbbb....", "....bb..bb....", "....bb..bb....", "...kkk..kkk..."]),
+  tanaka: spr(["....hhhhhh....", "...hHHhhhhh...", "..hhhhhhhhhh..", "..hhSssssShh..", "..hhsksskshh..", "...hqssssqh...", "....ssnnss....", ".....SSSS.....", "....bwrrwb....", "...bbwrrwbbb..", "..bbbbrrbbbb..", "..sbbbbbbbbs..", "..mmmmmmmmbs..", "..mcccccccmb..", "...bbbbbbbb...", "....bbbbbb....", "....bb..bb....", "....bb..bb....", "...kkk..kkk..."]),
   ana: spr(["....hhhhhh....", "...hppppppp...", "..hhpPPPPphh..", "..hhSssssShh..", "..hhsksskshh..", "..hhqssssqhh..", "..hhssnnsshh..", "..hh.SSSS.hh..", "..h.vwwwwv.h..", "...vvvvvvvv...", "..vVvvvvvvVv..", "..sVvvvvvvVs..", "..sVvvvvvvVs..", "...vvvvvvvv...", "....cccccc....", "....cc..cc....", "....cc..cc....", "...www..www...", ".............."]),
   lola: spr(["...yyyyyyyy...", "..yYkkkkkkYy..", "..yyyyyyyyyy..", "..yySssssSyy..", "..yyskssksyy..", "..yyqssssqyy..", "..yyssrrssyy..", "..yy.SSSS.yy..", "...y.rssr.y...", "...rrrrrrrr...", "..rRrrrrrrRr..", "..sRrrrrrrRkk.", "..sRrrrrrrRkc.", "..rrrrrrrrrr..", ".rrRrrrrrrRrr.", "....ss..ss....", "....ss..ss....", "...rrr..rrr...", ".............."])
 };
@@ -493,7 +498,7 @@ function moodFace(sp, lvl, key){ // lvl 2 happy, 1 so-so, 0 upset
   const rows = sp.map(r => r.slice()), mr = rows[6], cr = rows[7], er = rows[5];
   if(lvl === 2){ mr[5] = 'k'; mr[8] = 'k'; mr[6] = 'n'; mr[7] = 'n'; cr[6] = 'k'; cr[7] = 'k'; }
   else if(lvl === 1){ mr[6] = 'k'; mr[7] = 'k'; }
-  else { mr[6] = 'k'; mr[7] = 'k'; cr[5] = 'k'; cr[8] = 'k'; if(er[4] !== '.') er[4] = 'c'; rows[3] = rows[3].map((ch, i) => (i === 5 || i === 8) && ch !== '.' ? 'k' : ch); }
+  else { mr[6] = 'k'; mr[7] = 'k'; cr[5] = 'k'; cr[8] = 'k'; if(er[4] !== '.') er[4] = 'c'; }
   return MF[id] = rows;
 }
 function walkFrame(look, alt){
@@ -512,7 +517,8 @@ function avatar(look){
   const x = c.getContext('2d'); x.fillStyle = '#efe1cf'; x.fillRect(0, 0, 16, 12); draw(x, sp, 2, 1, false, 1);
   return AV[look] = c.toDataURL();
 }
-function say(text){ S.speech = { text, t: 2.2 }; }
+function say(text){ S.speech = { text, t: 2.2 }; S.thought = null; }
+function think(text){ if(text) S.thought = { text, t: 2.8 }; }
 const TOOL_FOR = { coffee:'coffee', water:'water', towel:'towel', bulb:'bulb', lost:'sign', plug:'cable', lamp:'bulb', noise:'wrench', sun:'curtain', photo:'camera', shower:'wrench' };
 function drawO(c, sp, x, y, flip, k){ k = k || 1; c.fillStyle = '#1a0e14'; for(let j=0;j<sp.length;j++) for(let i=0;i<sp[j].length;i++){ const ch = sp[j][flip ? sp[j].length-1-i : i]; if(ch !== '.'){ const X = Math.round(x)+i*k, Y = Math.round(y)+j*k; c.fillRect(X-1, Y, k+2, k); c.fillRect(X, Y-1, k, k+2); } } draw(c, sp, x, y, flip, k); }
 function draw(c, sp, x, y, flip, k, over){ k = k || 1; for(let j=0;j<sp.length;j++) for(let i=0;i<sp[j].length;i++){ const ch = sp[j][flip ? sp[j].length-1-i : i]; const col = (over && over[ch]) || PAL[ch]; if(col){ c.fillStyle = col; c.fillRect(Math.round(x)+i*k, Math.round(y)+j*k, k, k);} } }
@@ -527,22 +533,22 @@ const SPOT = (f, r) => ({ f, x: [18, 86, 152, 44][r], y: FLOORS[f] - 34 });
 const LEVELS = [
   { clock:'14:00', emo:'🧳', name:'Mia', pr:'her', tag:'after a 14-hour flight', quote:'Where is the door?', needs:['💡 Warm light at the door','🛎 Quick check-in'],
     floor:0, gx:120, look:'mia', room:'104', brass:'Mia is tired. Light and a quick check-in.', fob:'#2f5d62',
-    probs:[ { id:'bulb', t:'Dark entrance', do:'Turn on the light', r:0, at:0 }, { id:'lost', t:'Waiting at the desk', do:'Check her in', r:2, at:9 } ],
+    probs:[ { id:'bulb', t:'Dark entrance', do:'Turn on the light', r:0, at:0, th:'So tired… where’s the door?' }, { id:'lost', t:'Waiting at the desk', do:'Check her in', r:2, at:9, th:'Please let check-in be quick…' } ],
     good:'Felt safe the second I walked in.', bad:'Couldn\'t find the door in the dark.',
     num:'1 min', fact:'First impressions form in the first minute.' },
   { clock:'15:30', emo:'💼', name:'Mr. Tanaka', pr:'him', tag:'on a business trip', quote:'My phone is at 3%.', needs:['🔌 Socket by the bed','💡 Desk light'],
     floor:1, gx:40, look:'tanaka', room:'101', brass:'Mr. Tanaka works here. Socket and lamp.', fob:'#7b2d43',
-    probs:[ { id:'plug', t:'Far socket', do:'Add a bedside socket', r:0, at:0 }, { id:'coffee', t:'Wants coffee', do:'Bring coffee', r:1, at:5 }, { id:'lamp', t:'No desk light', do:'Bring a desk lamp', r:3, at:9 } ],
+    probs:[ { id:'plug', t:'Far socket', do:'Add a bedside socket', r:0, at:0, th:'Must charge my phone…' }, { id:'coffee', t:'Wants coffee', do:'Bring coffee', r:1, at:5, th:'Coffee before the call…' }, { id:'lamp', t:'No desk light', do:'Bring a desk lamp', r:3, at:9, th:'Time to prep my slides.' } ],
     good:'Everything just worked.', bad:'Charged my phone in the bathroom.',
     num:'$5', fact:'A bedside USB point — the cheapest 5★ fix.' },
   { clock:'16:15', emo:'😴', name:'Ana', pr:'her', tag:'night-shift nurse', quote:'I sleep in the day. Dark and quiet, please.', needs:['🤫 Silence','🌑 Real darkness'],
     floor:2, gx:40, look:'ana', room:'201', brass:'Ana sleeps by day. Dark and quiet.', fob:'#6b5590',
-    probs:[ { id:'noise', t:'Humming pipes', do:'Fix the pipes', r:2, at:0 }, { id:'sun', t:'Light leak', do:'Close the curtains', r:0, at:7 }, { id:'water', t:'Thirsty', do:'Bring water', r:3, at:10 }, { id:'noise', t:'Slamming door', do:'Fix the door closer', r:1, at:14 } ],
+    probs:[ { id:'noise', t:'Humming pipes', do:'Fix the pipes', r:2, at:0, th:'Finally… sleep.' }, { id:'sun', t:'Light leak', do:'Close the curtains', r:0, at:7, th:'I need real darkness.' }, { id:'water', t:'Thirsty', do:'Bring water', r:3, at:10, th:'So thirsty…' }, { id:'noise', t:'Slamming door', do:'Fix the door closer', r:1, at:14, th:'Please, no slamming…' } ],
     good:'Slept like a baby.', bad:'Couldn\'t sleep. Never told reception.',
     num:'43%', fact:'Only 43% of guests report noise. The rest review it.' },
   { clock:'18:00', emo:'📸', name:'Lola', pr:'her', tag:'travel blogger', quote:'Is this the same room?', needs:['📷 Room like the photos','🚿 Strong shower'],
     floor:3, gx:40, look:'lola', room:'301', brass:'Lola shoots everything. Photos and shower.', fob:'#b8862e',
-    probs:[ { id:'photo', t:'Room ≠ photos', do:'Restyle like the photos', r:0, at:0 }, { id:'towel', t:'No towels', do:'Bring towels', r:3, at:4 }, { id:'shower', t:'Weak shower', do:'Fix the shower', r:2, at:7 }, { id:'bulb', t:'Gloomy corner', do:'Add a lamp', r:1, at:13 } ],
+    probs:[ { id:'photo', t:'Room ≠ photos', do:'Restyle like the photos', r:0, at:0, th:'Let’s shoot the room!' }, { id:'towel', t:'No towels', do:'Bring towels', r:3, at:4, th:'Quick shower first…' }, { id:'shower', t:'Weak shower', do:'Fix the shower', r:2, at:7, th:'Hope the water’s strong.' }, { id:'bulb', t:'Gloomy corner', do:'Add a lamp', r:1, at:13, th:'A cosy reading corner?' } ],
     good:'Better than the photos!', bad:'Nothing like the pictures.',
     num:'83%', fact:'of bad reviews are about the space, not the service.' }
 ];
@@ -778,8 +784,9 @@ function update(dt){
       if(cur.state === 'wait'){                                   // guest turns toward the next thing → it appears now
         const dist = Math.abs(tx - S.gx), life = S.tutorial && S.fixed === 0 ? 1e9 : Math.max(6, dist / 24);
         cur.life = life; cur.left = life; cur.speed = dist / Math.min(life, 1e6) || 0;
+        think(cur.th);
         if(isStopped(cur.id)){ cur.state = 'prep'; }
-        else { cur.state = 'open'; const pr = { ...cur, life, left: life, route: cur }; cur.pr = pr; S.probs.push(pr); say(SAY[cur.id][0]); tip(`⚠ ${cur.do}!`); }
+        else { cur.state = 'open'; const pr = { ...cur, life, left: life, route: cur }; cur.pr = pr; S.probs.push(pr); tip(`⚠ ${cur.do}!`); }
       }
       if(S.tutorial && S.fixed === 0 && cur.state === 'open'){ S.gWalk = false; }          // tutorial: guest waits until the first fix
       else {
@@ -792,7 +799,7 @@ function update(dt){
           if(cur.state === 'prep'){ S.fixed++; S.prevLv++; S.prevented++; say('✓ ' + SAY[cur.id][1]); S.fx.push({ id: ++fxId, x: sx + 8, y: cur.s.y, t: 1.4, txt: '✓ prepared in advance' }); burst(sx + 8, cur.s.y + 8, 12, ['#7be08f','#fff2bf']); }
           else if(cur.state === 'fixed'){ say(SAY[cur.id][1]); }
           else if(cur.state === 'open' && cur.pr && S.probs.includes(cur.pr)){
-            beep(SFX.miss); say('Ugh. That\'s going in my review.'); S.missed++; S.fx.push({ id: ++fxId, x: sx + 8, y: cur.s.y, t: 1.2, txt: '✗ MISSED', bad: true }); tip('✗ Too late: ' + cur.t);
+            beep(SFX.miss); say(SAY[cur.id][0]); S.missed++; S.fx.push({ id: ++fxId, x: sx + 8, y: cur.s.y, t: 1.2, txt: '✗ MISSED', bad: true }); tip('✗ Too late: ' + cur.t);
             if(P.fixing && P.fixing.pr === cur.pr) P.fixing = null; S.probs = S.probs.filter(x => x !== cur.pr);
           }
           cur.state = 'done';
@@ -828,6 +835,7 @@ function update(dt){
   });
   S.fx = S.fx.filter(f => (f.t -= dt) > 0);
   if(S.speech && (S.speech.t -= dt) <= 0) S.speech = null;
+  if(S.thought && (S.thought.t -= dt) <= 0) S.thought = null;
   parts = parts.filter(q => { q.t -= dt; q.x += q.vx * dt; q.y += q.vy * dt; if(!q.conf) q.vy += 90 * dt; else q.x += Math.sin(q.ph + q.t * 6) * 0.4; return q.t > 0 && q.y < H + 10; });
   // level done?
   if(S.play && S.route.every(it => it.state === 'done') && !S.probs.length){ S.play = false; if(S.missed === 0){ party(); tip('🎉 ' + LEVELS[S.lv].name + ' is delighted!'); setTimeout(finishLevel, 1800); } else setTimeout(finishLevel, 900); }
@@ -1001,6 +1009,7 @@ function render(){
   }
   const items = [];
   S.probs.forEach((pr, i) => items.push({ key: 'p' + pr.s.f + pr.s.x, text: '🔧 ' + (pr.do || pr.t), x: pr.s.x + 8, y: pr.s.y - 6, cls: 'prob' + (pr.left / pr.life < 0.35 && pr.life < 99 ? ' urgent' : '') }));
+  if(!S.speech && S.thought){ const right = S.gx + 10 > W / 2; items.push({ key: 'thk', text: S.thought.text, x: S.gx + 10, y: FLOORS[L.floor] - 52, cls: 'thk ' + (right ? 'tr' : 'tl'), side: right ? 'r' : 'l', pri: 6 }); }
   if(S.speech){ const right = S.gx + 10 > W / 2; items.push({ key: 'say', text: S.speech.text, x: S.gx + 10, y: FLOORS[L.floor] - 46, cls: 'bub ' + (right ? 'tr' : 'tl'), side: right ? 'r' : 'l', pri: 6 }); }
   if(!P.fixing) items.push({ key: 'you', text: 'YOU', x: P.x + 14, y: P.y - 3, cls: 'you' });
   
@@ -1035,7 +1044,7 @@ function finishLevel(){
       <p class="rv-text">“${stars === 5 ? L.good : L.bad}”</p>
       <div class="rv-ok">✓ Verified stay</div></div>`,
     'Continue →', () => rule(L));
-    setTimeout(() => flyCoins(earned, before), 450);
+    setTimeout(() => flyCoins(earned, before), 750);
 }
 function rule(L){
   beep(SFX.fix);
@@ -1053,17 +1062,17 @@ function coinArc(srcEl, dstEl, n, onLand, done){
     const c = document.createElement('img'); c.src = pix(COIN, 2); c.className = 'flycoin'; c.style.left = ax + 'px'; c.style.top = ay + 'px'; c.style.opacity = 0; document.body.appendChild(c);
     const sx = (Math.random() * 2 - 1) * 26, lift = 50 + Math.random() * 40, dx = bx - ax, dy = by - ay;
     const anim = c.animate([
-      { transform:`translate(0,0) scale(.4) rotate(0deg)`, opacity:0 },
-      { transform:`translate(${sx}px,-18px) scale(1.15) rotate(90deg)`, opacity:1, offset:.18 },
-      { transform:`translate(${sx + dx * .45}px,${Math.min(0, dy) * .5 - lift}px) scale(1) rotate(260deg)`, opacity:1, offset:.55 },
-      { transform:`translate(${dx}px,${dy}px) scale(.6) rotate(420deg)`, opacity:1 }
-    ], { duration:820, delay:i * 70, easing:'cubic-bezier(.45,.05,.35,1)', fill:'forwards' });
+      { transform:`translate(0,0) scale(.6)`, opacity:0 },
+      { transform:`translate(${sx * .6}px,-12px) scale(1)`, opacity:1, offset:.2 },
+      { transform:`translate(${sx * .3 + dx * .5}px,${Math.min(0, dy) * .55 - lift * .6}px) scale(.95)`, opacity:1, offset:.6 },
+      { transform:`translate(${dx}px,${dy}px) scale(.55)`, opacity:.9 }
+    ], { duration:1000, delay:i * 110, easing:'cubic-bezier(.33,.0,.25,1)', fill:'forwards' });
     anim.onfinish = () => { c.remove(); landed++; onLand && onLand(landed, n); dstEl.classList.remove('bump'); void dstEl.offsetWidth; dstEl.classList.add('bump'); if(landed === n) done && done(); };
   }
 }
 function tickTo(el, from, to, ms, fmt){ const t0 = performance.now(); const step = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); fmt(Math.round(from + (to - from) * e)); if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
 function flyCoins(earned, from){
-  const n = Math.min(10, Math.max(4, Math.ceil(earned / 3)));
+  const n = Math.min(6, Math.max(3, Math.ceil(earned / 5)));
   coinArc($('ck-av'), $('h-coins'), n, (k) => { if(k === 1) tickTo(null, from, S.coins, 820 + n * 70, hudCoins); if(k % 2) beep(SFX.coin); }, () => hudCoins(S.coins));
 }
 const SHOPKEEP = spr(["....mmmmmm....", "...mwwwwwwm...", "..mmSssssSmm..", "..mmskssksmm..", "...msqssqsm...", "....shhhhs....", ".....ssss.....", "....twwwwt....", "...ttwaawtt...", "..tTttaattTt..", "..sTttttttTs.."]);
