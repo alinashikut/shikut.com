@@ -35,7 +35,11 @@
   label { font-size:13px; margin-top:10px; display:block; }
   input { width:100%; font-size:17px; padding:10px; margin-top:4px; background:#3a2632; color:var(--cream); border:2px solid #6b5260; border-radius:4px; }
   .grow { flex:1; }
-  #mute { position:fixed; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:50; width:38px; height:38px; border-radius:50%; border:0; background:rgba(42,26,36,.72); color:#fff; font-size:17px; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.3); }
+  #mute { border:0; cursor:pointer; color:#ffe27a; background:#2a1a24; border-radius:20px; font-size:14px; line-height:1; }
+  #mute { font-size:17px; font-weight:700; }
+  #mute.off { color:#8a7480; text-decoration:line-through; }
+  #mute.in-hud { margin-left:6px; width:30px; height:26px; padding:0; }
+  #mute.in-screen { position:absolute; top:12px; right:12px; z-index:5; width:34px; height:30px; background:rgba(42,26,36,.75); }
   #s-start { position:relative; }
   .startbg { position:absolute; inset:0; background-size:100% auto; background-repeat:no-repeat; background-position:center top; background-color:#7a2030; image-rendering:pixelated; }
   .startbg::after { content:''; position:absolute; inset:0; background:linear-gradient(rgba(42,26,36,0) 0%, rgba(42,26,36,.15) 40%, rgba(42,26,36,.55) 100%); }
@@ -406,7 +410,7 @@
 
 </div>
 
-<button id="mute" aria-label="Music on/off">🎵</button>
+<button id="mute" aria-label="Music on/off">♫</button>
 <script>
 {
 const W = 192, H = 300, $ = id => document.getElementById(id);
@@ -901,10 +905,10 @@ function musicTick(){
   }
 }
 function startMusic(){ try{ audio(); if(AC.state === 'suspended') AC.resume(); if(musOn) return; if(muted) return; musOn = true; musNext = AC.currentTime + .2; musTimer = setInterval(musicTick, 120); musicTick(); }catch(e){} }
-function setMute(m){ muted = m; localStorage.setItem('nsMute', m ? '1' : '0'); if(MASTER) MASTER.gain.setTargetAtTime(m ? 0 : 1, AC.currentTime, .1); const b = document.getElementById('mute'); if(b) b.textContent = m ? '🔇' : '🎵'; if(!m) startMusic(); }
+function setMute(m){ muted = m; localStorage.setItem('nsMute', m ? '1' : '0'); if(MASTER) MASTER.gain.setTargetAtTime(m ? 0 : 1, AC.currentTime, .1); const b = document.getElementById('mute'); if(b){ b.textContent = '♫'; b.classList.toggle('off', m); } if(!m) startMusic(); }
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, e => { if(e.target && e.target.id === 'mute') return; if(!muted) startMusic(); else if(AC && AC.state === 'suspended') AC.resume(); }));
 document.addEventListener('visibilitychange', () => { if(AC){ if(document.hidden) AC.suspend(); else if(musOn) AC.resume(); } });
-{ const mb = document.getElementById('mute'); if(mb){ mb.onclick = e => { e.stopPropagation(); setMute(!muted); }; mb.textContent = muted ? '🔇' : '🎵'; } }
+{ const mb = document.getElementById('mute'); if(mb){ mb.onclick = e => { e.stopPropagation(); setMute(!muted); }; mb.textContent = '♫'; mb.classList.toggle('off', muted); } }
 const SFX = { fix: () => SND.fix(), miss: () => SND.miss(), party: () => SND.party(), coin: () => SND.coin(), tap: () => SND.tap(), msg: () => SND.msg(), keys: () => SND.keys() };
 let parts = [], fxId = 0;
 function burst(x, y, n, cols){ for(let i = 0; i < n; i++){ const a = Math.random() * 6.28, v = 30 + Math.random() * 50; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, t: 0.9 + Math.random() * 0.5, c: cols[i % cols.length], sz: 2 }); } }
@@ -1215,7 +1219,9 @@ function end(){
     + LESSONS.map((l, i) => `<li>${S.results[i].stars === 5 ? '✓' : '✗'} ${l}</li>`).join('');
   show('s-end');
 }
-function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); if(id === 's-game') fit(); }
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); placeMute(id); if(id === 's-game') fit(); }
+function placeMute(id){ const b = $('mute'); if(!b) return; if(id === 's-game'){ document.querySelector('.hud').appendChild(b); b.classList.remove('in-screen'); b.classList.add('in-hud'); } else { $(id).appendChild(b); b.classList.remove('in-hud'); b.classList.add('in-screen'); } }
+placeMute('s-start');
 
 buildBG(); if(document.fonts) document.fonts.ready.then(() => { buildBG(); setStartBG(); });
 // frontal, symmetrical reception scene for the start screen (our own composition)
