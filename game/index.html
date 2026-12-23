@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>One Day at the Hotel — a retro hotel game</title>
-<meta name="claude:search" content="A short retro pixel story game for phones: you are the hostess of an old European grand hotel and four guests check in over one day shift. Tap their problems — a dark entrance, a socket far from the bed, night noise, a photo that doesn't match the room — before their mood drops, then read a real hospitality fact after each guest. Ends with reviews, lessons and a revenue range.">
+<meta name="claude:search" content="A short retro pixel story game for phones: you are the hostess of an old European grand hotel and four guests check in over one day shift. Tap their problems — a dark entrance, no phone charger, night noise, a photo that doesn't match the room — before their mood drops, then read a real hospitality fact after each guest. Ends with reviews, lessons and a revenue range.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;600;700&family=Silkscreen&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
   :root { --bg:#2a1a24; --ink:#2a1a24; --cream:#f8efe2; --gold:#d6a84a; --wine:#7b2d43; --teal:#2f5d62; --lav:#b9a3c8; --mut:#8a7480; }
@@ -489,7 +489,7 @@ const GUESTS = {
 const ICON = {
   bulb:  spr(["..yyyy..",".yywwyy.",".ywwwwy.",".yywwyy.","..yyyy..","...mm...","...mm...","........"]),
   lost:  spr(["..wwww..",".ww..ww.",".....ww.","....ww..","...ww...","...ww...","........","...ww..."]),
-  plug:  spr(["..m..m..","..m..m..",".mmmmmm.",".mmmmmm.","..mmmm..","...mm...","...mm...","...oo..."]),
+  plug:  spr(["..kkkk..",".kwwwwk.",".kwmmwk.",".kwwgwk.","..kkkk..","...km...","....km..","....kk.."]),
   lamp:  spr(["..aaaa..",".aaaaaa.","aaaaaaaa","...mm...","...mm...","...mm...","..mmmm..","........"]),
   noise: spr(["...w....","...ww...","...w.w..","...w..w.","...w....",".www....","wwww....",".ww....."]),
   sun:   spr(["y..y..y.",".yyyyy..","yyowoyyy",".yoooy..","yyyyyyy.",".yyyyy..","y..y..y.","........"]),
@@ -516,7 +516,7 @@ const SAY = {
   towel:['There are no towels!', 'Fluffy towels — love it!'],
   bulb:  ['So dark in here…', 'Ah, much better!'],
   lost:  ['Hello? Is anyone at the desk?', 'Checked in. So smooth!'],
-  plug:  ['No socket by the bed?!', 'Charging. Phew.'],
+  plug:  ['No charger?! My phone is dying!', 'Charging. Phew.'],
   lamp:  ['I can\'t see my notes', 'Perfect light.'],
   noise: ['What is that noise?', 'Finally, quiet.'],
   sun:   ['A streetlight in my eyes', 'Pitch dark. Bliss.'],
@@ -569,9 +569,9 @@ const LEVELS = [
     probs:[ { id:'bulb', t:'Dark entrance', do:'Turn on the light', r:0, at:0, th:'So tired… where’s the door?' }, { id:'lost', t:'Waiting at the desk', do:'Check her in', r:2, at:9, th:'Please let check-in be quick…' } ],
     good:'Felt safe the second I walked in.', bad:'Couldn\'t find the door in the dark.',
     num:'1 min', fact:'First impressions form in the first minute.' },
-  { clock:'15:30', emo:'💼', name:'Mr. Tanaka', pr:'him', tag:'on a business trip', quote:'My phone is at 3%.', needs:['🔌 Socket by the bed','💡 Desk light'],
-    floor:1, gx:40, look:'tanaka', room:'101', brass:'Mr. Tanaka works here. Socket and lamp.', fob:'#7b2d43',
-    probs:[ { id:'plug', t:'Far socket', do:'Add a bedside socket', r:0, at:0, th:'Must charge my phone…' }, { id:'coffee', t:'Wants coffee', do:'Bring coffee', r:1, at:5, th:'Coffee before the call…' }, { id:'lamp', t:'No desk light', do:'Bring a desk lamp', r:3, at:9, th:'Time to prep my slides.' } ],
+  { clock:'15:30', emo:'💼', name:'Mr. Tanaka', pr:'him', tag:'on a business trip', quote:'My phone is at 3%.', needs:['🔋 A phone charger','💡 Desk light'],
+    floor:1, gx:40, look:'tanaka', room:'101', brass:'Mr. Tanaka works here. A charger and a lamp.', fob:'#7b2d43',
+    probs:[ { id:'plug', t:'No charger', do:'Bring a charger', r:0, at:0, th:'Must charge my phone…' }, { id:'coffee', t:'Wants coffee', do:'Bring coffee', r:1, at:5, th:'Coffee before the call…' }, { id:'lamp', t:'No desk light', do:'Bring a desk lamp', r:3, at:9, th:'Time to prep my slides.' } ],
     good:'Everything just worked.', bad:'Charged my phone in the bathroom.',
     num:'$5', fact:'A bedside USB point — the cheapest 5★ fix.' },
   { clock:'16:15', emo:'😴', name:'Ana', pr:'her', tag:'night-shift nurse', quote:'I sleep in the day. Dark and quiet, please.', needs:['🤫 Silence','🌑 Real darkness'],
@@ -587,7 +587,7 @@ const LEVELS = [
 ];
 const UPGRADES = [
   { id:'lights', name:'Warm lamps', why:'Lights up dark corners and entrances', price:15, stops:['bulb','lamp'] },
-  { id:'usb',    name:'Sockets by the beds', why:'Guests charge phones without moving',  price:10, stops:['plug'] },
+  { id:'usb',    name:'Phone chargers', why:'A phone charger in every room',  price:10, stops:['plug'] },
   { id:'black',  name:'Blackout curtains', why:'Rooms stay dark for daytime sleepers',  price:15, stops:['sun'] },
   { id:'seals',  name:'Quiet doors & rugs', why:'Stops slamming and echo',        price:20, stops:['noise'] },
   { id:'signs',  name:'Signs to reception', why:'Guests find the way in by themselves',  price:10, stops:['lost'] },
@@ -595,7 +595,7 @@ const UPGRADES = [
   { id:'photos', name:'New honest photos', why:'The listing matches the real room',price:10, stops:['photo'] }
 ];
 const isStopped = id => UPGRADES.some(u => S.owned.has(u.id) && u.stops.includes(id));
-const LESSONS = ['<b>Light the arrival.</b> The first minute sets the review.','<b>Socket + lamp by the bed.</b> Beats a fancy lobby.','<b>Silence and darkness.</b> Guests review noise, not report it.','<b>Match the photos.</b> Space drives 83% of bad reviews.'];
+const LESSONS = ['<b>Light the arrival.</b> The first minute sets the review.','<b>Charger + lamp by the bed.</b> Beats a fancy lobby.','<b>Silence and darkness.</b> Guests review noise, not report it.','<b>Match the photos.</b> Space drives 83% of bad reviews.'];
 
 // ---------- background: old European grand hotel (dollhouse cutaway) ----------
 const BG = document.createElement('canvas'); BG.width = W; BG.height = H;
@@ -1122,7 +1122,7 @@ function flyCoins(earned, from){
   coinArc($('ck-av'), $('h-coins'), n, (k) => { if(k === 1) tickTo(null, from, S.coins, 820 + n * 70, hudCoins); if(k % 2) beep(SFX.coin); }, () => hudCoins(S.coins));
 }
 const SHOPKEEP = spr(["....mmmmmm....", "...mwwwwwwm...", "..mmSssssSmm..", "..mmskssksmm..", "...msqssqsm...", "....shhhhs....", ".....ssss.....", "....twwwwt....", "...ttwaawtt...", "..tTttaattTt..", "..sTttttttTs.."]);
-const UPICON = {black: spr(["................", ".aaaaaaaaaaaaaa.", "aYaYaYaYaYaYaYaa", "RnnnR......RnnnR", "RnRnR......RnRnR", "RnRnR......RnRnR", "RnRnR......RnRnR", ".RnnR......RnnR.", ".RnnaR....RannR.", "..RnnR....RnnR..", "..RnRnR..RnRnR..", ".RnRnRR..RRnRnR.", ".RnRnnR..RnnRnR.", "RnRnnnR..RnnnRnR", "RnnRnnR..RnnRnnR", "RRRRRRR..RRRRRRR"]), seals: spr(["................", "..kkkkkkkk......", "..kOOOOOOk...m..", "..kOooooOk..m...", "..kOoOOoOk.m..m.", "..kOooooOk.m.m..", "..kOOOOOOk.m.m..", "..kOOOOaak.m.m..", "..kOOOOaOk.m..m.", "..kOooooOk..m...", "..kOoOOoOk...m..", "..kOoOOoOk......", "..kOooooOk......", "..kOOOOOOk......", ".kkkkkkkkkk.....", "................"]), signs: spr(["................", ".......kk.......", "..kkkkkkkkkkk...", "..kOOOOOOOOOOk..", "..kOooooooooOOk.", "..kOOOOOOOOOOOOk", "..kOooooooOOOOk.", "..kOOOOOOOOOOk..", "..kkkkkkkkkkk...", ".......kOk......", ".......kOk......", ".......kOk......", ".......kOk......", ".......kOk......", ".....kkkkkk.....", "................"]), shower: spr(["................", "..kkkkkkk.......", ".kmmmmmmmk......", ".km.....kmk.....", ".km......kmk....", ".km.....kmmmk...", ".km....kmmmmmk..", ".km...kkkkkkkkk.", ".km....c.c.c.c..", ".km...c.c.c.c...", ".km....c.c.c.c..", ".km...c.c.c.c...", ".km....c.c.c.c..", ".km.............", ".km.............", "kkkk............"]), photos: spr(["...k......k.....", "..k.k....k.k....", ".kkkkkkk.kkkkk..", ".kaaaaak.kaaak..", ".kacccak.kagak..", ".kaccyak.kaaak..", ".kacggak.kkkkk..", ".kagggak........", ".kaaaaak.kkkkk..", ".kkkkkkk.kaaak..", ".........kacak..", ".........kaaak..", ".........kkkkk..", "................", "................", "................"]), lights: spr(["................", "....kkkkkkk.....", "...kyyyyyyyk....", "..kyywwwwyyyk...", ".kyyyyyyyyyyyk..", ".kkkkkkkkkkkkk..", "......kak...a...", "......kak...a...", "......kak..kak..", "......kak.......", "......kak.......", "......kak.......", "....kkkkkkk.....", "...kOOOOOOOk....", "...kkkkkkkkk....", "................"]), usb: spr(["....kk...kk.....", "....km...km.....", "....km...km.....", "..kkkkkkkkkkk...", "..kmmmmmmmmmk...", "..kmwmmmmmmmk...", "..kmmmmmmmmmk...", "...kmmmmmmmk....", "....kmmmmmk.....", ".....kkmkk......", "......kmk.......", "......kok.......", "......kok.......", "......kok.......", "................", "................"])};
+const UPICON = {black: spr(["................", ".aaaaaaaaaaaaaa.", "aYaYaYaYaYaYaYaa", "RnnnR......RnnnR", "RnRnR......RnRnR", "RnRnR......RnRnR", "RnRnR......RnRnR", ".RnnR......RnnR.", ".RnnaR....RannR.", "..RnnR....RnnR..", "..RnRnR..RnRnR..", ".RnRnRR..RRnRnR.", ".RnRnnR..RnnRnR.", "RnRnnnR..RnnnRnR", "RnnRnnR..RnnRnnR", "RRRRRRR..RRRRRRR"]), seals: spr(["................", "..kkkkkkkk......", "..kOOOOOOk...m..", "..kOooooOk..m...", "..kOoOOoOk.m..m.", "..kOooooOk.m.m..", "..kOOOOOOk.m.m..", "..kOOOOaak.m.m..", "..kOOOOaOk.m..m.", "..kOooooOk..m...", "..kOoOOoOk...m..", "..kOoOOoOk......", "..kOooooOk......", "..kOOOOOOk......", ".kkkkkkkkkk.....", "................"]), signs: spr(["................", ".......kk.......", "..kkkkkkkkkkk...", "..kOOOOOOOOOOk..", "..kOooooooooOOk.", "..kOOOOOOOOOOOOk", "..kOooooooOOOOk.", "..kOOOOOOOOOOk..", "..kkkkkkkkkkk...", ".......kOk......", ".......kOk......", ".......kOk......", ".......kOk......", ".......kOk......", ".....kkkkkk.....", "................"]), shower: spr(["................", "..kkkkkkk.......", ".kmmmmmmmk......", ".km.....kmk.....", ".km......kmk....", ".km.....kmmmk...", ".km....kmmmmmk..", ".km...kkkkkkkkk.", ".km....c.c.c.c..", ".km...c.c.c.c...", ".km....c.c.c.c..", ".km...c.c.c.c...", ".km....c.c.c.c..", ".km.............", ".km.............", "kkkk............"]), photos: spr(["...k......k.....", "..k.k....k.k....", ".kkkkkkk.kkkkk..", ".kaaaaak.kaaak..", ".kacccak.kagak..", ".kaccyak.kaaak..", ".kacggak.kkkkk..", ".kagggak........", ".kaaaaak.kkkkk..", ".kkkkkkk.kaaak..", ".........kacak..", ".........kaaak..", ".........kkkkk..", "................", "................", "................"]), lights: spr(["................", "....kkkkkkk.....", "...kyyyyyyyk....", "..kyywwwwyyyk...", ".kyyyyyyyyyyyk..", ".kkkkkkkkkkkkk..", "......kak...a...", "......kak...a...", "......kak..kak..", "......kak.......", "......kak.......", "......kak.......", "....kkkkkkk.....", "...kOOOOOOOk....", "...kkkkkkkkk....", "................"]), usb: spr(["................",".....kkkkkk.....","....kwwwwwwk....","....kwmwwmwk....","....kwwwwwwk....","....kwwwwwwk....","....kwwggwwk....","....kwwwwwwk....",".....kkkkkk.....",".......km.......",".......km.......","......km........",".....km.........","....kkkk........","....kmmk........","....kkkk........"])};
 const COIN = spr(["..aaaa..",".ayyyya.","ayyaayya","ayaayaya","ayaayaya","ayyaayya",".ayyyya.","..aaaa.."]);
 const IMG = {};
 function pix(sp, k, bg){ const key = (bg || '') + k + sp.join('|'); if(IMG[key]) return IMG[key]; const c = document.createElement('canvas'); c.width = sp[0].length * k + 4; c.height = sp.length * k + 4; const x = c.getContext('2d'); if(bg){ x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); } draw(x, sp, 2, 2, false, k); return IMG[key] = c.toDataURL(); }
@@ -1190,7 +1190,7 @@ function shop(){
   const L = LEVELS[S.lv], who = L.name.split(' ').pop(), needIds = [...new Set(L.probs.map(q => q.id))];
   let line = L.brass, flash = null, sel = UPGRADES.find(u => needIds.some(i => u.stops.includes(i)) && !S.owned.has(u.id))?.id || UPGRADES[0].id;
   const uFor = id => UPGRADES.find(u => u.stops.includes(id)); const box = $('shopv'); box.classList.add('on'); $('h-guest').textContent = 'Your cash'; $('h-clock').textContent = ''; hudCoins(S.coins); $('s-game').classList.add('calm');
-  const short = { lights:'Lamps', usb:'Sockets', black:'Curtains', seals:'Quiet doors', signs:'Signs', shower:'Shower', photos:'Photos' };
+  const short = { lights:'Lamps', usb:'Chargers', black:'Curtains', seals:'Quiet doors', signs:'Signs', shower:'Shower', photos:'Photos' };
   let msg = S.lv === 1 ? `“Boss, it’s your hotel and your money. Fixing things by hand is slow — upgrade the rooms before ${who} arrives. Prepared rooms earn bigger tips.”` : `“Boss, ${L.brass} Worth upgrading?”`;
   let shake = null; const cart = new Set();
   const total = () => [...cart].reduce((t, id) => t + UPGRADES.find(u => u.id === id).price, 0);
@@ -1255,7 +1255,7 @@ function end(){
   $('e-title').textContent = happy === 4 ? 'A perfect day' : 'End of the shift';
   $('e-keys').innerHTML = LEVELS.map((L, i) => `<img src="${keyFob(L.room, L.fob, S.results[i].stars < 5)}" alt="Room ${L.room}">`).join('');
   $('e-hero').innerHTML = `${happy} of 4 guests left happy<span class="st">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))}</span>`;
-  $('e-verdict').innerHTML = `<p class="quote">“A lamp, a socket, a quiet door — small things decide what guests write.”</p><div class="sig">— Alina Shikut, spatial experience designer</div>`;
+  $('e-verdict').innerHTML = `<p class="quote">“A lamp, a charger, a quiet door — small things decide what guests write.”</p><div class="sig">— Alina Shikut, spatial experience designer</div>`;
   $('e-lessons').innerHTML = (S.owned.size ? `<li>🛡 <b>${S.owned.size} upgrades installed.</b> Preparing the space beats running after complaints.</li>` : '')
     + LESSONS.map((l, i) => `<li>${S.results[i].stars === 5 ? '✓' : '✗'} ${l}</li>`).join('');
   show('s-end');
