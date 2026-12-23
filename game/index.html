@@ -989,7 +989,15 @@ function render(){
   if(S.owned.has('usb')) FLOORS.slice(1).forEach(fy => { g.fillStyle = '#5b9bd5'; g.fillRect(36, fy - 12, 2, 2); g.fillRect(154, fy - 12, 2, 2); });
   if(S.owned.has('signs')){ const fy = FLOORS[0]; g.fillStyle = '#d6a84a'; g.fillRect(24, fy - 40, 26, 8); g.fillStyle = '#4a1d2b'; g.fillRect(26, fy - 38, 22, 4); g.fillStyle = '#d6a84a'; g.fillRect(44, fy - 39, 3, 2); }
   // happy past guests stay and wave (the hotel fills up)
-  const sleeper = (fy) => { const bx = 9, by = fy - 9; g.save(); g.translate(bx, by); g.rotate(-Math.PI / 2); drawO(g, GUESTS.ana, 0, 0, false, 2); g.restore(); g.fillStyle = '#e8d6c0'; g.fillRect(bx + 13, by - 13, 26, 11); g.fillStyle = '#cdb79c'; g.fillRect(bx + 13, by - 13, 26, 1); g.fillRect(bx + 13, by - 8, 26, 1); const zt = now / 600; for(let z = 0; z < 3; z++){ const ph = (zt + z / 3) % 1; g.globalAlpha = 1 - ph; ptext(g, 'Z', bx + 6 + ph * 10, by - 16 - ph * 14 - z, '#f8efe2'); } g.globalAlpha = 1; };
+  const sleeper = (fy) => { const bx = 6, b = fy - 3, Rr = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+    Rr('#5a2e1a', bx, b - 22, 4, 22); Rr('#7a4428', bx - 1, b - 23, 6, 2);                              // headboard
+    Rr('#6e3a22', bx + 4, b - 6, 40, 4); Rr('#4a2414', bx + 5, b - 2, 2, 2); Rr('#4a2414', bx + 41, b - 2, 2, 2); Rr('#5a2e1a', bx + 42, b - 12, 3, 10);  // frame + footboard
+    Rr('#f8efe2', bx + 4, b - 10, 38, 4);                                                                  // mattress
+    Rr('#ffffff', bx + 5, b - 16, 13, 6); Rr('#d9cdeb', bx + 5, b - 11, 13, 1);                            // pillow
+    const head = GUESTS.ana.slice(0, 7).map((r, i) => r.slice(2, 12).map(ch => (i === 4 && ch === 'k') ? 's' : ch));
+    draw(g, head, bx + 4, b - 25, false, 2); Rr('#24141d', bx + 9, b - 16, 2, 1); Rr('#24141d', bx + 15, b - 16, 2, 1);   // closed eyes
+    Rr('#8c74b0', bx + 4, b - 12, 38, 6); Rr('#a48ccb', bx + 4, b - 12, 38, 1); Rr('#6b5590', bx + 4, b - 7, 38, 1); Rr('#f8efe2', bx + 4, b - 12, 38, 1);   // blanket with turned-down edge
+    for(let z = 0; z < 3; z++){ const ph = ((now / 900) + z / 3) % 1; g.globalAlpha = 1 - ph; ptext(g, 'Z', bx + 20 + ph * 8 + z * 3, b - 28 - ph * 14, '#f8efe2'); } g.globalAlpha = 1; };
   S.results.forEach((r, i) => { if(i === 2 && i !== S.lv && r.stars >= 4){ sleeper(FLOORS[2]); return; } if(r.stars === 5 && i !== S.lv){ const G = LEVELS[i], fy = FLOORS[G.floor]; drawO(g, GUESTS[G.look], G.gx - 4, fy - 38, false, 2); const hy = fy - 48 + Math.sin(now / 300 + i) * 2; g.fillStyle = '#ff6b8a'; g.fillRect(G.gx + 6, hy, 3, 3); g.fillRect(G.gx + 11, hy, 3, 3); g.fillRect(G.gx + 6, hy + 2, 8, 3); g.fillRect(G.gx + 8, hy + 5, 4, 2); } });
   S.results.forEach((r, i) => { if(r.stars === 5 && LEVELS[i].floor > 0){ const fy = FLOORS[LEVELS[i].floor], mx = LEVELS[i].gx < 96 ? 10 : W - 16; g.fillStyle = '#5aa36e'; g.fillRect(mx, fy - 12, 3, 2); g.fillStyle = '#f8efe2'; g.fillRect(mx + 1, fy - 12, 1, 2); } });
   // things the hostess fixed stay in the hotel
