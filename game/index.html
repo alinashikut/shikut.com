@@ -45,8 +45,9 @@
   .startbg::after { content:''; position:absolute; inset:0; background:linear-gradient(rgba(42,26,36,0) 0%, rgba(42,26,36,.15) 40%, rgba(42,26,36,.55) 100%); }
   .brand { color:var(--gold); font-size:13px; letter-spacing:3px; text-align:center; margin:6px 0 20px; }
   .chatbox { flex:none; background:#f1e7da; border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-  .chat-head { display:flex; align-items:center; gap:10px; background:#7b2d43; color:#f8efe2; padding:10px 14px; }
-  .chat-head .av { font-size:22px; width:38px; height:38px; border-radius:50%; background:#f8efe2; display:flex; align-items:center; justify-content:center; }
+  .chat-head { display:flex; align-items:center; gap:10px; background:#f6ead9; color:#2a1a24; padding:8px 14px; border-bottom:2px solid #e3d0b5; }
+  .chat-head > div { display:flex; align-items:baseline; gap:6px; } .chat-head small { color:#3f7a4c !important; opacity:1 !important; font-weight:600; }
+  .chat-head .av { font-size:16px; width:28px; height:28px; border-radius:50%; background:#f8efe2; display:flex; align-items:center; justify-content:center; }
   .chat-head b { display:block; font:600 16px Inter, sans-serif; }
   .chat-head small { font-size:12px; opacity:.8; }
   .chat { padding:10px; display:flex; flex-direction:column; gap:5px; min-height:140px; }
@@ -87,7 +88,8 @@
   .hud .stars { color:var(--gold); letter-spacing:1px; }
   .stage { position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; background:#1d1219; }
   canvas { image-rendering:pixelated; image-rendering:crisp-edges; display:block; touch-action:none; cursor:pointer; }
-  .tip { padding:10px 14px; font-size:15px; text-align:center; background:var(--cream); color:var(--wine); min-height:46px; font-weight:600; }
+  .tip { padding:10px 14px; font-size:15px; text-align:center; background:#fbf3e6; color:var(--wine); min-height:46px; font-weight:700; margin:6px 9px 9px; box-shadow:0 -3px 0 #dccab2, 0 3px 0 #dccab2, -3px 0 0 #dccab2, 3px 0 0 #dccab2; }
+  .btn.pxb { border-radius:0; letter-spacing:1px; box-shadow:0 -3px 0 #8f6a22, 0 3px 0 #8f6a22, -3px 0 0 #8f6a22, 3px 0 0 #8f6a22, 0 8px 0 rgba(0,0,0,.25); margin-left:3px; margin-right:3px; width:calc(100% - 6px); }
   #lab { position:absolute; pointer-events:none; }
   .lb { position:absolute; transform:translate(-50%,-100%); white-space:nowrap; pointer-events:none; }
   .lb.prob { background:#24141d; color:#fff; font:700 13px/1 Inter, sans-serif; padding:5px 8px; border-radius:6px; box-shadow:0 2px 0 rgba(0,0,0,.3); }
@@ -297,8 +299,9 @@
   .keyline small { font-size:13px; color:#6b5260; }
   .keyring { display:flex; gap:10px; justify-content:center; margin:14px 0 4px; }
   .keyring img { width:48px; height:90px; image-rendering:pixelated; }
-  .startkeys { position:relative; height:90px; margin:4px 0 -26px; gap:8px; z-index:3; flex:none; }
+  .startkeys { position:relative; height:96px; margin:8px 0 -22px; padding-top:8px; background:linear-gradient(#7a4428, #5a2e1a); box-shadow:0 -3px 0 #3a1a0e, 0 3px 0 #3a1a0e, -3px 0 0 #3a1a0e, 3px 0 0 #3a1a0e, inset 0 3px 0 #8a4e2e; gap:8px; z-index:3; flex:none; }
   .startkeys img { cursor:pointer; }
+  .startkeys::before { content:'CHECK-IN KEYS'; position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#7a4428; color:#ffe27a; font:11px Silkscreen, monospace; letter-spacing:1px; padding:3px 10px; box-shadow:0 -2px 0 #d6a84a, 0 2px 0 #d6a84a, -2px 0 0 #d6a84a, 2px 0 0 #d6a84a; white-space:nowrap; z-index:2; }
   .startkeys.on img.jig { animation:jig .5s cubic-bezier(.3,1.8,.5,1); }
   @keyframes jig { 0% { transform:rotate(0) scale(1); } 30% { transform:translateY(-10px) rotate(-14deg) scale(1.18); } 60% { transform:translateY(-4px) rotate(10deg) scale(1.08); } 100% { transform:rotate(-8deg) scale(1); } }
   .startkeys img { width:66px !important; height:88px !important; filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
@@ -370,7 +373,7 @@
       <div class="after" id="after"></div>
       <div class="grow"></div>
       <div class="keyring startkeys" id="s-keys"></div>
-      <button class="btn" id="b-start" style="margin-top:0;padding:26px 12px 10px">Take the keys →</button>
+      <button class="btn pxb" id="b-start" style="margin-top:0;padding:28px 12px 12px">🔑 TAKE THE KEYS →</button>
       <p class="mut" style="text-align:center;font-size:12px">About 2 minutes · Spatial Experience by Alina Shikut</p>
     </div>
   </section>
@@ -663,7 +666,7 @@ function buildBG(){
   R('#9c4a5b', 2, 33, W - 4, H - 33); R('#4a1d2b', 0, 30, 3, H - 30); R('#4a1d2b', W - 3, 30, 3, H - 30);
   const WALL  = ['#2f5d62', '#b9a3c8', '#c98a9b', '#e8d6b9'];
   const PATT  = ['rgba(214,168,74,0.18)', 'rgba(74,29,43,0.10)', 'rgba(74,29,43,0.10)', 'rgba(74,29,43,0.08)'];
-  const LABEL = ['LOBBY', 'ROOM 101', 'ROOM 201', 'ROOM 301'];
+  const LABEL = ['104 LOBBY', 'ROOM 101', 'ROOM 201', 'ROOM 301'];
   FLOORS.forEach((fy, f) => {
     const top = fy - 60;
     [[5, 62], [67, 58], [125, 62]].forEach(([x, w], bay) => {
@@ -750,8 +753,8 @@ function buildBG(){
         R('#5a2d22', 74, fy - 10, 12, 10); R('#24141d', 75, fy - 13, 10, 3); R('#c9343e', 79, fy - 12, 2, 1); R('#d6a84a', 83, fy - 15, 1, 3); }
     }
     R('#4a1d2b', 2, fy, W - 4, 3); R('#d6a84a', 2, fy + 3, W - 4, 1);
-    { const lb = LABEL[f].replace('ROOM ', ''), pw = ptw(lb) + 6; { const ox = f === 0 ? 8 : 9; R('#7a5a20', ox, top + 9, pw, 9); R('#d6a84a', ox + 1, top + 10, pw - 2, 7); R('#f0c860', ox + 1, top + 10, pw - 2, 1); ptext(c, lb, ox + 3, top + 11, '#4a1d2b'); }
-      if(f === 0){ const pw2 = ptw('104') + 6, ox2 = 9, oy2 = top + 21; R('#7a5a20', ox2, oy2, pw2, 9); R('#d6a84a', ox2 + 1, oy2 + 1, pw2 - 2, 7); R('#f0c860', ox2 + 1, oy2 + 1, pw2 - 2, 1); ptext(c, '104', ox2 + 3, oy2 + 2, '#4a1d2b'); } }
+    { const lb = LABEL[f].replace('ROOM ', ''), pw = ptw(lb) + 6; { const ox = f === 0 ? 8 : 9; R('#7a5a20', ox, top + 9, pw, 9); R('#d6a84a', ox + 1, top + 10, pw - 2, 7); R('#f0c860', ox + 1, top + 10, pw - 2, 1); ptext(c, lb, ox + 3, top + 11, '#4a1d2b'); } }
+
   });
   R('#7b2d43', 74, FLOORS[0] + 4, 44, 12); R('#5a4a52', 0, FLOORS[0] + 4, 74, 12); R('#5a4a52', 118, FLOORS[0] + 4, 74, 12);
 }
@@ -783,6 +786,11 @@ cv.addEventListener('pointerdown', e => {
   S.probs.forEach(pr => { const d = Math.hypot(q.x - (pr.s.x + 8), q.y - (pr.s.y + 8)); if(d < bd){ bd = d; best = pr; } });
   if(best && bd < 30){ S.p.target = { f: best.s.f, x: best.s.x - 2 }; ring(best.s.x + 8, best.s.y + 8); return; }
   let f = 0; FLOORS.forEach((fy, i) => { if(q.y <= fy + 2 && q.y >= fy - 62) f = i; });
+  const guestFloors = LEVELS.slice(0, S.lv + 1).map(G => G.floor).filter(x => x > 0);
+  if(guestFloors.includes(f) && (q.x < 66 || q.x > 124)){
+    S.p.target = { f, x: q.x < 66 ? 64 : 96 }; ring(q.x < 66 ? 70 : 120, FLOORS[f] - 20);
+    tip('🚪 A guest’s room — go in only when they ask'); return;
+  }
   S.p.target = { f, x: Math.max(6, Math.min(W - 30, q.x - 12)) }; ring(q.x, q.y);
 });
 function ring(x, y){ S.fx.push({ x, y, t: 0.4, ring: true }); beep(SFX.tap); }
@@ -802,7 +810,7 @@ function update(dt){
         cur.life = life; cur.left = life; cur.speed = dist / Math.min(life, 1e6) || 0;
         think(cur.th);
         if(isStopped(cur.id)){ cur.state = 'prep'; }
-        else { cur.state = 'open'; const pr = { ...cur, life, left: life, route: cur }; cur.pr = pr; S.probs.push(pr); tip(`⚠ ${cur.do}!`); }
+        else { cur.state = 'open'; const pr = { ...cur, life, left: life, route: cur }; cur.pr = pr; S.probs.push(pr); tip(`⚠ ${cur.do}! · Room ${L.room}`); }
       }
       if(S.tutorial && S.fixed === 0 && cur.state === 'open'){ S.gWalk = false; }          // tutorial: guest waits until the first fix
       else {
@@ -953,18 +961,24 @@ function render(){
   // upgrades change the hotel for good
   if(S.owned.has('lights')) FLOORS.forEach(fy => [[25, fy - 38], [167, fy - 38]].forEach(([lx, ly]) => { const gr = g.createRadialGradient(lx, ly, 2, lx, ly, 30); gr.addColorStop(0, 'rgba(255,230,160,0.28)'); gr.addColorStop(1, 'rgba(255,230,160,0)'); g.fillStyle = gr; g.fillRect(lx - 30, ly - 30, 60, 60); }));
   if(S.owned.has('seals')) FLOORS.slice(1).forEach(fy => { g.fillStyle = '#7b2d43'; g.fillRect(12, fy - 2, 44, 2); g.fillRect(136, fy - 2, 44, 2); g.fillStyle = '#d6a84a'; g.fillRect(12, fy - 2, 44, 1); g.fillRect(136, fy - 2, 44, 1); });
-  if(S.owned.has('black')) FLOORS.slice(1).forEach(fy => { const top = fy - 60; [[5 + 62 - 24]].forEach(([wx]) => { g.fillStyle = '#4a1d2b'; g.fillRect(wx - 1, top + 10, 8, 20); g.fillRect(wx + 11, top + 10, 8, 20); }); });
+  const anaFloor = 2, anaHere = L.look === 'ana' || S.results[2];
+  const curtainsShut = f => f === anaFloor && anaHere && (isStopped('sun') || S.placed.some(o => o.id === 'sun' && o.f === anaFloor));
+  FLOORS.forEach((fy, f) => { if(!curtainsShut(f)) return; const top = fy - 60, wx = 5 + 62 - 24;
+    g.fillStyle = 'rgba(25,12,30,.42)'; g.fillRect(5, top + 2, 62, 58);                                   // the room goes dim
+    for(let k = 0; k < 26; k++){ g.fillStyle = k % 4 === 0 ? '#3a1622' : k % 4 === 2 ? '#6e2a3e' : '#5a2034'; g.fillRect(wx - 4 + k, top + 8, 1, 26); }   // heavy drawn curtains
+    g.fillStyle = '#5a2034'; g.fillRect(wx - 5, top + 6, 28, 3); g.fillStyle = '#d6a84a'; g.fillRect(wx - 5, top + 6, 28, 1); g.fillRect(wx + 8, top + 9, 1, 25); });
   if(S.owned.has('usb')) FLOORS.slice(1).forEach(fy => { g.fillStyle = '#5b9bd5'; g.fillRect(36, fy - 12, 2, 2); g.fillRect(154, fy - 12, 2, 2); });
   if(S.owned.has('signs')){ const fy = FLOORS[0]; g.fillStyle = '#d6a84a'; g.fillRect(24, fy - 40, 26, 8); g.fillStyle = '#4a1d2b'; g.fillRect(26, fy - 38, 22, 4); g.fillStyle = '#d6a84a'; g.fillRect(44, fy - 39, 3, 2); }
   // happy past guests stay and wave (the hotel fills up)
-  S.results.forEach((r, i) => { if(r.stars === 5 && i !== S.lv){ const G = LEVELS[i], fy = FLOORS[G.floor]; drawO(g, GUESTS[G.look], G.gx - 4, fy - 38, false, 2); const hy = fy - 48 + Math.sin(now / 300 + i) * 2; g.fillStyle = '#ff6b8a'; g.fillRect(G.gx + 6, hy, 3, 3); g.fillRect(G.gx + 11, hy, 3, 3); g.fillRect(G.gx + 6, hy + 2, 8, 3); g.fillRect(G.gx + 8, hy + 5, 4, 2); } });
+  const sleeper = (fy) => { const bx = 9, by = fy - 9; g.save(); g.translate(bx, by); g.rotate(-Math.PI / 2); drawO(g, GUESTS.ana, 0, 0, false, 2); g.restore(); g.fillStyle = '#e8d6c0'; g.fillRect(bx + 13, by - 13, 26, 11); g.fillStyle = '#cdb79c'; g.fillRect(bx + 13, by - 13, 26, 1); g.fillRect(bx + 13, by - 8, 26, 1); const zt = now / 600; for(let z = 0; z < 3; z++){ const ph = (zt + z / 3) % 1; g.globalAlpha = 1 - ph; ptext(g, 'Z', bx + 6 + ph * 10, by - 16 - ph * 14 - z, '#f8efe2'); } g.globalAlpha = 1; };
+  S.results.forEach((r, i) => { if(i === 2 && i !== S.lv && r.stars >= 4){ sleeper(FLOORS[2]); return; } if(r.stars === 5 && i !== S.lv){ const G = LEVELS[i], fy = FLOORS[G.floor]; drawO(g, GUESTS[G.look], G.gx - 4, fy - 38, false, 2); const hy = fy - 48 + Math.sin(now / 300 + i) * 2; g.fillStyle = '#ff6b8a'; g.fillRect(G.gx + 6, hy, 3, 3); g.fillRect(G.gx + 11, hy, 3, 3); g.fillRect(G.gx + 6, hy + 2, 8, 3); g.fillRect(G.gx + 8, hy + 5, 4, 2); } });
   S.results.forEach((r, i) => { if(r.stars === 5 && LEVELS[i].floor > 0){ const fy = FLOORS[LEVELS[i].floor], mx = LEVELS[i].gx < 96 ? 10 : W - 16; g.fillStyle = '#5aa36e'; g.fillRect(mx, fy - 12, 3, 2); g.fillStyle = '#f8efe2'; g.fillRect(mx + 1, fy - 12, 1, 2); } });
   // things the hostess fixed stay in the hotel
   S.placed.forEach(o => { const fy = FLOORS[o.f], x = o.x;
     if(o.id === 'lamp' || o.id === 'bulb'){ g.fillStyle = '#5a3624'; g.fillRect(x + 4, fy - 4, 7, 4); g.fillStyle = '#d6a84a'; g.fillRect(x + 7, fy - 15, 1, 11); g.fillStyle = '#f0d08a'; g.fillRect(x + 3, fy - 19, 9, 4);
       const gr = g.createRadialGradient(x + 7, fy - 16, 1, x + 7, fy - 16, 16); gr.addColorStop(0, 'rgba(255,226,150,.45)'); gr.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = gr; g.fillRect(x - 9, fy - 32, 32, 32); }
     if(o.id === 'plug'){ g.fillStyle = '#f8efe2'; g.fillRect(x + 6, fy - 12, 4, 4); g.fillStyle = '#24141d'; g.fillRect(x + 7, fy - 11, 1, 1); g.fillRect(x + 8, fy - 11, 1, 1); g.fillStyle = '#5aa36e'; g.fillRect(x + 8, fy - 9, 1, 1); }
-    if(o.id === 'sun'){ g.fillStyle = '#4a1d2b'; g.fillRect(x + 22, fy - 52, 20, 22); }
+
     if(o.id === 'lost'){ g.fillStyle = '#d6a84a'; g.fillRect(x + 2, fy - 22, 10, 6); g.fillStyle = '#4a1d2b'; g.fillRect(x + 3, fy - 21, 8, 1); }
   });
   // dim floors that are not in play
@@ -978,6 +992,8 @@ function render(){
   const bounce = (S.partyAt && (now - S.partyAt) < 2200) ? -Math.abs(Math.sin(now / 110)) * 6 : 0;
   const step = S.gWalk ? -Math.abs(Math.sin(now / 180)) * 1.5 : 0;
   const alt = S.gWalk && Math.floor(now / 180) % 2, lvl = m > 0.6 ? 2 : m > 0.3 ? 1 : 0;
+  const asleep = L.look === 'ana' && !S.play && S.route.every(it => it.state === 'done') && S.missed === 0;
+  if(asleep) sleeper(FLOORS[2]); else
   drawO(g, moodFace(walkFrame(L.look, alt), lvl, L.look + (alt ? 'a' : '')), S.gx - 4, gy - 10 + bounce + step, S.gFace < 0, 2);
   { const hx = S.gFace < 0 ? S.gx - 6 : S.gx + 22, hy = gy + 8 + bounce + step;
     if(L.look === 'tanaka'){ const charged = !S.probs.some(p => p.id === 'plug') && (S.placed.some(o => o.id === 'plug' && o.f === 1) || isStopped('plug'));
@@ -1249,20 +1265,22 @@ function buildReception(){
   for(let x = 2; x < 192; x += 4) R('#f8efe2', x, 36, 2, 14); R('#7a2a3a', 0, 50, 192, 2);
   [40, 140].forEach(x => { dith(x, 26, 12, 26, '#c96a5a', '#b85a4c'); R('#8a3a30', x + 3, 32, 6, 14); R('#d68a76', x + 4, 33, 4, 12); });
   // sign band
-  R('#d0644e', 0, 52, 192, 14); R('#a84a3a', 0, 65, 192, 1);
-  c.fillStyle = '#fbe3c8'; c.font = '8px Silkscreen, monospace'; c.textAlign = 'center'; c.fillText('R E C E P T I O N', 96, 62); c.textAlign = 'left';
+  R('#6e3a22', 0, 52, 192, 14); R('#4a2414', 0, 65, 192, 1); R('#8a4e2e', 0, 52, 192, 1);
+  { const t = 'RECEPTION', pw = ptw(t, 1) + 16, px0 = 96 - pw / 2; R('#3a1a0e', px0 - 1, 53, pw + 2, 12); R('#7a4428', px0, 54, pw, 10); R('#d6a84a', px0, 54, pw, 1); R('#d6a84a', px0, 63, pw, 1);
+    R('#d6a84a', px0 + 2, 58, 2, 2); R('#d6a84a', px0 + pw - 4, 58, 2, 2); ptext(c, t, px0 + 8, 57, '#3a1a0e'); ptext(c, t, px0 + 8, 56, '#ffe27a'); }
   // back wall: key cubbies between marble columns
-  R('#b8323a', 46, 66, 100, 70); R('#8a1f2a', 46, 66, 100, 4);
-  for(let y = 74; y < 128; y += 9) for(let x = 50; x < 142; x += 8){ R('#7a1822', x, y, 7, 8); R('#e8d3a0', x + 3, y + 2, 1, 3); R('#f8efe2', x + 2, y + 5, 3, 2); }
-  [32, 146].forEach(x => { dith(x, 66, 14, 92, '#e0a890', '#d4957c'); R('#c07a62', x, 66, 14, 4); R('#c07a62', x, 154, 14, 4); });
-  // side walls with sconces
-  R('#c4603e', 0, 66, 32, 92); R('#c4603e', 160, 66, 32, 92);
+  R('#4a2414', 46, 66, 100, 70); R('#6e3a22', 46, 66, 100, 3);
+  for(let y = 72; y < 128; y += 9) for(let x = 49; x < 143; x += 8){ R('#2e140a', x, y, 7, 8); R('#5a2e1a', x, y + 7, 7, 1);
+    if(((x * 7 + y * 3) % 5) !== 0){ R('#d6a84a', x + 2, y + 1, 3, 2); R('#2e140a', x + 3, y + 1, 1, 1); R('#d6a84a', x + 3, y + 3, 1, 3); R('#d6a84a', x + 4, y + 5, 1, 1); } }
+  [32, 146].forEach(x => { R('#f3e6d2', x, 66, 14, 92); for(let k = 2; k < 14; k += 3) R('#d9c6ad', x + k, 70, 1, 84); R('#e6d2b6', x - 1, 66, 16, 4); R('#e6d2b6', x - 1, 154, 16, 4); R('#c9b294', x - 1, 69, 16, 1); });
+  // side walls: burgundy silk above, wood panelling below
+  [0, 160].forEach(x => { R('#8a2a3a', x, 66, 32, 92); R('#7a2232', x + 2, 70, 28, 46); R('#9a3446', x + 3, 71, 26, 44); R('#6e3a22', x, 120, 32, 38); R('#5a2e1a', x + 3, 124, 26, 30); R('#7a4428', x + 4, 125, 24, 28); R('#d6a84a', x, 119, 32, 1); });
   [10, 176].forEach(x => { R('#d6a84a', x, 96, 6, 2); R('#ffd27a', x + 1, 90, 4, 6); const gr = c.createRadialGradient(x + 3, 92, 1, x + 3, 92, 16); gr.addColorStop(0, 'rgba(255,220,140,.5)'); gr.addColorStop(1, 'rgba(255,220,140,0)'); c.fillStyle = gr; c.fillRect(x - 13, 76, 32, 32); });
   // hostess behind the desk
   drawO(c, HOST[0], 82, 110, false, 2);
   // desk with four arched panels
-  R('#e8a27e', 46, 134, 100, 4); R('#f0b894', 46, 138, 100, 22); R('#c47a5a', 46, 159, 100, 2);
-  for(let i = 0; i < 4; i++){ const px = 50 + i * 24; R('#d48a68', px, 141, 20, 16); R('#f6c9a8', px + 3, 143, 14, 12); R('#b86a4c', px + 8, 146, 4, 8); }
+  R('#d6a84a', 44, 133, 104, 2); R('#7a4428', 44, 135, 104, 3); R('#5a2e1a', 46, 138, 100, 22); R('#3a1a0e', 46, 159, 100, 2);
+  for(let i = 0; i < 4; i++){ const px = 50 + i * 24; R('#6e3a22', px, 141, 20, 16); R('#7a4428', px + 2, 143, 16, 12); R('#d6a84a', px + 2, 143, 16, 1); R('#4a2414', px + 9, 146, 2, 7); }
   // lamps + bell
   [56, 130].forEach(x => { R('#d6a84a', x + 2, 122, 2, 12); R('#fff6e8', x - 3, 116, 12, 7); R('#e6d6c2', x - 3, 122, 12, 1); });
   R('#d6a84a', 92, 130, 8, 4); R('#ffcc33', 95, 128, 2, 2);
