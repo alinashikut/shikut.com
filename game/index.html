@@ -956,12 +956,14 @@ const SND = {
   miss(){ const t = AC.currentTime; tone(196, t, .5, .07, 'sine'); tone(147, t + .12, .6, .06, 'sine'); },                 // soft low "hmm"
   party(){ const t = AC.currentTime; [523, 659, 784, 1047].forEach((f, i) => piano(f, t + i * .11, .09, 1.8)); },
   bell(){ const t = AC.currentTime; [1318, 1760, 2637].forEach((f, i) => tone(f, t + i * .02, 2.2 - i * .5, .06 / (i + 1))); },
-  voice(base, n, vol){ const t0 = AC.currentTime; vol = (vol || .05) * 2.4;
-    for(let i = 0; i < n; i++){ const t = t0 + i * .085, f = base * (0.85 + Math.random() * 0.4), o = AC.createOscillator(), g = AC.createGain(), bp = AC.createBiquadFilter();
-      o.type = 'square'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * (Math.random() < .5 ? 1.15 : .88), t + .07);
-      bp.type = 'lowpass'; bp.frequency.value = 1400 + Math.random() * 600; bp.Q.value = 2;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + .075);
-      o.connect(bp).connect(g).connect(FXBUS); o.start(t); o.stop(t + .09); } },
+  voice(base, n, vol){ const t0 = AC.currentTime + .01; vol = (vol || .05) * 3;
+    const V = [[730, 1090], [530, 1840], [300, 2200], [570, 840], [440, 1020], [660, 1700]];         // a e i o u ae — vowel formants
+    for(let i = 0; i < n; i++){ const t = t0 + i * .12, d = .1 + Math.random() * .04, f = base * (0.9 + Math.random() * 0.3), [f1, f2] = V[(Math.random() * V.length) | 0];
+      const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.06, t); o.frequency.linearRampToValueAtTime(f * (i === n - 1 ? .82 : .97), t + d);
+      const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = 6; lg.gain.value = f * .02; lfo.connect(lg).connect(o.frequency);
+      const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.setValueAtTime(vol, t + d - .03); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      [[f1, 6, 1], [f2, 8, .6], [2800, 4, .15]].forEach(([ff, q, amp]) => { const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = ff * (base > 300 ? 1.15 : 1); bp.Q.value = q; const ga = AC.createGain(); ga.gain.value = amp; o.connect(bp).connect(ga).connect(g); });
+      g.connect(FXBUS); o.start(t); lfo.start(t); o.stop(t + d + .02); lfo.stop(t + d + .02); } },
   msg(){ const t = AC.currentTime; tone(1318, t, .18, .025); tone(1760, t + .07, .25, .02); }
 };
 function beep(n){ try{ audio(); if(AC.state === 'suspended') AC.resume(); (typeof n === 'function' ? n : SND.keys)(); }catch(e){} }
@@ -1181,7 +1183,7 @@ function liveTip(n, label){
 const REQUESTS = ['coffee', 'water', 'towel'];
 function wishIds(L){ return [...new Set(L.probs.map(q => q.id))].filter(id => !REQUESTS.includes(id)).slice(0, 2); }
 function wishState(id){ const its = (S.route || []).filter(it => it.id === id); if(its.some(it => it.state === 'done' && it.missedFlag)) return 'bad'; if(its.length && its.every(it => it.state === 'done')) return 'ok'; return 'wait'; }
-function storyType(txt, done){ const el = $('story-tx'); el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if(i % 4 === 1) beep(() => SND.voice(VOICE.brass, 1, .05)); if(i >= txt.length){ clearInterval(t); done && done(); } }, 34); }
+function storyType(txt, done){ const el = $('story-tx'); el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if(i % 6 === 1) beep(() => SND.voice(VOICE.brass, 1, .06)); if(i >= txt.length){ clearInterval(t); done && done(); } }, 34); }
 const RAT = spr(["......kk..","..kkkkmmkk",".kmmmmmmmk","pkkmmmmmk.","...k..k..."]);
 function streetBG(){
   if(streetBG.c) return streetBG.c;
