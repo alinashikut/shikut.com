@@ -280,6 +280,13 @@
   .wishes .wish img { width:60px !important; height:60px !important; max-width:none !important; image-rendering:pixelated; }
   .wish span { font:600 14px/1.2 Inter, sans-serif; color:#2a1a24; text-align:center; }
   .review.ghost { filter:grayscale(.5); opacity:.92; }
+  .film { position:fixed; inset:0; z-index:80; background:#000; display:none; flex-direction:column; align-items:center; justify-content:center; opacity:0; transition:opacity .5s; }
+  .film.on { display:flex; } .film.show { opacity:1; }
+  .film .bar { position:absolute; left:0; right:0; height:9vh; background:#000; z-index:2; } .film .bar.bt { top:0; } .film .bar.bb { bottom:0; }
+  #filmcv { width:min(100vw, 560px); height:auto; image-rendering:pixelated; filter:sepia(.35) saturate(.8); }
+  .film-bub { position:fixed; background:#fff; color:#24141d; font:700 18px Inter, sans-serif; padding:8px 14px; border:3px solid #24141d; border-radius:16px; opacity:0; transition:opacity .2s; z-index:3; white-space:nowrap; }
+  .film-bub.on { opacity:1; }
+  .film .story { bottom:10vh; z-index:4; }
   .story { position:absolute; left:0; right:0; bottom:0; display:flex; align-items:flex-end; gap:10px; padding:0 12px 12px; opacity:0; transform:translateY(20px); transition:opacity .4s, transform .4s; pointer-events:none; z-index:6; }
   .story.on { opacity:1; transform:none; }
   .story img { width:84px; height:84px; image-rendering:pixelated; border-radius:50%; border:3px solid #d6a84a; background:#efe1cf; flex:none; box-shadow:0 6px 20px rgba(0,0,0,.5); }
@@ -416,7 +423,7 @@
     <div class="stage" id="stage">
       <canvas id="cv" width="192" height="300"></canvas>
       <div id="lab"></div>
-      <div id="story" class="story"><img id="story-av" alt=""><div class="story-bub" id="story-tx"></div></div>
+      
       <div class="shopv" id="shopv"></div>
       <div class="overlay" id="ov"><div class="card" id="ov-card"></div></div>
     </div>
@@ -459,6 +466,7 @@
 </div>
 
 <button id="mute" aria-label="Music on/off">♫</button>
+<div id="film" class="film"><div class="bar bt"></div><canvas id="filmcv" width="160" height="200"></canvas><div class="film-bub" id="film-bub"></div><div class="bar bb"></div><div id="story" class="story"><img id="story-av" alt=""><div class="story-bub" id="story-tx"></div></div></div>
 <script>
 {
 const W = 192, H = 300, $ = id => document.getElementById(id);
@@ -1164,21 +1172,42 @@ const REQUESTS = ['coffee', 'water', 'towel'];
 function wishIds(L){ return [...new Set(L.probs.map(q => q.id))].filter(id => !REQUESTS.includes(id)).slice(0, 2); }
 function wishState(id){ const its = (S.route || []).filter(it => it.id === id); if(its.some(it => it.state === 'done' && it.missedFlag)) return 'bad'; if(its.length && its.every(it => it.state === 'done')) return 'ok'; return 'wait'; }
 function storyType(txt, done){ const el = $('story-tx'); el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if(i % 3 === 0) beep(SFX.msg); if(i >= txt.length){ clearInterval(t); done && done(); } }, 34); }
+const RAT = spr(["......kk..","..kkkkmmkk",".kmmmmmmmk","pkkmmmmmk.","...k..k..."]);
 function whatIf(L){
-  const st = $('story'); $('story-av').src = pix(SHOPKEEP, 4, '#efe1cf'); tip('');
-  cv.classList.add('tale'); st.classList.add('on');
-  S.ghostAt = performance.now() + 1e9; requestAnimationFrame(cine); render();
-  storyType('Boss… imagine the light at the door was off…', () => setTimeout(() => {
-    S.ghostAt = performance.now(); requestAnimationFrame(cine);
-    setTimeout(() => storyType('…she’s tired after 14 hours. And she can’t find the door.'), 1500);
-    setTimeout(() => { S.ghostAt = 0; st.classList.remove('on'); cv.classList.remove('tale');
-      card(`<div class="rv-hd">The review you avoided</div>
-        <div class="review ghost"><div class="rv-top"><span class="emo"><img src="${avatar(L.look)}" alt=""></span>
-          <div class="rv-who"><b>${L.name}</b><small>Room ${L.room} · if the entrance was dark</small></div>
-          <div class="rv-score"><span style="background:#8a7480">4.0</span><small style="color:#8a7480">Poor</small></div></div>
-          <div class="rv-stars">★★<i>★★★</i></div>
-          <p class="rv-text">“${L.bad}”</p></div>`, 'Glad we fixed it →', () => rule(L)); }, 4600);
-  }, 500));
+  const film = $('film'), fc = $('filmcv'), x = fc.getContext('2d'), bub = $('film-bub'), st = $('story');
+  x.imageSmoothingEnabled = false; $('story-av').src = pix(SHOPKEEP, 4, '#efe1cf'); tip('');
+  film.classList.add('on'); requestAnimationFrame(() => film.classList.add('show')); st.classList.add('on');
+  const t0 = performance.now(); let squeak = false, ouch = false, live = true;
+  const R = (c, a, b2, w, h) => { x.fillStyle = c; x.fillRect(a, b2, w, h); };
+  const frame = () => { if(!live) return; const t = (performance.now() - t0) / 1000, sc = Math.max(0, t - 1.5);
+    // dark lobby, close-up
+    R('#16232a', 0, 0, 160, 200); for(let i = 0; i < 160; i += 12) R('#1c2c33', i, 0, 6, 150);
+    R('#2a1a14', 0, 150, 160, 50); for(let i = 0; i < 160; i += 8) R(((i / 8) | 0) % 2 ? '#1a100c' : '#2e1f18', i, 150, 8, 6);
+    R('#3a2416', 112, 50, 34, 100); R('#4a2e1c', 115, 53, 28, 94); R('#2a1a10', 128, 53, 1, 94); R('#7a5a20', 138, 100, 3, 4);   // the door, hard to see
+    R('#22303a', 20, 30, 30, 36); R('#2c3e4a', 23, 33, 24, 30);                                                                   // window, moonlight
+    // Mia walks in, then trips
+    const walkX = Math.min(64, -40 + sc * 48), trip = sc > 2.1, sway = trip ? Math.sin(t * 25) * 2 : 0, step = !trip && sc > 0 ? -Math.abs(Math.sin(t * 9)) * 2 : 0;
+    if(sc > 0){ drawO(x, moodFace(walkFrame('mia', !trip && Math.floor(t * 6) % 2), trip ? 0 : 1, 'mia' + (!trip && Math.floor(t * 6) % 2 ? 'a' : '')), walkX + sway, 78 + step + (trip ? 4 : 0), false, 4); R('#b5622e', walkX - 22, 126, 18, 24); R('#7a3e22', walkX - 22, 126, 18, 3); }
+    // a rat runs across
+    const rt = t - 2.6; if(rt > 0 && rt < 1.6){ if(!squeak){ squeak = true; beep(() => { const tt = AC.currentTime; tone(2400, tt, .08, .04, 'square'); tone(2900, tt + .09, .07, .03, 'square'); }); } drawO(x, RAT, 170 - rt * 140, 144, true, 3); }
+    if(trip){ if(!ouch){ ouch = true; beep(SFX.miss); } [[walkX + 14, 70], [walkX + 30, 64], [walkX + 44, 72]].forEach(([a, b2], k) => { const ph = t * 6 + k * 2; R('#ffe27a', a + Math.cos(ph) * 4, b2 + Math.sin(ph) * 2, 3, 3); }); }
+    // darkness with a soft pool of moonlight on Mia
+    const cx = Math.max(30, walkX + 28), cy = 118; x.save(); x.beginPath(); x.rect(0, 0, 160, 200); x.arc(cx, cy, 46, 0, Math.PI * 2, true); x.fillStyle = 'rgba(0,0,0,.88)'; x.fill(); x.restore();
+    const rg = x.createRadialGradient(cx, cy, 24, cx, cy, 47); rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,.88)'); x.fillStyle = rg; x.beginPath(); x.arc(cx, cy, 47, 0, 7); x.fill();
+    // speech bubble near Mia's head (HTML, crisp)
+    const r = fc.getBoundingClientRect(), k = r.width / 160;
+    if(sc > 0.6){ bub.textContent = trip ? 'Ouch! Where’s the door?!' : 'It’s so dark…'; bub.style.left = Math.min(innerWidth - bub.offsetWidth - 10, Math.max(10, r.left + (walkX + 20) * k)) + 'px'; bub.style.top = (r.top + 52 * k) + 'px'; bub.classList.add('on'); }
+    requestAnimationFrame(frame); };
+  frame();
+  storyType('Boss… imagine the light at the door was off…');
+  setTimeout(() => storyType('…she’s tired after 14 hours. And she can’t find the door.'), 3300);
+  setTimeout(() => { film.classList.remove('show'); setTimeout(() => { live = false; film.classList.remove('on'); bub.classList.remove('on'); st.classList.remove('on');
+    card(`<div class="rv-hd">The review you avoided</div>
+      <div class="review ghost"><div class="rv-top"><span class="emo"><img src="${avatar(L.look)}" alt=""></span>
+        <div class="rv-who"><b>${L.name}</b><small>Room ${L.room} · if the entrance was dark</small></div>
+        <div class="rv-score"><span style="background:#8a7480">4.0</span><small style="color:#8a7480">Poor</small></div></div>
+        <div class="rv-stars">★★<i>★★★</i></div>
+        <p class="rv-text">“${L.bad}”</p></div>`, 'Glad we fixed it →', () => rule(L)); }, 500); }, 7000);
 }
 function hudCoins(n){ const h = $('h-coins'); if(h) h.innerHTML = `<img src="${pix(COIN, 2)}" alt="">${n}`; }
 function coinArc(srcEl, dstEl, n, onLand, done){
