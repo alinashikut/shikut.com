@@ -580,7 +580,7 @@ function avatar(look){
   return AV[look] = c.toDataURL();
 }
 const VOICE = { brass:130, mia:330, tanaka:190, ana:270, lola:420 };
-function speak(who, text, vol){ const n = Math.max(2, Math.min(7, Math.round((text || '').length / 6))); beep(() => SND.voice(VOICE[who] || 260, n, vol)); }
+function speak(who, text, vol){ return;  const n = Math.max(2, Math.min(7, Math.round((text || '').length / 6))); beep(() => SND.voice(VOICE[who] || 260, n, vol)); }
 function say(text){ S.speech = { text, t: 3.2 }; S.thought = null; speak(LEVELS[S.lv] && LEVELS[S.lv].look, text); }
 function think(text){ if(!text) return; if(S.speech && S.speech.t > 1.6){ setTimeout(() => think(text), (S.speech.t - 1.4) * 1000); return; } S.thought = { text, t: 3.2 }; speak(LEVELS[S.lv] && LEVELS[S.lv].look, 'hm', .025); }
 const TOOL_FOR = { coffee:'coffee', water:'water', towel:'towel', bulb:'bulb', lost:'sign', plug:'cable', lamp:'bulb', noise:'wrench', sun:'curtain', photo:'camera', shower:'wrench' };
@@ -1183,7 +1183,7 @@ function liveTip(n, label){
 const REQUESTS = ['coffee', 'water', 'towel'];
 function wishIds(L){ return [...new Set(L.probs.map(q => q.id))].filter(id => !REQUESTS.includes(id)).slice(0, 2); }
 function wishState(id){ const its = (S.route || []).filter(it => it.id === id); if(its.some(it => it.state === 'done' && it.missedFlag)) return 'bad'; if(its.length && its.every(it => it.state === 'done')) return 'ok'; return 'wait'; }
-function storyType(txt, done){ const el = $('story-tx'); el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if(i % 6 === 1) beep(() => SND.voice(VOICE.brass, 1, .06)); if(i >= txt.length){ clearInterval(t); done && done(); } }, 34); }
+function storyType(txt, done){ const el = $('story-tx'); el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = txt.slice(0, ++i);  if(i >= txt.length){ clearInterval(t); done && done(); } }, 34); }
 const RAT = spr(["......kk..","..kkkkmmkk",".kmmmmmmmk","pkkmmmmmk.","...k..k..."]);
 function streetBG(){
   if(streetBG.c) return streetBG.c;
