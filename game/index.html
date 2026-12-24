@@ -275,9 +275,17 @@
   .wishes::before, .wishes::after { content:''; position:absolute; background:#fff; border:2px solid #24141d; border-radius:50%; }
   .wishes::before { width:13px; height:13px; left:-4px; top:-14px; } .wishes::after { width:8px; height:8px; left:-14px; top:-26px; }
   .wish { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; }
-  .wish img { width:44px; height:44px; image-rendering:pixelated; }
-  .wish span { font:500 12px/1.2 Inter, sans-serif; color:#6b5260; text-align:center; }
+  .wishes { flex-wrap:wrap; }
+  .wish-h { width:100%; font:700 12px Inter, sans-serif; letter-spacing:1px; text-transform:uppercase; color:#7b2d43; text-align:center; margin-bottom:4px; }
+  .wishes .wish img { width:60px !important; height:60px !important; max-width:none !important; image-rendering:pixelated; }
+  .wish span { font:600 14px/1.2 Inter, sans-serif; color:#2a1a24; text-align:center; }
   .review.ghost { filter:grayscale(.5); opacity:.92; }
+  .story { position:absolute; left:0; right:0; bottom:0; display:flex; align-items:flex-end; gap:10px; padding:0 12px 12px; opacity:0; transform:translateY(20px); transition:opacity .4s, transform .4s; pointer-events:none; z-index:6; }
+  .story.on { opacity:1; transform:none; }
+  .story img { width:84px; height:84px; image-rendering:pixelated; border-radius:50%; border:3px solid #d6a84a; background:#efe1cf; flex:none; box-shadow:0 6px 20px rgba(0,0,0,.5); }
+  .story-bub { position:relative; flex:1; background:#fbf3e6; color:#2a1a24; font:600 16px/1.3 Inter, sans-serif; padding:12px 14px; margin-bottom:22px; box-shadow:0 -3px 0 #d6a84a, 0 3px 0 #d6a84a, -3px 0 0 #d6a84a, 3px 0 0 #d6a84a, 0 10px 24px rgba(0,0,0,.5); }
+  .story-bub::before { content:''; position:absolute; left:-14px; bottom:10px; border:8px solid transparent; border-right-color:#d6a84a; }
+  #cv.tale { filter:sepia(.55) saturate(.7) brightness(.95); transition:filter .5s; }
   .rv-hd { font:700 12px Inter, sans-serif; letter-spacing:1px; text-transform:uppercase; color:#7b2d43; margin-bottom:8px; }
   .review { background:#fff; border:1px solid #e6d6c2; border-radius:12px; padding:12px 14px; box-shadow:0 2px 6px rgba(42,26,36,.08); }
   .rv-top { display:flex; align-items:center; gap:10px; }
@@ -408,6 +416,7 @@
     <div class="stage" id="stage">
       <canvas id="cv" width="192" height="300"></canvas>
       <div id="lab"></div>
+      <div id="story" class="story"><img id="story-av" alt=""><div class="story-bub" id="story-tx"></div></div>
       <div class="shopv" id="shopv"></div>
       <div class="overlay" id="ov"><div class="card" id="ov-card"></div></div>
     </div>
@@ -575,7 +584,7 @@ const SPOT = (f, r) => ({ f, x: [18, 86, 152, 44][r], y: FLOORS[f] - 34 });
 
 // ---------- the night: 4 guests, 4 lessons ----------
 const LEVELS = [
-  { clock:'14:00', emo:'🧳', name:'Mia', pr:'her', tag:'after a 14-hour flight', quote:'Where is the door?', needs:['💡 Warm light at the door','🛎 Quick check-in'],
+  { clock:'14:00', emo:'🧳', name:'Mia', pr:'her', tag:'after a 14-hour flight', quote:'Where is the door?', needs:['💡 Light at the door','🛎 Quick check-in'],
     floor:0, gx:120, look:'mia', room:'104', brass:'Mia is tired. Light and a quick check-in.', fob:'#2f5d62',
     probs:[ { id:'bulb', t:'Dark entrance', do:'Turn on the light', r:0, at:0, th:'So tired… where’s the door?' }, { id:'lost', t:'Waiting at the desk', do:'Check her in', r:2, at:9, th:'Please let check-in be quick…' } ],
     good:'Felt safe the second I walked in.', bad:'Couldn\'t find the door in the dark.',
@@ -1029,7 +1038,7 @@ function render(){
   const asleep = L.look === 'ana' && !S.play && S.route.every(it => it.state === 'done') && S.missed === 0;
   if(S.ghostAt){} else if(asleep) sleeper(FLOORS[2]); else
   drawO(g, moodFace(walkFrame(L.look, alt), lvl, L.look + (alt ? 'a' : '')), S.gx - 4, gy - 10 + bounce + step, S.gFace < 0, 2);
-  if(!asleep && !S.ghostAt){ const ws = wishIds(L), wy = gy - 26 + bounce + step;
+  if(false){ const ws = wishIds(L), wy = gy - 26 + bounce + step;
     ws.forEach((id, k) => { const wx = S.gx + 10 + (k - (ws.length - 1) / 2) * 15 - 6, st = wishState(id);
       g.fillStyle = '#24141d'; g.fillRect(wx - 1, wy - 1, 14, 14); g.fillStyle = st === 'ok' ? '#e3f1e5' : st === 'bad' ? '#f6d6d6' : '#fbf3e6'; g.fillRect(wx, wy, 12, 12);
       draw(g, ICON[id] || ICON.bulb, wx + 2, wy + 2, false, 1);
@@ -1088,12 +1097,14 @@ function render(){
   
 
   S.fx.forEach((f, i) => { if(!f.ring) items.push({ key: 'fx' + f.id, text: f.txt, x: f.x, y: f.y - 6 - (1 - f.t) * 16, cls: 'pop' + (f.bad ? ' bad' : '') }); });
-  if(S.ghostAt){ const gp = (now - S.ghostAt) / 1000, fy0 = FLOORS[0];
-    g.fillStyle = 'rgba(12,8,24,.78)'; g.fillRect(2, fy0 - 62, 64, 64);
+  if(S.ghostAt){ const gp = Math.max(0, (now - S.ghostAt) / 1000), fy0 = FLOORS[0];
+    g.fillStyle = 'rgba(12,8,24,.6)'; g.fillRect(2, fy0 - 62, 64, 64);
     const gx = Math.min(30, 4 + gp * 14), shake = gp > 1.6 ? Math.sin(now / 40) * 1.5 : 0;
     drawO(g, moodFace(GUESTS.mia, gp > 1.6 ? 0 : 1, 'mia'), gx - 4 + shake, fy0 - 38, false, 2);
     if(gp > 1.6){ g.fillStyle = '#ffe27a'; [[gx + 6, fy0 - 44], [gx + 14, fy0 - 46], [gx + 22, fy0 - 43]].forEach(([a, b]) => g.fillRect(a, b, 2, 2)); }
-    items.push({ key: 'ghost', text: gp > 1.6 ? 'Ouch! Where’s the door?!' : 'It’s so dark…', x: gx + 10, y: fy0 - 66, cls: 'bub tl', side: 'l', pri: 7 }); }
+    const cx = gx + 10, cy = fy0 - 22; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.arc(cx, cy, 30, 0, Math.PI * 2, true); g.fillStyle = 'rgba(6,3,12,.86)'; g.fill(); g.restore();
+    const rg = g.createRadialGradient(cx, cy, 18, cx, cy, 31); rg.addColorStop(0, 'rgba(6,3,12,0)'); rg.addColorStop(1, 'rgba(6,3,12,.86)'); g.fillStyle = rg; g.beginPath(); g.arc(cx, cy, 31, 0, 7); g.fill();
+    items.length = 0; if(now >= S.ghostAt) items.push({ key: 'ghost', text: gp > 1.6 ? 'Ouch! Where’s the door?!' : 'It’s so dark…', x: gx + 10, y: fy0 - 52, cls: 'bub tl', side: 'l', pri: 7 }); }
   if(S.wakeAt){ const wp = Math.min(1, (now - S.wakeAt) / 2000);
     if(wp < 1){ g.fillStyle = `rgba(30,22,60,${0.6 * (1 - wp)})`; g.fillRect(0, 0, W, FLOORS[3] - 60);
       FLOORS.forEach((fy, f) => { const lit = Math.max(0, Math.min(1, (wp - 0.12 - f * 0.2) / 0.12)); if(lit < 1){ g.fillStyle = `rgba(12,8,24,${0.75 * (1 - lit)})`; g.fillRect(2, fy - 62, W - 4, 64); } }); }
@@ -1117,7 +1128,7 @@ function card(html, btn, cb){ $('ov-card').innerHTML = html + `<button class="bt
 function intro(){
   const L = LEVELS[S.lv]; S.p.target = null; render(); hudCoins(S.coins); $('h-guest').textContent = 'Guest ' + (S.lv + 1) + '/4'; $('h-clock').textContent = L.clock;
   card(`    <div class="who"><span class="emo"><img src="${avatar(L.look)}" alt=""></span><div><h2>${L.name}</h2><div class="tag"><b style="color:#7b2d43">Room ${L.room}</b> · ${L.tag}</div></div></div>
-    <div class="wishes" id="keyline" style="opacity:0;transition:opacity .3s">${wishIds(L).map((id, k) => `<div class="wish"><img src="${pix(PICON[id] || ICON[id], PICON[id] ? 3 : 6)}" alt=""><span>${(L.needs[k] || '').replace(/^\S+\s/, '')}</span></div>`).join('')}</div>
+    <div class="wishes" id="keyline" style="opacity:0;transition:opacity .3s"><div class="wish-h">${L.name.split(" ").pop()} needs:</div>${wishIds(L).map((id, k) => `<div class="wish"><img src="${pix(PICON[id] || ICON[id], PICON[id] ? 4 : 8)}" alt=""><span>${(L.needs[k] || '').replace(/^\S+\s/, '')}</span></div>`).join('')}</div>
     <div class="gchat" id="gchat"></div>`, S.lv === 0 ? 'Open the doors →' : 'Go to the supply room →', S.lv === 0 ? startLevel : shop);
   chatPlay($('gchat'), [[L.quote, '']], () => { $('keyline').style.opacity = 1; }, { delay: 150 });
 }
@@ -1152,15 +1163,22 @@ function liveTip(n, label){
 const REQUESTS = ['coffee', 'water', 'towel'];
 function wishIds(L){ return [...new Set(L.probs.map(q => q.id))].filter(id => !REQUESTS.includes(id)).slice(0, 2); }
 function wishState(id){ const its = (S.route || []).filter(it => it.id === id); if(its.some(it => it.state === 'done' && it.missedFlag)) return 'bad'; if(its.length && its.every(it => it.state === 'done')) return 'ok'; return 'wait'; }
+function storyType(txt, done){ const el = $('story-tx'); el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = txt.slice(0, ++i); if(i % 3 === 0) beep(SFX.msg); if(i >= txt.length){ clearInterval(t); done && done(); } }, 34); }
 function whatIf(L){
-  S.ghostAt = performance.now(); tip('Boss, imagine the light at the door was off…'); requestAnimationFrame(cine); beep(SFX.miss);
-  setTimeout(() => { S.ghostAt = 0;
-    card(`<div class="rv-hd">The review you avoided</div>
-      <div class="review ghost"><div class="rv-top"><span class="emo"><img src="${avatar(L.look)}" alt=""></span>
-        <div class="rv-who"><b>${L.name}</b><small>Room ${L.room} · if the entrance was dark</small></div>
-        <div class="rv-score"><span style="background:#8a7480">4.0</span><small style="color:#8a7480">Poor</small></div></div>
-        <div class="rv-stars">★★<i>★★★</i></div>
-        <p class="rv-text">“${L.bad}”</p></div>`, 'Glad we fixed it →', () => rule(L)); }, 2900);
+  const st = $('story'); $('story-av').src = pix(SHOPKEEP, 4, '#efe1cf'); tip('');
+  cv.classList.add('tale'); st.classList.add('on');
+  S.ghostAt = performance.now() + 1e9; requestAnimationFrame(cine); render();
+  storyType('Boss… imagine the light at the door was off…', () => setTimeout(() => {
+    S.ghostAt = performance.now(); requestAnimationFrame(cine);
+    setTimeout(() => storyType('…she’s tired after 14 hours. And she can’t find the door.'), 1500);
+    setTimeout(() => { S.ghostAt = 0; st.classList.remove('on'); cv.classList.remove('tale');
+      card(`<div class="rv-hd">The review you avoided</div>
+        <div class="review ghost"><div class="rv-top"><span class="emo"><img src="${avatar(L.look)}" alt=""></span>
+          <div class="rv-who"><b>${L.name}</b><small>Room ${L.room} · if the entrance was dark</small></div>
+          <div class="rv-score"><span style="background:#8a7480">4.0</span><small style="color:#8a7480">Poor</small></div></div>
+          <div class="rv-stars">★★<i>★★★</i></div>
+          <p class="rv-text">“${L.bad}”</p></div>`, 'Glad we fixed it →', () => rule(L)); }, 4600);
+  }, 500));
 }
 function hudCoins(n){ const h = $('h-coins'); if(h) h.innerHTML = `<img src="${pix(COIN, 2)}" alt="">${n}`; }
 function coinArc(srcEl, dstEl, n, onLand, done){
