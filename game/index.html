@@ -294,6 +294,15 @@
   .story-bub { position:relative; flex:1; background:#fbf3e6; color:#2a1a24; font:600 16px/1.3 Inter, sans-serif; padding:12px 14px; margin-bottom:22px; box-shadow:0 -3px 0 #d6a84a, 0 3px 0 #d6a84a, -3px 0 0 #d6a84a, 3px 0 0 #d6a84a, 0 10px 24px rgba(0,0,0,.5); }
   .story-bub::before { content:''; position:absolute; left:-14px; bottom:10px; border:8px solid transparent; border-right-color:#d6a84a; }
   #cv.tale { filter:sepia(.55) saturate(.7) brightness(.95); transition:filter .5s; }
+  .postcard { position:relative; margin:4px auto 10px; width:min(78%, 300px); background:#fff; padding:8px 8px 10px; box-shadow:0 -3px 0 #dccab2, 0 3px 0 #dccab2, -3px 0 0 #dccab2, 3px 0 0 #dccab2, 0 12px 24px rgba(42,26,36,.25); transform:rotate(-1.5deg); }
+  .postcard img { width:100%; display:block; image-rendering:pixelated; max-height:46vh; object-fit:cover; object-position:top; }
+  .pc-title { font:400 22px "DM Serif Display", Georgia, serif; color:#7b2d43; text-align:center; margin-top:6px; }
+  .pc-badge { position:absolute; right:-14px; top:-14px; background:#7b2d43; color:#fff; padding:8px 10px; text-align:center; transform:rotate(6deg); box-shadow:0 -3px 0 #d6a84a, 0 3px 0 #d6a84a, -3px 0 0 #d6a84a, 3px 0 0 #d6a84a; }
+  .pc-badge b { display:block; font:400 26px/1 "DM Serif Display", Georgia, serif; } .pc-badge span { display:block; color:#ffe27a; font-size:10px; letter-spacing:1px; } .pc-badge small { display:block; font:600 10px Inter, sans-serif; opacity:.85; }
+  .pc-brass { display:flex; align-items:center; gap:10px; margin:4px 2px 4px; }
+  .pc-brass img { width:46px; height:46px; border-radius:50%; border:2px solid #d6a84a; image-rendering:pixelated; flex:none; }
+  .pc-say { flex:1; background:#fff; border:2px solid #24141d; border-radius:14px; padding:8px 12px; font:600 15px/1.25 Inter, sans-serif; color:#24141d; }
+  .pc-row { display:flex; gap:10px; } .pc-row .btn { flex:1; margin-top:10px; font-size:15px; padding:13px 8px; }
   .rv-hd { font:700 12px Inter, sans-serif; letter-spacing:1px; text-transform:uppercase; color:#7b2d43; margin-bottom:8px; }
   .review { background:#fff; border:1px solid #e6d6c2; border-radius:12px; padding:12px 14px; box-shadow:0 2px 6px rgba(42,26,36,.08); }
   .rv-top { display:flex; align-items:center; gap:10px; }
@@ -420,7 +429,7 @@
   </section>
 
   <section class="screen" id="s-game">
-    <div class="hud"><span id="h-guest">Guest 1/4</span><span id="h-clock">14:00</span><span class="stars" id="h-stars"></span><span class="hcoins" id="h-coins"></span></div>
+    <div class="hud"><span id="h-guest">Guest 1/4</span><span id="h-clock" style="display:none">14:00</span><span class="stars" id="h-stars"></span><span class="hcoins" id="h-coins"></span></div>
     <div class="stage" id="stage">
       <canvas id="cv" width="192" height="300"></canvas>
       <div id="lab"></div>
@@ -451,13 +460,11 @@
 
   <section class="screen" id="s-end">
     <div class="page endpage">
-      <h1 id="e-title" style="text-align:center">A perfect day</h1>
-      <div class="keyring" id="e-keys"></div>
-      <div class="hero" id="e-hero"></div>
-      <div class="verdict" id="e-verdict"></div>
-      <a class="btn" href="https://t.me/ashikut" target="_blank" rel="noopener">Get 3 free observations for my hotel</a>
-      <button class="btn alt2" id="b-calc">🧮 Count it for my real hotel</button>
-      <p class="mut" style="text-align:center;margin:6px 0 10px">Telegram @ashikut · a real eye on your real hotel</p>
+      <div class="postcard" id="e-card"><img id="e-snap" alt="Your hotel tonight"><div class="pc-badge" id="e-badge"></div><div class="pc-title" id="e-title">A perfect day</div></div>
+      <div class="pc-brass"><img id="e-brass" alt=""><div class="pc-say">“Boss, want this for your <b>real</b> hotel?”</div></div>
+      <a class="btn pxb" href="https://t.me/ashikut" target="_blank" rel="noopener">Get 3 free observations</a>
+      <div class="pc-row"><button class="btn alt2" id="b-share">📮 Share my hotel</button><button class="btn alt2" id="b-calc">🧮 Count it</button></div>
+      <div class="verdict" id="e-verdict" style="display:none"></div><div id="e-keys" style="display:none"></div><div id="e-hero" style="display:none"></div>
       <details class="learned"><summary>What today taught (4 lessons)</summary><ul id="e-lessons"></ul><p class="src">Based on Anderson (Cornell Center for Hospitality Research, 2012): +1 point on a 5-point review scale ≈ 5–11% higher price at the same occupancy. Real results vary by market and segment.</p><p class="src">Estimate: one point higher on a 5-point review scale is linked to about 5–11% higher prices at the same occupancy (Anderson, Cornell 2012). 70% occupancy assumed. Facts: SERVQUAL study of 37,207 negative hotel reviews (tangibles 83%); J.D. Power (43% report noise to staff). A game, not an audit.</p></details>
       <button class="linkbtn" id="b-again">↻ Play again</button>
 
@@ -617,13 +624,13 @@ const LEVELS = [
     num:'83%', fact:'of bad reviews are about the space, not the service.' }
 ];
 const UPGRADES = [
-  { id:'lights', name:'Warm lamps', why:'Lights up dark corners and entrances', price:15, stops:['bulb','lamp'] },
-  { id:'usb',    name:'Phone chargers', why:'A phone charger in every room',  price:10, stops:['plug'] },
-  { id:'black',  name:'Blackout curtains', why:'Rooms stay dark for daytime sleepers',  price:15, stops:['sun'] },
-  { id:'seals',  name:'Quiet doors & rugs', why:'Stops slamming and echo',        price:20, stops:['noise'] },
+  { id:'lights', name:'Warm lamps', why:'Lights up dark corners and entrances', price:20, stops:['bulb','lamp'] },
+  { id:'usb',    name:'Phone chargers', why:'A phone charger in every room',  price:15, stops:['plug'] },
+  { id:'black',  name:'Blackout curtains', why:'Rooms stay dark for daytime sleepers',  price:20, stops:['sun'] },
+  { id:'seals',  name:'Quiet doors & rugs', why:'Stops slamming and echo',        price:25, stops:['noise'] },
   { id:'signs',  name:'Signs to reception', why:'Guests find the way in by themselves',  price:10, stops:['lost'] },
-  { id:'shower', name:'Strong shower heads', why:'Good water pressure in every room', price:15, stops:['shower'] },
-  { id:'photos', name:'New honest photos', why:'The listing matches the real room',price:10, stops:['photo'] }
+  { id:'shower', name:'Strong shower heads', why:'Good water pressure in every room', price:20, stops:['shower'] },
+  { id:'photos', name:'New honest photos', why:'The listing matches the real room',price:15, stops:['photo'] }
 ];
 const isStopped = id => UPGRADES.some(u => S.owned.has(u.id) && u.stops.includes(id));
 const LESSONS = ['<b>Light the arrival.</b> The first minute sets the review.','<b>Charger + lamp by the bed.</b> Beats a fancy lobby.','<b>Silence and darkness.</b> Guests review noise, not report it.','<b>Match the photos.</b> Space drives 83% of bad reviews.'];
@@ -699,7 +706,7 @@ function buildBG(){
   [[20,8,18],[120,5,24],[160,14,14]].forEach(([x,y,w]) => { R('#ffffff', x, y, w, 3); R('#ffffff', x + 3, y - 2, w - 6, 2); });
   c.fillStyle = '#8aa0b8'; c.beginPath(); c.moveTo(0, 34); c.lineTo(28, 14); c.lineTo(56, 30); c.lineTo(96, 8); c.lineTo(136, 30); c.lineTo(164, 14); c.lineTo(192, 34); c.lineTo(192, 40); c.lineTo(0, 40); c.fill();
   c.fillStyle = '#efe6f0'; [[28,14],[96,8],[164,14]].forEach(([x,y]) => { c.beginPath(); c.moveTo(x-5,y+5); c.lineTo(x,y); c.lineTo(x+5,y+5); c.fill(); });
-  R('#ffe27a', 170, 4, 8, 8); R('#fff2bf', 172, 6, 4, 4);
+
   // roof, pediment, sign
   R('#4a1d2b', 2, 26, W - 4, 5); R('#d6a84a', 2, 31, W - 4, 2);
   for(let x = 3; x < W - 3; x += 4) R('#2a0f18', x, 33, 2, 2);
@@ -808,7 +815,7 @@ function buildBG(){
 let S, last = 0, raf = 0;
 function newGame(){
   S = { rooms: 12, rate: 80, s0: 8.6,
-        lv: 0, results: [], placed: [], coins: 20, prevented: 0, owned: new Set(), probs: [], queue: [], missed: 0, fixed: 0, t: 0, play: false, tutorial: true, p: { x: 60, f: 0, y: FLOORS[0] - 36, face: 1, anim: 0, mode: 'idle', target: null, moving: false }, fx: [], run: false };
+        lv: 0, results: [], placed: [], coins: 10, prevented: 0, owned: new Set(), probs: [], queue: [], missed: 0, fixed: 0, t: 0, play: false, tutorial: true, p: { x: 60, f: 0, y: FLOORS[0] - 36, face: 1, anim: 0, mode: 'idle', target: null, moving: false }, fx: [], run: false };
 }
 function startLevel(){
   const L = LEVELS[S.lv];
@@ -1001,6 +1008,11 @@ function tip(s){ if($('tip').textContent === s){ tipAt = performance.now(); retu
 function render(){
   const now = performance.now(), L = LEVELS[S.lv];
   g.drawImage(BG, 0, 0);
+  { const L0 = LEVELS[Math.min(S.lv, 3)], seg = S.route && S.route.length ? S.route.filter(it => it.state === 'done').length / S.route.length : 0;
+    const day = S.duskAt ? 1 : Math.min(1, (Math.min(S.lv, 3) + seg) / 4), sx = 8 + day * 176, sy = 22 - Math.sin(day * Math.PI) * 18;
+    if(day > .45){ g.fillStyle = `rgba(255,150,80,${(day - .45) * .35})`; g.fillRect(0, 0, W, FLOORS[3] - 60); }
+    const glow = g.createRadialGradient(sx, sy, 2, sx, sy, 14); glow.addColorStop(0, day > .7 ? 'rgba(255,170,90,.55)' : 'rgba(255,236,160,.55)'); glow.addColorStop(1, 'rgba(255,236,160,0)'); g.fillStyle = glow; g.fillRect(sx - 14, sy - 14, 28, 28);
+    g.fillStyle = day > .7 ? '#ffb060' : '#ffe27a'; g.fillRect(sx - 4, sy - 4, 8, 8); g.fillStyle = day > .7 ? '#ffd090' : '#fff2bf'; g.fillRect(sx - 2, sy - 2, 4, 4); }
   // warm light pools on the active floor
   const fyA = FLOORS[L.floor];
   [[25, fyA - 38], [96, fyA - 40], [167, fyA - 38]].forEach(([lx, ly]) => { const gr = g.createRadialGradient(lx, ly, 2, lx, ly, 34); gr.addColorStop(0, 'rgba(255,240,190,0.22)'); gr.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = gr; g.fillRect(lx - 34, ly - 34, 68, 68); });
@@ -1034,7 +1046,7 @@ function render(){
     draw(g, head, bx + 4, b - 25, false, 2); Rr('#24141d', bx + 9, b - 16, 2, 1); Rr('#24141d', bx + 15, b - 16, 2, 1);   // closed eyes
     Rr('#8c74b0', bx + 4, b - 12, 38, 6); Rr('#a48ccb', bx + 4, b - 12, 38, 1); Rr('#6b5590', bx + 4, b - 7, 38, 1); Rr('#f8efe2', bx + 4, b - 12, 38, 1);   // blanket with turned-down edge
     for(let z = 0; z < 3; z++){ const ph = ((now / 900) + z / 3) % 1; g.globalAlpha = 1 - ph; ptext(g, 'Z', bx + 20 + ph * 8 + z * 3, b - 28 - ph * 14, '#f8efe2'); } g.globalAlpha = 1; };
-  S.results.forEach((r, i) => { if(i === 2 && i !== S.lv && r.stars >= 4){ sleeper(FLOORS[2]); return; } if(r.stars === 5 && i !== S.lv){ const G = LEVELS[i], fy = FLOORS[G.floor]; drawO(g, GUESTS[G.look], G.gx - 4, fy - 38, false, 2); const hy = fy - 48 + Math.sin(now / 300 + i) * 2; g.fillStyle = '#ff6b8a'; g.fillRect(G.gx + 6, hy, 3, 3); g.fillRect(G.gx + 11, hy, 3, 3); g.fillRect(G.gx + 6, hy + 2, 8, 3); g.fillRect(G.gx + 8, hy + 5, 4, 2); } });
+  S.results.forEach((r, i) => { if(i === 0 && i !== S.lv){ const fy = FLOORS[0]; g.fillStyle = '#f2c46a'; g.fillRect(10, fy - 30, 7, 9); g.fillStyle = 'rgba(255,200,110,.25)'; g.fillRect(6, fy - 34, 15, 30); return; } if(i === 2 && i !== S.lv && r.stars >= 4){ sleeper(FLOORS[2]); return; } if(r.stars === 5 && i !== S.lv){ const G = LEVELS[i], fy = FLOORS[G.floor]; drawO(g, GUESTS[G.look], G.gx - 4, fy - 38, false, 2); const hy = fy - 48 + Math.sin(now / 300 + i) * 2; g.fillStyle = '#ff6b8a'; g.fillRect(G.gx + 6, hy, 3, 3); g.fillRect(G.gx + 11, hy, 3, 3); g.fillRect(G.gx + 6, hy + 2, 8, 3); g.fillRect(G.gx + 8, hy + 5, 4, 2); } });
   S.results.forEach((r, i) => { if(r.stars === 5 && LEVELS[i].floor > 0){ const fy = FLOORS[LEVELS[i].floor], mx = LEVELS[i].gx < 96 ? 10 : W - 16; g.fillStyle = '#5aa36e'; g.fillRect(mx, fy - 12, 3, 2); g.fillStyle = '#f8efe2'; g.fillRect(mx + 1, fy - 12, 1, 2); } });
   // things the hostess fixed stay in the hotel
   S.placed.forEach(o => { const fy = FLOORS[o.f], x = o.x;
@@ -1135,7 +1147,7 @@ function render(){
       if(ok){ const gr = g.createLinearGradient(0, fy - 60, 0, fy); gr.addColorStop(0, `rgba(255,205,120,${0.28 * dp})`); gr.addColorStop(1, `rgba(255,170,90,${0.12 * dp})`); g.fillStyle = gr; g.fillRect(2, fy - 62, W - 4, 64); }
       else { g.fillStyle = `rgba(10,6,22,${0.55 * dp})`; g.fillRect(2, fy - 62, W - 4, 64); } });
     if(dp > 0.55){ const on = (now - S.duskAt) > 2100 || Math.floor(now / 90) % 3 !== 0, avg = S.results.reduce((a, r) => a + r.stars, 0) / Math.max(1, S.results.length);
-      if(on){ const t = '* ' + (avg >= 5 ? '5.0' : (avg - 0.1 * (5 - avg)).toFixed(1)) + ' *', tw = ptw(t, 2); g.shadowColor = '#ff6b9a'; g.shadowBlur = 8; ptext(g, t, 96 - tw / 2, 3, '#ffd1e0', 2); g.shadowBlur = 0; } } }
+      if(on){ const t = '* ' + avg.toFixed(1) + ' *', tw = ptw(t, 2); g.shadowColor = '#ff6b9a'; g.shadowBlur = 8; ptext(g, t, 96 - tw / 2, 3, '#ffd1e0', 2); g.shadowBlur = 0; } } }
   syncLabels(items);
   if(now - tipAt > 4000 && S.play){ if(S.probs.length) tip('Tap the problem — I’ll send you there!'); else if($('tip').textContent.includes('Tap the problem')) tip(''); }
 }
@@ -1150,12 +1162,12 @@ function intro(){
   card(`    <div class="who"><span class="emo"><img src="${avatar(L.look)}" alt=""></span><div><h2>${L.name}</h2><div class="tag"><b style="color:#7b2d43">Room ${L.room}</b> · ${L.tag}</div></div></div>
     <div class="wishes" id="keyline" style="opacity:0;transition:opacity .3s"><div class="wish-h">${L.name.split(" ").pop()} needs:</div>${wishIds(L).map((id, k) => `<div class="wish"><img src="${pix(PICON[id] || ICON[id], PICON[id] ? 4 : 8)}" alt=""><span>${(L.needs[k] || '').replace(/^\S+\s/, '')}</span></div>`).join('')}</div>
     <div class="gchat" id="gchat"></div>`, S.lv === 0 ? 'Open the doors →' : 'Go to the supply room →', S.lv === 0 ? startLevel : shop);
-  chatPlay($('gchat'), [[L.quote, '']], () => { $('keyline').style.opacity = 1; }, { delay: 150 });
+  chatPlay($('gchat'), [[L.quote, '']], () => { const k = $('keyline'); if(k) k.style.opacity = 1; }, { delay: 150 });
 }
 function finishLevel(){
   S.run = false; const L = LEVELS[S.lv];
   const stars = S.missed === 0 ? 5 : S.missed === 1 ? 4 : 3; S.results.push({ stars, missed: S.missed });
-  const bonus = 0, earned = (stars === 5 ? 20 : stars === 4 ? 10 : 5); S.coins += earned; beep(SFX.coin);
+  const bonus = 0, earned = (stars === 5 ? 15 : stars === 4 ? 8 : 4); S.coins += earned; beep(SFX.coin);
   const before = S.coins - earned; hudCoins(before);
   const score = [0, 2, 4, 6, 8.4, 9.8][stars].toFixed(1), word = stars === 5 ? 'Exceptional' : stars === 4 ? 'Very good' : 'Disappointing';
   card(`<div class="rv-hd">${L.name} left a review</div>
@@ -1171,7 +1183,7 @@ function finishLevel(){
 function rule(L){
   beep(SFX.fix);
   card(`<div class="rule"><div class="rl-who"><img src="${brassFace()}" alt=""><span>Mr. Brass: “Remember this one”</span></div><div class="rl-tag">Hotel rule ${S.lv + 1} of 4</div><div class="rl-num">${L.num}</div><div class="rl-text">${L.fact}</div></div>`,
-    S.lv < 3 ? 'Next guest →' : 'See the day\'s results →', () => { $('ov-card').classList.remove('rulecard'); S.lv++; if(S.lv < 4) intro(); else { S.lv = 3; $('h-guest').textContent = 'Evening'; $('h-clock').textContent = '19:00'; S.duskAt = performance.now(); requestAnimationFrame(cine); tip('Look at your hotel tonight, boss.'); beep(SFX.party); setTimeout(end, 3600); } });
+    S.lv < 3 ? 'Next guest →' : 'See the day\'s results →', () => { $('ov-card').classList.remove('rulecard'); S.lv++; if(S.lv < 4) intro(); else { S.lv = 3; $('h-guest').textContent = 'Evening'; $('h-clock').textContent = '19:00'; S.duskAt = performance.now(); requestAnimationFrame(cine); tip('Look at your hotel tonight, boss.'); beep(SFX.party); setTimeout(() => { try { S.snap = cv.toDataURL(); } catch(e){} end(); }, 3600); } });
   $('ov-card').classList.add('rulecard');
 }
 function liveTip(n, label){
@@ -1345,7 +1357,7 @@ function shop(){
   let line = L.brass, flash = null, sel = UPGRADES.find(u => needIds.some(i => u.stops.includes(i)) && !S.owned.has(u.id))?.id || UPGRADES[0].id;
   const uFor = id => UPGRADES.find(u => u.stops.includes(id)); const box = $('shopv'); box.classList.add('on'); $('h-guest').textContent = 'Your cash'; $('h-clock').textContent = ''; hudCoins(S.coins); $('s-game').classList.add('calm');
   const short = { lights:'Lamps', usb:'Chargers', black:'Curtains', seals:'Quiet doors', signs:'Signs', shower:'Shower', photos:'Photos' };
-  let msg = S.lv === 1 ? `“Boss, it’s your hotel and your money. Fixing things by hand is slow — upgrade the rooms before ${who} arrives. Prepared rooms earn bigger tips.”` : `“Boss, ${L.brass} Worth upgrading?”`;
+  let msg = S.lv === 1 ? `“Boss, money is tight — you can’t buy everything. Pick what matters most; the rest you’ll fix by hand.”` : S.lv === 99 ? `“Boss, it’s your hotel and your money. Fixing things by hand is slow — upgrade the rooms before ${who} arrives. Prepared rooms earn bigger tips.”` : `“Boss, ${L.brass} Worth upgrading?”`;
   let shake = null; const cart = new Set();
   const total = () => [...cart].reduce((t, id) => t + UPGRADES.find(u => u.id === id).price, 0);
   const render_ = () => {
@@ -1412,8 +1424,22 @@ function end(){
   $('e-verdict').innerHTML = `<p class="quote">“A lamp, a charger, a quiet door — small things decide what guests write.”</p><div class="sig">— Alina Shikut, spatial experience designer</div>`;
   $('e-lessons').innerHTML = (S.owned.size ? `<li>🛡 <b>${S.owned.size} upgrades installed.</b> Preparing the space beats running after complaints.</li>` : '')
     + LESSONS.map((l, i) => `<li>${S.results[i].stars === 5 ? '✓' : '✗'} ${l}</li>`).join('');
+  $('e-snap').src = S.snap || '';
+  $('e-badge').innerHTML = `<b>${avg.toFixed(1)}</b><span>★★★★★</span><small>${happy} of 4 guests happy</small>`;
+  $('e-brass').src = pix(SHOPKEEP, 3, '#efe1cf');
   show('s-end');
 }
+function shareCard(){
+  const avg = S.results.reduce((a, r) => a + r.stars, 0) / 4, c = document.createElement('canvas'); c.width = 540; c.height = 720; const x = c.getContext('2d');
+  x.fillStyle = '#f6ead9'; x.fillRect(0, 0, 540, 720); x.fillStyle = '#7b2d43'; x.fillRect(0, 0, 540, 8); x.fillRect(0, 712, 540, 8);
+  const draw2 = () => { x.fillStyle = '#7b2d43'; x.font = '42px "DM Serif Display", Georgia, serif'; x.textAlign = 'center'; x.fillText(`My hotel scored ${avg.toFixed(1)} ★`, 270, 610);
+    x.fillStyle = '#6b5260'; x.font = '600 20px Inter, sans-serif'; x.fillText('Can you keep 4 guests happy? · shikut.com/game', 270, 660);
+    c.toBlob(async b => { const file = new File([b], 'my-hotel.png', { type:'image/png' }), url = 'https://shikut.com/game/', text = `My hotel scored ${avg.toFixed(1)}★ in One Day at the Hotel`;
+      try { if(navigator.canShare && navigator.canShare({ files:[file] })) { await navigator.share({ files:[file], text, url }); return; } if(navigator.share){ await navigator.share({ text, url }); return; } } catch(e){ return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-hotel.png'; a.click(); try { navigator.clipboard.writeText(url).catch(() => {}); } catch(e){} }); };
+  if(S.snap){ const im = new Image(); im.onload = () => { x.imageSmoothingEnabled = false; const w = 340, h = w * im.height / im.width; x.drawImage(im, 270 - w / 2, 40, w, Math.min(h, 520)); draw2(); }; im.src = S.snap; } else draw2();
+}
+$('b-share').onclick = () => { beep(SFX.tap); shareCard(); };
 function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); placeMute(id); if(id === 's-game') fit(); }
 function placeMute(id){ const b = $('mute'); if(!b) return; if(id === 's-game'){ document.querySelector('.hud').appendChild(b); b.classList.remove('in-screen'); b.classList.add('in-hud'); } else { $(id).appendChild(b); b.classList.remove('in-hud'); b.classList.add('in-screen'); } }
 placeMute('s-start');
