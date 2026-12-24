@@ -302,6 +302,10 @@
   .pc-brass { display:flex; align-items:center; gap:10px; margin:4px 2px 4px; }
   .pc-brass img { width:46px; height:46px; border-radius:50%; border:2px solid #d6a84a; image-rendering:pixelated; flex:none; }
   .pc-say { flex:1; background:#fff; border:2px solid #24141d; border-radius:14px; padding:8px 12px; font:600 15px/1.25 Inter, sans-serif; color:#24141d; }
+  .pc-row.gm { gap:14px; padding:0 3px; } .pc-row.gm .btn.pxb { width:auto; margin:14px 0 0; font-size:14px; padding:12px 4px; }
+  .btn.pxb.ag { background:#fff; color:#7b2d43; box-shadow:0 -3px 0 #7b2d43, 0 3px 0 #7b2d43, -3px 0 0 #7b2d43, 3px 0 0 #7b2d43, 0 8px 0 rgba(0,0,0,.2); }
+  .btn.pxb.nd { background:#7b2d43; color:#fff2bf; box-shadow:0 -3px 0 #4a1d2b, 0 3px 0 #4a1d2b, -3px 0 0 #4a1d2b, 3px 0 0 #4a1d2b, 0 8px 0 rgba(0,0,0,.25); }
+  .pc-mini { display:flex; justify-content:center; gap:4px; margin-top:4px; } .pc-mini .linkbtn { margin:0; padding:8px 6px; font-size:14px; }
   .pc-row { display:flex; gap:10px; } .pc-row .btn { flex:1; margin-top:10px; font-size:15px; padding:13px 8px; }
   .rv-hd { font:700 12px Inter, sans-serif; letter-spacing:1px; text-transform:uppercase; color:#7b2d43; margin-bottom:8px; }
   .review { background:#fff; border:1px solid #e6d6c2; border-radius:12px; padding:12px 14px; box-shadow:0 2px 6px rgba(42,26,36,.08); }
@@ -463,10 +467,10 @@
       <div class="postcard" id="e-card"><img id="e-snap" alt="Your hotel tonight"><div class="pc-badge" id="e-badge"></div><div class="pc-title" id="e-title">A perfect day</div></div>
       <div class="pc-brass"><img id="e-brass" alt=""><div class="pc-say">“Boss, want this for your <b>real</b> hotel?”</div></div>
       <a class="btn pxb" href="https://t.me/ashikut" target="_blank" rel="noopener">Get 3 free observations</a>
-      <div class="pc-row"><button class="btn alt2" id="b-share">📮 Share my hotel</button><button class="btn alt2" id="b-calc">🧮 Count it</button></div>
+      <div class="pc-row gm"><button class="btn pxb nd" id="b-next">▶ NEXT DAY</button><button class="btn pxb ag" id="b-again">↻ PLAY AGAIN</button></div>
+      <div class="pc-mini"><button class="linkbtn" id="b-share">📮 Share my hotel</button><button class="linkbtn" id="b-calc">🧮 Count it</button></div>
       <div class="verdict" id="e-verdict" style="display:none"></div><div id="e-keys" style="display:none"></div><div id="e-hero" style="display:none"></div>
       <details class="learned"><summary>What today taught (4 lessons)</summary><ul id="e-lessons"></ul><p class="src">Based on Anderson (Cornell Center for Hospitality Research, 2012): +1 point on a 5-point review scale ≈ 5–11% higher price at the same occupancy. Real results vary by market and segment.</p><p class="src">Estimate: one point higher on a 5-point review scale is linked to about 5–11% higher prices at the same occupancy (Anderson, Cornell 2012). 70% occupancy assumed. Facts: SERVQUAL study of 37,207 negative hotel reviews (tangibles 83%); J.D. Power (43% report noise to staff). A game, not an audit.</p></details>
-      <button class="linkbtn" id="b-again">↻ Play again</button>
 
     </div>
   </section>
@@ -820,8 +824,8 @@ function newGame(){
 function startLevel(){
   const L = LEVELS[S.lv];
   S.t = 0; S.missed = 0; S.fixed = 0; S.gx = L.floor === 0 ? 6 : 86; S.gFace = 1; S.gWalk = false; S.gPause = 0.3; S.prevLv = 0; S.partyAt = 0; parts = []; S.p.fixing = null; S.speech = null; S.queue = []; S.route = L.probs.slice().sort((a, b) => a.at - b.at).map(q => ({ ...q, s: SPOT(L.floor, q.r), state: 'wait' })); S.probs = []; S.fx = []; S.play = true;
-  S.tutorial = S.lv === 0;
-  $('h-guest').textContent = 'Guest ' + (S.lv + 1) + '/4'; $('h-clock').textContent = L.clock;
+  S.tutorial = S.lv === 0 && !(S.day > 1);
+  $('h-guest').textContent = (S.day > 1 ? 'Day ' + S.day + ' · ' : 'Guest ') + (S.lv + 1) + '/4'; $('h-clock').textContent = L.clock;
   tip(`Boss, ${L.name.split(' ').pop()} is on the way — get there first!`);
   S.run = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
 }
@@ -1158,10 +1162,10 @@ function loop(now){ if(!S.run) return; const dt = Math.min(0.05, (now - last) / 
 // ---------- overlays: scene before, review + fact after ----------
 function card(html, btn, cb){ $('ov-card').innerHTML = html + `<button class="btn" id="ov-btn">${btn}</button>`; $('ov').classList.add('on'); $('s-game').classList.add('calm'); $('ov-card').scrollTop = 0; $('ov-btn').onclick = () => { $('ov').classList.remove('on'); $('s-game').classList.remove('calm'); cb(); }; }
 function intro(){
-  const L = LEVELS[S.lv]; S.p.target = null; render(); hudCoins(S.coins); $('h-guest').textContent = 'Guest ' + (S.lv + 1) + '/4'; $('h-clock').textContent = L.clock;
+  const L = LEVELS[S.lv]; S.p.target = null; render(); hudCoins(S.coins); $('h-guest').textContent = (S.day > 1 ? 'Day ' + S.day + ' · ' : 'Guest ') + (S.lv + 1) + '/4'; $('h-clock').textContent = L.clock;
   card(`    <div class="who"><span class="emo"><img src="${avatar(L.look)}" alt=""></span><div><h2>${L.name}</h2><div class="tag"><b style="color:#7b2d43">Room ${L.room}</b> · ${L.tag}</div></div></div>
     <div class="wishes" id="keyline" style="opacity:0;transition:opacity .3s"><div class="wish-h">${L.name.split(" ").pop()} needs:</div>${wishIds(L).map((id, k) => `<div class="wish"><img src="${pix(PICON[id] || ICON[id], PICON[id] ? 4 : 8)}" alt=""><span>${(L.needs[k] || '').replace(/^\S+\s/, '')}</span></div>`).join('')}</div>
-    <div class="gchat" id="gchat"></div>`, S.lv === 0 ? 'Open the doors →' : 'Go to the supply room →', S.lv === 0 ? startLevel : shop);
+    <div class="gchat" id="gchat"></div>`, S.lv === 0 && !(S.day > 1) ? 'Open the doors →' : 'Go to the supply room →', S.lv === 0 && !(S.day > 1) ? startLevel : shop);
   chatPlay($('gchat'), [[L.quote, '']], () => { const k = $('keyline'); if(k) k.style.opacity = 1; }, { delay: 150 });
 }
 function finishLevel(){
@@ -1177,7 +1181,7 @@ function finishLevel(){
       <div class="rv-stars">${'★'.repeat(stars)}<i>${'★'.repeat(5 - stars)}</i></div>
       <p class="rv-text">“${stars === 5 ? L.good : L.bad}”</p>
       <div class="rv-ok">✓ Verified stay</div></div>`,
-    'Continue →', () => (S.lv === 0 && stars === 5) ? whatIf(L) : rule(L));
+    'Continue →', () => (S.lv === 0 && stars === 5 && !(S.day > 1)) ? whatIf(L) : rule(L));
     setTimeout(() => flyCoins(earned, before), 750);
 }
 function rule(L){
@@ -1357,7 +1361,7 @@ function shop(){
   let line = L.brass, flash = null, sel = UPGRADES.find(u => needIds.some(i => u.stops.includes(i)) && !S.owned.has(u.id))?.id || UPGRADES[0].id;
   const uFor = id => UPGRADES.find(u => u.stops.includes(id)); const box = $('shopv'); box.classList.add('on'); $('h-guest').textContent = 'Your cash'; $('h-clock').textContent = ''; hudCoins(S.coins); $('s-game').classList.add('calm');
   const short = { lights:'Lamps', usb:'Chargers', black:'Curtains', seals:'Quiet doors', signs:'Signs', shower:'Shower', photos:'Photos' };
-  let msg = S.lv === 1 ? `“Boss, money is tight — you can’t buy everything. Pick what matters most; the rest you’ll fix by hand.”` : S.lv === 99 ? `“Boss, it’s your hotel and your money. Fixing things by hand is slow — upgrade the rooms before ${who} arrives. Prepared rooms earn bigger tips.”` : `“Boss, ${L.brass} Worth upgrading?”`;
+  let msg = S.lv === 1 && !(S.day > 1) ? `“Boss, money is tight — you can’t buy everything. Pick what matters most; the rest you’ll fix by hand.”` : S.lv === 99 ? `“Boss, it’s your hotel and your money. Fixing things by hand is slow — upgrade the rooms before ${who} arrives. Prepared rooms earn bigger tips.”` : `“Boss, ${L.brass} Worth upgrading?”`;
   let shake = null; const cart = new Set();
   const total = () => [...cart].reduce((t, id) => t + UPGRADES.find(u => u.id === id).price, 0);
   const render_ = () => {
@@ -1418,7 +1422,7 @@ function end(){
   const drop = Math.min(2, missedAll * 0.15);
   const yearly = S.rooms * S.rate * 0.70 * 365;
   const lo = Math.round(yearly * 0.05 * (drop / 2) / 100) * 100, hi = Math.round(yearly * 0.112 * (drop / 2) / 100) * 100;
-  $('e-title').textContent = happy === 4 ? 'A perfect day' : 'End of the shift';
+  $('e-title').textContent = (S.day > 1 ? 'Day ' + S.day + ': ' : '') + (happy === 4 ? 'A perfect day' : 'End of the shift');
   $('e-keys').innerHTML = LEVELS.map((L, i) => `<img src="${keyFob(L.room, L.fob, S.results[i].stars < 5)}" alt="Room ${L.room}">`).join('');
   $('e-hero').innerHTML = `${happy} of 4 guests left happy<span class="st">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5 - Math.round(avg))}</span>`;
   $('e-verdict').innerHTML = `<p class="quote">“A lamp, a charger, a quiet door — small things decide what guests write.”</p><div class="sig">— Alina Shikut, spatial experience designer</div>`;
@@ -1511,7 +1515,10 @@ typeNote();
 // typewriter for the guest's line on each card
 function typeSay(){ const el = document.querySelector('#ov-card .say'); if(!el) return; const full = el.textContent; el.textContent = ''; let i = 0; const t = setInterval(() => { el.textContent = full.slice(0, ++i); if(i >= full.length) clearInterval(t); }, 32); }
 $('b-start').onclick = () => { beep(SFX.keys); $('s-keys').classList.add('taken'); setTimeout(() => { newGame(); S.wakeAt = performance.now(); show('s-game'); hudCoins(S.coins); requestAnimationFrame(cine); tip('Morning, boss! Let’s wake the hotel up.'); beep(() => SND.bell()); setTimeout(intro, 2200); }, 380); };
-$('b-again').onclick = () => { show('s-start'); typeNote(); };
+$('b-again').onclick = () => { beep(SFX.tap); show('s-start'); typeNote(); };
+$('b-next').onclick = () => { beep(SFX.keys); S.day = (S.day || 1) + 1; S.lv = 0; S.results = []; S.placed = []; S.snap = null; S.duskAt = 0; S.ghostAt = 0; S.speech = null; S.thought = null; S.p.target = null;
+  S.wakeAt = performance.now(); show('s-game'); hudCoins(S.coins); $('h-guest').textContent = 'Day ' + S.day; requestAnimationFrame(cine);
+  tip(S.owned.size ? `Day ${S.day}, boss! Your upgrades are working.` : `Day ${S.day}, boss! New guests, same old hotel.`); beep(() => SND.bell()); setTimeout(intro, 2200); };
 }
 </script>
 </body>
