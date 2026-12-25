@@ -1057,7 +1057,27 @@ html,body{overflow-x:clip}
 .secret.open .sp{max-width:min(300px,calc(100vw - 56px))}
 .secret .sp b,.secret .sp span{width:min(264px,calc(100vw - 96px));overflow-wrap:break-word}
 @media (max-width:640px){#inside .inside{grid-template-columns:1fr}}
-</style></head>
+</style>
+<style id="v8-flags">
+/* ===== правка 8 (25.12): белый фон, гирлянда флажков из картины Алины, мазки той же техники ===== */
+:root{--night:#FFFFFF;--moss:#FFFFFF;--moss-2:#F3F4F0}
+html,body{background:#fff}
+.topnav{background:rgba(255,255,255,.95)!important}
+/* garland: its own strip between blocks, full bleed, never over text */
+.gl{position:relative;height:112px;width:100vw;margin-left:calc(50% - 50vw);pointer-events:none;user-select:none}
+.gl[hidden]{display:none}
+.gl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gl:not([hidden]) + section{padding-top:14px}
+.gl .fl{transform-box:fill-box;transform-origin:50% 0;animation:gl-sway var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes gl-sway{from{transform:rotate(-3deg)}to{transform:rotate(3.5deg)}}
+@media (prefers-reduced-motion:reduce){.gl .fl{animation:none}}
+@media (max-width:640px){.gl{height:64px}}
+/* painted strokes under section titles (texture: the sky of the same painting) */
+.sec-head h2{background:url("flags/stroke_sky.webp") no-repeat 0 92%/100% .52em;padding:0 .35em .08em 0}
+section:nth-of-type(3n+2) .sec-head h2{background-image:url("flags/stroke_saffron.webp")}
+.intro .sub{justify-self:start;background:url("flags/stroke_saffron.webp") no-repeat 0 92%/100% .55em;padding:0 .35em .06em 0}
+</style>
+</head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Язык"><span aria-current="true">RU</span><span aria-hidden="true"> · </span><a href="../../en/issledovaniya/programma/" hreflang="en" lang="en">EN</a></span></nily-bar>
 
 <span id="top"></span>
@@ -1888,5 +1908,52 @@ renderField();
     links.forEach(function(a,i){ if(i===cur){ if(a.getAttribute("aria-current")!=="true"){ a.setAttribute("aria-current","true"); var ul = a.parentNode.parentNode; var l = a.offsetLeft - 40; if(ul.scrollTo) ul.scrollTo({left:l, behavior:"smooth"}); } } else a.removeAttribute("aria-current"); }); }
   window.addEventListener("scroll", spy, {passive:true}); window.addEventListener("hashchange", function(){ setTimeout(spy, 60); }); spy();
 })();
+})();
+</script>
+
+<script id="v8-garland">
+/* правка 8: prayer-flag garland between blocks; flags cut from Alina's painting */
+(function(){
+  var NS="http://www.w3.org/2000/svg", F=["flag_1_blue","flag_2_white","flag_3_red","flag_4_green","flag_5_yellow"], AR=[175/226,219/300,206/292,226/342,155/204];
+  var ids=["map","intro","program","inside","nature","field","why","roles","price","terms","join","faq","sources"], slots=[];
+  ids.forEach(function(id){ var s=document.getElementById(id); if(!s) return; var d=document.createElement("div"); d.className="gl"; d.setAttribute("aria-hidden","true"); s.parentNode.insertBefore(d,s); slots.push(d); });
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  var lastW=0;
+  function draw(){
+    var W=document.documentElement.clientWidth; if(W===lastW) return; lastW=W;
+    var mob=W<=640, n=0;
+    slots.forEach(function(d,i){
+      d.innerHTML="";
+      var nx=d.nextElementSibling, off=!nx||getComputedStyle(nx).display==="none"||(mob&&i%2===1);
+      d.hidden=off; if(off) return;
+      var H=d.clientHeight, fh=mob?22:34, gap=mob?18:26, pad=6, lo=H-fh-pad-2, p=n++%4, y0,y1,low,cy;
+      // four drapes in turn: deep sag, falling diagonal, shallow sag, rising diagonal
+      if(p===0){ y0=pad; y1=pad; low=lo; } else if(p===1){ y0=pad; y1=lo*0.8; low=lo; } else if(p===2){ y0=lo*0.35; y1=pad+2; low=lo*0.7; } else { y0=lo*0.8; y1=pad; low=lo; }
+      cy=2*low-(y0+y1)/2;                        // lowest point of the curve sits at `low`
+      var x0=-24, x1=W+24, cx=W*(p===1?0.66:p===3?0.34:0.5);
+      var svg=el("svg",{viewBox:"0 0 "+W+" "+H,preserveAspectRatio:"none","aria-hidden":"true",focusable:"false"});
+      var cord=el("path",{d:"M"+x0+" "+y0+" Q"+cx+" "+cy+" "+x1+" "+y1,fill:"none",stroke:"#3D3A2A","stroke-width":mob?1.1:1.5,"stroke-linecap":"round",opacity:.9});
+      // sample curve, walk arc length
+      var pts=[],N=400; for(var k=0;k<=N;k++){ var t=k/N,u=1-t; pts.push([u*u*x0+2*u*t*cx+t*t*x1, u*u*y0+2*u*t*cy+t*t*y1]); }
+      var acc=0, next=mob?14:18, fi=i*2%5, j=0;
+      for(k=1;k<=N;k++){
+        var a=pts[k-1], b=pts[k], seg=Math.hypot(b[0]-a[0],b[1]-a[1]); acc+=seg;
+        if(acc>=next){
+          var idx=fi%5, h=fh*(0.94+0.12*((j*37)%10)/10), w=h*AR[idx], ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+          if(b[0]-w/2>-w && b[0]+w/2<W+w){
+            var g=el("g",{transform:"translate("+b[0].toFixed(1)+" "+b[1].toFixed(1)+") rotate("+ang.toFixed(2)+")"});
+            var im=el("image",{href:"flags/"+F[idx]+".webp",x:(-w/2).toFixed(1),y:(-h*0.07).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),"class":"fl"});
+            im.style.setProperty("--d",(4+((j*13)%7)*0.45)+"s"); im.style.setProperty("--dl",(-((j*7)%9)*0.5)+"s");
+            g.appendChild(im); svg.appendChild(g);
+          }
+          next=acc+w+gap; fi++; j++;
+        }
+      }
+      svg.appendChild(cord); d.appendChild(svg);
+    });
+  }
+  var tm; window.addEventListener("resize",function(){ clearTimeout(tm); tm=setTimeout(draw,150); });
+  if(document.readyState==="complete") draw(); else window.addEventListener("load",draw);
+  setTimeout(function(){ lastW=0; draw(); },1200);   // sections filled by script may appear late
 })();
 </script>
