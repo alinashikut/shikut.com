@@ -262,6 +262,36 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
 
 <link rel="alternate" hreflang="ru" href="/nepal/">
 <link rel="alternate" hreflang="en" href="/nepal/en/">
+<style id="b2-support">
+/* заход 2 (25.12): «Поддержать» — один компактный блок, способы во вкладках, QR рядом с реквизитами. Реквизиты не трогаем. */
+.pays.tabbed{display:block}
+.pay-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pay-tabs button{border:1px solid var(--line);background:var(--surface);color:var(--soft);border-radius:999px;padding:8px 14px;font-family:var(--mono);font-size:12.5px;cursor:pointer}
+.pay-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pays.tabbed .pay{display:none}
+.pays.tabbed .pay.on{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"qr h" "qr who" "qr val" "note note" "btns btns";column-gap:16px;row-gap:6px;align-items:start;align-content:start}
+.pays.tabbed .pay.on h3{grid-area:h;font-size:18px}
+.pays.tabbed .pay.on .who{grid-area:who}
+.pays.tabbed .pay.on .qr{grid-area:qr;align-self:start;padding:6px;border:1px solid var(--line)}
+.pays.tabbed .pay.on .qr img,.pays.tabbed .pay.on .qr canvas{width:132px!important;height:132px!important}
+.pays.tabbed .pay.on .val{grid-area:val}
+.pays.tabbed .pay.on .pnote{grid-area:note;margin:0;font-size:13px}
+.pays.tabbed .pay.on .pay-btns{grid-area:btns}
+.pays.tabbed .pay.on:not(:has(.qr canvas,.qr img)){grid-template-columns:minmax(0,1fr)}
+#support .trc{margin-top:10px;font-size:13px}
+#support:not(.k-usdt) .trc{display:none}
+@media (max-width:640px){
+  #support{padding-block:28px}
+  #support .eyebrow{display:none}
+  #support h2{margin-bottom:6px}
+  #support .lead{margin-bottom:12px}
+}
+@media (max-width:420px){
+  .pays.tabbed .pay.on .qr img,.pays.tabbed .pay.on .qr canvas{width:112px!important;height:112px!important}
+  .pays.tabbed .pay.on{column-gap:12px;padding:14px}
+  #support .lead{font-size:15px}
+}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Sections"><div class="wrap">
@@ -381,6 +411,21 @@ const CONTACT = { telegram: "@ashikut", whatsapp: "" };
 <script>
 (function(){ var b=document.querySelector('.pay[data-k="card"] .copy-name'); if(!b) return; var t=b.textContent;
   b.addEventListener('click',function(){ try{ navigator.clipboard.writeText(b.getAttribute('data-v')).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent=t; },2000); }); }catch(e){} });
+})();
+</script>
+<script id="b2-support-tabs">
+/* заход 2: вкладки для способов поддержки (строятся из уже заполненных карточек) */
+(function(){
+  var box=document.querySelector('#support .pays'); if(!box) return;
+  var cards=[].slice.call(box.querySelectorAll('.pay.ready')); if(cards.length<2) return;
+  var en=document.documentElement.lang==='en';
+  var L=en?{sbp:'SBP · Russia',usdt:'USDT',card:'Visa card',paypal:'PayPal',boosty:'Boosty'}:{sbp:'СБП · Россия',usdt:'USDT',card:'Карта Visa',paypal:'PayPal',boosty:'Boosty'};
+  var bar=document.createElement('div'); bar.className='pay-tabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label',en?'Ways to support':'Способы поддержки');
+  var sec=document.getElementById('support');
+  function pick(i){ cards.forEach(function(c,j){ c.classList.toggle('on',i===j); bar.children[j].setAttribute('aria-selected',i===j?'true':'false'); });
+    sec.className=sec.className.replace(/\bk-\S+/g,'').trim()+' k-'+cards[i].getAttribute('data-k'); }
+  cards.forEach(function(c,i){ var k=c.getAttribute('data-k'), b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent=L[k]||c.querySelector('h3').textContent; b.addEventListener('click',function(){ pick(i); }); bar.appendChild(b); });
+  box.parentNode.insertBefore(bar,box); box.classList.add('tabbed'); pick(0);
 })();
 </script>
 </body>
