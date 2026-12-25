@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Кольцо Аннапурны</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Shantell+Sans:wght@400;500&family=PT+Mono&family=Jost:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap">
 <style>
 :root{
   color-scheme: dark;
@@ -1137,27 +1134,133 @@ p{max-width:64ch}
 }
 @media (min-width:641px){.swipe-hint{display:none}}
 </style>
+<style id="b3">
+/* ===== batch3 (25.12): Jost везде, карта трогается пальцами, фразы вместо свитков, одна гирлянда, календарь, журнал сворачивается ===== */
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(/fonts/jost-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(/fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--f:'Jost','Futura','Century Gothic',sans-serif;--display:var(--f);--body:var(--f);--hand:var(--f);--mono:var(--f);--label:var(--f)}
+html body,html body *:not(svg):not(svg *){font-family:var(--f)!important}
+body{font-weight:400}
+.hand{font-size:15px;font-style:normal;letter-spacing:.02em}
+.note-page p,.note-page .np-sign{font-size:15.5px;line-height:1.6}
+/* КАРТА: пустая плашка-заглушка с display:grid перекрывала карту, хотя была hidden, — пальцы попадали в неё, а не в карту */
+.map-fallback[hidden],.map-static[hidden]{display:none!important}
+#gmap .maplibregl-canvas{touch-action:none}
+#map .facts{margin:0 0 18px}
+@media (min-width:641px){#map .facts{grid-template-columns:repeat(4,minmax(0,1fr))}#map .facts > div{border-bottom:0;border-right:1px solid var(--line)}#map .facts > div:last-child{border-right:0}}
+#map .say{margin-top:64px}
+/* старые полосы гирлянды больше не нужны */
+.gl{display:none!important}
+/* фразы, которые всплывают при прокрутке */
+.say{display:block;max-width:20ch;margin:56px auto;text-align:center;font-size:clamp(22px,5.6vw,34px);line-height:1.25;font-weight:300;letter-spacing:.01em;color:var(--chalk);text-wrap:balance}
+.b3js .say{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s ease}
+.b3js .say.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.b3js .say{opacity:1;transform:none;transition:none}}
+.pagefoot .say{margin:12px auto 18px}
+/* записка из Патана — без старого календаря под ней */
+.intro .note-page{max-width:560px}
+/* календарь в «Дневнике по дням» */
+.booknav{display:block!important}
+.bk-arr,.bk-count{display:none!important}
+.bk-tabs.cal{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:440px;overflow:visible!important;flex:none!important;padding:0!important}
+.cal .wd{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);text-align:center;padding-bottom:2px}
+.cal button,.cal .pad,.cal .flex{height:46px!important;min-width:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:9px!important;line-height:1;padding:0!important}
+.cal button{border:1px solid var(--line)!important;background:#fff!important;color:var(--chalk)!important;cursor:pointer;touch-action:manipulation}
+.cal button b,.cal .flex b{font-size:15px;font-weight:500;white-space:nowrap}
+.cal button small,.cal .flex small{font-size:9.5px;color:var(--mist);letter-spacing:.04em}
+.cal button[aria-selected="true"]{background:#96402C!important;border-color:#96402C!important;color:#fff!important}
+.cal button[aria-selected="true"] small{color:#fff}
+.cal .pad{color:#C9CCCE;font-size:14px}
+.cal .flex{border:1.5px dashed #C9B9A6;color:#8A7A66}
+.cal-note{font-size:12px;letter-spacing:.06em;color:var(--mist);margin:8px 0 14px}
+@media (max-width:420px){.cal button b{font-size:13px}.cal button,.cal .pad,.cal .flex{height:42px!important}}
+/* «Кого и что встретим» + журнал под кнопкой */
+.b3-pair{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;margin:34px 0 26px}
+.b3-words{min-height:0!important;padding:18px 22px!important;display:flex!important;flex-direction:column;gap:4px}
+.b3-words span{font-size:16px;line-height:1.35}
+.b3-gifts{margin:0;font-size:15.5px;line-height:1.55;color:var(--chalk-soft);max-width:42ch}
+@media (max-width:640px){.b3-pair{grid-template-columns:1fr;gap:16px}.b3-words{max-width:240px}}
+.jr-toggle{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1.5px solid #96402C;border-radius:999px;background:#fff;color:#96402C;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.jr-toggle:hover,.jr-toggle:focus-visible{background:#96402C;color:#fff}
+.jr-toggle[aria-expanded="true"]{background:#96402C;color:#fff}
+.journal[hidden]{display:none!important}
+.journal{margin-top:34px}
+.journal #field{margin-top:56px}
+.jr-close{margin-top:30px}
+/* «Кто мы» */
+.who2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+.who2-ph{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:10px;display:block}
+.who2-t{font-size:clamp(18px,2.2vw,22px);line-height:1.5;font-weight:300;margin:0;max-width:34ch}
+.who2-guide{margin-top:22px;font-size:15px;color:var(--chalk-soft)}
+@media (max-width:640px){.who2{grid-template-columns:1fr;gap:16px}.who2-ph{aspect-ratio:3/2;max-height:240px}}
+/* цена — одна карточка */
+.pcard{max-width:560px;border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;background:#fff;box-shadow:0 10px 30px -22px rgba(30,36,33,.45)}
+.pc-main{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pc-sum{font-size:44px;font-weight:400;line-height:1}
+.pc-main span{color:var(--chalk-soft);font-size:15px}
+.pc-dates{margin:8px 0 14px;font-size:14px;color:var(--chalk-soft)}
+.pc-dates b{color:#96402C;font-weight:500}
+.pc-opts{list-style:none;margin:0 0 10px;padding:0}
+.pc-opts li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.pc-opts b{font-weight:500;white-space:nowrap}
+.pc-d{border-top:1px solid var(--line);padding:9px 0}
+.pc-d summary{cursor:pointer;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--chalk)}
+.pc-d ul{margin:8px 0 2px;padding-left:18px;font-size:14px;line-height:1.5;color:var(--chalk-soft)}
+.pc-cta{display:inline-block;margin-top:12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#96402C;text-decoration:none;border-bottom:1.5px solid #96402C;padding-bottom:2px}
+.pc-flex{margin-top:16px;font-size:14.5px;color:var(--chalk-soft);max-width:52ch}
+/* больше воздуха: каждый блок — в экран телефона */
+.why-list article p{font-size:15px;line-height:1.5}
+/* одна длинная гирлянда поверх фона страницы */
+.gl2{position:absolute;top:0;left:0;width:100%;height:0;pointer-events:none;user-select:none;z-index:3;overflow:visible}
+.gl2 svg{position:absolute;top:0;left:0;overflow:visible}
+.gl2 .fl{transform-box:fill-box;transform-origin:50% 0;animation:gl-sway var(--d,5s) ease-in-out var(--dl,0s) infinite alternate;filter:drop-shadow(0 1px 1.5px rgba(40,36,30,.22))}
+@media (prefers-reduced-motion:reduce){.gl2 .fl{animation:none}}
+.topnav{z-index:40}
+@media (max-width:640px){.hero-photo{padding-top:58px!important}}
+/* гирлянда идёт под карточками и картой, но над фоном */
+.species > *,.field > *,.mapwrap,.pcard,.book,.join,.note-page,.ins-grid,.who2-ph,.rprofile-box,.daychips{position:relative;z-index:4}
+.join .steps li:last-child{color:rgba(255,255,255,.85)}
+@media (max-width:640px){
+  #map .facts > div{padding:8px 12px!important}
+  #map .facts b{font-size:22px!important;white-space:nowrap}
+  #map .facts small{font-size:11.5px!important;line-height:1.3!important;display:block}
+}
+</style>
 </head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Язык"><span aria-current="true">RU</span><span aria-hidden="true"> · </span><a href="../../en/issledovaniya/programma/" hreflang="en" lang="en">EN</a></span></nily-bar>
 
 <span id="top"></span>
 <div class="wrap">
-<nav class="topnav" id="topnav" aria-label="Разделы"><ul><li><a class="brand" href="#top">Кольцо Аннапурны</a></li><li><a href="#map">Маршрут</a></li><li><a href="#program">Дни</a></li><li><a href="#inside">Внутри</a></li><li><a href="#roles">Кто мы</a></li><li><a href="#price">Варианты</a></li><li><a href="#terms">Условия</a></li><li><a href="#faq">Вопросы</a></li><li class="nav-cta"><a href="#join">Хочу в экспедицию</a></li></ul></nav>
+<nav class="topnav" id="topnav" aria-label="Разделы"><ul><li><a class="brand" href="#top">Кольцо Аннапурны</a></li><li><a href="#map">Маршрут</a></li><li><a href="#program">Дни</a></li><li><a href="#inside">Находки</a></li><li><a href="#roles">Кто мы</a></li><li><a href="#price">Цена</a></li><li><a href="#faq">Вопросы</a></li><li class="nav-cta"><a href="#join">Хочу в экспедицию</a></li></ul></nav>
 
 
 <header class="cover2 hero-photo" id="head">
   <div class="eyebrow">Экспедиция · Непал · апрель 2027</div>
-  <div class="titlerow"><h1>Кольцо Аннапурны</h1><div class="eyewrap"><button type="button" class="eye" id="eye" aria-label="Гора, которая всё видит. Нажми три раза">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDEADF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 88 L42 22 L50 34 L58 12 L94 88 Z"/><path d="M28 66 C40 52 60 52 72 66 C60 80 40 80 28 66 Z"/><g class="pupil"><circle cx="50" cy="66" r="6" fill="#96402C" stroke="none"/></g><path d="M50 4 V0 M76 14 L80 10 M24 14 L20 10" stroke="#96402C"/></g></svg>
-  </button><div class="secret" id="secret" hidden><i class="sr l"></i><div class="sp"><button type="button" class="sx" id="secret-x" aria-label="Закрыть свиток">×</button><b>имя горы</b><span>«Аннапурна» на санскрите — «полная пищи», богиня урожая. Говорят, это она кормит все долины вокруг. Поэтому на Кольце мы не спешим: едим медленно, благодарим и оставляем горе немного своего.</span></div><i class="sr r"></i></div><span class="eyehint" aria-hidden="true"><svg viewBox="0 0 40 34"><path d="M12 32 C6 22 10 10 22 4" fill="none" stroke="#96402C" stroke-width="1.8" stroke-linecap="round"/><path d="M14 2 L23 3.5 L19 12" fill="none" stroke="#96402C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>здесь пасхалка:<br>нажми на глаз трижды</span></div></div>
-  <div class="hero-act"><a class="cta" href="#join">хочу в экспедицию <span aria-hidden="true">→</span></a><span class="hero-note">≈ 30 марта — 15 апреля 2027<br>даты ориентировочные<br>17 дней · до 8 человек<br>перевал 5 416 м</span></div>
+  <div class="titlerow"><h1>Кольцо Аннапурны</h1></div>
+  <div class="hero-act"><a class="cta" href="#join">хочу в экспедицию <span aria-hidden="true">→</span></a><span class="hero-note">≈ 30 марта — 15 апреля 2027<br>+3 дня гибкости<br>17 дней · до 8 человек<br>перевал 5 416 м</span></div>
   <p class="hero-cap">На фото — Аннапурна III и Гангапурна над долиной Мананга. Фото: Sergey Ashmarin, CC BY-SA 3.0</p>
 </header>
 
 
 
-<!-- MAP -->
+<section id="intro" class="intro">
+  <p class="sub hand">полевой дневник экспедиции</p>
+  <div class="note-page"><span class="np-date">запись первая · Патан</span><p>Кольцо Аннапурны можно пробежать. Мы не будем. Идём медленно: сосны и берёзы с бумажной корой у Мананга, Ледяное озеро, перевал 5 416 м — и вниз, в пустыню Мустанга. Там в реке лежат окаменелые раковины: океан тут был раньше гор, у меня это до сих пор в голове не укладывается.</p><span class="np-sign">— Алина</span></div>
+  <p class="say">«Аннапурна» на санскрите — «полная пищи».</p>
+</section>
+
+
+
+<!-- MAP: профиль высот + карта + кнопки дней + цифры — одним блоком (batch3) -->
 <section id="map">
+  <div class="sec-head"><h2>Маршрут</h2></div>
+  <div class="facts">
+    <div><b>17 дней</b><small>из них 12 в горах</small></div>
+    <div><b>5 416 м</b><small>Торонг-Ла — один из самых высоких пеших перевалов мира</small></div>
+    <div><b>до 8</b><small>человек в группе</small></div>
+    <div><b>≈ 105 км</b><small>пешком, без спешки</small></div>
+  </div>
   <div class="rprofile-box" aria-label="Профиль высот"><svg id="rprofile" viewBox="0 0 900 156" role="img" aria-label="Профиль высот маршрута по дням"></svg><div class="rp-tip" id="rp-tip" hidden></div></div>
   <details class="daytab"><summary>дни в цифрах</summary><div class="daytab-wrap"><table id="daytab"></table></div></details>
   <div class="mapwrap">
@@ -1168,135 +1271,101 @@ p{max-width:64ch}
     <span id="kml-note" class="kml-note" aria-live="polite"></span>
   </div>
   <div class="daychips" id="daychips" role="group" aria-label="Дни на тропе"></div>
+  <p class="say">Гора готова к тебе, а не ты к ней.</p>
 </section>
-<section id="intro" class="intro">
-  <div class="facts">
-    <div><b>17 дней</b><small>из них 12 в горах</small></div>
-    <div><b>5 416 м</b><small>Торонг-Ла — один из самых высоких пеших перевалов мира</small></div>
-    <div><b>до 8</b><small>человек в группе</small></div>
-    <div><b>≈ 105 км</b><small>пешком, без спешки</small></div>
-  </div>
-  <p class="sub hand">полевой дневник экспедиции</p>
-  <div class="note-page"><span class="np-date">запись первая · Патан</span><p>Кольцо Аннапурны можно пробежать. Мы не будем. Идём медленно: сосны и берёзы с бумажной корой у Мананга, Ледяное озеро, перевал 5 416 м — и вниз, в пустыню Мустанга. Там в реке лежат окаменелые раковины: океан тут был раньше гор, у меня это до сих пор в голове не укладывается. Две ночи у Мананга, чтобы тело догнало высоту. У каждого свой полевой журнал и задания: растереть полынь, найти гранат в камне, заварить облепиху. А в конце горячий душ, источники и спа. На Марди я после одного крутого подъёма два дня отходила, икры, так что спа — это техника безопасности.</p><span class="np-sign">— Алина</span></div>
-  <div class="quickcal"><p class="qc-head">когда и где · апрель 2027 · даты ориентировочные</p><div class="qc-grid">
-    <span class="d">с ~23.03</span><span class="p">Катманду и Патан <small>по желанию, до старта</small></span>
-    <span class="d">дни 1–2 · 30–31.03</span><span class="p">Патан</span>
-    <span class="d">день 3 · 1.04</span><span class="p">Покхара</span>
-    <span class="d">день 4 · 2.04</span><span class="p">Дарапани <small>старт Кольца</small></span>
-    <span class="d">день 5 · 3.04</span><span class="p">Чаме</span>
-    <span class="d">день 6 · 4.04</span><span class="p">Верхний Писанг</span>
-    <span class="d">день 7 · 5.04</span><span class="p">Нгавал</span>
-    <span class="d">дни 8–9 · 6–7.04</span><span class="p">Брага · Мананг</span>
-    <span class="d">день 10 · 8.04</span><span class="p">Як Кхарка</span>
-    <span class="d">день 11 · 9.04</span><span class="p">Торонг Педи</span>
-    <span class="d">день 12 · 10.04</span><span class="p">Муктинатх <small>перевал</small></span>
-    <span class="d">день 13 · 11.04</span><span class="p">Муктинатх <small>баня · запасной</small></span>
-    <span class="d">день 14 · 12.04</span><span class="p">Кагбени → Марфа</span>
-    <span class="d">день 15 · 13.04</span><span class="p">Татопани</span>
-    <span class="d">день 16 · 14.04</span><span class="p">Покхара <small>спа</small></span>
-    <span class="d">день 17 · 15.04</span><span class="p">Покхара <small>финиш · можно остаться</small></span>
-  </div><p class="qc-foot">Запасной день и погода могут сдвинуть финиш до ~17.04.</p></div>
-  <span id="cover-crypt"></span>
-</section>
-
-
-
 <section id="program">
   <div class="sec-head"><h2>Дневник по дням</h2><span class="hand">из журнала № 3</span></div>
   <div class="booknav" id="booknav">
     <button type="button" class="bk-arr" id="bk-prev" aria-label="Предыдущий разворот">‹</button>
-    <div class="bk-tabs" id="bk-tabs" role="tablist" aria-label="Дни"></div>
+    <div class="bk-tabs" id="bk-tabs" role="tablist" aria-label="Календарь: нажми на дату"></div>
     <button type="button" class="bk-arr" id="bk-next" aria-label="Следующий разворот">›</button>
     <span class="bk-count" id="bk-count"></span>
   </div>
+  <p class="cal-note">нажми на дату · пунктир — +3 дня гибкости</p>
   <div class="book"><div class="pages" id="days" tabindex="0" aria-label="Дневник: листай вбок"></div></div>
 </section>
 
 <section id="inside">
-  <div class="sec-head"><h2>Что внутри экспедиции</h2><span class="hand">всё открыто, без замков</span></div>
-  <p class="ins-lead">Это я собирала пять месяцев, пока живу в Непале: болтала с хозяевами лоджей, пастухами и мастерами, а остальное докапывала хардкорными инструментами — спутниковые снимки, карты рельефа, научные справочники. Ничего не прячу: все исследования открыты всем на <a href="/nepal/">shikut.com/nepal</a>.</p>
-  <div class="inside">
-    <article class="ins ins-field ins-wide"><div class="ins-art ins-grid ins-grid6" id="tz-field"></div><div class="ins-body"><span class="ins-k">полевой журнал натуралиста · что найдём на Кольце</span><h3 id="tz-field-h">Находки на тропе</h3><p>Двенадцать кадров для затравки — от Ледяного озера до бани на дровах. А дал бат будет везде, и всегда с добавкой. Остальное — травы, камни, небо, звери и птицы — в полевом журнале.</p><a class="ins-more ins-btn" href="#field">смотреть все находки <span aria-hidden="true">→</span></a></div></article>
-    <article class="ins ins-practice"><div class="ins-art ins-words" aria-hidden="true"><span>тишина до обеда</span><span>какао в первый вечер</span><span>чай из облепихи</span><span>перевал на рассвете</span></div><div class="ins-body"><span class="ins-k">практики пути</span><h3>Ритм, а не гонка</h3><p>Утро начинается с тишины, первый вечер — с какао и знакомства, последний вечер на тропе — с подарков. Остальное расскажем на созвоне.</p></div></article>
-    <article class="ins ins-gifts"><div class="ins-art ins-parcel" aria-hidden="true"><div class="parcel"><i></i><em>открыть в последний вечер</em></div></div><div class="ins-body"><span class="ins-k">от мастеров Непала</span><h3>Подарки, которые пригодятся</h3><p>Не кружка с фотографией. Вещи от мастеров Патана и горных деревень, которых мы нашли сами, — то, что согреет в Торонг Педи и останется с тобой. Что именно — узнаешь в первый вечер.</p></div></article>
+  <div class="sec-head"><h2>Кого и что встретим</h2><span class="hand">честные шансы, а не обещание</span></div>
+  <p class="ins-lead">Это я собирала пять месяцев, пока живу в Непале: болтала с хозяевами лоджей, пастухами и мастерами, а остальное докапывала хардкорными инструментами. Все исследования открыты на <a href="/nepal/">shikut.com/nepal</a>.</p>
+  <div id="nature"><div class="species" id="species"></div></div>
+  <div class="b3-pair">
+    <div class="ins-art ins-words b3-words" aria-label="Записка"><span>Какао на закате</span><span>Перевал на рассвете</span><span>Чай из облепихи</span><span>Яблочный пирог</span><span>И они</span><span>Горы</span></div>
+    <p class="b3-gifts">В последний вечер на тропе — подарки от мастеров Патана и горных деревень. Вещи, которые согреют в Торонг Педи. Что именно — секрет.</p>
+  </div>
+  <button type="button" class="jr-toggle" id="jr-open" aria-expanded="false" aria-controls="journal">Открыть полевой журнал</button>
+  <div class="journal" id="journal" hidden>
+    <div class="inside">
+    <article class="ins ins-field ins-wide"><div class="ins-art ins-grid ins-grid6" id="tz-field"></div><div class="ins-body"><span class="ins-k">полевой журнал натуралиста · что найдём на Кольце</span><h3 id="tz-field-h">Находки на тропе</h3><p>Двенадцать кадров для затравки. Дал бат будет везде, и всегда с добавкой.</p><a class="ins-more ins-btn" href="#field">смотреть все находки <span aria-hidden="true">↓</span></a></div></article>
+    </div>
+    <div id="field">
+      <div class="sec-head"><h2>Полевой журнал натуралиста</h2></div>
+      <div class="ftabs" id="ftabs" role="group" aria-label="Разделы журнала"></div>
+      <div class="field" id="fieldlist"></div>
+    </div>
+    <button type="button" class="jr-toggle jr-close" aria-controls="journal">Закрыть журнал</button>
   </div>
 </section>
-<div id="locked"><section id="nature">
-  <div class="sec-head"><h2>Кого и что встретим</h2><span class="hand">честные шансы, а не обещание</span></div>
-  <div class="species" id="species"></div>
-</section><section id="field">
-  <div class="sec-head"><h2>Полевой журнал натуралиста</h2></div>
-  <div class="ftabs" id="ftabs" role="group" aria-label="Разделы журнала"></div>
-  <div class="field" id="fieldlist"></div>
-</section></div>
 
 <section id="why">
   <div class="sec-head"><h2>Не просто трек</h2></div>
   <div class="why why-list">
-    <article><span class="why-n">13</span><h3>Мы изучили Кольцо</h3><p>Тринадцать исследований до выхода на тропу: какие травы заваривают в Мананге, где растёт облепиха, в каком русле лежат шалиграмы, кто ткёт на станках в Муктинатхе и где небо темнее всего. Это не пересказ путеводителей — и мы продолжаем изучать.</p></article>
-    <article><span class="why-n">2 ночи</span><h3>Медленно, чтобы дойти</h3><p>Две ночи в Браге у Мананга с радиальным выходом к Ледяному озеру и запасной день в Муктинатхе после перевала. Тело привыкает к высоте, а у тебя есть время просто посидеть на крыше с чаем.</p></article>
-    <article><span class="why-n">тепло</span><h3>Гедонизм, а не достижизм</h3><p>Бассейн в Покхаре до гор, горячие источники в Татопани и спа после. Лоджи отбираем сами: чисто, тепло, горячий душ и хозяин, который рад гостям.</p></article>
-    <article><span class="why-n">свои</span><h3>Изнутри, а не из окна джипа</h3><p>Алина живёт в Непале и почти всё время проводит с местными: говорим с хозяевами, мастерами и пастухами — поэтому нас пускают туда, куда туристов обычно не зовут.</p></article>
+    <article><span class="why-n">13</span><h3>Мы изучили Кольцо</h3><p>Тринадцать исследований до тропы: травы Мананга, облепиха, шалиграмы, ткачи Муктинатха и где небо темнее всего.</p></article>
+    <article><span class="why-n">2 ночи</span><h3>Медленно, чтобы дойти</h3><p>Две ночи в Браге, выход к Ледяному озеру, запасной день после перевала. Тело догоняет высоту, а ты сидишь на крыше с чаем.</p></article>
+    <article><span class="why-n">тепло</span><h3>Гедонизм, а не достижизм</h3><p>Бассейн в Покхаре, горячие источники в Татопани, спа в конце. Лоджи выбираем сами: тепло и горячий душ.</p></article>
+    <article><span class="why-n">свои</span><h3>Изнутри</h3><p>Я живу в Непале и дружу с местными, поэтому нас зовут туда, куда туристов обычно не зовут.</p></article>
   </div>
 </section>
 <section id="roles">
   <div class="sec-head"><h2>Кто мы</h2></div>
-  <div class="team">
-  <div class="roles">
-    <div class="role l"><span class="who l">Алина Шикуть</span><h3>Опыт и смысл</h3>
-      <p class="bio">Дизайнер и куратор впечатлений. Семь лет придумывала и собирала большие велнес-события и комьюнити, концепты отелей и пространств. Живёт долгими заездами — Турция, Таиланд, Бали, Португалия, — а Непал стал вторым домом: живёт в Патане и почти всё время проводит с местными. Перед этой экспедицией собрала тринадцать исследований по Кольцу. Её правило в горах: не мы покоряем гору — это гора решает, готова ли она к нам.</p>
-      <ul><li>Утра в тишине, чайные церемонии, какао</li><li>Полевой журнал и задания по пути</li><li>Отбор лоджей: куда не стыдно привезти друга</li></ul></div>
-    <div class="role"><span class="who" style="color:var(--ok)">Гид и портер</span><h3>Путь и безопасность</h3>
-      <p class="bio">Лицензированный горный гид и портер, оба проверенные — как того требуют правила заповедника.</p>
-      <ul><li>Темп, высота, акклиматизация</li><li>Решения по погоде на перевале</li><li>Портер несёт общие вещи экспедиции</li></ul></div>
+  <div class="who2">
+    <!-- ФОТО АЛИНЫ: чтобы заменить, поменяй путь в src (сейчас /img/me.jpg с основного сайта) -->
+    <img class="who2-ph" src="/img/me.jpg" alt="Алина Шикуть" loading="lazy">
+    <p class="who2-t">Мы друзья. Я Алина, проектирую опыт для людей. Прожила в Непале пять месяцев, общаясь только с местными, и бесповоротно влюбилась. Собираю друзей и друзей друзей, чтобы вместе сделать трип мечты.</p>
   </div>
-  </div>
+  <p class="who2-guide"><b>С нами гид и портер</b> — лицензированные и проверенные. Темп, высота и решения на перевале — за гидом.</p>
 </section>
 
 <section id="price">
-  <div class="sec-head"><h2>Варианты участия</h2><span class="hand">выбери, что подходит</span></div>
-  <div class="price-cards">
-    <article class="price-card"><span class="pc-k">Стандарт</span><span class="pc-price">$2 200</span><p>Полная программа: гид, портер, лоджи на тропе, баня, место в номере на двоих, обратно — свой микроавтобус.</p></article>
-    <article class="price-card"><span class="pc-k">Свой номер на тропе</span><span class="pc-price">$2 400</span><p>То же самое, но отдельный номер на тропе, в Патане и в Покхаре — без соседа.</p></article>
-    <article class="price-card"><span class="pc-k">Уже в Непале — встречаемся в Покхаре</span><span class="pc-price">$2 066</span><span class="pc-save">экономия $134</span><p>Прилетаешь сам прямо в Покхару к началу тропы — без Патана и перелёта туда.</p></article>
-    <article class="price-card"><span class="pc-k">Уже в Непале — встречаемся на тропе</span><span class="pc-price">$2 041</span><span class="pc-save">экономия $159</span><p>Присоединяешься прямо в Дарапани — плюс без первой ночи в Покхаре.</p></article>
+  <div class="sec-head"><h2>Сколько стоит</h2></div>
+  <div class="pcard">
+    <div class="pc-main"><b class="pc-sum">$2 200</b><span>вся программа, номер на двоих</span></div>
+    <p class="pc-dates">≈ 30 марта — 15 апреля 2027 · <b>+3 дня гибкости</b> · до 8 человек</p>
+    <ul class="pc-opts">
+      <li><span>Свой номер на тропе, в Патане и Покхаре</span><b>$2 400</b></li>
+      <li><span>Уже в Непале — встречаемся в Покхаре</span><b>$2 066</b></li>
+      <li><span>Встречаемся сразу на тропе, в Дарапани</span><b>$2 041</b></li>
+    </ul>
+    <details class="pc-d"><summary>Что входит</summary><ul><li>Пермиты ACAP и TIMS</li><li>Лицензированный гид и портер</li><li>2 ночи в Патане и перелёт Катманду — Покхара</li><li>2 ночи в Покхаре: отель с бассейном и курорт со спа</li><li>Лоджи на тропе, 10 ночей, и 2 ночи в Panorama Inn в Муктинатхе</li><li>Джипы по маршруту и свой микроавтобус из Покхары в Катманду — для тех, кто не остаётся</li><li>Баня на дровах после перевала и спа после гор</li><li>Подарки от мастеров Непала и полевой журнал</li></ul></details>
+    <details class="pc-d"><summary>Что не входит</summary><ul><li>Перелёт до Катманду</li><li>Виза Непала: $50 на 30 дней; если приезжаешь с 23.03 или остаёшься в Покхаре — на 90 дней, $125</li><li>Жильё до старта и после финиша в стоимость не входит, но мы поможем найти хорошие варианты по хорошим ценам</li><li>Страховка с покрытием высоты до 6 000 м и эвакуацией</li><li>Еда на тропе (≈ $25–30 в день) и чаевые гиду и портеру</li><li>Личный портер — по желанию</li></ul></details>
+    <a class="pc-cta" href="#join">как записаться <span aria-hidden="true">↓</span></a>
   </div>
-  <p class="hand" style="margin-top:14px">Гид, портер, лоджи, баня и еда — одинаковые во всех вариантах. Разница — только в логистике до начала тропы.</p>
-</section>
-
-<section id="terms">
-  <div class="sec-head"><h2>Условия</h2></div>
-  <div class="terms">
-    <div class="tm-main"><span class="tm-k">даты</span><b>≈ 30.03 — 15.04.2027</b><small>ориентировочно: финиш в Покхаре 15–17.04. Катманду и Патан с ~23.03 — по желанию. Точные даты — на созвоне</small><span class="tm-k">группа</span><b>до 8 человек</b><span class="tm-k">стоимость</span><b>$2 200</b><span class="tm-k">как оплатить</span><ul class="pay"><li>крипта</li><li>тенге</li><li>рубли</li><li>непальские рупии</li><li>доллары наличными</li><li>картой</li></ul></div>
-    <div class="tm-col"><h3>Входит</h3><ul><li>Пермиты ACAP и TIMS</li><li>Лицензированный гид и портер</li><li>2 ночи в Патане</li><li>Перелёт Катманду — Покхара</li><li>2 ночи в Покхаре: отель с бассейном и курорт со спа</li><li>Лоджи на тропе, 10 ночей, и 2 ночи в Panorama Inn в Муктинатхе</li><li>Джипы по маршруту и свой микроавтобус из Покхары в Катманду — для тех, кто не остаётся</li><li>Баня на дровах в Муктинатхе после перевала</li><li>Спа после гор: массаж, сауна, парная</li><li>Подарки от мастеров Непала (что именно — секрет)</li><li>Полевой журнал и все задания экспедиции</li></ul></div>
-    <div class="tm-col"><h3>Не входит</h3><ul><li>Международный перелёт до Катманду</li><li>Виза Непала: $50 на 30 дней; если приезжаешь с 23.03 или остаёшься в Покхаре — на 90 дней, $125</li><li>Жильё до старта и после финиша в стоимость не входит, но мы поможем найти хорошие варианты по хорошим ценам</li><li>Страховка с покрытием высоты до 6 000 м и эвакуацией</li><li>Еда на тропе (≈ $25–30 в день)</li><li>Чаевые гиду и портеру</li><li>Личный портер — по желанию</li></ul></div>
-  </div>
+  <p class="pc-flex">+3 дня — наш запас. Найдём по пути крутое место, где захочется подольше отдохнуть, — останемся.</p>
 </section>
 
 <section id="join">
   <div class="join">
     <h2>Хочу в экспедицию</h2>
-    <ol class="steps"><li><b>Напиши Алине</b> — пара слов о себе.</li><li><b>Короткий созвон</b> — 10 минут, просто познакомиться.</li><li><b>Бронь места</b> — после созвона пришлём детали и способ оплаты.</li></ol>
+    <ol class="steps"><li><b>Напиши мне</b> — пара слов о себе.</li><li><b>Созвон на 10 минут</b> — просто познакомиться.</li><li><b>Бронь места</b> — детали пришлю после созвона.</li></ol>
     <div class="contact" id="contact"><span class="tm-k">написать</span><span class="contact-links" id="contact-v"><a href="https://t.me/ashikut" target="_blank" rel="noopener">Telegram <span class="ch">@ashikut</span> →</a><a href="https://wa.me/qr/DPEHJCDQHX7XD1" target="_blank" rel="noopener">WhatsApp <span class="ch">Алина</span> →</a></span></div>
   </div>
 </section>
 
 <section id="faq">
   <div class="sec-head"><h2>Вопросы</h2></div>
-  <details class="qa"><summary>Нужна ли подготовка?</summary><p>Техника не нужна — нужна выносливость: ходим в среднем по 7 часов в день, а самый трудный день — перевал (выходим около четырёх утра, в пути 8–10 часов), но он того стоит. Если без проблем выдерживаешь 3–5 часов подъёма — справишься, темп подстраиваем под группу. Перед походом, конечно, желательно чувствовать себя хорошо.</p></details>
-  <details class="qa"><summary>5 416 м — это опасно?</summary><p>Высоту набираем постепенно: две ночи в Браге у Мананга, радиальный выход к Ледяному озеру, запасной день после перевала. Решения по самочувствию принимает лицензированный гид. Страховка с эвакуацией обязательна — подскажем, какую выбрать.</p></details>
-  <details class="qa"><summary>Будет холодно?</summary><p>Апрель на Кольце — самый сезон: внизу тепло и цветут рододендроны, наверху ещё зима, ночью в Торонг Педи сильный мороз, на перевале бывает снег и ветер. На Марди ночью было так холодно, что я не вылезла снимать звёзды, — поэтому про спальник не шучу. Комнаты в лоджах не отапливаются, тёплая только общая столовая — нужен пуховик и спальник до −10 °C. Всё это можно взять в аренду в Тамеле, мы поможем.</p></details>
-  <details class="qa"><summary>Что нести самому?</summary><p>Свой рюкзак 6–8 кг: тёплые вещи, вода, личное. Общие вещи экспедиции несёт портер, личного можно взять по желанию. Со снаряжением поможем: у нас есть конструктор рюкзака и гайд, что выбрать.</p></details>
-  <details class="qa"><summary>Где ночуем?</summary><p>До и после гор — Патан и Покхара. На тропе лоджи отбираем по одному правилу: куда не стыдно привезти друга. Большую часть мест бронируем заранее. Чисто, тепло, горячий душ и хозяин, который рад гостям.</p></details>
-  <details class="qa"><summary>Что едим?</summary><p>Дал-бат, супы, момо, тибетский хлеб, яблочные пироги в Марфе — в местах, которые мы уже сами выбрали и проверили. Вегетарианцам легко. Еду на тропе каждый оплачивает сам — так честнее: ешь сколько хочешь.</p></details>
-  <details class="qa"><summary>Я никогда не был в Непале</summary><p>Это супер — ты сразу окунёшься в живой Непал, а не туристический, и это очень круто: всё главное ещё впереди. Встретим в аэропорту Катманду, а в конце довезём из Покхары обратно в Катманду. Первые два дня — без тропы: Патан, снаряжение, знакомство.</p></details>
-  <details class="qa"><summary>Можно приехать раньше или остаться дольше?</summary><p>Да. С ~23 марта мы в Катманду и Патане: приезжай раньше — покажем город и мастеров, поможем со снаряжением. А после финиша можно остаться в Покхаре пожить подольше: озеро, йога, параплан. Жильё в эти дни в стоимость не входит, но мы поможем найти хорошие варианты по хорошим ценам.</p></details>
+  <details class="qa"><summary>Нужна ли подготовка?</summary><p>Техника не нужна, нужна выносливость: в среднем 7 часов ходьбы в день. Самый трудный — перевал: выходим около четырёх утра, идём 8–10 часов. Выдерживаешь 3–5 часов подъёма — справишься, темп подстраиваем под группу.</p></details>
+  <details class="qa"><summary>5 416 м — это опасно?</summary><p>Высоту набираем медленно: две ночи в Браге, выход к Ледяному озеру, запасной день после перевала. По самочувствию решает лицензированный гид. Страховка с эвакуацией обязательна — подскажем какую.</p></details>
+  <details class="qa"><summary>Будет холодно?</summary><p>Внизу цветут рододендроны, наверху ещё зима: ночью в Торонг Педи сильный мороз. На Марди ночью было так холодно, что я не вылезла снимать звёзды, поэтому про спальник не шучу. Комнаты не отапливаются: нужен пуховик и спальник до −10 °C. Всё можно взять в аренду в Тамеле, поможем.</p></details>
+  <details class="qa"><summary>Что нести самому?</summary><p>Свой рюкзак 6–8 кг: тёплое, вода, личное. Общие вещи несёт портер. Со снаряжением поможем — есть конструктор рюкзака и гайд.</p></details>
+  <details class="qa"><summary>Где ночуем?</summary><p>До и после гор — Патан и Покхара. На тропе лоджи выбираем по одному правилу: куда не стыдно привезти друга. Чисто, тепло, горячий душ.</p></details>
+  <details class="qa"><summary>Что едим?</summary><p>Дал бат, супы, момо, тибетский хлеб, яблочный пирог в Марфе. Вегетарианцам легко. Еду на тропе каждый оплачивает сам — ешь сколько хочешь.</p></details>
+  <details class="qa"><summary>Я никогда не был в Непале</summary><p>Это супер: сразу попадёшь в живой Непал, а не туристический. Встретим в аэропорту Катманду, первые два дня без тропы — Патан, снаряжение, знакомство.</p></details>
+  <details class="qa"><summary>Можно приехать раньше или остаться дольше?</summary><p>Да. С ~23 марта мы в Катманду и Патане — приезжай раньше, покажем город и мастеров. После финиша можно остаться в Покхаре: озеро, йога, параплан. Жильё в эти дни в стоимость не входит, но мы поможем найти хорошие варианты по хорошим ценам.</p></details>
 </section>
 
 <footer class="pagefoot" id="sources">
   <div class="foot">
-    <span class="hand">последняя строчка письма горы</span>
-    <span id="last-line"></span>
+    <p class="say">До встречи на тропе.</p>
     <small>Алина · Кольцо Аннапурны · апрель 2027</small>
   </div>
   <details class="credits" id="credits"><summary>Фотографии мест и животных — Wikimedia Commons и другие свободные архивы (CC BY, CC BY-SA, CC0). Мы указываем каждого автора <span>· показать всех</span></summary>
@@ -1321,7 +1390,7 @@ p{max-width:64ch}
 "use strict";
 
 var DAYS = [
- {n:1, d:"день 1 · 30.03", t:"Патан", m:"прилёт", a:"Встречаем в аэропорту и везём в Патан — старый город мастеров, где живём мы сами. Неварский дом, крыша с видом на храмы. Кто прилетел раньше, с ~23 марта, уже обжился тут с нами.", l:"Вечер на крыше: какао и знакомство. Выдаём дневники из бумаги локта."},
+ {n:1, d:"день 1 · 30.03", t:"Патан", m:"прилёт", a:"Встречаем в аэропорту и везём в Патан, город мастеров, где живём мы сами. Неварский дом, крыша с видом на храмы.", l:"Вечер на крыше: какао и знакомство. Выдаём дневники из бумаги локта."},
  {n:2, d:"день 2 · 31.03", t:"Патан · Тамель", m:"день сборов", a:"Идём по проверенным лавкам: пуховки, палки, спальники в аренду — то, что нужно, без туристических цен. Проверяем снаряжение.", l:"Дворы мастеров Патана: латунь, дерево, бумага. Каждый выбирает себе одну вещь в дорогу."},
  {n:3, d:"день 3 · 1.04", t:"Покхара", m:"самолёт 25 мин · отель с бассейном", a:"Утренний перелёт: Гималаи в иллюминаторе — садись справа. Озеро Фева, бассейн, последний вечер в городе.", l:"Закат у воды и письмо себе — откроешь его после перевала."},
  {n:4, d:"день 4 · 2.04", t:"Дарапани 1860", m:"джип · 7–8 часов", a:"Джип вверх по долине Марсъянди: пыльный низ проезжаем и выходим там, где начинается настоящая тропа.", l:"Первый ужин в лодже: дал-бат и правило экспедиции — ни одного «надо», только «хочется»."},
@@ -1332,12 +1401,12 @@ var DAYS = [
  {n:9, d:"день 9 · 7.04", t:"Ледяное озеро 4620", m:"радиальный выход · ночуем в Браге", a:"Подъём к озеру Кичо Тал: +1100 м и обратно вниз. Лучшая подготовка к перевалу.", l:"Созерцание неба у воды."},
  {n:10, d:"день 10 · 8.04", t:"Як Кхарка 4050", m:"короткий день", a:"Долина пастухов: яки, голубые бараны на склонах, бородачи над головой.", l:"Медленный шаг, чай с имбирём и разговор о том, что ты оставляешь внизу."},
  {n:11, d:"день 11 · 9.04", t:"Торонг Педи 4540", m:"", a:"Последний лодж перед перевалом. Ложимся рано.", l:"Тихий вечер: флаги, которые мы привезли, подписываем каждый своим."},
- {n:12, d:"день 12 · 10.04", t:"Перевал Торонг-Ла 5416 → Муктинатх", m:"выход затемно · 8–10 ч · ночь в Panorama Inn, 3760", a:"Подъём затемно, с фонариками. Рассвет на подъёме, флаги на перевале и долгий спуск в Мустанг.", l:"После спуска — баня на дровах на 3\u00a0760\u00a0м, самая высокая на треках Непала. Берёзовые веники (хозяева везут их из Казахстана), можжевельник и травы с тропы, ледяная вода горных источников и чай между заходами."},
- {n:13, d:"день 13 · 11.04", t:"Муктинатх, запасной день", m:"3760 · Panorama Inn", a:"Если на перевале снег — ждём. Если нет — Муктинатх: храм, 108 источников и огонь, который горит прямо из воды. Живём в Panorama Inn с залом для медитаций и видом на долину.", l:"После вчерашней бани — ничего не делаем: зал для медитаций, тишина у храма, вид на долину. Можно дописать дневник или просто полежать — этот день по расписанию про отдых, а не про достижения."},
+ {n:12, d:"день 12 · 10.04", t:"Перевал Торонг-Ла 5416 → Муктинатх", m:"выход затемно · 8–10 ч · ночь в Panorama Inn, 3760", a:"Подъём затемно, с фонариками. Рассвет на подъёме, флаги на перевале и долгий спуск в Мустанг.", l:"После спуска — баня на дровах на 3\u00a0760\u00a0м, самая высокая на треках Непала. Берёзовые веники из Казахстана, можжевельник, ледяная вода из источников и чай между заходами."},
+ {n:13, d:"день 13 · 11.04", t:"Муктинатх, запасной день", m:"3760 · Panorama Inn", a:"Если на перевале снег — ждём. Если нет — Муктинатх: храм, 108 источников и огонь, который горит прямо из воды.", l:"Ничего не делаем: зал для медитаций в Panorama Inn, тишина у храма, вид на долину. Можно просто полежать."},
  {n:14, d:"день 14 · 12.04", t:"Кагбени → Марфа 2670", m:"пешком до Кагбени · джип до Марфы", a:"Спускаемся в средневековую Кагбени у ворот Верхнего Мустанга, ищем шалиграмы в русле Кали-Гандаки, а после обеда, когда поднимается ветер, едем джипом в белую Марфу.", l:"Шалиграмы — окаменелые аммониты: фотографируем и оставляем реке. Вечером яблочный пирог и сидр."},
  {n:15, d:"день 15 · 13.04", t:"Татопани 1190", m:"джип вниз по Кали-Гандаки", a:"Из пустыни Мустанга в субтропики за несколько часов. Горячие источники у реки.", l:"Чайная церемония у горячей воды."},
  {n:16, d:"день 16 · 14.04", t:"Покхара", m:"джип · курорт со спа", a:"Возвращаемся к озеру. Массаж, сауна, парная — каждому. Около 14 апреля в Непале Новый год — город празднует вместе с нами.", l:"Интеграция: что ты увозишь с горы."},
- {n:17, d:"день 17 · 15.04", t:"Покхара · финиш", m:"можно остаться подольше", a:"Последнее утро у озера Фева. Кто улетает — везём своим микроавтобусом в Катманду. А в Покхаре можно остаться пожить подольше: озеро, лодки, йога, параплан над Сарангкотом — поможем найти жильё.", l:"Завтрак на крыше с видом на озеро и горы, которые мы только что обошли. Перечитываем письма, которые писали себе на третий день."}
+ {n:17, d:"день 17 · 15.04", t:"Покхара · финиш", m:"можно остаться подольше", a:"Последнее утро у озера Фева. Кто улетает — везём своим микроавтобусом в Катманду. Кто хочет — остаётся в Покхаре подольше: лодки, йога, параплан. Поможем с жильём.", l:"Завтрак на крыше и письма, которые писали себе на третий день."}
 ];
 var DAYPH = {1:"ring/patan2.jpg",2:"ring/thamel2.jpg",3:"ring/phewa2.jpg",4:"places/dharapani_0.jpg",5:"places/chame_1.jpg",6:"ring/chorten.jpg",7:"places/ngawal_0.jpg",8:"ring/braga.jpg",9:"ring/icelake_nov.jpg",10:"places/yak_0.jpg",11:"places/pedi_0.jpg",12:"ring/thorong_trek.jpg",13:"ring/banya_panorama.jpg",14:"ring/kagbeni_v.jpg",15:"ring/tatopani.jpg",16:"places/pokhara_1.jpg",17:"../../dnevnik/photo/2026-12-05_07-760w.jpg"};
 var DAYCAP = {1:"площадь Дарбар в Патане",2:"Тамель вечером",3:"закат над Февой",4:"Дарапани",5:"Чаме и Аннапурна II",6:"Нижний и Верхний Писанг",7:"Нгавал",8:"поля Браги",9:"Ледяное озеро",10:"Як Кхарка",11:"дорога к Торонг Педи",12:"подъём к Торонг-Ла",13:"баня Panorama Inn",14:"Кагбени и Нилгири",15:"мост у Татопани",16:"вид из Сарангкота",17:"наше утро в Покхаре"};
@@ -1412,8 +1481,14 @@ BUILD_DAYS();
   function cur(){ return Math.round(vp.scrollLeft / Math.max(1, pw())); }
   function go(i){ i = Math.max(0, Math.min(pages.length-1, i)); if(per()===2) i -= i%2; vp.scrollTo({left: pages[i].offsetLeft - pages[0].offsetLeft, behavior: RM ? "auto" : "smooth"}); }
   window.goDiaryPage = function(n){ go(n-1); };
-  DAYS.forEach(function(d,i){ var b = el("button",{type:"button",role:"tab",text:String(d.n),"aria-label":"День "+d.n}); b.addEventListener("click", function(){ go(i); }); tabs.appendChild(b); });
-  function sync(){ var i = cur(), p = per(), last = Math.min(pages.length, i+p); [].forEach.call(tabs.children, function(b,k){ b.setAttribute("aria-selected", String(k>=i && k<last)); });
+  tabs.classList.add("cal");
+  ["пн","вт","ср","чт","пт","сб","вс"].forEach(function(w){ tabs.appendChild(el("span",{class:"wd","aria-hidden":"true",text:w})); });
+  tabs.appendChild(el("span",{class:"pad","aria-hidden":"true",text:"29"}));
+  DAYS.forEach(function(d,i){ var dt = new Date(2027,2,30+i), dd = dt.getDate(), mar = dt.getMonth()===2;
+    var b = el("button",{type:"button",role:"tab","data-i":String(i),"aria-label":"День "+d.n+", "+dd+(mar?" марта":" апреля")+": "+d.t},[el("b",{text:String(dd)+(i===0?" мар":dd===1?" апр":"")}), el("small",{text:"день "+d.n})]);
+    b.addEventListener("click", function(){ go(i); }); tabs.appendChild(b); });
+  [16,17,18].forEach(function(x){ tabs.appendChild(el("span",{class:"flex",title:"+3 дня гибкости"},[el("b",{text:String(x)}), el("small",{text:"+3"})])); });
+  function sync(){ var i = cur(), p = per(), last = Math.min(pages.length, i+p); [].forEach.call(tabs.querySelectorAll("button[data-i]"), function(b){ var k = +b.getAttribute("data-i"); b.setAttribute("aria-selected", String(k>=i && k<last)); });
     var a = Math.min(i+1, DAYS.length), z = Math.min(i+p, DAYS.length); cnt.textContent = a===z ? "день "+a+" из "+DAYS.length : "дни "+a+"–"+z+" из "+DAYS.length; }
   document.getElementById("bk-prev").addEventListener("click", function(){ go(cur()-per()); });
   document.getElementById("bk-next").addEventListener("click", function(){ go(cur()+per()); });
@@ -1559,13 +1634,13 @@ var RINGPH = {"icelake_ice": {"f": "ring/icelake_ice.jpg", "t": "Ice Lake near M
 /* landing teasers: what we can promise, the rest behind a soft lock */
 setTimeout(function(){
   var fbox = document.getElementById("tz-field"); if(!fbox) return;
-  var h = document.getElementById("tz-field-h"); if(h) h.textContent = FIELD.length+" находок на тропе";
+  var h = document.getElementById("tz-field-h"); if(h) h.textContent = "Находки на тропе";
   function tile(src, name, open){ return el("figure",{class:"tz"+(open?"":" tz-lock")},[el("img",{src:src, alt:open?name:"", loading:"lazy"}), open ? null : el("span",{class:"tz-paper","aria-hidden":"true"}), el("figcaption",{text: open ? name : "откроется участникам"})]); }
   [["ring/icelake_ice.jpg","Ледяное озеро · Кичо Тал","icelake_ice"],["ring/thorong_flags.jpg","Торонг-Ла · 5\u00a0416\u00a0м","thorong_flags"],["ring/mukti_taps.jpg","108 источников Муктинатха","mukti_taps"],["../../dnevnik/photo/2026-12-05_01-760w.jpg","яблочный пирог Марфы",""],["ring/banya_vihta.jpg","баня на дровах после перевала","banya_vihta"],["ring/sky_mustang.jpg","звёздное небо Мустанга","sky_mustang"],["ring/seabuck.jpg","облепиховый сок","seabuck"],["field/shaligram.jpg","шалиграмы в реке",""],["species/yak.jpg","яки на пастбищах",""],["ring/bharal.jpg","голубые бараны","bharal"],["ring/birch.jpg","бумажная берёза","birch"],["../../dnevnik/photo/2026-12-02_09-760w.jpg","гранат в сланце · Марди",""]].forEach(function(x){ var t=tile(x[0], x[1], true), c=x[2]&&RINGPH[x[2]]; if(c){ t.title="Фото: "+c.by+", "+c.lic; } else if(/dnevnik/.test(x[0])){ t.title="Фото: Алина и Дима, Марди Химал"; } fbox.appendChild(t); });
 }, 0);
 /* the mountain's eye: three clicks */
 (function(){
-  var eye = document.getElementById("eye"), n = 0, p = eye.querySelector(".pupil");
+  var eye = document.getElementById("eye"); if(!eye) return; var n = 0, p = eye.querySelector(".pupil");
   eye.addEventListener("click", function(){ n++; if(p) p.style.transform = "translate("+(n%2? -5:5)+"px,0)";
     if(n>=3){ var s = document.getElementById("secret"); var hint = document.querySelector(".eyehint"); if(s.hidden){ s.hidden = false; hint.hidden = true; requestAnimationFrame(function(){ requestAnimationFrame(function(){ s.classList.add("open"); }); }); } else { s.classList.remove("open"); setTimeout(function(){ s.hidden = true; hint.hidden = false; }, 700); } n = 0; } });
 })();
@@ -1940,7 +2015,7 @@ function openPanel(id, fly){
   if(sp.length){ var ul = el("ul",{class:"dr-list"}); sp.forEach(function(s){ var c = CH[s.ch]; ul.appendChild(el("li",null,[el("span",{text:s.name}), el("span",{class:"c",text:c.t})])); });
     body.appendChild(el("div",{class:"dr-sec"},[el("h4",{text:"Кого встретим · шанс"}), ul])); }
   var fl = FIELD.filter(function(f){ return f.pts.indexOf(id)>=0; });
-  if(fl.length){ var ul2 = el("ul",{class:"dr-list"}); fl.forEach(function(f){ var b = el("button",{type:"button",text:f.name}); b.addEventListener("click", function(){ closePanel(); FSEL = f.cat; renderField(); var s = document.getElementById("field"); if(s) s.scrollIntoView({behavior:"smooth"}); }); ul2.appendChild(el("li",null,[b, el("span",{class:"c",text:(FGOT[f.id]?"✓ ":"")+FCAT.filter(function(c){ return c.id===f.cat; })[0].t.split(" ")[0].toLowerCase()})])); });
+  if(fl.length){ var ul2 = el("ul",{class:"dr-list"}); fl.forEach(function(f){ var b = el("button",{type:"button",text:f.name}); b.addEventListener("click", function(){ closePanel(); FSEL = f.cat; renderField(); if(window.openJournal) window.openJournal(); var s = document.getElementById("field"); if(s) s.scrollIntoView({behavior:"smooth"}); }); ul2.appendChild(el("li",null,[b, el("span",{class:"c",text:(FGOT[f.id]?"✓ ":"")+FCAT.filter(function(c){ return c.id===f.cat; })[0].t.split(" ")[0].toLowerCase()})])); });
     body.appendChild(el("div",{class:"dr-sec"},[el("h4",{text:"Полевой журнал: что искать здесь"}), ul2])); }
   var nav = el("div",{class:"dr-nav"});
   var prev = ORDER[k-1], next = ORDER[k+1];
@@ -1971,52 +2046,90 @@ renderField();
 })();
 </script>
 
-<script id="v8-garland">
-/* правка 8: prayer-flag garland between blocks; flags cut from Alina's painting */
+<script id="b3-garland">
+/* batch3: ОДНА длинная гирлянда по эскизу Алины — от шапки дугой вправо через первый экран, дальше змейкой вниз по краям;
+   поперёк страницы идёт только в промежутках между блоками, текст не перекрывает. Флажки — из картины Алины. */
 (function(){
   var NS="http://www.w3.org/2000/svg", F=["flag_1_blue","flag_2_white","flag_3_red","flag_4_green","flag_5_yellow"], AR=[252/333,268/376,258/362,269/383,320/382];
-  var ids=["map","intro","program","inside","nature","field","why","roles","price","terms","join","faq","sources"], slots=[];
-  ids.forEach(function(id){ var s=document.getElementById(id); if(!s) return; var d=document.createElement("div"); d.className="gl"; d.setAttribute("aria-hidden","true"); s.parentNode.insertBefore(d,s); slots.push(d); });
-  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
-  var lastW=0;
+  var host=document.createElement("div"); host.className="gl2"; host.setAttribute("aria-hidden","true"); document.body.appendChild(host);
+  function E(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function box(el){ var r=el.getBoundingClientRect(); return {t:r.top+scrollY,b:r.bottom+scrollY,l:r.left,r:r.right,h:r.height}; }
+  var last="";
   function draw(){
-    var W=document.documentElement.clientWidth; if(W===lastW) return; lastW=W;
-    var mob=W<=640, n=0;
-    slots.forEach(function(d,i){
-      d.innerHTML="";
-      var nx=d.nextElementSibling, off=!nx||getComputedStyle(nx).display==="none"||i%2===1;
-      d.hidden=off; if(off) return;
-      var H=d.clientHeight, fh=mob?22:34, gap=mob?18:26, pad=6, lo=H-fh-pad-2, p=n++%4, y0,y1,low,cy;
-      // four drapes in turn: deep sag, falling diagonal, shallow sag, rising diagonal
-      if(p===0){ y0=pad; y1=pad; low=lo; } else if(p===1){ y0=pad; y1=lo*0.8; low=lo; } else if(p===2){ y0=lo*0.35; y1=pad+2; low=lo*0.7; } else { y0=lo*0.8; y1=pad; low=lo; }
-      cy=2*low-(y0+y1)/2;                        // lowest point of the curve sits at `low`
-      var x0=-24, x1=W+24, cx=W*(p===1?0.66:p===3?0.34:0.5);
-      var svg=el("svg",{viewBox:"0 0 "+W+" "+H,preserveAspectRatio:"none","aria-hidden":"true",focusable:"false"});
-      var cord=el("path",{d:"M"+x0+" "+y0+" Q"+cx+" "+cy+" "+x1+" "+y1,fill:"none",stroke:"#3D3A2A","stroke-width":mob?1.1:1.5,"stroke-linecap":"round",opacity:.9});
-      // sample curve, walk arc length
-      var pts=[],N=400; for(var k=0;k<=N;k++){ var t=k/N,u=1-t; pts.push([u*u*x0+2*u*t*cx+t*t*x1, u*u*y0+2*u*t*cy+t*t*y1]); }
-      var acc=0, next=mob?14:18, fi=i*2%5, j=0;
-      for(k=1;k<=N;k++){
-        var a=pts[k-1], b=pts[k], seg=Math.hypot(b[0]-a[0],b[1]-a[1]); acc+=seg;
-        if(acc>=next){
-          var idx=fi%5, h=fh*(0.94+0.12*((j*37)%10)/10), w=h*AR[idx], ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
-          if(b[0]-w/2>-w && b[0]+w/2<W+w){
-            var g=el("g",{transform:"translate("+b[0].toFixed(1)+" "+b[1].toFixed(1)+") rotate("+ang.toFixed(2)+")"});
-            var im=el("image",{href:"flags/"+F[idx]+".webp",x:(-w/2).toFixed(1),y:(-h*0.07).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),"class":"fl"});
-            im.style.setProperty("--d",(4+((j*13)%7)*0.45)+"s"); im.style.setProperty("--dl",(-((j*7)%9)*0.5)+"s");
-            g.appendChild(im); svg.appendChild(g);
-          }
-          next=acc+w+gap; fi++; j++;
-        }
-      }
-      svg.appendChild(cord); d.appendChild(svg);
+    host.style.display="none";
+    var W=document.documentElement.clientWidth, H=document.documentElement.scrollHeight;
+    host.style.display="";
+    var key=W+"x"+H; if(key===last) return; last=key;
+    var hero=document.getElementById("head"), wrap=document.querySelector(".wrap"); if(!hero||!wrap) return;
+    var mob=W<=640, fh=mob?15:28, gap=mob?12:20, sw=mob?1:1.5;
+    var wr=wrap.getBoundingClientRect(), cs=getComputedStyle(wrap), L=wr.left+parseFloat(cs.paddingLeft), R=wr.right-parseFloat(cs.paddingRight);
+    var xl=L>44?L/2:5, xr=W-R>44?(R+W)/2:W-5;
+    var hb=box(hero), eb=hero.querySelector(".eyebrow"), ey=eb?box(eb).t:hb.t+60;
+    var segs=[];                       // {p:[x0,y0,cx,cy,x1,y1], flags:bool}
+    // 1) from the header, centre → arc to the right edge above the title
+    var y0=hb.t+3, ye=Math.max(y0+20, ey-6);
+    segs.push({p:[W*0.5,y0, W*0.86,y0+(ye-y0)*0.15, xr,ye], flags:true, lim:ey-2});
+    var side="r", x=xr, y=ye;
+    var ids=["intro","map","program","inside","why","roles","price","join","faq","sources"];
+    ids.forEach(function(id,k){
+      var s=document.getElementById(id); if(!s||s.offsetParent===null) return;
+      // the real white gap: from the bottom of the previous block's content to the top of this block's first line
+      var prev=s.previousElementSibling, pb=box(s).t; if(prev&&prev.children.length){ pb=0; [].forEach.call(prev.children,function(c){ if(c.offsetParent!==null||c.tagName==="P") pb=Math.max(pb,box(c).b); }); } var ft=s.firstElementChild?box(s.firstElementChild).t:box(s).t;
+      var bt=pb+8, bb=ft-6; if(bb-bt<fh+18 || bt<=y) return;
+      segs.push({p:[x,y,x+(side==="r"?-6:6),(y+bt)/2,x,bt], flags:false});       // run down the edge
+      var nx=side==="r"?xl:xr, low=bb-fh-4, cy=2*low-(bt+bt+4)/2;
+      segs.push({p:[x,bt, W*0.5,cy, nx,bt+4], flags:true, lim:bb});              // cross in the gap between blocks
+      side=side==="r"?"l":"r"; x=nx; y=bt+4;
     });
+    var svg=E("svg",{width:W,height:H,viewBox:"0 0 "+W+" "+H,focusable:"false"});
+    var d="M"+segs[0].p[0].toFixed(1)+" "+segs[0].p[1].toFixed(1);
+    var fi=0, j=0;
+    segs.forEach(function(g){
+      var p=g.p; d+=" Q"+p[2].toFixed(1)+" "+p[3].toFixed(1)+" "+p[4].toFixed(1)+" "+p[5].toFixed(1);
+      if(!g.flags) return;
+      var pts=[],N=300,acc=0,next=gap*0.6; for(var k=0;k<=N;k++){ var t=k/N,u=1-t; pts.push([u*u*p[0]+2*u*t*p[2]+t*t*p[4], u*u*p[1]+2*u*t*p[3]+t*t*p[5]]); }
+      for(k=1;k<=N;k++){
+        var a=pts[k-1], c=pts[k]; acc+=Math.hypot(c[0]-a[0],c[1]-a[1]); if(acc<next) continue;
+        var idx=fi%5, h=fh*(0.94+0.12*((j*37)%10)/10), w=h*AR[idx], ang=Math.atan2(c[1]-a[1],c[0]-a[0])*180/Math.PI;
+        if(Math.abs(ang)>90) ang+=180;
+        if(c[1]+h<=g.lim && c[0]>w*0.3 && c[0]<W-w*0.3 && Math.abs(ang)<55){
+          var gg=E("g",{transform:"translate("+c[0].toFixed(1)+" "+c[1].toFixed(1)+") rotate("+ang.toFixed(2)+")"});
+          var im=E("image",{href:"flags/"+F[idx]+".webp",x:(-w/2).toFixed(1),y:(-h*0.07).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),"class":"fl"});
+          im.style.setProperty("--d",(4+((j*13)%7)*0.45)+"s"); im.style.setProperty("--dl",(-((j*7)%9)*0.5)+"s");
+          gg.appendChild(im); svg.appendChild(gg); fi++; j++;
+        }
+        next=acc+w+gap;
+      }
+    });
+    svg.insertBefore(E("path",{d:d,fill:"none",stroke:"#3D3A2A","stroke-width":sw,"stroke-linecap":"round",opacity:.85}), svg.firstChild);
+    host.innerHTML=""; host.appendChild(svg);
   }
-  var tm; window.addEventListener("resize",function(){ clearTimeout(tm); tm=setTimeout(draw,150); });
+  window.b3Garland=function(){ last=""; draw(); };
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(draw,180); }
+  window.addEventListener("resize",later);
+  if("ResizeObserver" in window) new ResizeObserver(later).observe(document.body);
   if(document.readyState==="complete") draw(); else window.addEventListener("load",draw);
-  setTimeout(function(){ lastW=0; draw(); },1200);   // sections filled by script may appear late
+  setTimeout(window.b3Garland,1200); setTimeout(window.b3Garland,3500);
 })();
 </script>
+<script id="b3-ui">
+/* batch3: фразы всплывают при прокрутке; полевой журнал открывается и закрывается */
+(function(){
+  document.documentElement.classList.add("b3js");
+  var says=document.querySelectorAll(".say");
+  if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{rootMargin:"0px 0px -10% 0px"}); [].forEach.call(says,function(s){ io.observe(s); }); }
+  else [].forEach.call(says,function(s){ s.classList.add("in"); });
+  var j=document.getElementById("journal"), op=document.getElementById("jr-open"); if(!j||!op) return;
+  function set(open){ j.hidden=!open; op.setAttribute("aria-expanded",String(open)); op.textContent=open?"Закрыть журнал":"Открыть полевой журнал"; }
+  op.addEventListener("click",function(){ set(j.hidden); });
+  [].forEach.call(j.querySelectorAll(".jr-close"),function(b){ b.addEventListener("click",function(){ set(false); op.scrollIntoView({block:"center"}); }); });
+  window.openJournal=function(){ set(true); };
+  function byHash(){ if(location.hash==="#field"||location.hash==="#tz-field-h") set(true); }
+  window.addEventListener("hashchange",byHash); byHash();
+  var more=j.querySelector(".ins-btn"); if(more) more.addEventListener("click",function(){ set(true); });
+})();
+</script>
+
 
 <script id="b2-nav">
 /* заход 2: высота шапки → отступ для якорей; тень, когда шапка прилипла; подсказка «листай» */

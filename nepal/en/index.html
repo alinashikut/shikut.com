@@ -292,6 +292,22 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
   #support .lead{font-size:15px}
 }
 </style>
+<style id="b3-eyes">
+/* batch3: глаза Будды (перерисованы в SVG по картинке Алины) — следят за пальцем/курсором и прокруткой, иногда моргают; тап ×3 — секрет */
+.buddha{display:flex;flex-direction:column;align-items:center;padding-top:10px;position:relative}
+.bud-eyes{display:block;width:min(340px,70vw);padding:0;margin:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bud-eyes svg{display:block;width:100%;height:auto;overflow:visible}
+.bud-eyes:focus-visible{outline:2px solid #C8161E;outline-offset:6px;border-radius:12px}
+.be-iris{will-change:transform}
+.be-ball,.be-lidc{transform-box:fill-box;transform-origin:50% 50%}
+.be-lidc{transform-origin:50% 0;transform:scaleY(0);transition:transform .09s ease-in}
+.bud-eyes.blink .be-lidc{transform:scaleY(1.02)}
+.bud-secret{margin:12px auto 18px;text-align:center;font-size:18px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+.bud-secret[hidden]{display:none}
+.bud-secret.in{opacity:1;transform:none}
+.bud-secret a{display:inline-block;margin-top:4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#C8161E;text-decoration:none;border-bottom:1.5px solid currentColor}
+@media (prefers-reduced-motion:reduce){.be-lidc{transition:none}.bud-secret{transition:none}}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Sections"><div class="wrap">
@@ -301,7 +317,7 @@ nav.top .lang a:hover{color:var(--accent);text-decoration:underline;text-underli
   <a class="cta" href="#support">Support</a>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap hero-grid">
+<header class="hero" id="top"><div class="wrap buddha"><button type="button" class="bud-eyes" id="bud-eyes" aria-label="Buddha eyes. Tap three times"><svg viewBox="180 60 2216 1310" role="img" aria-hidden="true" focusable="false"><defs><clipPath id="be-clip"><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z"/></clipPath></defs><path d="M1285,80 C1330,150 1402,222 1402,292 A117,117 0 1 1 1168,292 C1168,222 1240,150 1285,80 Z" fill="#111"/><path d="M1285,130 C1320,186 1370,242 1370,302 A85,85 0 1 1 1200,302 C1200,242 1250,186 1285,130 Z" fill="#C8161E"/><g><path d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z" fill="#C8161E"/><path d="M428,666 C520,606 640,594 720,596 C850,600 962,642 1044,692 C972,752 862,790 720,792 C590,792 482,742 428,666 Z" fill="#fff"/><g clip-path="url(#be-clip)"><g class="be-ball"><g class="be-iris" data-side="l"><circle cx="735" cy="694" r="182" fill="#111"/><circle cx="745" cy="684" r="108" fill="#fff"/><circle cx="757" cy="672" r="86" fill="#111"/><path d="M700,650 A62,62 0 0 0 752,740" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g></g></g><path class="be-lidc" d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M232,568 C420,538 560,494 720,500 C930,510 1118,600 1214,760" fill="none" stroke="#C8161E" stroke-width="13" stroke-linecap="round"/><path d="M225,335 C330,270 520,205 720,215 C930,225 1120,380 1250,575 C1262,600 1235,615 1215,598 C1090,440 920,300 720,295 C540,290 380,330 262,375 C225,388 205,350 225,335 Z" fill="#111"/></g><g transform="matrix(-1 0 0 1 2576 0)"><path d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z" fill="#C8161E"/><path d="M428,666 C520,606 640,594 720,596 C850,600 962,642 1044,692 C972,752 862,790 720,792 C590,792 482,742 428,666 Z" fill="#fff"/><g clip-path="url(#be-clip)"><g class="be-ball"><g class="be-iris" data-side="r"><circle cx="735" cy="694" r="182" fill="#111"/><circle cx="745" cy="684" r="108" fill="#fff"/><circle cx="757" cy="672" r="86" fill="#111"/><path d="M700,650 A62,62 0 0 0 752,740" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g></g></g><path class="be-lidc" d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M232,568 C420,538 560,494 720,500 C930,510 1118,600 1214,760" fill="none" stroke="#C8161E" stroke-width="13" stroke-linecap="round"/><path d="M225,335 C330,270 520,205 720,215 C930,225 1120,380 1250,575 C1262,600 1235,615 1215,598 C1090,440 920,300 720,295 C540,290 380,330 262,375 C225,388 205,350 225,335 Z" fill="#111"/></g><path d="M1291,972 C1302,957 1281,942 1268,957 C1254,974 1276,998 1302,992 C1334,984 1344,940 1314,914 C1281,887 1224,903 1208,950 C1192,1001 1229,1042 1276,1052 C1303,1058 1322,1078 1301,1113 C1279,1152 1250,1183 1265,1233 C1277,1272 1300,1302 1289,1345" fill="none" stroke="#C8161E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="bud-secret" id="bud-secret" role="status" hidden>The stupa sees you. Come.<br><a href="issledovaniya/programma/">expedition programme →</a></p></div><div class="wrap hero-grid">
   <div>
     <a class="trail-line" href="/nepal/en/dnevnik/"><span class="dot" aria-hidden="true"></span><span class="tl-t">Day 16 · Pokhara<span class="tl-h">, 820 m</span> · <b>Trail diary →</b></span></a>
     <h1>Nepal, I love you</h1>
@@ -426,6 +442,29 @@ const CONTACT = { telegram: "@ashikut", whatsapp: "" };
     sec.className=sec.className.replace(/\bk-\S+/g,'').trim()+' k-'+cards[i].getAttribute('data-k'); }
   cards.forEach(function(c,i){ var k=c.getAttribute('data-k'), b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent=L[k]||c.querySelector('h3').textContent; b.addEventListener('click',function(){ pick(i); }); bar.appendChild(b); });
   box.parentNode.insertBefore(bar,box); box.classList.add('tabbed'); pick(0);
+})();
+</script>
+<script id="b3-eyes-js">
+(function(){
+  var btn=document.getElementById("bud-eyes"); if(!btn) return;
+  var irises=[].slice.call(btn.querySelectorAll(".be-iris")), sec=document.getElementById("bud-secret");
+  var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tx=0,ty=0,cx=0,cy=0,lastPtr=0,MX=120,MY=48;
+  function look(px,py){ var r=btn.getBoundingClientRect(); if(!r.width) return; var ex=r.left+r.width/2, ey=r.top+r.height*0.47;
+    var dx=px-ex, dy=py-ey, d=Math.hypot(dx,dy)||1, k=Math.min(1,d/(r.width*0.9)); tx=dx/d*k; ty=dy/d*k; lastPtr=Date.now(); }
+  window.addEventListener("pointermove",function(e){ look(e.clientX,e.clientY); },{passive:true});
+  window.addEventListener("touchstart",function(e){ var t=e.touches[0]; if(t) look(t.clientX,t.clientY); },{passive:true});
+  window.addEventListener("touchmove",function(e){ var t=e.touches[0]; if(t) look(t.clientX,t.clientY); },{passive:true});
+  window.addEventListener("scroll",function(){ if(Date.now()-lastPtr<1500) return; tx=0; ty=Math.min(1,scrollY/420); },{passive:true});
+  function frame(){ var a=RM?1:0.14; cx+=(tx-cx)*a; cy+=(ty-cy)*a;
+    irises.forEach(function(g){ var s=g.getAttribute("data-side")==="r"?-1:1; g.setAttribute("transform","translate("+(s*cx*MX).toFixed(1)+" "+(cy*MY).toFixed(1)+")"); });
+    requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+  function blink(){ btn.classList.add("blink"); setTimeout(function(){ btn.classList.remove("blink"); },150); }
+  if(!RM) (function loop(){ setTimeout(function(){ blink(); if(Math.random()<0.25) setTimeout(blink,320); loop(); }, 2600+Math.random()*4200); })();
+  var n=0,t0=0;
+  btn.addEventListener("click",function(){ var now=Date.now(); if(now-t0>1400) n=0; t0=now; n++; if(!RM) blink();
+    if(n>=3){ n=0; sec.hidden=false; requestAnimationFrame(function(){ requestAnimationFrame(function(){ sec.classList.add("in"); }); }); } });
 })();
 </script>
 </body>
