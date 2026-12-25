@@ -1150,8 +1150,6 @@ body{font-weight:400}
 #map .facts{margin:0 0 18px}
 @media (min-width:641px){#map .facts{grid-template-columns:repeat(4,minmax(0,1fr))}#map .facts > div{border-bottom:0;border-right:1px solid var(--line)}#map .facts > div:last-child{border-right:0}}
 #map .say{margin-top:64px}
-/* старые полосы гирлянды больше не нужны */
-.gl{display:none!important}
 /* фразы, которые всплывают при прокрутке */
 .say{display:block;max-width:20ch;margin:56px auto;text-align:center;font-size:clamp(22px,5.6vw,34px);line-height:1.25;font-weight:300;letter-spacing:.01em;color:var(--chalk);text-wrap:balance}
 .b3js .say{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s ease}
@@ -1211,11 +1209,6 @@ body{font-weight:400}
 .pc-flex{margin-top:16px;font-size:14.5px;color:var(--chalk-soft);max-width:52ch}
 /* больше воздуха: каждый блок — в экран телефона */
 .why-list article p{font-size:15px;line-height:1.5}
-/* одна длинная гирлянда поверх фона страницы */
-.gl2{position:absolute;top:0;left:0;width:100%;height:0;pointer-events:none;user-select:none;z-index:3;overflow:visible}
-.gl2 svg{position:absolute;top:0;left:0;overflow:visible}
-.gl2 .fl{transform-box:fill-box;transform-origin:50% 0;animation:gl-sway var(--d,5s) ease-in-out var(--dl,0s) infinite alternate;filter:drop-shadow(0 1px 1.5px rgba(40,36,30,.22))}
-@media (prefers-reduced-motion:reduce){.gl2 .fl{animation:none}}
 .topnav{z-index:40}
 @media (max-width:640px){.hero-photo{padding-top:58px!important}}
 /* гирлянда идёт под карточками и картой, но над фоном */
@@ -2046,70 +2039,50 @@ renderField();
 })();
 </script>
 
-<script id="b3-garland">
-/* batch3: ОДНА длинная гирлянда по эскизу Алины — от шапки дугой вправо через первый экран, дальше змейкой вниз по краям;
-   поперёк страницы идёт только в промежутках между блоками, текст не перекрывает. Флажки — из картины Алины. */
+<script id="v8-garland">
+/* правка 8 (возвращена 25.12): отдельные гирлянды-полосы между блоками; флажки — из HQ-картины Алины */
 (function(){
   var NS="http://www.w3.org/2000/svg", F=["flag_1_blue","flag_2_white","flag_3_red","flag_4_green","flag_5_yellow"], AR=[252/333,268/376,258/362,269/383,320/382];
-  var host=document.createElement("div"); host.className="gl2"; host.setAttribute("aria-hidden","true"); document.body.appendChild(host);
-  function E(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
-  function box(el){ var r=el.getBoundingClientRect(); return {t:r.top+scrollY,b:r.bottom+scrollY,l:r.left,r:r.right,h:r.height}; }
-  var last="";
+  var ids=["intro","map","program","inside","why","roles","price","join","faq","sources"], slots=[];
+  ids.forEach(function(id){ var s=document.getElementById(id); if(!s) return; var d=document.createElement("div"); d.className="gl"; d.setAttribute("aria-hidden","true"); s.parentNode.insertBefore(d,s); slots.push(d); });
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  var lastW=0;
   function draw(){
-    host.style.display="none";
-    var W=document.documentElement.clientWidth, H=document.documentElement.scrollHeight;
-    host.style.display="";
-    var key=W+"x"+H; if(key===last) return; last=key;
-    var hero=document.getElementById("head"), wrap=document.querySelector(".wrap"); if(!hero||!wrap) return;
-    var mob=W<=640, fh=mob?15:28, gap=mob?12:20, sw=mob?1:1.5;
-    var wr=wrap.getBoundingClientRect(), cs=getComputedStyle(wrap), L=wr.left+parseFloat(cs.paddingLeft), R=wr.right-parseFloat(cs.paddingRight);
-    var xl=L>44?L/2:5, xr=W-R>44?(R+W)/2:W-5;
-    var hb=box(hero), eb=hero.querySelector(".eyebrow"), ey=eb?box(eb).t:hb.t+60;
-    var segs=[];                       // {p:[x0,y0,cx,cy,x1,y1], flags:bool}
-    // 1) from the header, centre → arc to the right edge above the title
-    var y0=hb.t+3, ye=Math.max(y0+20, ey-6);
-    segs.push({p:[W*0.5,y0, W*0.86,y0+(ye-y0)*0.15, xr,ye], flags:true, lim:ey-2});
-    var side="r", x=xr, y=ye;
-    var ids=["intro","map","program","inside","why","roles","price","join","faq","sources"];
-    ids.forEach(function(id,k){
-      var s=document.getElementById(id); if(!s||s.offsetParent===null) return;
-      // the real white gap: from the bottom of the previous block's content to the top of this block's first line
-      var prev=s.previousElementSibling, pb=box(s).t; if(prev&&prev.children.length){ pb=0; [].forEach.call(prev.children,function(c){ if(c.offsetParent!==null||c.tagName==="P") pb=Math.max(pb,box(c).b); }); } var ft=s.firstElementChild?box(s.firstElementChild).t:box(s).t;
-      var bt=pb+8, bb=ft-6; if(bb-bt<fh+18 || bt<=y) return;
-      segs.push({p:[x,y,x+(side==="r"?-6:6),(y+bt)/2,x,bt], flags:false});       // run down the edge
-      var nx=side==="r"?xl:xr, low=bb-fh-4, cy=2*low-(bt+bt+4)/2;
-      segs.push({p:[x,bt, W*0.5,cy, nx,bt+4], flags:true, lim:bb});              // cross in the gap between blocks
-      side=side==="r"?"l":"r"; x=nx; y=bt+4;
-    });
-    var svg=E("svg",{width:W,height:H,viewBox:"0 0 "+W+" "+H,focusable:"false"});
-    var d="M"+segs[0].p[0].toFixed(1)+" "+segs[0].p[1].toFixed(1);
-    var fi=0, j=0;
-    segs.forEach(function(g){
-      var p=g.p; d+=" Q"+p[2].toFixed(1)+" "+p[3].toFixed(1)+" "+p[4].toFixed(1)+" "+p[5].toFixed(1);
-      if(!g.flags) return;
-      var pts=[],N=300,acc=0,next=gap*0.6; for(var k=0;k<=N;k++){ var t=k/N,u=1-t; pts.push([u*u*p[0]+2*u*t*p[2]+t*t*p[4], u*u*p[1]+2*u*t*p[3]+t*t*p[5]]); }
+    var W=document.documentElement.clientWidth; if(W===lastW) return; lastW=W;
+    var mob=W<=640, n=0;
+    slots.forEach(function(d,i){
+      d.innerHTML="";
+      var nx=d.nextElementSibling, off=!nx||getComputedStyle(nx).display==="none"||(mob&&i%2===1);
+      d.hidden=off; if(off) return;
+      var H=d.clientHeight, fh=mob?22:34, gap=mob?18:26, pad=6, lo=H-fh-pad-2, p=n++%4, y0,y1,low,cy;
+      // four drapes in turn: deep sag, falling diagonal, shallow sag, rising diagonal
+      if(p===0){ y0=pad; y1=pad; low=lo; } else if(p===1){ y0=pad; y1=lo*0.8; low=lo; } else if(p===2){ y0=lo*0.35; y1=pad+2; low=lo*0.7; } else { y0=lo*0.8; y1=pad; low=lo; }
+      cy=2*low-(y0+y1)/2;                        // lowest point of the curve sits at `low`
+      var x0=-24, x1=W+24, cx=W*(p===1?0.66:p===3?0.34:0.5);
+      var svg=el("svg",{viewBox:"0 0 "+W+" "+H,preserveAspectRatio:"none","aria-hidden":"true",focusable:"false"});
+      var cord=el("path",{d:"M"+x0+" "+y0+" Q"+cx+" "+cy+" "+x1+" "+y1,fill:"none",stroke:"#3D3A2A","stroke-width":mob?1.1:1.5,"stroke-linecap":"round",opacity:.9});
+      // sample curve, walk arc length
+      var pts=[],N=400; for(var k=0;k<=N;k++){ var t=k/N,u=1-t; pts.push([u*u*x0+2*u*t*cx+t*t*x1, u*u*y0+2*u*t*cy+t*t*y1]); }
+      var acc=0, next=mob?14:18, fi=i*2%5, j=0;
       for(k=1;k<=N;k++){
-        var a=pts[k-1], c=pts[k]; acc+=Math.hypot(c[0]-a[0],c[1]-a[1]); if(acc<next) continue;
-        var idx=fi%5, h=fh*(0.94+0.12*((j*37)%10)/10), w=h*AR[idx], ang=Math.atan2(c[1]-a[1],c[0]-a[0])*180/Math.PI;
-        if(Math.abs(ang)>90) ang+=180;
-        if(c[1]+h<=g.lim && c[0]>w*0.3 && c[0]<W-w*0.3 && Math.abs(ang)<55){
-          var gg=E("g",{transform:"translate("+c[0].toFixed(1)+" "+c[1].toFixed(1)+") rotate("+ang.toFixed(2)+")"});
-          var im=E("image",{href:"flags/"+F[idx]+".webp",x:(-w/2).toFixed(1),y:(-h*0.07).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),"class":"fl"});
-          im.style.setProperty("--d",(4+((j*13)%7)*0.45)+"s"); im.style.setProperty("--dl",(-((j*7)%9)*0.5)+"s");
-          gg.appendChild(im); svg.appendChild(gg); fi++; j++;
+        var a=pts[k-1], b=pts[k], seg=Math.hypot(b[0]-a[0],b[1]-a[1]); acc+=seg;
+        if(acc>=next){
+          var idx=fi%5, h=fh*(0.94+0.12*((j*37)%10)/10), w=h*AR[idx], ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+          if(b[0]-w/2>-w && b[0]+w/2<W+w){
+            var g=el("g",{transform:"translate("+b[0].toFixed(1)+" "+b[1].toFixed(1)+") rotate("+ang.toFixed(2)+")"});
+            var im=el("image",{href:"flags/"+F[idx]+".webp",x:(-w/2).toFixed(1),y:(-h*0.07).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),"class":"fl"});
+            im.style.setProperty("--d",(4+((j*13)%7)*0.45)+"s"); im.style.setProperty("--dl",(-((j*7)%9)*0.5)+"s");
+            g.appendChild(im); svg.appendChild(g);
+          }
+          next=acc+w+gap; fi++; j++;
         }
-        next=acc+w+gap;
       }
+      svg.appendChild(cord); d.appendChild(svg);
     });
-    svg.insertBefore(E("path",{d:d,fill:"none",stroke:"#3D3A2A","stroke-width":sw,"stroke-linecap":"round",opacity:.85}), svg.firstChild);
-    host.innerHTML=""; host.appendChild(svg);
   }
-  window.b3Garland=function(){ last=""; draw(); };
-  var tm; function later(){ clearTimeout(tm); tm=setTimeout(draw,180); }
-  window.addEventListener("resize",later);
-  if("ResizeObserver" in window) new ResizeObserver(later).observe(document.body);
+  var tm; window.addEventListener("resize",function(){ clearTimeout(tm); tm=setTimeout(draw,150); });
   if(document.readyState==="complete") draw(); else window.addEventListener("load",draw);
-  setTimeout(window.b3Garland,1200); setTimeout(window.b3Garland,3500);
+  setTimeout(function(){ lastW=0; draw(); },1200);   // sections filled by script may appear late
 })();
 </script>
 <script id="b3-ui">
