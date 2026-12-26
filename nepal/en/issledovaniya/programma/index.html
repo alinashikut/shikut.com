@@ -1287,6 +1287,13 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
 :root{--ember:#C8161E;--accent:#C8161E}
 .pc-sum:not(#n),.pc-price:not(#n),.pg .magic:not(#n),.pages .pg .magic:not(#n){color:#C8161E!important}
 </style>
+<style id="r27-navdot">/* r27 (26.12 23:36): индикатор активного раздела — маленькая красная точка под пунктом, без линии */
+.topnav a[aria-current="true"],.b4nav .b4-links a[aria-current="true"]{border-bottom-color:transparent!important;text-decoration:none!important;position:relative}
+.b4nav .b4-links a::after{content:"";position:absolute;left:50%;bottom:-1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#C8161E;opacity:0;transform:scale(.3);transition:opacity .25s,transform .25s;pointer-events:none}
+.b4nav .b4-links a{position:relative}
+.b4nav .b4-links a[aria-current="true"]::after{opacity:1;transform:none}
+.topnav.b4nav .nav-cta a::after,.b4nav .b4-back a::after{content:none!important}
+</style>
 </head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/programma/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
 
