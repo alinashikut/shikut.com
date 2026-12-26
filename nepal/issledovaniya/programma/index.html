@@ -3190,7 +3190,8 @@ renderField();
 (function(){
   var NS="http://www.w3.org/2000/svg", F=["lt_1_blue","lt_2_white","lt_3_red","lt_4_green","lt_5_yellow"], AR=[180/210,180/210,180/210,180/209,180/210];
   var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var PLAN=[{at:"program",kind:"diag",side:"r",layer:"front"},{at:"inside",kind:"diag",side:"l",layer:"back"},{at:"roles",kind:"line",layer:"mid"},{at:"faq",kind:"diag",side:"r",layer:"front"}];
+  /* r27 (27.12 00:04): только горизонтальные гирлянды-разделители между важными разделами, ничего наискосок/поверх текста */
+  var PLAN=[{at:"program",kind:"line",layer:"mid"},{at:"inside",kind:"line",layer:"mid"},{at:"roles",kind:"line",layer:"mid"},{at:"price",kind:"line",layer:"mid"}];
   var hosts=[], last="";
   function E(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
   function hang(svg,p,fh,W,seed,sw){
