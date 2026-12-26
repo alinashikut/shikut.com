@@ -1807,6 +1807,7 @@ html,body{overflow-x:clip}
 html.fg-wind .fg.on .fl{animation-play-state:running}
 @keyframes fg-w{from{transform:rotate(-1.4deg) skewX(.6deg)}to{transform:rotate(1.6deg) skewX(-1deg)}}
 @media (prefers-reduced-motion:reduce){.fg .fl{animation:none}.fg svg{transform:none!important}}
+.b6-cairn img,.b6-cairn img.on{transition:none!important;will-change:transform}
 </style>
 </head>
 <body>
@@ -2757,8 +2758,10 @@ renderField();
   if(RM){ imgs.forEach(function(im){ im.classList.add("on"); }); return; }
   var tick=false;
   function upd(){ tick=false;
-    var max=document.documentElement.scrollHeight-innerHeight, p=max>innerHeight?scrollY/max:0;
-    imgs.forEach(function(im,i){ im.classList.toggle("on", p>=0.04+i*0.115 || p>0.985); });   // последний ложится к концу страницы
+    /* fin4: scrub — камни падают ровно по прогрессу прокрутки (от конца первого экрана до низа страницы); вверх — поднимаются обратно */
+    var hd=document.getElementById("head"), h0=hd?hd.offsetTop+hd.offsetHeight:innerHeight, max=document.documentElement.scrollHeight-innerHeight-h0, p=max>0?(scrollY-h0*0.6)/max:0, VH=innerHeight;
+    imgs.forEach(function(im,i){ var a=0.02+i*0.118, t=Math.max(0,Math.min(1,(p-a)/0.1)), f=1-t*t;   // f: 1 — ещё наверху, 0 — лёг на место (падение с ускорением)
+      im.style.opacity=t>0?1:0; im.style.transform=f>0?"translate3d("+(-55*f).toFixed(1)+"px,"+(-0.62*VH*f).toFixed(1)+"px,0) rotate("+(-28*f).toFixed(1)+"deg)":"none"; });
   }
   window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
   window.addEventListener("resize",upd); window.addEventListener("load",upd); upd(); setTimeout(upd,1500);
