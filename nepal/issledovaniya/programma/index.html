@@ -369,7 +369,7 @@ section[id]{scroll-margin-top:52px}
 /* ===== the found scroll (pothi on lokta paper) ===== */
 :root{--lokta:#E7D6B0;--lokta-2:#D9C393;--lokta-ink:#3A2A17;--lokta-red:#85361F;--wood:#4A2E1B;--wood-2:#6B4428}
 .find-intro{max-width:62ch;margin:-6px 0 18px;color:var(--chalk-soft)}
-.pothi{position:relative;display:flex;align-items:stretch;height:clamp(300px,46vh,380px);margin-inline:auto;width:100%;justify-content:center}
+.pothi{position:relative;display:flex;align-items:stretch;height:clamp(300px,46vh,380px);height:clamp(300px,46svh,380px);margin-inline:auto;width:100%;justify-content:center}
 .roller{flex:0 0 26px;position:relative;z-index:2;border-radius:13px;background:linear-gradient(90deg,#2A190D,var(--wood-2) 35%,#8A5A36 50%,var(--wood-2) 65%,#2A190D);box-shadow:0 6px 14px rgba(0,0,0,.5)}
 .roller::before,.roller::after{content:"";position:absolute;left:-6px;right:-6px;height:18px;border-radius:9px;background:linear-gradient(90deg,#1E1209,#5A3820 50%,#1E1209)}
 .roller::before{top:-12px} .roller::after{bottom:-12px}
@@ -472,7 +472,7 @@ section[id]{scroll-margin-top:52px}
 .drawer{width:min(320px,92vw)}
 .dr-hero{aspect-ratio:16/10}
 .dr-hero .ttl h3{font-size:var(--fs-h1)}
-@media (max-width:700px){.drawer{top:auto;left:0;right:0;width:auto;max-width:none;height:62vh;border-left:0;border-top:1.5px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(105%)}.drawer.open{transform:none}.dr-scrim.open{opacity:0;pointer-events:none}}
+@media (max-width:700px){.drawer{top:auto;left:0;right:0;width:auto;max-width:none;height:62vh;height:62svh;border-left:0;border-top:1.5px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(105%)}.drawer.open{transform:none}.dr-scrim.open{opacity:0;pointer-events:none}}
 /* book */
 .booknav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .bk-arr{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--moss);color:var(--chalk);font-size:22px;line-height:1;cursor:pointer}
@@ -516,7 +516,7 @@ button.tale-hint:hover{color:var(--stamp)}
 .mapwrap .dr-hero .ttl h3{font-size:var(--fs-h1)}
 .mapwrap .dr-sec p{font-size:var(--fs-body)}
 .gmaps{display:inline-block;margin:8px 16px 0;font-family:var(--f);font-size:var(--fs-small);color:var(--ember)}
-@media (max-width:700px){.mapwrap .drawer{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;height:52vh;border-radius:14px 14px 0 0;transform:translateY(105%);z-index:50}.mapwrap .drawer.open{transform:none}}
+@media (max-width:700px){.mapwrap .drawer{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;height:52vh;height:52svh;border-radius:14px 14px 0 0;transform:translateY(105%);z-index:50}.mapwrap .drawer.open{transform:none}}
 .gm-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px}
 .gm-row #kml-note{font-family:var(--f);font-size:var(--fs-small);color:var(--mist)}
 .rprofile-box{margin-top:8px}
@@ -1262,7 +1262,7 @@ body{font-weight:400}
 .b4-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:-1px;padding:0;border:0}
 .b4hero{position:relative;width:min(100vw - 48px,1440px);margin:22px calc(50% - min(50vw - 24px,720px)) 0}
 .b4-frame{position:relative;border-radius:6px;overflow:hidden;background:#6f7c84;box-shadow:0 24px 50px -36px rgba(20,26,24,.6)}
-.b4-img{display:block;width:100%;height:auto;aspect-ratio:2200/1384;max-height:calc(100vh - var(--navh,60px) - 70px);min-height:420px;object-fit:cover;object-position:50% 38%}
+.b4-img{display:block;width:100%;height:auto;aspect-ratio:2200/1384;max-height:calc(100vh - var(--navh,60px) - 70px);max-height:calc(100svh - var(--nasvh,60px) - 70px);min-height:420px;object-fit:cover;object-position:50% 38%}
 .b4-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:90px clamp(20px,3vw,40px) clamp(18px,2.4vw,30px);background:linear-gradient(180deg,rgba(12,16,14,0),rgba(12,16,14,.5) 70%,rgba(12,16,14,.62));color:#fff}
 .b4-facts{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:0;padding:0;font-size:var(--fs-label);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .b4-facts li + li::before{content:"·";margin:0 .85em;opacity:.65}
@@ -1272,7 +1272,7 @@ body{font-weight:400}
 @media (max-width:700px){
   .b4hero{width:100vw;margin:0 calc(50% - 50vw)}
   .b4-frame{border-radius:0;box-shadow:none;background:none;overflow:visible}
-  .b4-img{aspect-ratio:4/5;max-height:68vh;min-height:0;object-position:48% 40%}
+  .b4-img{aspect-ratio:4/5;max-height:68vh;max-height:68svh;min-height:0;object-position:48% 40%}
   .b4-bar{position:static;flex-direction:column;align-items:stretch;gap:14px;padding:16px 16px 0;background:none;color:var(--chalk)}
   .b4-facts{font-size:var(--fs-small);letter-spacing:.12em;color:var(--chalk-soft);text-shadow:none;line-height:1.5;gap:3px 16px}
   .b4-facts li + li::before{content:none}
@@ -1308,10 +1308,10 @@ section:nth-of-type(3n+2) .sec-head h2::after,.intro .sub::after{background-imag
 }
 @media (max-width:380px){.st{--w:80px}.st[style*="--ar:450/600"]{--w:50px}.st[style*="--ar:600/450"]{--w:68px}}
 /* лайтбокс */
-.b4lb{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh;overflow:visible}
+.b4lb{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh;max-height:92svh;overflow:visible}
 .b4lb::backdrop{background:rgba(16,18,17,.82)}
 .b4lb figure{margin:0;background:#fff;padding:8px 8px 12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.b4lb img{display:block;max-width:calc(92vw - 16px);max-height:calc(92vh - 60px);width:auto;height:auto}
+.b4lb img{display:block;max-width:calc(92vw - 16px);max-height:calc(92vh - 60px);max-height:calc(92svh - 60px);width:auto;height:auto}
 .b4lb figcaption{font-size:var(--fs-small);color:var(--chalk-soft);padding:8px 4px 0;letter-spacing:.02em}
 .b4lb button{position:absolute;border:0;background:rgba(255,255,255,.92);color:#1E2421;width:42px;height:42px;border-radius:50%;font:400 22px/42px var(--f);cursor:pointer;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .b4lb .lb-x{top:-14px;right:-14px}
@@ -1339,7 +1339,7 @@ section:nth-of-type(3n+2) .sec-head h2::after,.intro .sub::after{background-imag
 
 /* --- гирлянды в глубине: по бокам, за текстом не идут, при прокрутке — параллакс --- */
 body{background:transparent!important}
-.b4d{position:fixed;top:0;height:100vh;z-index:-1;pointer-events:none;user-select:none;overflow:hidden}
+.b4d{position:fixed;top:0;height:100vh;height:100svh;z-index:-1;pointer-events:none;user-select:none;overflow:hidden}
 .b4d svg{position:absolute;top:0;left:0;overflow:visible;will-change:transform}
 .b4d .fl{transform-box:fill-box;transform-origin:50% 0;animation:gl-sway var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
 @media (prefers-reduced-motion:reduce){.b4d .fl{animation:none}}
@@ -1418,7 +1418,7 @@ section{padding-top:150px}
 /* --- первый экран --- */
 .b4hero.b6hero{width:auto;max-width:1240px;margin:0 auto;padding-top:96px;position:relative}
 .b6-art{line-height:0}
-.b6-eyes{display:block;width:100%;height:auto;max-height:calc(100vh - var(--navh,60px) - 220px);min-height:200px;margin:0 auto;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b6-eyes{display:block;width:100%;height:auto;max-height:calc(100vh - var(--navh,60px) - 220px);max-height:calc(100svh - var(--nasvh,60px) - 220px);min-height:200px;margin:0 auto;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .b6-eyes .be-iris{will-change:transform}
 .b6-eyes .be-lidc{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .09s ease-in}
 .b6-eyes.blink .be-lidc{transform:scaleY(1.02)}
@@ -1509,6 +1509,85 @@ section{padding-top:150px}
 .swipe-hint{--w:124px;--pp:-webkit-image-set(url("paper/tri_s.webp") 1x,url("paper/tri_s@2x.webp") 2x);width:var(--w);aspect-ratio:191/194;padding:calc(var(--w)*0.52) calc(var(--w)*0.08) calc(var(--w)*0.09) calc(var(--w)*0.26)!important;display:flex!important;align-items:flex-end;justify-content:flex-end;text-align:right;font-size:var(--fs-small)!important;line-height:1.15!important;color:#3A2A17!important;margin-left:auto!important}
 @media (min-width:641px){.swipe-hint{display:none!important}}
 @media (min-width:900px){#program .sec-head .hand{display:none!important}}
+</style>
+<link rel="preload" href="/fonts/jost-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="b9-cairn">
+/* b9: на мобильном (<1152px) — финал внизу: камни в нормальном размере падают по одному и складываются в пирамидку. Десктоп (≥1152px) — прежний фикс. камень слева. */
+.b9-ce{display:none}
+@media (max-width:1151px){
+  .b6-cairn{display:none!important}
+  .b9-ce{display:block;position:relative;width:clamp(112px,30vw,150px);aspect-ratio:302/715;margin:40px auto 8px;pointer-events:none;user-select:none}
+  .b9-ce img{position:absolute;display:block;height:auto;opacity:0;transform:translate(-18px,-118vw) rotate(-24deg);transition:transform .7s cubic-bezier(.55,.05,.7,.2),opacity .2s ease}
+  .b9-ce img.on{opacity:1;transform:none;transition:transform .72s cubic-bezier(.34,1.32,.6,1),opacity .15s ease}
+  .b9-ce::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-6px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,20,.16),transparent);z-index:0}
+}
+@media (prefers-reduced-motion:reduce){.b9-ce img{opacity:1!important;transform:none!important;transition:none!important}}
+</style>
+<style id="typo">
+/* ===== Типографическая система v1 (26.12.2026) =====
+   Одна семья — Jost (--f). 6 уровней, у каждого один набор: размер · вес · капс · трекинг · интерлиньяж.
+   Одинаковая роль = одинаковый стиль. Таблица: Spatial Experience/Система/рабочие/Типографика_nepal_v1.md
+   Исключения (графика, не текст): цифры-акценты (цена, номер дня, «13 / 2 ночи…», «17 дней»), календарь,
+   подписи карты и профиля высот, стих-композиция «Какао на закате… ГОРЫ», деванагари-орнамент, пасхалки. */
+:root{
+  --f:'Jost','Futura','Century Gothic',sans-serif;
+  --mono:var(--f);--hand:var(--f);--label:var(--f);--display:var(--f);--body:var(--f);--egg-font:var(--f);
+  /* размер: телефон (≤430) → десктоп (≥1440) */
+  --fs-h1:clamp(28px,calc(23px + 1.2vw),40px);     /* H1 — заголовок раздела */
+  --fs-h2:clamp(19px,calc(17.3px + .4vw),22px);    /* H2 — подзаголовок */
+  --fs-lead:clamp(17px,calc(15.3px + .4vw),20px);  /* лид / записка */
+  --fs-body:clamp(15px,calc(14.6px + .1vw),16px);  /* основной текст */
+  --fs-label:clamp(11px,calc(10.6px + .1vw),12px); /* подпись / лейбл КАПСОМ */
+  --fs-small:clamp(12px,calc(11.8px + .05vw),12.5px); /* мелкое */
+  --fw-h1:500;--ls-h1:.06em;--lh-h1:1.15;
+  --fw-h2:500;--ls-h2:.05em;--lh-h2:1.25;
+  --fw-lead:400;--ls-lead:0;--lh-lead:1.45;
+  --fw-body:400;--ls-body:0;--lh-body:1.6;
+  --fw-label:500;--ls-label:.12em;--lh-label:1.4;
+  --fw-small:400;--ls-small:.01em;--lh-small:1.45;
+}
+body{font-family:var(--f);font-size:var(--fs-body);font-weight:400}
+/* шрифт — везде один (кроме деванагари-орнамента) */
+:where(body,body *):not(:where(.glyph,.mini-t,.scr-t,.melting,[lang|="ne"],[lang|="hi"])):not(#t){font-family:var(--f)!important}
+/* выделение внутри любого уровня: только вес 500 (максимум файла Jost), без синтетического жирного */
+:where(b,strong):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t){font-weight:500!important}
+
+/* ---- ОСНОВНОЙ ТЕКСТ ---- */
+:where(p,li,dd,blockquote,.magic,.qa summary,.fc .do,.fc .lat,.fc label,.steps,.pc-how,.pc-honest,.who2-guide,.note-page p,.price-card p,.ins-body p,.role .bio,.why p,.sbody p,.fc p,.b3-gifts,.b3-gifts p,.tm-col ul):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-body)!important;font-weight:var(--fw-body)!important;letter-spacing:var(--ls-body)!important;text-transform:none!important;line-height:var(--lh-body)!important}
+
+/* ---- ЛИД / ЗАПИСКА (короткие фразы, записки на бумажках, вступления) ---- */
+:where(.who2-t,.ins-lead,.lede,.contact-links a,.say,.sec-head .hand,.pc-flex,.b9-secret,p.hand,.foot .hand,.ins-body>p.hand):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-lead)!important;font-weight:var(--fw-lead)!important;letter-spacing:var(--ls-lead)!important;text-transform:none!important;line-height:var(--lh-lead)!important}
+
+/* ---- H2 — подзаголовок ---- */
+:where(h3,.pc-h,.b5-gh):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-h2)!important;font-weight:var(--fw-h2)!important;letter-spacing:var(--ls-h2)!important;text-transform:uppercase!important;line-height:var(--lh-h2)!important}
+
+/* ---- H1 — заголовок раздела ---- */
+:where(h2,.intro .sub):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-h1)!important;font-weight:var(--fw-h1)!important;letter-spacing:var(--ls-h1)!important;text-transform:uppercase!important;line-height:var(--lh-h1)!important}
+
+/* ---- МЕЛКОЕ (служебное, мета, источники, подсказки) ---- */
+:where(small,.meta,.ssrc,.slat,.pc-dates,.pc-save,.daytab,.daytab summary,.daytab table,.daytab th,.daytab td,.credits,.credits summary,.credits p,.cred-maps,.chip,.pts,.pts button,.pg-map,.fph,.fph span,.fph a,.dn .date,.pg .date,.foot small,.cal-note,.swipe-hint,.np-sign,.contact-links .ch,.map-fallback,.dr-top,#dr-close,.eyehint,.hero-cap,.fc .warn,.fcount,.mtag,.pay li,.tm-main small,.facts small,.nily-back):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-small)!important;font-weight:var(--fw-small)!important;letter-spacing:var(--ls-small)!important;text-transform:none!important;line-height:var(--lh-small)!important}
+
+/* ---- ПОДПИСЬ / ЛЕЙБЛ КАПСОМ (навигация, кнопки, рубрики, подписи к фото) ---- */
+:where(.topnav a,.b4nav a,.b4nav .brand,.brand,.b4-lang,.b4-lang a,.b4-lang span,.lang a,.lang span,.nav-cta a,.b4-cta,.cta,.pc-k,.pc-cta,.jr-toggle,.ins-more,.ins-btn,.ins-k,.tm-k,.pol .cap,.cap,.pill,.magic b,.b4-facts,.b4-facts li,.bk-count,.cat,.cat span,figcaption,.np-date,.hero-note,.eyebrow,.who,.lock,.qc-head,.scr-b,.sp b,h4,.ntable th):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-label)!important;font-weight:var(--fw-label)!important;letter-spacing:var(--ls-label)!important;text-transform:uppercase!important;line-height:var(--lh-label)!important}
+/* лейбл внутри кнопки/ссылки наследует её стиль (стрелки → ↓) */
+:where(.b4-cta,.cta,.pc-cta,.ins-more,.ins-btn,.jr-toggle) :where(span,b){font:inherit!important;letter-spacing:inherit!important}
+/* жирное внутри мелкого/лейбла — того же размера */
+:where(.chip,.pts,.daytab,.credits) :where(b,span,small){font-size:inherit!important;letter-spacing:inherit!important;line-height:inherit!important}
+</style>
+<style id="notes-fix">
+/* notes-fix 26.12: край бумажки — чистая бумага на белом (без теней), Патан — новый текст, больше воздуха */
+.intro .note-page:not(#n):not(#n):not(#n){--w:min(90vw,470px);aspect-ratio:900/560!important;padding:calc(var(--w)*0.085) calc(var(--w)*0.15)!important;margin:18px auto 0!important;justify-content:center}
+.intro .note-page:not(#n):not(#n):not(#n) p{font-size:clamp(13.5px,4.95cqw,15.5px)!important;line-height:1.42!important;letter-spacing:.005em!important;font-weight:400!important;color:#2A2018!important;text-wrap:pretty}
+@media (max-width:400px){.intro .note-page:not(#n):not(#n):not(#n){--w:92vw;aspect-ratio:900/600!important;padding:calc(var(--w)*0.085) calc(var(--w)*0.14)!important}}
+/* «Гора готова к тебе…» — рукописный Caveat (OFL, локально из /nepal/fonts), белый текст; вариант А — тонкая тёмно-терракотовая обводка */
+@font-face{font-family:"Caveat";font-style:normal;font-weight:700;font-display:swap;src:url("../../fonts/caveat-cyrillic-700-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:700;font-display:swap;src:url("../../fonts/caveat-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+p.say.b5-first:not(#n):not(#n):not(#n){--w:min(74vw,300px);padding:calc(var(--w)*0.1) calc(var(--w)*0.17)!important;font-family:"Caveat",var(--f)!important;font-weight:700!important;font-size:clamp(19px,7.4cqw,23px)!important;line-height:1.12!important;letter-spacing:.01em!important;text-align:center;color:#fff!important;-webkit-text-stroke:2.4px #7A2C16;paint-order:stroke fill;text-shadow:0 1px 2px rgba(90,30,10,.4)!important}
+</style>
+<style id="scroll-fix">
+/* scroll-fix 2026-12-26: телефон, медленная прокрутка без скачков */
+@media (pointer:coarse){#gmap .maplibregl-canvas,#gmap .maplibregl-canvas-container{touch-action:pan-y pinch-zoom!important}}
 </style>
 </head>
 <body>
@@ -1667,6 +1746,78 @@ section{padding-top:150px}
   <div class="dr-top"><span class="sp1" id="dr-num"></span><button type="button" id="dr-close" aria-label="Закрыть">✕ закрыть</button></div>
   <div class="dr-body" id="dr-body"></div>
 </aside>
+<!-- scroll-fix: полосы-гирлянды и высота шапки — до блокирующих скриптов карты (иначе вставлялись поздно и сдвигали страницу) -->
+<script id="v8-garland">
+/* batch5: телефон и узкие экраны (<1270px) — первый вариант: гирлянды-полосы между блоками (флажки по всему шнуру, края уходят за экран);
+   широкий экран (≥1270px) — полос нет: боковые гирлянды в глубине (b4-depth) + одна дуга над картинкой, концы за краями экрана. */
+(function(){
+  var NS="http://www.w3.org/2000/svg", F=["lt_1_blue","lt_2_white","lt_3_red","lt_4_green","lt_5_yellow"], AR=[180/210,180/210,180/210,180/209,180/210], WIDE=1270;
+  var ids=["intro","map","program","inside","why","roles","price","join","faq","sources"], slots=[];
+  ids.forEach(function(id){ var s=document.getElementById(id); if(!s) return; var d=document.createElement("div"); d.className="gl"+(id==="program"?" gl-hi":""); d.setAttribute("aria-hidden","true"); s.parentNode.insertBefore(d,s); slots.push(d); });
+  var top=document.createElement("div"); top.className="gl-top"; top.setAttribute("aria-hidden","true"); document.body.appendChild(top);
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  // flags along a quadratic curve, spaced by arc length — no bare cord between flags
+  function hang(svg,x0,y0,cx,cy,x1,y1,fh,gap,W,seed,sw){
+    svg.appendChild(el("path",{d:"M"+x0+" "+y0+" Q"+cx+" "+cy+" "+x1+" "+y1,fill:"none",stroke:"#3D3A2A","stroke-width":sw,"stroke-linecap":"round",opacity:.9}));
+    var pts=[],N=500; for(var k=0;k<=N;k++){ var t=k/N,u=1-t; pts.push([u*u*x0+2*u*t*cx+t*t*x1, u*u*y0+2*u*t*cy+t*t*y1]); }
+    var acc=0, next=4, fi=seed, j=0;
+    for(k=1;k<=N;k++){
+      var a=pts[k-1], b=pts[k]; acc+=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(acc<next) continue;
+      var idx=fi%5, h=fh*(0.94+0.12*((j*37)%10)/10), w=h*AR[idx], ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+      if(b[0]+w>0 && b[0]-w<W){
+        var g=el("g",{transform:"translate("+b[0].toFixed(1)+" "+b[1].toFixed(1)+") rotate("+ang.toFixed(2)+")"});
+        var im=el("image",{href:"flags/"+F[idx]+".webp",x:(-w/2).toFixed(1),y:(-h*0.03).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),"class":"fl"});
+        im.style.setProperty("--d",(4+((j*13)%7)*0.45)+"s"); im.style.setProperty("--dl",(-((j*7)%9)*0.5)+"s");
+        g.appendChild(im); svg.appendChild(g);
+      }
+      next=acc+w+gap; fi++; j++;
+    }
+  }
+  var last="";
+  function draw(){
+    var W=document.documentElement.clientWidth, hero=document.getElementById("head"), fr=hero&&(hero.querySelector(".b6-art")||hero);
+    var wide=W>=WIDE, key=W+"|"+(fr?Math.round(fr.getBoundingClientRect().height):0); if(key===last) return; last=key;
+    // 1) wide: one arc across the sky of the picture, both ends past the screen edges
+    top.innerHTML=""; top.hidden=!fr;
+    if(fr){                                   // batch6: дуга флажков над рисунком — на всех ширинах, концы за краями экрана
+      var r=hero.getBoundingClientRect(), t=r.top+scrollY, mob=W<=640, H=mob?64:96;
+      top.style.top=t+"px"; top.style.height=H+"px";
+      var svg=el("svg",{width:W,height:H,viewBox:"0 0 "+W+" "+H,focusable:"false"});
+      hang(svg,-60,mob?-10:-18, W*0.52,H*(mob?0.95:1.0), W+60,mob?-6:-8, mob?22:32,0,W,1,mob?1.1:1.5);
+      top.appendChild(svg);
+    }
+    // 2) narrow: strips between blocks (first variant)
+    var mob=W<=640, n=0;
+    slots.forEach(function(d,i){
+      d.innerHTML="";
+      var nx=d.nextElementSibling, off=wide||!nx||getComputedStyle(nx).display==="none"||(mob&&i%2===1);
+      d.hidden=off; if(off) return;
+      var H=d.clientHeight, fh=mob?22:34, gap=0, pad=6, lo=H-fh-pad-2, p=n++%4, y0,y1,low,cy;
+      if(d.classList.contains("gl-hi")) lo=Math.min(lo,H*0.5);           // над «Дневником по дням» флажки выше
+      // four drapes in turn: deep sag, falling diagonal, shallow sag, rising diagonal — ends start above the strip and past the edges
+      if(p===0){ y0=pad-8; y1=pad-8; low=lo; } else if(p===1){ y0=pad-8; y1=lo*0.8; low=lo; } else if(p===2){ y0=lo*0.35; y1=pad-6; low=lo*0.7; } else { y0=lo*0.8; y1=pad-8; low=lo; }
+      cy=2*low-(y0+y1)/2;
+      var svg=el("svg",{viewBox:"0 0 "+W+" "+H,preserveAspectRatio:"none",focusable:"false"});
+      hang(svg,-40,y0, W*(p===1?0.66:p===3?0.34:0.5),cy, W+40,y1, fh,gap,W,i*2%5, mob?1.1:1.5);
+      d.appendChild(svg);
+    });
+  }
+  window.b5Garland=function(){ last=""; draw(); };
+  var tm; window.addEventListener("resize",function(){ clearTimeout(tm); tm=setTimeout(draw,150); });
+  if(document.readyState==="complete") draw(); else window.addEventListener("load",draw);
+  setTimeout(window.b5Garland,1200);   // sections filled by script may appear late
+})();
+</script>
+<script id="b2-nav">
+/* заход 2: высота шапки → отступ для якорей; тень, когда шапка прилипла; подсказка «листай» */
+(function(){ var nav=document.getElementById("topnav"); if(!nav) return;
+  function setH(){ document.documentElement.style.setProperty("--navh", Math.round(nav.getBoundingClientRect().height)+"px"); }
+  setH(); window.addEventListener("resize", setH); window.addEventListener("load", setH); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setH);
+  window.addEventListener("scroll", function(){ nav.classList.toggle("stuck", nav.getBoundingClientRect().top<=1 && scrollY>40); }, {passive:true});
+  [["species","листай вбок →"],["fieldlist","листай вбок →"]].forEach(function(x){ var b=document.getElementById(x[0]); if(!b) return; var h=document.createElement("p"); h.className="swipe-hint"; h.textContent=x[1]; b.parentNode.insertBefore(h,b); });
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js"></script>
 <script>
@@ -2053,7 +2204,7 @@ function initMap(){
   R.sat.forEach(function(s,i){ src["sat"+i] = {type:"image",url:B+s.url,coordinates:s.coords}; layers.push({id:"sat"+i,type:"raster",source:"sat"+i,paint:{"raster-fade-duration":0,"raster-saturation":-0.15}}); });
   layers.push({id:"hill",type:"hillshade",source:"hs",paint:{"hillshade-exaggeration":0.22,"hillshade-shadow-color":"#0D1613"}});
   try{
-    MAP = new maplibregl.Map({container:"gmap", style:{version:8,sources:src,layers:layers,terrain:{source:"dem",exaggeration:1.4}},
+    MAP = new maplibregl.Map({container:"gmap", cooperativeGestures:!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches), locale:{"CooperativeGesturesHandler.MobileHelpText":"Карту двигают двумя пальцами","CooperativeGesturesHandler.WindowsHelpText":"Ctrl + колесо — масштаб карты","CooperativeGesturesHandler.MacHelpText":"⌘ + колесо — масштаб карты"}, style:{version:8,sources:src,layers:layers,terrain:{source:"dem",exaggeration:1.4}},
       center:[84.0,28.67], zoom:10.2, pitch:58, bearing:-12, maxPitch:80, minZoom:8.6, maxZoom:15.5, attributionControl:false, maxBounds:[[83.35,28.05],[84.65,29.0]]});
   }catch(e){ staticMap(); return; }
   MAP.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
@@ -2325,68 +2476,6 @@ renderField();
 })();
 </script>
 
-<script id="v8-garland">
-/* batch5: телефон и узкие экраны (<1270px) — первый вариант: гирлянды-полосы между блоками (флажки по всему шнуру, края уходят за экран);
-   широкий экран (≥1270px) — полос нет: боковые гирлянды в глубине (b4-depth) + одна дуга над картинкой, концы за краями экрана. */
-(function(){
-  var NS="http://www.w3.org/2000/svg", F=["lt_1_blue","lt_2_white","lt_3_red","lt_4_green","lt_5_yellow"], AR=[180/210,180/210,180/210,180/209,180/210], WIDE=1270;
-  var ids=["intro","map","program","inside","why","roles","price","join","faq","sources"], slots=[];
-  ids.forEach(function(id){ var s=document.getElementById(id); if(!s) return; var d=document.createElement("div"); d.className="gl"+(id==="program"?" gl-hi":""); d.setAttribute("aria-hidden","true"); s.parentNode.insertBefore(d,s); slots.push(d); });
-  var top=document.createElement("div"); top.className="gl-top"; top.setAttribute("aria-hidden","true"); document.body.appendChild(top);
-  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
-  // flags along a quadratic curve, spaced by arc length — no bare cord between flags
-  function hang(svg,x0,y0,cx,cy,x1,y1,fh,gap,W,seed,sw){
-    svg.appendChild(el("path",{d:"M"+x0+" "+y0+" Q"+cx+" "+cy+" "+x1+" "+y1,fill:"none",stroke:"#3D3A2A","stroke-width":sw,"stroke-linecap":"round",opacity:.9}));
-    var pts=[],N=500; for(var k=0;k<=N;k++){ var t=k/N,u=1-t; pts.push([u*u*x0+2*u*t*cx+t*t*x1, u*u*y0+2*u*t*cy+t*t*y1]); }
-    var acc=0, next=4, fi=seed, j=0;
-    for(k=1;k<=N;k++){
-      var a=pts[k-1], b=pts[k]; acc+=Math.hypot(b[0]-a[0],b[1]-a[1]);
-      if(acc<next) continue;
-      var idx=fi%5, h=fh*(0.94+0.12*((j*37)%10)/10), w=h*AR[idx], ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
-      if(b[0]+w>0 && b[0]-w<W){
-        var g=el("g",{transform:"translate("+b[0].toFixed(1)+" "+b[1].toFixed(1)+") rotate("+ang.toFixed(2)+")"});
-        var im=el("image",{href:"flags/"+F[idx]+".webp",x:(-w/2).toFixed(1),y:(-h*0.03).toFixed(1),width:w.toFixed(1),height:h.toFixed(1),"class":"fl"});
-        im.style.setProperty("--d",(4+((j*13)%7)*0.45)+"s"); im.style.setProperty("--dl",(-((j*7)%9)*0.5)+"s");
-        g.appendChild(im); svg.appendChild(g);
-      }
-      next=acc+w+gap; fi++; j++;
-    }
-  }
-  var last="";
-  function draw(){
-    var W=document.documentElement.clientWidth, hero=document.getElementById("head"), fr=hero&&(hero.querySelector(".b6-art")||hero);
-    var wide=W>=WIDE, key=W+"|"+(fr?Math.round(fr.getBoundingClientRect().height):0); if(key===last) return; last=key;
-    // 1) wide: one arc across the sky of the picture, both ends past the screen edges
-    top.innerHTML=""; top.hidden=!fr;
-    if(fr){                                   // batch6: дуга флажков над рисунком — на всех ширинах, концы за краями экрана
-      var r=hero.getBoundingClientRect(), t=r.top+scrollY, mob=W<=640, H=mob?64:96;
-      top.style.top=t+"px"; top.style.height=H+"px";
-      var svg=el("svg",{width:W,height:H,viewBox:"0 0 "+W+" "+H,focusable:"false"});
-      hang(svg,-60,mob?-10:-18, W*0.52,H*(mob?0.95:1.0), W+60,mob?-6:-8, mob?22:32,0,W,1,mob?1.1:1.5);
-      top.appendChild(svg);
-    }
-    // 2) narrow: strips between blocks (first variant)
-    var mob=W<=640, n=0;
-    slots.forEach(function(d,i){
-      d.innerHTML="";
-      var nx=d.nextElementSibling, off=wide||!nx||getComputedStyle(nx).display==="none"||(mob&&i%2===1);
-      d.hidden=off; if(off) return;
-      var H=d.clientHeight, fh=mob?22:34, gap=0, pad=6, lo=H-fh-pad-2, p=n++%4, y0,y1,low,cy;
-      if(d.classList.contains("gl-hi")) lo=Math.min(lo,H*0.5);           // над «Дневником по дням» флажки выше
-      // four drapes in turn: deep sag, falling diagonal, shallow sag, rising diagonal — ends start above the strip and past the edges
-      if(p===0){ y0=pad-8; y1=pad-8; low=lo; } else if(p===1){ y0=pad-8; y1=lo*0.8; low=lo; } else if(p===2){ y0=lo*0.35; y1=pad-6; low=lo*0.7; } else { y0=lo*0.8; y1=pad-8; low=lo; }
-      cy=2*low-(y0+y1)/2;
-      var svg=el("svg",{viewBox:"0 0 "+W+" "+H,preserveAspectRatio:"none",focusable:"false"});
-      hang(svg,-40,y0, W*(p===1?0.66:p===3?0.34:0.5),cy, W+40,y1, fh,gap,W,i*2%5, mob?1.1:1.5);
-      d.appendChild(svg);
-    });
-  }
-  window.b5Garland=function(){ last=""; draw(); };
-  var tm; window.addEventListener("resize",function(){ clearTimeout(tm); tm=setTimeout(draw,150); });
-  if(document.readyState==="complete") draw(); else window.addEventListener("load",draw);
-  setTimeout(window.b5Garland,1200);   // sections filled by script may appear late
-})();
-</script>
 <script id="b3-ui">
 /* batch3: фразы всплывают при прокрутке; полевой журнал открывается и закрывается */
 (function(){
@@ -2406,15 +2495,6 @@ renderField();
 </script>
 
 
-<script id="b2-nav">
-/* заход 2: высота шапки → отступ для якорей; тень, когда шапка прилипла; подсказка «листай» */
-(function(){ var nav=document.getElementById("topnav"); if(!nav) return;
-  function setH(){ document.documentElement.style.setProperty("--navh", Math.round(nav.getBoundingClientRect().height)+"px"); }
-  setH(); window.addEventListener("resize", setH);
-  window.addEventListener("scroll", function(){ nav.classList.toggle("stuck", nav.getBoundingClientRect().top<=1 && scrollY>40); }, {passive:true});
-  [["species","листай вбок →"],["fieldlist","листай вбок →"]].forEach(function(x){ var b=document.getElementById(x[0]); if(!b) return; var h=document.createElement("p"); h.className="swipe-hint"; h.textContent=x[1]; b.parentNode.insertBefore(h,b); });
-})();
-</script>
 <script id="b4-ui">
 /* batch4: «Кто мы» — лайтбокс; якоря шапки с учётом её высоты */
 (function(){
@@ -2524,7 +2604,9 @@ renderField();
     if(h) box.style.height=h+"px";
   }
   var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,90); }
-  box.addEventListener("scroll",later,{passive:true}); window.addEventListener("resize",function(){ box.style.height=""; later(); });
+  box.addEventListener("scroll",later,{passive:true});
+  /* scroll-fix: iOS шлёт resize, когда прячется адресная строка — высоту книги трогаем только при смене ширины (было: сброс → скачок вниз-вверх) */
+  var bw=document.documentElement.clientWidth; window.addEventListener("resize",function(){ var w=document.documentElement.clientWidth; if(w===bw) return; bw=w; later(); });
   if("MutationObserver" in window) new MutationObserver(later).observe(box,{childList:true});
   if(document.readyState==="complete") fit(); else window.addEventListener("load",fit);
   setTimeout(fit,800); [].forEach.call(box.querySelectorAll("img"),function(i){ i.addEventListener("load",later); });
@@ -2544,7 +2626,9 @@ renderField();
     window.addEventListener("touchstart",function(e){ var t=e.touches[0]; if(t) look(t.clientX,t.clientY); },{passive:true});
     window.addEventListener("touchmove",function(e){ var t=e.touches[0]; if(t) look(t.clientX,t.clientY); },{passive:true});
     window.addEventListener("scroll",function(){ if(Date.now()-lastPtr<1500) return; tx=0; ty=Math.min(1,scrollY/420); },{passive:true});
+    var seen=true, px=9, py=9; if("IntersectionObserver" in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; }).observe(sv);   /* scroll-fix: глаза не считаются, когда их не видно */
     (function frame(){ var a=RM?1:0.14; cx+=(tx-cx)*a; cy+=(ty-cy)*a;
+      if(!seen||(Math.abs(cx-px)<0.002&&Math.abs(cy-py)<0.002)){ requestAnimationFrame(frame); return; } px=cx; py=cy;
       irises.forEach(function(g){ var s=g.getAttribute("data-side")==="r"?-1:1; g.setAttribute("transform","translate("+(s*cx*MX).toFixed(1)+" "+(cy*MY).toFixed(1)+")"); });
       requestAnimationFrame(frame); })();
     function blink(){ sv.classList.add("blink"); setTimeout(function(){ sv.classList.remove("blink"); },150); }
@@ -2573,18 +2657,6 @@ renderField();
   window.addEventListener("resize",upd); window.addEventListener("load",upd); upd(); setTimeout(upd,1500);
 })();
 </script>
-<style id="b9-cairn">
-/* b9: на мобильном (<1152px) — финал внизу: камни в нормальном размере падают по одному и складываются в пирамидку. Десктоп (≥1152px) — прежний фикс. камень слева. */
-.b9-ce{display:none}
-@media (max-width:1151px){
-  .b6-cairn{display:none!important}
-  .b9-ce{display:block;position:relative;width:clamp(112px,30vw,150px);aspect-ratio:302/715;margin:40px auto 8px;pointer-events:none;user-select:none}
-  .b9-ce img{position:absolute;display:block;height:auto;opacity:0;transform:translate(-18px,-118vw) rotate(-24deg);transition:transform .7s cubic-bezier(.55,.05,.7,.2),opacity .2s ease}
-  .b9-ce img.on{opacity:1;transform:none;transition:transform .72s cubic-bezier(.34,1.32,.6,1),opacity .15s ease}
-  .b9-ce::after{content:"";position:absolute;left:-30%;right:-30%;bottom:-6px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,20,.16),transparent);z-index:0}
-}
-@media (prefers-reduced-motion:reduce){.b9-ce img{opacity:1!important;transform:none!important;transition:none!important}}
-</style>
 <script id="b9-cairn">
 (function(){
   var foot=document.querySelector("footer.pagefoot"); if(!foot) return;
@@ -2602,64 +2674,3 @@ renderField();
   io.observe(box);
 })();
 </script>
-<style id="typo">
-/* ===== Типографическая система v1 (26.12.2026) =====
-   Одна семья — Jost (--f). 6 уровней, у каждого один набор: размер · вес · капс · трекинг · интерлиньяж.
-   Одинаковая роль = одинаковый стиль. Таблица: Spatial Experience/Система/рабочие/Типографика_nepal_v1.md
-   Исключения (графика, не текст): цифры-акценты (цена, номер дня, «13 / 2 ночи…», «17 дней»), календарь,
-   подписи карты и профиля высот, стих-композиция «Какао на закате… ГОРЫ», деванагари-орнамент, пасхалки. */
-:root{
-  --f:'Jost','Futura','Century Gothic',sans-serif;
-  --mono:var(--f);--hand:var(--f);--label:var(--f);--display:var(--f);--body:var(--f);--egg-font:var(--f);
-  /* размер: телефон (≤430) → десктоп (≥1440) */
-  --fs-h1:clamp(28px,calc(23px + 1.2vw),40px);     /* H1 — заголовок раздела */
-  --fs-h2:clamp(19px,calc(17.3px + .4vw),22px);    /* H2 — подзаголовок */
-  --fs-lead:clamp(17px,calc(15.3px + .4vw),20px);  /* лид / записка */
-  --fs-body:clamp(15px,calc(14.6px + .1vw),16px);  /* основной текст */
-  --fs-label:clamp(11px,calc(10.6px + .1vw),12px); /* подпись / лейбл КАПСОМ */
-  --fs-small:clamp(12px,calc(11.8px + .05vw),12.5px); /* мелкое */
-  --fw-h1:500;--ls-h1:.06em;--lh-h1:1.15;
-  --fw-h2:500;--ls-h2:.05em;--lh-h2:1.25;
-  --fw-lead:400;--ls-lead:0;--lh-lead:1.45;
-  --fw-body:400;--ls-body:0;--lh-body:1.6;
-  --fw-label:500;--ls-label:.12em;--lh-label:1.4;
-  --fw-small:400;--ls-small:.01em;--lh-small:1.45;
-}
-body{font-family:var(--f);font-size:var(--fs-body);font-weight:400}
-/* шрифт — везде один (кроме деванагари-орнамента) */
-:where(body,body *):not(:where(.glyph,.mini-t,.scr-t,.melting,[lang|="ne"],[lang|="hi"])):not(#t){font-family:var(--f)!important}
-/* выделение внутри любого уровня: только вес 500 (максимум файла Jost), без синтетического жирного */
-:where(b,strong):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t){font-weight:500!important}
-
-/* ---- ОСНОВНОЙ ТЕКСТ ---- */
-:where(p,li,dd,blockquote,.magic,.qa summary,.fc .do,.fc .lat,.fc label,.steps,.pc-how,.pc-honest,.who2-guide,.note-page p,.price-card p,.ins-body p,.role .bio,.why p,.sbody p,.fc p,.b3-gifts,.b3-gifts p,.tm-col ul):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-body)!important;font-weight:var(--fw-body)!important;letter-spacing:var(--ls-body)!important;text-transform:none!important;line-height:var(--lh-body)!important}
-
-/* ---- ЛИД / ЗАПИСКА (короткие фразы, записки на бумажках, вступления) ---- */
-:where(.who2-t,.ins-lead,.lede,.contact-links a,.say,.sec-head .hand,.pc-flex,.b9-secret,p.hand,.foot .hand,.ins-body>p.hand):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-lead)!important;font-weight:var(--fw-lead)!important;letter-spacing:var(--ls-lead)!important;text-transform:none!important;line-height:var(--lh-lead)!important}
-
-/* ---- H2 — подзаголовок ---- */
-:where(h3,.pc-h,.b5-gh):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-h2)!important;font-weight:var(--fw-h2)!important;letter-spacing:var(--ls-h2)!important;text-transform:uppercase!important;line-height:var(--lh-h2)!important}
-
-/* ---- H1 — заголовок раздела ---- */
-:where(h2,.intro .sub):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-h1)!important;font-weight:var(--fw-h1)!important;letter-spacing:var(--ls-h1)!important;text-transform:uppercase!important;line-height:var(--lh-h1)!important}
-
-/* ---- МЕЛКОЕ (служебное, мета, источники, подсказки) ---- */
-:where(small,.meta,.ssrc,.slat,.pc-dates,.pc-save,.daytab,.daytab summary,.daytab table,.daytab th,.daytab td,.credits,.credits summary,.credits p,.cred-maps,.chip,.pts,.pts button,.pg-map,.fph,.fph span,.fph a,.dn .date,.pg .date,.foot small,.cal-note,.swipe-hint,.np-sign,.contact-links .ch,.map-fallback,.dr-top,#dr-close,.eyehint,.hero-cap,.fc .warn,.fcount,.mtag,.pay li,.tm-main small,.facts small,.nily-back):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-small)!important;font-weight:var(--fw-small)!important;letter-spacing:var(--ls-small)!important;text-transform:none!important;line-height:var(--lh-small)!important}
-
-/* ---- ПОДПИСЬ / ЛЕЙБЛ КАПСОМ (навигация, кнопки, рубрики, подписи к фото) ---- */
-:where(.topnav a,.b4nav a,.b4nav .brand,.brand,.b4-lang,.b4-lang a,.b4-lang span,.lang a,.lang span,.nav-cta a,.b4-cta,.cta,.pc-k,.pc-cta,.jr-toggle,.ins-more,.ins-btn,.ins-k,.tm-k,.pol .cap,.cap,.pill,.magic b,.b4-facts,.b4-facts li,.bk-count,.cat,.cat span,figcaption,.np-date,.hero-note,.eyebrow,.who,.lock,.qc-head,.scr-b,.sp b,h4,.ntable th):not(:where(.cal *,.bk-tabs *,.qc-grid *,.leaf *,.tz-lock *,.mini-t,.scr-t,.glyph,.melting,.pc-sum,.pc-price,.why-n,.b3-words *,.ins-words *,.ins-art *,svg *,.mk *,.legend *,.secret .sp *,.parcel *,.tm-main b,.lb-p,.lb-n,.lb-x,.bk-arr,.b4-back a,.facts b,.dn b)):not(#t):not(#t){font-size:var(--fs-label)!important;font-weight:var(--fw-label)!important;letter-spacing:var(--ls-label)!important;text-transform:uppercase!important;line-height:var(--lh-label)!important}
-/* лейбл внутри кнопки/ссылки наследует её стиль (стрелки → ↓) */
-:where(.b4-cta,.cta,.pc-cta,.ins-more,.ins-btn,.jr-toggle) :where(span,b){font:inherit!important;letter-spacing:inherit!important}
-/* жирное внутри мелкого/лейбла — того же размера */
-:where(.chip,.pts,.daytab,.credits) :where(b,span,small){font-size:inherit!important;letter-spacing:inherit!important;line-height:inherit!important}
-</style>
-<style id="notes-fix">
-/* notes-fix 26.12: край бумажки — чистая бумага на белом (без теней), Патан — новый текст, больше воздуха */
-.intro .note-page:not(#n):not(#n):not(#n){--w:min(90vw,470px);aspect-ratio:900/560!important;padding:calc(var(--w)*0.085) calc(var(--w)*0.15)!important;margin:18px auto 0!important;justify-content:center}
-.intro .note-page:not(#n):not(#n):not(#n) p{font-size:clamp(13.5px,4.95cqw,15.5px)!important;line-height:1.42!important;letter-spacing:.005em!important;font-weight:400!important;color:#2A2018!important;text-wrap:pretty}
-@media (max-width:400px){.intro .note-page:not(#n):not(#n):not(#n){--w:92vw;aspect-ratio:900/600!important;padding:calc(var(--w)*0.085) calc(var(--w)*0.14)!important}}
-/* «Гора готова к тебе…» — рукописный Caveat (OFL, локально из /nepal/fonts), белый текст; вариант А — тонкая тёмно-терракотовая обводка */
-@font-face{font-family:"Caveat";font-style:normal;font-weight:700;font-display:swap;src:url("../../fonts/caveat-cyrillic-700-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Caveat";font-style:normal;font-weight:700;font-display:swap;src:url("../../fonts/caveat-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-p.say.b5-first:not(#n):not(#n):not(#n){--w:min(74vw,300px);padding:calc(var(--w)*0.1) calc(var(--w)*0.17)!important;font-family:"Caveat",var(--f)!important;font-weight:700!important;font-size:clamp(19px,7.4cqw,23px)!important;line-height:1.12!important;letter-spacing:.01em!important;text-align:center;color:#fff!important;-webkit-text-stroke:2.4px #7A2C16;paint-order:stroke fill;text-shadow:0 1px 2px rgba(90,30,10,.4)!important}
-</style>
