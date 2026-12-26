@@ -2051,7 +2051,7 @@ var DAYS = [{"n":1,"t":"Патан","a":["Встречаем в аэропорт
 var DAYPH = {1:"ring/patan2.jpg",2:"ring/thamel2.jpg",3:"ring/phewa2.jpg",4:"places/dharapani_0.jpg",5:"places/chame_1.jpg",6:"ring/chorten.jpg",7:"places/ngawal_0.jpg",8:"ring/braga.jpg",9:"ring/icelake_nov.jpg",10:"places/yak_0.jpg",11:"places/pedi_0.jpg",12:"ring/thorong_trek.jpg",13:"banya/02_f.webp",14:"ring/kagbeni_v.jpg",15:"ring/tatopani.jpg",16:"places/pokhara_1.jpg",17:"../../dnevnik/photo/2026-12-05_07-760w.jpg"};
 var PATAN = [["01",500,373,"Крыша Патана на закате: друзья и молитвенный барабан"],["02",400,500,"Алина в сари у храма"],["03",281,500,"Резная дверь"],["04",375,500,"Храм на фоне синего неба"],["05",500,281,"Мандала-ранголи на Тихар"],["06",375,500,"Граффити на красной арке"],["07",500,373,"Крыша с друзьями на закате"],["08",375,500,"Резное окно и деревянные львы"],["09",282,500,"Алина и вороны на крыше"],["10",500,281,"Местные женщины в праздничных нарядах"],["11",500,281,"Завтрак на крыше с друзьями"],["12",375,500,"Каменный слон на площади Дарбар"],["13",500,375,"Молитвенные барабаны у храма"],["14",375,500,"Граффити: лицо в короне"],["15",281,500,"Ранголи и огоньки у порога"],["16",500,375,"Резной карниз дворца"],["17",375,500,"Пагода и голуби"],["18",281,500,"Храм ночью"],["19",375,500,"Пёс спит на ступенях храма"],["20",375,500,"Граффити и прохожие"],["21",375,500,"Граффити в переулке"],["22",375,500,"Переулок с граффити"],["23",375,500,"Ступа во дворе"],["24",375,500,"Улица с флажками"],["25",375,500,"Улица Патана"],["26",281,500,"Вид с резного балкона"],["27",500,281,"Святилище во дворе"]];
 var MUKTI = [["01",330,440,"Алина с вениками и травами для бани"],["02",440,293,"Парная при свечах"],["03",440,440,"Печь и веники"],["v1",300,533,"Баня","v"],["s2",247,440,"Травы и можжевельник"],["s3",247,440,"Пар и хвоя"],["s4",247,440,"Свежие веники"],["04",440,439,"Гостиная лоджа"],["05",353,440,"Зал для медитаций"],["10",247,440,"Комната у окна"],["06",353,440,"Завтрак"],["07",378,440,"Борщ на обед"],["08",440,438,"Ужин"],["09",440,438,"Шоколадный пирог"]];
-var TAMEL = [["01",330,440,"Маски на стене в Тамеле"],["15",440,248,"Лавка с посудой"],["still_skalodrom",247,440,"Скалодром в Тамеле"],["still_kafe",247,440,"Кафе-сад, где прячемся от суеты"],["v1",300,533,"Тамель","v"],["05",440,330,"Мотоцикл у граффити"],["02",330,440,"Переулок с лавками"],["04",330,440,"Стикеры на щитке"],["06",330,440,"Граффити"],["v2",300,533,"Тамель","v"],["07",440,330,"Улицы Катманду"],["08",440,330,"Пагода на закате"],["10",330,440,"Старый храм"],["11",247,440,"Улица у храма"],["12",440,248,"Лавки в старом доме"],["03",330,440,"Мастерская"],["09",330,440,"Белый фасад"],["13",440,330,"Рольставни и стикеры"],["14",247,440,"Лавка сувениров"]];
+var TAMEL = [["01",330,440,"Маски на стене в Тамеле"],["15",440,248,"Лавка с посудой"],["still_skalodrom",247,440,"Скалодром в Тамеле"],["still_kafe",247,440,"Кафе-сад, где прячемся от суеты"],["05",440,330,"Мотоцикл у граффити"],["02",330,440,"Переулок с лавками"],["04",330,440,"Стикеры на щитке"],["06",330,440,"Граффити"],["v2",300,533,"Тамель","v"],["07",440,330,"Улицы Катманду"],["08",440,330,"Пагода на закате"],["10",330,440,"Старый храм"],["11",247,440,"Улица у храма"],["12",440,248,"Лавки в старом доме"],["03",330,440,"Мастерская"],["09",330,440,"Белый фасад"],["13",440,330,"Рольставни и стикеры"],["14",247,440,"Лавка сувениров"]];
 var DAYCAP = {1:"площадь Дарбар в Патане",2:"Тамель вечером",3:"озеро Фева",4:"Дарапани",5:"Чаме и Аннапурна II",6:"Нижний и Верхний Писанг",7:"Нгавал",8:"поля Браги",9:"Ледяное озеро",10:"Як Кхарка",11:"дорога к Торонг Педи",12:"подъём к Торонг-Ла",13:"баня в Муктинатхе",14:"Кагбени и Нилгири",15:"мост у Татопани",16:"вид из Сарангкота",17:"наше утро в Покхаре"};
 
 var PHOTO_CREDIT = {australian_0:"Wikimedia Commons", lowcamp_0:"Wikimedia Commons", mardihigh_0:"Wikimedia Commons", mardibc_0:"Wikimedia Commons", ghandruk_0:"Wikimedia Commons", sinuwa_0:"Wikimedia Commons"};
@@ -2101,23 +2101,30 @@ function scat(items, label){
   scatInit(box); return box;
 }
 function scatLayout(box){
+  /* 27.12: эталон Алины (День 1) — плотный кластер на всю ширину: ряды сбалансированы по ширине, внутри ряда фото растянуты от края до края с перекрытием, наклон ±6°, без одиноких фото; детерминированно (сид от подписи) */
   var cw = box.clientWidth; if(!cw) return; var ps = [].slice.call(box.children), ph = parseFloat(getComputedStyle(box).getPropertyValue("--ph")) || 0;
   if(!ph){ var t = ps[0] && (ps[0].querySelector("img,video")); ph = t ? t.getBoundingClientRect().height || 64 : 64; }
-  var rows = [], row = [], x = 0, seed = box._seed || 7;
-  function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
-  ps.forEach(function(p){ var w = Math.min(ph*p._ar, ph*1.7, cw*.45) + 6; if(row.length && x + w > cw){ rows.push({it:row, w:x}); row = []; x = 0; } row.push({p:p, x:x, w:w}); x += w*.66; });
-  if(row.length) rows.push({it:row, w:x + row[row.length-1].w*.34});
-  var sy = (ph+12)*.72, H = 0;
-  rows.forEach(function(r, ri){ var off = Math.max(0, (cw - r.w)/2);
-    r.it.forEach(function(o, i){ var L = Math.max(0, Math.min(cw - o.w, off + o.x + (rnd()-.5)*10)), T = Math.max(0, ri*sy + (rnd()-.5)*12 + (i%2 ? 6 : 0));
-      if(!o.p._moved){ o.p.style.left = L + "px"; o.p.style.top = T + "px"; }
-      o.p.style.setProperty("--r", ((rnd()-.5)*16).toFixed(1) + "deg"); o.p.style.setProperty("--z", 1 + Math.floor(rnd()*9));
-      o.p.querySelector("img,video").style.width = (o.w - 6) + "px"; H = Math.max(H, T + ph + 16); }); });
+  var seed = box._seed || 7; function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+  var its = ps.map(function(p){ return {p:p, w:Math.min(ph*p._ar, ph*1.7, cw*.45) + 6}; }), tot = 0; its.forEach(function(o){ tot += o.w; });
+  var R = Math.max(1, Math.min(its.length, Math.round(tot*.8/cw))), rows = [], acc = 0;
+  for(var k=0;k<R;k++) rows.push([]);
+  its.forEach(function(o){ var ri = Math.min(R-1, Math.floor((acc + o.w/2)/tot*R)); rows[ri].push(o); acc += o.w; });
+  rows = rows.filter(function(r){ return r.length; });
+  var sy = (ph+12)*.7, H = 0;
+  rows.forEach(function(r, ri){ var W = 0; r.forEach(function(o){ W += o.w; });
+    var step = r.length > 1 ? (cw - W)/(r.length - 1) : 0, x0 = 0;
+    if(step > 4){ step = 4; x0 = (cw - (W + step*(r.length-1)))/2; }
+    if(r.length === 1) x0 = (cw - r[0].w)/2 + (ri%2 ? 1 : -1)*cw*.12;
+    var x = x0, shift = (ri%2 ? 1 : -1)*Math.min(10, cw*.02);
+    r.forEach(function(o, i){ var L = Math.max(0, Math.min(cw - o.w, x + shift + (rnd()-.5)*8)), T = Math.max(0, ri*sy + (rnd()-.5)*10 + (i%2 ? 5 : -2));
+      if(!o.p._moved){ o.p.style.left = L.toFixed(1) + "px"; o.p.style.top = T.toFixed(1) + "px"; }
+      o.p.style.setProperty("--r", ((rnd()-.5)*12).toFixed(1) + "deg"); o.p.style.setProperty("--z", 1 + Math.floor(rnd()*9));
+      o.p.querySelector("img,video").style.width = (o.w - 6) + "px"; H = Math.max(H, T + ph + 16); x += o.w + step; }); });
   box.style.height = Math.ceil(H + 6) + "px";
 }
 var SCAT_Z = 20;
 function scatInit(box){
-  box._seed = 3 + (document.querySelectorAll(".dscat").length*17 % 97);
+  var lb = box.getAttribute("aria-label") || "", hs = 0; for(var q=0;q<lb.length;q++) hs = (hs*31 + lb.charCodeAt(q)) % 233280; box._seed = 3 + hs + box.children.length*17;
   if("ResizeObserver" in window){ var lw = 0; new ResizeObserver(function(){ if(box.clientWidth !== lw){ lw = box.clientWidth; scatLayout(box); } }).observe(box); } else setTimeout(function(){ scatLayout(box); }, 0);
   var cur = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, armed = false, tm = 0, pid = 0;
   box.addEventListener("pointerdown", function(e){ var b = e.target.closest(".dpol"); if(!b || e.button > 0) return; cur = b; pid = e.pointerId; sx = e.clientX; sy = e.clientY; ox = parseFloat(b.style.left)||0; oy = parseFloat(b.style.top)||0; moved = armed = false;
