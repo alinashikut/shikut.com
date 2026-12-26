@@ -1742,8 +1742,56 @@ html:not(.past-hero) .b6-cairn{opacity:0;visibility:hidden}
 /* стих: левой колонкой, строки целиком, один кегль и цвет */
 #inside .b3-pair{grid-template-columns:max-content minmax(0,1fr)!important;gap:clamp(28px,6vw,72px)!important;align-items:center}
 #inside .b3-words{container-type:normal!important;align-items:flex-start!important;margin:0!important;white-space:nowrap!important;justify-self:start!important}
-#inside .b3-words span,#inside .b3-words span:nth-child(even),#inside .b3-words span:last-child,#inside .b3-words span:nth-last-child(2){white-space:nowrap!important;padding:0!important;margin:0!important;font-size:var(--t-lead,18px)!important;font-weight:400!important;letter-spacing:0!important;color:#96402C!important}
+#inside#inside .b3-words span,#inside .b3-words span:nth-child(even),#inside .b3-words span:last-child,#inside .b3-words span:nth-last-child(2){white-space:nowrap!important;padding:0!important;margin:0!important;font-size:var(--t-lead,18px)!important;font-weight:400!important;letter-spacing:0!important;color:#96402C!important}
 @media (max-width:640px){#inside .b3-pair{grid-template-columns:1fr!important;gap:22px!important}}
+/* — чистка: шапка — */
+:root{--navh:60px}
+.topnav.b4nav{padding-inline:max(16px,calc(50vw - 544px))!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(30,36,33,.05)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.97)!important}
+.b4nav > ul{min-height:60px!important;height:60px}
+#topnav#topnav .b4-links a{padding:21px 10px 19px!important}
+#topnav#topnav .b4-links li:first-child a{padding-left:6px!important}
+.b4nav .b4-lang{margin:0 14px 0 10px!important}
+#topnav#topnav .nav-cta a{border-radius:6px!important;padding:6px 10px!important;font-size:10px!important;letter-spacing:.12em!important;line-height:1.2!important;box-shadow:none!important}
+@media (max-width:860px){
+  :root{--navh:84px}
+  .b4nav > ul{height:auto;min-height:0!important;flex-wrap:wrap!important}
+  .b4nav .b4-back{order:1;flex:1 1 auto}
+  .b4nav .b4-lang{order:2;margin:0 12px 0 0!important;border-top:0!important;align-self:center!important;height:44px}
+  .b4nav .nav-cta{order:3}
+  .b4nav .b4-back,.b4nav .nav-cta{height:44px;display:flex;align-items:center}
+  .b4nav .b4-links{order:4;flex:1 1 100%!important;border-top:0!important}
+  .b4nav .b4-links ul{justify-content:space-between;overflow:visible!important;height:40px;align-items:center}
+  #topnav#topnav .b4-links a{padding:10px 0 8px!important;letter-spacing:.06em!important;font-size:11px!important}
+  #topnav#topnav .b4-links li:first-child a{padding-left:0!important}
+  #topnav#topnav .nav-cta a{padding:5px 9px!important;font-size:10px!important;letter-spacing:.08em!important}
+}
+@media (max-width:359px){#topnav#topnav .b4-links a{letter-spacing:.02em!important;font-size:10.5px!important}}
+/* — первый экран = один экран, горы чуть ниже — */
+#head.b6hero{box-sizing:border-box;min-height:calc(100svh - var(--navh));display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,4svh,40px) 0 clamp(16px,4svh,36px)!important}
+#head .b6-eyes{max-height:calc(100svh - var(--navh) - 210px)!important;min-height:0!important}
+@media (max-width:700px){#head .b6-eyes{max-height:calc(100svh - var(--navh) - 260px)!important}}
+/* — линии и рамки — меньше, воздуха больше — */
+.facts,#map .facts{border:0!important;background:none!important;gap:8px 24px}
+.facts div,.facts > div,#map .facts > div{border:0!important;padding:4px 0!important}
+.sp{border:0!important;background:#FAF8F4!important;border-radius:8px;overflow:hidden}
+.pcard,.b6-pcard{border:0!important;box-shadow:none!important;background:#FAF8F4!important;border-radius:8px!important;padding:26px 24px 22px!important}
+.pc-cols{border-top:0!important;margin-top:28px!important}
+.foot{border-top:0!important;margin-top:24px!important}
+#price .pc-how + *{border-top:0!important}
+section{scroll-margin-top:calc(var(--navh) + 12px)}
+#map,#inside,#roles,#price,#faq,#join{margin-top:clamp(72px,12vh,120px)!important}
+/* — единые скругления 6–8px — */
+.b4-cta,.cta,.chip,.ins-btn,.jr-toggle,.pc-cta,.tm-main .pay li,.drawer,.mapwrap .drawer,.who2-ph,.roller,.mapwrap,#gmap,.daychips button,.mapbar button,.mb-grp,.cal button,.cal .pad,.cal .flex,.bk-tabs button,.join,.qa,.rp-tip,.maphint{border-radius:6px!important}
+.book,.pages .pg{border-radius:8px!important}
+/* — кредиты: одна маленькая ссылка — */
+.credits{margin:14px auto 0!important;text-align:center}
+#credits#credits summary{display:inline-block;opacity:.7;font-size:11px!important;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.25)}
+.credits summary:hover{opacity:1}
+.credits[open]{text-align:left}
+.credits[open] summary{display:block;text-align:center;margin-bottom:10px}
+@media (max-width:860px){.b4nav .nav-cta{order:2;margin-left:auto!important;margin-right:12px!important}.b4nav .b4-lang{order:3;margin:0!important}.b4nav .b4-back{flex:0 0 auto}}
+@media (max-width:860px){#topnav#topnav .nav-cta a{padding:4px 8px!important;font-size:9.5px!important;letter-spacing:.06em!important}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 </head>
 <body>
@@ -1890,7 +1938,7 @@ html:not(.past-hero) .b6-cairn{opacity:0;visibility:hidden}
     <p class="say">До встречи на тропе.</p>
     <small>Алина · Кольцо Аннапурны · апрель 2027</small>
   </div>
-  <details class="credits" id="credits"><summary>Фотографии мест и животных — Wikimedia Commons и другие свободные архивы (CC BY, CC BY-SA, CC0). Мы указываем каждого автора <span>· показать всех</span></summary>
+  <details class="credits" id="credits"><summary>Фото: авторы</summary>
     <div class="cred-list" id="credits-list"></div>
     <p class="cred-maps">Тропы © участники OpenStreetMap (ODbL). Спутник: Sentinel-2 cloudless 2016, EOX, CC BY 4.0. Рельеф: Terrarium (Mapzen/AWS). Это снимки других путешественников, а не наши. Шансы встреч — честная оценка по нашим исследованиям, а не обещание; к апрелю уточним.</p>
   </details>
