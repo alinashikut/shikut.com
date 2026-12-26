@@ -1730,6 +1730,12 @@ html:not(.past-hero) .b6-cairn{opacity:0;visibility:hidden}
 .intro .note-page *,.pc-flex *,.cal-note *{text-shadow:none!important}
 .intro .note-page,.pc-flex{width:min(100%,640px)!important;container-type:normal!important;padding:0 4px!important}
 .intro .note-page *,.pc-flex *{position:static!important;inset:auto!important;width:auto!important;max-width:none!important;padding:0!important;margin-left:0!important;margin-right:0!important;rotate:none!important;transform:none!important}
+
+.intro2{max-width:640px;margin:0 auto;padding:48px 20px 24px}
+.intro2 p{font-size:var(--t-body,16px);line-height:1.6;margin:0 0 14px}
+.intro2 .i2-lead{font-size:var(--t-lead,19px);font-weight:500;line-height:1.4}
+#inside .b3-words{display:flex!important;flex-direction:column;align-items:flex-end;gap:2px;background:none!important;width:auto!important;aspect-ratio:auto!important;padding:0!important;margin:8px 4px 24px auto!important;rotate:none!important;transform:none!important;float:none!important;position:static!important}
+#inside .b3-words span{font:inherit!important;font-size:var(--t-lead,18px)!important;color:#96402C!important;letter-spacing:0!important;text-transform:none!important;line-height:1.35!important;rotate:none!important;transform:none!important;position:static!important}
 </style>
 </head>
 <body>
@@ -1748,13 +1754,27 @@ html:not(.past-hero) .b6-cairn{opacity:0;visibility:hidden}
 
 
 
-<section id="intro" class="intro">
-  <p class="say b5-first">Гора готова к тебе, а не ты к ней.</p>
-  <p class="sub hand">полевой дневник экспедиции</p>
-  <div class="note-page"><p>Кольцо Аннапурны можно пробежать. Мы не&nbsp;будем. Идём медленно: сосны и берёзы с&nbsp;бумажной корой у&nbsp;Мананга, Ледяное озеро, перевал 5&nbsp;416&nbsp;м. А&nbsp;потом окажемся в&nbsp;пустыне Мустанга. Там в&nbsp;реке лежат окаменелые раковины. Только представь: до&nbsp;гор здесь было дно огромного океана.</p></div>
+<section id="intro" class="intro intro2">
+  <p class="i2-lead">Кольцо Аннапурны можно пробежать. Но мы не&nbsp;будем.</p>
+  <p>Потому что если не&nbsp;бежать, то&nbsp;можно заметить кучу всего невероятного.</p>
+  <p>Идём медленно и&nbsp;кайфуем. Фоткаемся, разглядываем птиц, собираем гранаты в&nbsp;реке, пьём церемониальное какао и&nbsp;китайский чай, собираем гербарий, творим, джемим.</p>
+  <p>Будет один сложный день&nbsp;— проходим один из&nbsp;самых высоких пеших перевалов в&nbsp;мире (5&nbsp;416&nbsp;м), а&nbsp;сразу после в&nbsp;награду&nbsp;— банная церемония в&nbsp;самой высокогорной славянской бане на&nbsp;дровах, на&nbsp;3&nbsp;760&nbsp;м.</p>
+  <p>А&nbsp;потом окажемся в&nbsp;пустыне Мустанга. Там в&nbsp;реке лежат окаменелые раковины. Только представь: до&nbsp;гор здесь было дно огромного океана.</p>
 </section>
 
 
+
+<section id="program">
+  <div class="sec-head"><h2><span class="hu">Дневник по дням</span></h2></div>
+  <p class="cal-note">Нажми на дату — ниже покажется этот день</p>
+  <div class="booknav" id="booknav">
+    <button type="button" class="bk-arr" id="bk-prev" aria-label="Предыдущий разворот">‹</button>
+    <div class="bk-tabs" id="bk-tabs" role="tablist" aria-label="Календарь: нажми на дату"></div>
+    <button type="button" class="bk-arr" id="bk-next" aria-label="Следующий разворот">›</button>
+    <span class="bk-count" id="bk-count"></span>
+  </div>
+  <div class="book"><div class="pages" id="days" tabindex="0" aria-label="Дневник: листай вбок"></div></div>
+</section>
 
 <!-- MAP: профиль высот + карта + кнопки дней + цифры — одним блоком (batch3) -->
 <section id="map">
@@ -1777,17 +1797,7 @@ html:not(.past-hero) .b6-cairn{opacity:0;visibility:hidden}
   </div>
   <div class="daychips" id="daychips" role="group" aria-label="Дни на тропе"></div>
 </section>
-<section id="program">
-  <div class="sec-head"><h2><span class="hu">Дневник по дням</span></h2></div>
-  <p class="cal-note">Нажми на дату — ниже покажется этот день</p>
-  <div class="booknav" id="booknav">
-    <button type="button" class="bk-arr" id="bk-prev" aria-label="Предыдущий разворот">‹</button>
-    <div class="bk-tabs" id="bk-tabs" role="tablist" aria-label="Календарь: нажми на дату"></div>
-    <button type="button" class="bk-arr" id="bk-next" aria-label="Следующий разворот">›</button>
-    <span class="bk-count" id="bk-count"></span>
-  </div>
-  <div class="book"><div class="pages" id="days" tabindex="0" aria-label="Дневник: листай вбок"></div></div>
-</section>
+
 
 <section id="inside">
   <div class="sec-head"><h2><span class="hu">Кого и что встретим</span></h2><span class="hand">честные шансы, а не обещание</span></div>
