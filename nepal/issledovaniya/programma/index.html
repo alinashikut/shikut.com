@@ -1708,19 +1708,34 @@ section:nth-of-type(3n+2) .sec-head h2 .hu{background-image:url("flags/stroke_sa
 .pc-nx p a{color:#96402C;text-underline-offset:3px}
 .pc-nx>summary:focus-visible{outline:2px solid #96402C;outline-offset:3px}
 </style>
+<style id="w2-hero">
+/* 26.12 w2: барабаны-видео в 2 раза меньше, иконка «домой», CTA и камни после первого экрана */
+.b4-drums .dr-box{aspect-ratio:720/330;width:clamp(110px,calc((100vh - 480px)*1.01),220px);width:clamp(110px,calc((100svh - 480px)*1.01),220px)}
+@media (min-width:701px){.b4-drums .dr-box{width:clamp(140px,calc((100vh - 740px)*1.01),220px);width:clamp(140px,calc((100svh - 740px)*1.01),220px)}}
+.b4-drums video{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;pointer-events:none;background:transparent}
+.b4-drums.play video{opacity:1}
+@media (prefers-reduced-motion:reduce){.b4-drums video{display:none}}
+.b4nav .b4-back a.b4-home{display:flex!important;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;margin-left:-9px;color:var(--chalk-soft)!important;border-radius:6px}
+.b4nav .b4-back a.b4-home:hover,.b4nav .b4-back a.b4-home:focus-visible{color:var(--chalk)!important}
+.b4nav .b4-back a.b4-home svg{display:block}
+#topnav .nav-cta{transition:opacity .3s ease,visibility 0s linear 0s}
+html:not(.past-hero) #topnav .nav-cta{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
+.b6-cairn{transition:opacity .4s ease}
+html:not(.past-hero) .b6-cairn{opacity:0;visibility:hidden}
+</style>
 </head>
 <body>
 
 <span id="top"></span>
 <div class="wrap">
-<nav class="topnav b4nav" id="topnav" aria-label="Разделы"><ul><li class="b4-back"><a href="../../" title="← Nepal, I love you" aria-label="Назад: Nepal, I love you">←</a></li><li class="b4-brand"><a class="brand" href="#top">Кольцо Аннапурны</a></li><li class="b4-links"><ul><li><a href="#map">Маршрут</a></li><li><a href="#program">Дни</a></li><li><a href="#inside">Находки</a></li><li><a href="#roles">Кто мы</a></li><li><a href="#price">Цена</a></li><li><a href="#faq">Вопросы</a></li></ul></li><li class="b4-lang" aria-label="Язык"><span aria-current="true">RU</span><span aria-hidden="true">·</span><a href="../../en/issledovaniya/programma/" hreflang="en" lang="en">EN</a></li><li class="nav-cta"><a href="#join">Хочу в экспедицию</a></li></ul></nav>
+<nav class="topnav b4nav" id="topnav" aria-label="Разделы"><ul><li class="b4-back"><a class="b4-home" href="../../" aria-label="Непал — главная раздела" title="Непал — главная раздела"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.6V20h4.4v-5.2h3.2V20H18V9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li><li class="b4-links"><ul><li><a href="#map">Маршрут</a></li><li><a href="#program">Дни</a></li><li><a href="#inside">Находки</a></li><li><a href="#roles">Кто мы</a></li><li><a href="#price">Цена</a></li><li><a href="#faq">Вопросы</a></li></ul></li><li class="b4-lang" aria-label="Язык"><span aria-current="true">RU</span><span aria-hidden="true">·</span><a href="../../en/issledovaniya/programma/" hreflang="en" lang="en">EN</a></li><li class="nav-cta"><a href="#join">Хочу в экспедицию</a></li></ul></nav>
 
 
 <header class="b4hero b6hero" id="head">
   <h1 class="b4-vh">Кольцо Аннапурны — экспедиция в Непал, апрель 2027</h1>
   <!-- batch6: первый экран — рисунок Алины «глаза над горами»: горы — картинка на белом, глаза — живой SVG (как на /nepal/) -->
   <div class="b6-art"><svg class="b6-eyes" viewBox="120 70 2448 1480" role="img" aria-label="Глаза Будды над Гималаями — рисунок Алины" focusable="false"><image href="hero/b6_mountains.webp" x="120" y="920" width="2448" height="630"/><g transform="matrix(.588 0 0 .588 572 50)"><defs><clipPath id="b6-clip"><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z"/></clipPath></defs><path d="M1285,80 C1330,150 1402,222 1402,292 A117,117 0 1 1 1168,292 C1168,222 1240,150 1285,80 Z" fill="#111"/><path d="M1285,130 C1320,186 1370,242 1370,302 A85,85 0 1 1 1200,302 C1200,242 1250,186 1285,130 Z" fill="#C8161E"/><g><path d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z" fill="#C8161E"/><path d="M428,666 C520,606 640,594 720,596 C850,600 962,642 1044,692 C972,752 862,790 720,792 C590,792 482,742 428,666 Z" fill="#fff"/><g clip-path="url(#b6-clip)"><g class="be-ball"><g class="be-iris" data-side="l"><circle cx="735" cy="694" r="182" fill="#111"/><circle cx="745" cy="684" r="108" fill="#fff"/><circle cx="757" cy="672" r="86" fill="#111"/><path d="M700,650 A62,62 0 0 0 752,740" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g></g></g><path class="be-lidc" d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,700 880,640 720,640 C560,640 400,640 240,632 Z" fill="#111"/><path d="M232,568 C420,538 560,494 720,500 C930,510 1118,600 1214,760" fill="none" stroke="#C8161E" stroke-width="13" stroke-linecap="round"/><path d="M225,335 C330,270 520,205 720,215 C930,225 1120,380 1250,575 C1262,600 1235,615 1215,598 C1090,440 920,300 720,295 C540,290 380,330 262,375 C225,388 205,350 225,335 Z" fill="#111"/></g><g transform="matrix(-1 0 0 1 2576 0)"><path d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z" fill="#C8161E"/><path d="M428,666 C520,606 640,594 720,596 C850,600 962,642 1044,692 C972,752 862,790 720,792 C590,792 482,742 428,666 Z" fill="#fff"/><g clip-path="url(#b6-clip)"><g class="be-ball"><g class="be-iris" data-side="r"><circle cx="735" cy="694" r="182" fill="#111"/><circle cx="745" cy="684" r="108" fill="#fff"/><circle cx="757" cy="672" r="86" fill="#111"/><path d="M700,650 A62,62 0 0 0 752,740" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g></g></g><path class="be-lidc" d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,700 880,640 720,640 C560,640 400,640 240,632 Z" fill="#111"/><path d="M232,568 C420,538 560,494 720,500 C930,510 1118,600 1214,760" fill="none" stroke="#C8161E" stroke-width="13" stroke-linecap="round"/><path d="M225,335 C330,270 520,205 720,215 C930,225 1120,380 1250,575 C1262,600 1235,615 1215,598 C1090,440 920,300 720,295 C540,290 380,330 262,375 C225,388 205,350 225,335 Z" fill="#111"/></g><path d="M1291,972 C1302,957 1281,942 1268,957 C1254,974 1276,998 1302,992 C1334,984 1344,940 1314,914 C1281,887 1224,903 1208,950 C1192,1001 1229,1042 1276,1052 C1303,1058 1322,1078 1301,1113 C1279,1152 1250,1183 1265,1233 C1277,1272 1300,1302 1289,1345" fill="none" stroke="#C8161E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-  <div class="b6-bar"><ul class="b4-facts"><li>≈ 30 марта — 15 апреля 2027</li><li>+3 дня гибкости</li><li>17 дней</li><li>до 8 человек</li><li>англоговорящий гид</li></ul><a class="b4-drums" id="drums" href="#join" aria-label="Хочу в экспедицию: покрути молитвенные барабаны"><span class="dr-box"><img src="hero/drums.webp" width="1100" height="544" alt="" decoding="async"><canvas aria-hidden="true"></canvas></span><span class="dr-cap"><span class="dr-c1">Покрути, чтобы попасть в экспедицию</span><span class="dr-c2">Хочу в экспедицию <span aria-hidden="true">→</span></span></span></a></div>
+  <div class="b6-bar"><ul class="b4-facts"><li>≈ 30 марта — 15 апреля 2027</li><li>+3 дня гибкости</li><li>17 дней</li><li>до 8 человек</li><li>англоговорящий гид</li></ul><a class="b4-drums" id="drums" href="#intro" aria-label="Покрути молитвенные барабаны — и дальше, к рассказу об экспедиции"><span class="dr-box"><img src="hero/drums_poster.webp" width="720" height="330" alt="" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="hero/drums_spin.mp4" type="video/mp4"><source src="hero/drums_spin.webm" type="video/webm"></video></span><span class="dr-cap">Покрути</span></a></div>
 </header>
 
 
@@ -2810,167 +2825,45 @@ renderField();
 })();
 </script>
 <script id="drums">
-/* 26.12: молитвенные барабаны вместо большой кнопки. Крутится только лента мантры внутри корпуса (canvas поверх статичной картинки),
-   рама и крышки — сама картинка. Свайп/тап → раскрутка с задержкой и инерцией, остановка ровно на «родном» кадре (тогда canvas прячется) → без мерцания.
-   Тап = оборот → переход к заявке (#join). reduced-motion / нет canvas — обычная ссылка. Геометрия — Система/рабочие/nepal_drums/build.py */
+/* 26.12 w2: молитвенные барабаны — анимация Алины (hero/drums_spin.mp4/.webm, 2.2 с, из Проект/Исходники/барабаны_молитвенные_анимация_2026-12-26.mp4).
+   Покой — постер (первый чистый кадр). Тап/клик/свайп → видео один раз → плавная прокрутка к следующему блоку (#intro, не к заявке).
+   reduced-motion — видео не грузится, тап просто прокручивает. */
 (function(){
   var a=document.getElementById("drums"); if(!a) return;
-  var RMq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
-  var cv=a.querySelector("canvas"), box=a.querySelector(".dr-box"), ctx=cv&&cv.getContext&&cv.getContext("2d");
-  if(!ctx) return;
-  var G={ox:70,oy:90,w:2620,h:1295,x0:[339,759,1180,1602,2023],r:163.5,yt:600,yb:985,ct:26,cb:40,th:72,per:134,tw:191,thp:192};
-  var K=2.2, KICK=1250, LAG=0.09, N=5;
-  var tex=null, texState=0, cols=[], shade=[], W=0, H=0, S=1, dpr=1;
-  var D=[]; for(var i=0;i<N;i++) D.push({phi:0,v:0,T:0,moving:false,start:0,follow:false,base:0,kickAt:0,kickV:0});
-  var raf=0, last=0, gesture=null, drag=null, nudged=false, touched=false;
-  function rm(){ return RMq&&RMq.matches; }
-  function loadTex(cb){
-    if(texState===2){ cb&&cb(true); return; }
-    var q=loadTex.q||(loadTex.q=[]); if(cb) q.push(cb);
-    if(texState===1) return; texState=1;
-    var im=new Image(); im.decoding="async";
-    im.onload=function(){ tex=im; texState=2; q.splice(0).forEach(function(f){f(true);}); };
-    im.onerror=function(){ texState=3; q.splice(0).forEach(function(f){f(false);}); };
-    im.src="hero/drums_tex.webp";
+  var v=a.querySelector("video"), RMq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
+  function rm(){ return !!(RMq&&RMq.matches); }
+  function go(smooth){ var t=document.getElementById("intro"); if(!t) return;
+    var nav=document.getElementById("topnav"), h=nav?nav.getBoundingClientRect().height:0;
+    window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-h), behavior:smooth?"smooth":"auto"}); }
+  var ready=false, busy=false;
+  function prep(){ if(ready||!v||rm()) return; ready=true; v.preload="auto"; try{ v.load(); }catch(e){} }
+  if(document.readyState==="complete") setTimeout(prep,300); else window.addEventListener("load",function(){ setTimeout(prep,300); });
+  function spin(){
+    if(!v||rm()){ go(false); return; }
+    if(busy) return; busy=true; prep();
+    var done=false;
+    function end(){ if(done) return; done=true; a.classList.remove("play"); busy=false;
+      try{ v.pause(); v.currentTime=0; }catch(e){} go(true); }
+    v.onplaying=function(){ a.classList.add("play"); };
+    v.onended=end;
+    try{ v.currentTime=0; }catch(e){}
+    var p=v.play(); if(p&&p.catch) p.catch(end);
+    setTimeout(end,5000);   // страховка, если видео не проигралось
   }
-  function layout(){
-    var r=box.getBoundingClientRect(); if(!r.width) return;
-    dpr=Math.min(window.devicePixelRatio||1,3);
-    W=Math.round(r.width*dpr); H=Math.round(r.height*dpr);
-    if(cv.width!==W) cv.width=W; if(cv.height!==H) cv.height=H;
-    S=W/G.w; cols=[]; shade=[];
-    for(var i=0;i<N;i++){
-      var cx=G.x0[i]+G.r-G.ox, L=Math.floor((cx-.975*G.r)*S), Rr=Math.ceil((cx+.975*G.r)*S), c=[];
-      for(var x=L;x<Rr;x++){
-        var u=((x+.5)/S-cx)/G.r; if(u<-.975||u>.975) continue;
-        var t=Math.asin(u), ct=1-Math.cos(t);
-        var y0=(G.yt-G.oy-G.ct*ct)*S, y1=(G.yb-G.oy-G.cb*ct)*S;
-        c.push([x, t*180/Math.PI, y0, y1-y0]);
-      }
-      cols.push(c);
-      var gx0=(cx-G.r)*S, gx1=(cx+G.r)*S, g=ctx.createLinearGradient(gx0,0,gx1,0);
-      g.addColorStop(0,"rgba(40,25,20,.30)"); g.addColorStop(.22,"rgba(40,25,20,.06)"); g.addColorStop(.42,"rgba(255,255,255,0)");
-      g.addColorStop(.62,"rgba(40,25,20,.04)"); g.addColorStop(.86,"rgba(40,25,20,.16)"); g.addColorStop(1,"rgba(40,25,20,.34)");
-      shade.push([g, gx0, (G.yt-G.oy-G.ct)*S, gx1-gx0, (G.yb-G.yt+G.ct)*S]);
-    }
-  }
-  function draw(){
-    if(!tex||!cols.length) return;
-    ctx.clearRect(0,0,W,H);
-    var P=G.per, tw=G.tw, th=G.thp;
-    for(var i=0;i<N;i++){
-      var c=cols[i], phi=D[i].phi, sy=i*th;
-      ctx.globalCompositeOperation="source-over";
-      for(var k=0;k<c.length;k++){
-        var e=c[k], s=((e[1]+phi+G.th)%P+P)%P, sx=s*tw/P;
-        if(sx>tw-1) sx=tw-1;
-        ctx.drawImage(tex, sx, sy, 1, th, e[0], e[2], 1, e[3]);
-      }
-      var sh=shade[i]; ctx.globalCompositeOperation="source-atop"; ctx.fillStyle=sh[0]; ctx.fillRect(sh[1],sh[2],sh[3],sh[4]);
-    }
-    ctx.globalCompositeOperation="source-over";
-  }
-  function target(phi, rest, dir){ var P=G.per; return dir>0? Math.ceil(rest/P-1e-6)*P : dir<0? Math.floor(rest/P+1e-6)*P : Math.round(rest/P)*P; }
-  function kick(d, dv){
-    var rest=d.phi+(d.v+dv)/K, dir=(d.v+dv)>=0?1:-1;
-    d.T=target(d.phi, rest, dir); d.v=(d.T-d.phi)*K; d.moving=true;
-  }
-  function anyMoving(){ for(var i=0;i<N;i++) if(D[i].moving||D[i].follow||D[i].kickAt) return true; return !!drag; }
-  function dragAt(t){ var h=drag?drag.hist:dragHist; if(!h||!h.length) return 0; if(t<=h[0][0]) return h[0][1]; for(var i=h.length-1;i>=0;i--) if(h[i][0]<=t){ var n=h[i+1]; if(!n) return h[i][1]; var f=(t-h[i][0])/(n[0]-h[i][0]); return h[i][1]+(n[1]-h[i][1])*f; } return h[0][1]; }
-  var dragHist=null, relT=0, relV=0;
-  function tick(now){
-    raf=0; now/=1000; var dt=Math.min(.05, last? now-last : .016); last=now;
-    for(var i=0;i<N;i++){
-      var d=D[i];
-      if(d.follow){
-        var tt=now-i*LAG;
-        d.phi=d.base+dragAt(tt);
-        if(!drag && tt>=relT){ d.follow=false; d.v=0; kick(d, relV); }
-        continue;
-      }
-      if(d.kickAt && now>=d.kickAt){ var kv=d.kickV; d.kickAt=0; kick(d, kv); }
-      if(d.moving){
-        var rem=d.T-d.phi;
-        d.phi=d.T-rem*Math.exp(-K*dt); d.v=(d.T-d.phi)*K;
-        if(Math.abs(d.T-d.phi)<.4){ d.phi=d.T; d.v=0; d.moving=false; }
-      }
-    }
-    draw();
-    if(gesture && !gesture.done){
-      var mn=Infinity; for(var j=0;j<N;j++) mn=Math.min(mn, Math.abs(D[j].phi-gesture.p0[j]));
-      if(mn>=360){ gesture.done=true; go(); }
-    }
-    if(anyMoving()){ a.classList.add("spin"); raf=requestAnimationFrame(tick); }
-    else { last=0; a.classList.remove("spin"); for(var m=0;m<N;m++){ D[m].phi=((D[m].phi%G.per)+G.per)%G.per; } gesture=null; }
-  }
-  function run(){ if(!raf){ if(!cols.length) layout(); raf=requestAnimationFrame(tick); } }
-  function go(){
-    var j=document.getElementById("join"); if(!j) return;
-    try{ history.pushState(null,"","#join"); }catch(e){}
-    j.scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  function startGesture(){ gesture={p0:D.map(function(d){return d.phi;}),done:false}; }
-  function spinTap(){
-    loadTex(function(ok){
-      if(!ok){ go(); return; }
-      var now=performance.now()/1000; startGesture();
-      for(var i=0;i<N;i++){ D[i].kickAt=now+i*LAG; D[i].kickV=KICK; }
-      run();
-    });
-  }
-  // жесты
-  var pd=null, wasDrag=false;
-  a.addEventListener("pointerdown",function(e){
-    if(rm()||e.button>0) return; touched=true; loadTex();
-    pd={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()}; wasDrag=false;
-  });
-  a.addEventListener("pointermove",function(e){
-    if(!pd||e.pointerId!==pd.id) return;
-    var dx=e.clientX-pd.x, dy=e.clientY-pd.y;
-    if(!drag){
-      if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)||texState!==2) return;
-      try{ a.setPointerCapture(e.pointerId); }catch(_){}
-      if(!cols.length) layout();
-      var degPx=1/(G.r*(W/dpr/G.w)*Math.PI/180);
-      drag={x0:e.clientX, k:degPx, hist:[[performance.now()/1000,0]]}; wasDrag=true; startGesture();
-      for(var i=0;i<N;i++){ var d=D[i]; d.moving=false; d.kickAt=0; d.v=0; d.follow=true; d.base=d.phi; }
-      run();
-    }
-    var t=performance.now()/1000, deg=-(e.clientX-drag.x0)*drag.k;
-    drag.hist.push([t,deg]); if(drag.hist.length>240) drag.hist.splice(1,60);
-    e.preventDefault();
-  });
-  function up(e){
-    if(!pd||(e&&e.pointerId!==pd.id)) return; pd=null;
-    if(!drag) return;
-    var h=drag.hist, t=performance.now()/1000, n=h.length-1, j=n;
-    while(j>0 && t-h[j][0]<.09) j--;
-    var v=n>j? (h[n][1]-h[j][1])/Math.max(.016,h[n][0]-h[j][0]) : 0;
-    if(t-h[n][0]>.12) v=0;
-    v=Math.max(-2600,Math.min(2600,v));
-    if(Math.abs(v)>200 && Math.abs(v)<KICK*.8) v=(v>0?1:-1)*KICK*.8;   // уверенный свайп всегда даёт оборот
-    dragHist=h; relT=t; relV=v; drag=null; run();
-  }
-  a.addEventListener("pointerup",up); a.addEventListener("pointercancel",up);
-  a.addEventListener("click",function(e){
-    if(rm()||!window.requestAnimationFrame) return;      // reduced-motion: просто ссылка
-    e.preventDefault();
-    if(wasDrag){ wasDrag=false; return; }
-    if(gesture&&!gesture.done) return;
-    spinTap();
-  });
-  if(window.ResizeObserver) new ResizeObserver(function(){ layout(); if(!raf&&anyMoving()) run(); }).observe(box);
-  // предзагрузка ленты после загрузки страницы + один ленивый «приглашающий» поворот, когда барабаны в кадре
-  function idle(f){ (window.requestIdleCallback||function(f){setTimeout(f,600);})(f); }
-  window.addEventListener("load",function(){ idle(function(){ if(!rm()) loadTex(); }); });
-  if(window.IntersectionObserver){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(en){
-      if(!en.isIntersecting||nudged||rm()) return; nudged=true; io.disconnect();
-      setTimeout(function(){ if(touched||rm()) return; loadTex(function(ok){ if(!ok||touched) return;
-        var now=performance.now()/1000; for(var i=0;i<N;i++){ D[i].kickAt=now+i*.14; D[i].kickV=G.per*K*.98; } run(); }); }, 1400);
-    }); },{threshold:.6});
-    io.observe(box);
-  }
+  var sx=0, sy=0, down=false, swiped=false;
+  a.addEventListener("pointerdown",function(e){ down=true; swiped=false; sx=e.clientX; sy=e.clientY; prep(); },{passive:true});
+  a.addEventListener("pointermove",function(e){ if(!down||swiped) return; var dx=e.clientX-sx, dy=e.clientY-sy;
+    if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*1.3){ swiped=true; spin(); } },{passive:true});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(n){ a.addEventListener(n,function(){ down=false; },{passive:true}); });
+  a.addEventListener("click",function(e){ e.preventDefault(); if(swiped){ swiped=false; return; } spin(); });
+})();
+/* шапка: «Хочу в экспедицию» и камни — только после первого экрана */
+(function(){
+  var head=document.getElementById("head"), nav=document.getElementById("topnav"), root=document.documentElement; if(!head) return;
+  var tick=false;
+  function upd(){ tick=false; var h=nav?nav.getBoundingClientRect().height:0; root.classList.toggle("past-hero", head.getBoundingClientRect().bottom<h+8); }
+  window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  window.addEventListener("resize",upd); upd();
 })();
 </script>
 <script id="b9-cairn">

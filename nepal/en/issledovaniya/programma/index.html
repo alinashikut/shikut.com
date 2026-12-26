@@ -1227,12 +1227,21 @@ body{font-family:var(--f);font-size:var(--fs-body);font-weight:400}
 .pc-nx p a{color:#96402C;text-underline-offset:3px}
 .pc-nx>summary:focus-visible{outline:2px solid #96402C;outline-offset:3px}
 </style>
+<style id="w2-head">
+/* 26.12 w2: иконка «домой» вместо названия; «Join the expedition» — только после первого экрана */
+#topnav li.w2-home a.w2-home-a{display:flex!important;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;border:0!important;color:var(--chalk-soft,#555)!important}
+#topnav li.w2-home a.w2-home-a:hover,#topnav li.w2-home a.w2-home-a:focus-visible{color:var(--chalk,#111)!important}
+#topnav li.w2-home svg{display:block}
+nily-bar.nily-bar .nily-back{visibility:hidden!important}
+#topnav .nav-cta{transition:opacity .3s ease,visibility 0s linear 0s}
+html:not(.past-hero) #topnav .nav-cta{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility 0s linear .2s}
+</style>
 </head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/programma/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
 
 <span id="top"></span>
 <div class="wrap">
-<nav class="topnav" id="topnav" aria-label="Sections"><ul><li><a class="brand" href="#top">Annapurna Circuit</a></li><li><a href="#map">Route</a></li><li><a href="#program">Days</a></li><li><a href="#inside">Inside</a></li><li><a href="#roles">Who we are</a></li><li><a href="#price">Options</a></li><li><a href="#terms">Terms</a></li><li><a href="#faq">FAQ</a></li><li class="nav-cta"><a href="#join">Join the expedition</a></li></ul></nav>
+<nav class="topnav" id="topnav" aria-label="Sections"><ul><li class="w2-home"><a class="w2-home-a" href="../../" aria-label="Nepal — section home" title="Nepal — section home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.6V20h4.4v-5.2h3.2V20H18V9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li><li><a href="#map">Route</a></li><li><a href="#program">Days</a></li><li><a href="#inside">Inside</a></li><li><a href="#roles">Who we are</a></li><li><a href="#price">Options</a></li><li><a href="#terms">Terms</a></li><li><a href="#faq">FAQ</a></li><li class="nav-cta"><a href="#join">Join the expedition</a></li></ul></nav>
 
 
 <header class="cover2 hero-photo" id="head">
@@ -2111,3 +2120,12 @@ renderField();
   dlg.addEventListener("touchend",function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40&&set.length>1) show(cur+(dx<0?1:-1)); x0=null; });
 })();
 </script>
+<script id="w2-head-js">
+(function(){ var nav=document.getElementById("topnav"), root=document.documentElement, tick=false;
+  var first=document.getElementById("head")||document.querySelector("header")||(nav&&nav.nextElementSibling);
+  function upd(){ tick=false; var h=nav?nav.getBoundingClientRect().height:0, b=first?first.getBoundingClientRect().bottom:innerHeight-window.scrollY;
+    root.classList.toggle("past-hero", b<h+8); }
+  window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  window.addEventListener("resize",upd); upd(); })();
+</script>
+
