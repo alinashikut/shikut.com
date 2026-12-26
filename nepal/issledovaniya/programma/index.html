@@ -1812,6 +1812,10 @@ html.fg-wind .fg.on .fl{animation-play-state:running}
 .pt-track .dvid{cursor:default}
 .pt-track .dvid video{display:block;height:clamp(150px,44vw,190px);width:auto;aspect-ratio:var(--ar);object-fit:cover;background:#ddd}
 @media (min-width:900px){.pt-track .dvid video{height:150px}}
+/* — скорость: без тяжёлых фильтров и размытия под шапкой — */
+.topnav,.topnav.b4nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.book{filter:none!important}
+.seal svg{filter:none!important}
 </style>
 </head>
 <body>
@@ -1867,7 +1871,7 @@ html.fg-wind .fg.on .fl{animation-play-state:running}
     <div id="gmap"></div>
     <span class="maphint" id="maphint" aria-hidden="true">Покрути, поверти, приблизь<span class="mh-touch"> · двумя пальцами</span></span>
     <div class="mapbar"><div class="mb-grp" role="group" aria-label="Вид карты"><button type="button" id="mbsk" aria-pressed="false" aria-label="Графит: рельеф в оттенках серого" data-tip="графит"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/><path d="M4 20l4-1"/></g></svg></button><button type="button" id="mbsat" aria-pressed="true" aria-label="Цветной спутник 3D" data-tip="спутник"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-8 4 5 3-3 5 6z"/><circle cx="17" cy="6" r="2"/></g></svg></button><button type="button" id="mbclr" aria-pressed="false" aria-label="Плоская схема с реками" data-tip="схема"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></g></svg></button></div><button type="button" id="mbfull" aria-pressed="false" aria-label="Открыть карту на весь экран" data-tip="на весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></g></svg></button><button type="button" id="kml-btn" aria-label="Скачать маршрут для Google Maps и Google Earth" data-tip="маршрут для Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0112 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></g></svg></button></div>
-    <img class="map-static" id="map-static" src="map_static.jpg" alt="Маршрут на спутниковом снимке: нумерованные точки и тропа" hidden>
+    <img class="map-static" id="map-static" loading="lazy" decoding="async" src="map_static.jpg" alt="Маршрут на спутниковом снимке: нумерованные точки и тропа" hidden>
     <div class="map-fallback" id="map-fallback" hidden></div>
     <span id="kml-note" class="kml-note" aria-live="polite"></span>
   </div>
@@ -1982,8 +1986,7 @@ html.fg-wind .fg.on .fl{animation-play-state:running}
   [["species","листай вбок →"],["fieldlist","листай вбок →"]].forEach(function(x){ var b=document.getElementById(x[0]); if(!b) return; var h=document.createElement("p"); h.className="swipe-hint"; h.textContent=x[1]; b.parentNode.insertBefore(h,b); });
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js"></script>
+<!-- fin6: MapLibre и maplibre-contour грузятся лениво — когда до карты ≈600px (lazyMapInit) -->
 <script>
 (function(){
 "use strict";
@@ -2026,7 +2029,7 @@ function scroll(id, plain, opts){
   return box;
 }
 /* diary pages on lokta paper: date, photo, path and the magic of the day */
-var LOKTA = true; (function(){ var im = new Image(); im.onerror = function(){ LOKTA = false; var bk = document.querySelector(".book"); if(bk) bk.classList.add("no-lokta"); }; im.src = "diary/lokta.png"; })();
+var LOKTA = true; /* fin6: проверочная загрузка diary/lokta.png (258 КБ) убрана — фон книги сейчас не используется */
 /* 26.12: лента Патана для Дня 1 (фото Алины, patan/NN.webp + NN_f.webp) */
 function patanTape(LIST, DIR, NAME){
   LIST = LIST || PATAN; DIR = DIR || "patan"; NAME = NAME || "Патан";
@@ -2298,7 +2301,7 @@ function base(){ return location.href.replace(/[#?].*$/,"").replace(/[^\/]*$/,""
 fetch("ring_route.json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
   R = d; R.days.forEach(function(x){ var pg = document.getElementById("pg"+x.n), box = pg && pg.querySelector(".dn > div"); if(!box || box.querySelector(".pg-map")) return;
     var b = el("button",{type:"button",class:"pg-map",text:"показать на карте"}); b.addEventListener("click", function(){ var m = document.getElementById("map"); window.scrollTo({top: m.getBoundingClientRect().top + window.scrollY - 50, behavior:"smooth"}); selDay(x.n); }); box.appendChild(b); });
-  renderDayChips(); renderLegend(); renderProfile(); initMap(); renderSpecies();
+  renderDayChips(); renderLegend(); renderProfile(); lazyMapInit(); renderSpecies();
 }).catch(function(e){ var fb = document.getElementById("map-fallback"); fb.hidden = false; fb.textContent = "Данные карты не загрузились ("+e.message+")."; renderSpecies(); });
 
 function renderDayChips(){
@@ -2364,6 +2367,14 @@ function renderDayTable(){ var t = document.getElementById("daytab"); if(!t || t
     var tr = el("tr",null,[el("td",{text:String(d.n)}), el("td",{text:DAYTXT[d.n].replace(/^→\s*/,"")}), el("td",{text:ru(d.km)}), el("td",{text:"+"+d.up}), el("td",{text: d.dn ? "−"+d.dn : "0"}), el("td",{text:PNAME[last]+" · "+p.alt+" м"})]);
     tr.addEventListener("click", function(){ selDay(d.n); }); tb.appendChild(tr); }); t.appendChild(tb); }
 function staticMap(msg){ var st = document.getElementById("map-static"), fb = document.getElementById("map-fallback"); if(MAPOK) return; st.hidden = false; fb.hidden = false; fb.classList.add("onstatic"); fb.textContent = msg || "3D-карта не запустилась в этом браузере — вот маршрут на спутнике. Номера — как в списке ниже."; }
+/* fin6: карта — скрипты и инициализация только при приближении к блоку (IntersectionObserver, ~600px) */
+function loadJS(src, ok, fail){ var t = document.createElement("script"); t.src = src; t.async = true; t.onload = ok; t.onerror = fail || ok; document.head.appendChild(t); }
+function lazyMapInit(){
+  var g = document.getElementById("gmap"); if(!g) return; var go = false, io = null;
+  function start(){ if(go) return; go = true; if(io) io.disconnect();
+    loadJS("https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js", function(){ loadJS("https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js", initMap, initMap); }, initMap); }
+  if("IntersectionObserver" in window){ io = new IntersectionObserver(function(es){ if(es[0].isIntersecting) start(); },{rootMargin:"600px 0px"}); io.observe(g); } else start();
+}
 function initMap(){
   var fb = document.getElementById("map-fallback");
   setTimeout(function(){ if(!MAPOK) staticMap("3D-карта долго грузится — пока вот маршрут на спутнике. Если она появится, картинка исчезнет."); }, 14000);
@@ -2748,7 +2759,7 @@ renderField();
     window.addEventListener("scroll",function(){ if(Date.now()-lastPtr<1500) return; tx=0; ty=Math.min(1,scrollY/420); },{passive:true});
     var seen=true, px=9, py=9; if("IntersectionObserver" in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; }).observe(sv);   /* scroll-fix: глаза не считаются, когда их не видно */
     (function frame(){ var a=RM?1:0.14; cx+=(tx-cx)*a; cy+=(ty-cy)*a;
-      if(!seen||(Math.abs(cx-px)<0.002&&Math.abs(cy-py)<0.002)){ requestAnimationFrame(frame); return; } px=cx; py=cy;
+      if(!seen){ setTimeout(frame,300); return; } if(Math.abs(cx-px)<0.002&&Math.abs(cy-py)<0.002){ requestAnimationFrame(frame); return; } px=cx; py=cy;
       irises.forEach(function(g){ var s=g.getAttribute("data-side")==="r"?-1:1; g.setAttribute("transform","translate("+(s*cx*MX).toFixed(1)+" "+(cy*MY).toFixed(1)+")"); });
       requestAnimationFrame(frame); })();
     function blink(){ sv.classList.add("blink"); setTimeout(function(){ sv.classList.remove("blink"); },150); }
