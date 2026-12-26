@@ -1294,6 +1294,7 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
 .b4nav .b4-links a[aria-current="true"]::after{opacity:1;transform:none}
 .topnav.b4nav .nav-cta a::after,.b4nav .b4-back a::after{content:none!important}
 </style>
+<style id="r27-side">.dscat-side{width:100%;max-width:420px;margin:6px auto 14px;box-sizing:border-box;justify-self:stretch;align-self:stretch}</style>
 </head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/programma/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
 
@@ -1556,6 +1557,8 @@ function scatInit(box){
   box.addEventListener("click", function(e){ var b = e.target.closest(".dpol"); if(b && b._justDragged){ e.preventDefault(); e.stopPropagation(); } }, true);
   box.addEventListener("dragstart", function(e){ e.preventDefault(); });
 }
+/* r27: фото Алины по дням (Покхара, джип, стикеры) — добавляются в россыпь дня */
+var EXTRA = {"3": [{"s": "r27/pokhara_01.webp", "f": "r27/pokhara_01_f.webp", "w": 180, "h": 320, "alt": "A boat on Phewa Lake"}, {"s": "r27/pokhara_02.webp", "f": "r27/pokhara_02_f.webp", "w": 320, "h": 180, "alt": "Mist over Phewa Lake"}, {"s": "r27/pokhara_04.webp", "f": "r27/pokhara_04_f.webp", "w": 240, "h": 320, "alt": "A hike above Pokhara"}], "17": [{"s": "r27/pokhara_05.webp", "f": "r27/pokhara_05_f.webp", "w": 240, "h": 320, "alt": "Tea in a boat on Phewa"}], "4": [{"s": "r27/jeep_03.webp", "f": "r27/jeep_03_f.webp", "w": 180, "h": 320, "alt": "The jeep road to Dharapani"}, {"s": "r27/jeep_01.webp", "f": "r27/jeep_01_f.webp", "w": 240, "h": 320, "alt": "The jeep road to Dharapani"}, {"s": "r27/jeep_02.webp", "f": "r27/jeep_02_f.webp", "w": 180, "h": 320, "alt": "The jeep road to Dharapani"}], "5": [{"s": "r27/sticker_01.webp", "f": "r27/sticker_01_f.webp", "w": 320, "h": 180, "alt": "Travellers’ stickers on the trail"}], "7": [{"s": "r27/sticker_02.webp", "f": "r27/sticker_02_f.webp", "w": 320, "h": 180, "alt": "Travellers’ stickers on the trail"}], "9": [{"s": "r27/sticker_03.webp", "f": "r27/sticker_03_f.webp", "w": 320, "h": 180, "alt": "Travellers’ stickers on the trail"}], "10": [{"s": "r27/sticker_04.webp", "f": "r27/sticker_04_f.webp", "w": 180, "h": 320, "alt": "Travellers’ stickers on the trail"}], "11": [{"s": "r27/sticker_05.webp", "f": "r27/sticker_05_f.webp", "w": 320, "h": 180, "alt": "Travellers’ stickers on the trail"}], "14": [{"s": "r27/sticker_06.webp", "f": "r27/sticker_06_f.webp", "w": 320, "h": 180, "alt": "Travellers’ stickers on the trail"}], "15": [{"s": "r27/sticker_07.webp", "f": "r27/sticker_07_f.webp", "w": 320, "h": 180, "alt": "Travellers’ stickers on the trail"}]};
 function BUILD_DAYS(){
   /* days-v2 26.12: «День N · место», полароиды (по тапу крупно), текст, факты дня, быт вторым слоем, волшебство дня */
   var box = document.getElementById("days");
@@ -2325,7 +2328,7 @@ renderField();
   var im=dlg.querySelector("img"), cap=dlg.querySelector("figcaption"), bp=dlg.querySelector(".lb-p"), bn=dlg.querySelector(".lb-n"), set=[], cur=0;
   function show(i){ cur=(i+set.length)%set.length; var b=set[cur], s=b.querySelector("img"); im.src=b.getAttribute("data-full"); im.alt=s?s.alt:""; cap.textContent=""; bp.hidden=bn.hidden=set.length<2; }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-  box.addEventListener("click",function(e){ var b=e.target.closest(".dpol[data-full]"); if(!b) return; set=[].slice.call(b.parentNode.querySelectorAll(".dpol[data-full]")); show(set.indexOf(b)); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+  document.addEventListener("click",function(e){ var b=e.target.closest(".dpol[data-full]"); if(!b) return; set=[].slice.call(b.parentNode.querySelectorAll(".dpol[data-full]")); show(set.indexOf(b)); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
   bp.addEventListener("click",function(e){ e.stopPropagation(); show(cur-1); });
   bn.addEventListener("click",function(e){ e.stopPropagation(); show(cur+1); });
   dlg.querySelector(".lb-x").addEventListener("click",close);

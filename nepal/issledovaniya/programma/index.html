@@ -1868,6 +1868,7 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
 .b4nav .b4-links a[aria-current="true"]::after{opacity:1;transform:none}
 .topnav.b4nav .nav-cta a::after,.b4nav .b4-back a::after{content:none!important}
 </style>
+<style id="r27-side">.dscat-side{width:100%;max-width:420px;margin:6px auto 14px;box-sizing:border-box;justify-self:stretch;align-self:stretch}</style>
 </head>
 <body>
 
@@ -2125,6 +2126,15 @@ function scatInit(box){
   box.addEventListener("click", function(e){ var b = e.target.closest(".dpol"); if(b && b._justDragged){ e.preventDefault(); e.stopPropagation(); } }, true);
   box.addEventListener("dragstart", function(e){ e.preventDefault(); });
 }
+/* r27: фото Алины по дням (Покхара, джип, стикеры) — добавляются в россыпь дня */
+var EXTRA = {"3": [{"s": "r27/pokhara_01.webp", "f": "r27/pokhara_01_f.webp", "w": 180, "h": 320, "alt": "Лодка на озере Фева"}, {"s": "r27/pokhara_02.webp", "f": "r27/pokhara_02_f.webp", "w": 320, "h": 180, "alt": "Туман над озером Фева"}, {"s": "r27/pokhara_04.webp", "f": "r27/pokhara_04_f.webp", "w": 240, "h": 320, "alt": "Хайк над Покхарой"}], "17": [{"s": "r27/pokhara_05.webp", "f": "r27/pokhara_05_f.webp", "w": 240, "h": 320, "alt": "Чай в лодке на Феве"}], "4": [{"s": "r27/jeep_03.webp", "f": "r27/jeep_03_f.webp", "w": 180, "h": 320, "alt": "Джип по дороге в Дарапани"}, {"s": "r27/jeep_01.webp", "f": "r27/jeep_01_f.webp", "w": 240, "h": 320, "alt": "Джип по дороге в Дарапани"}, {"s": "r27/jeep_02.webp", "f": "r27/jeep_02_f.webp", "w": 180, "h": 320, "alt": "Джип по дороге в Дарапани"}], "5": [{"s": "r27/sticker_01.webp", "f": "r27/sticker_01_f.webp", "w": 320, "h": 180, "alt": "Стикеры путников на тропе"}], "7": [{"s": "r27/sticker_02.webp", "f": "r27/sticker_02_f.webp", "w": 320, "h": 180, "alt": "Стикеры путников на тропе"}], "9": [{"s": "r27/sticker_03.webp", "f": "r27/sticker_03_f.webp", "w": 320, "h": 180, "alt": "Стикеры путников на тропе"}], "10": [{"s": "r27/sticker_04.webp", "f": "r27/sticker_04_f.webp", "w": 180, "h": 320, "alt": "Стикеры путников на тропе"}], "11": [{"s": "r27/sticker_05.webp", "f": "r27/sticker_05_f.webp", "w": 320, "h": 180, "alt": "Стикеры путников на тропе"}], "14": [{"s": "r27/sticker_06.webp", "f": "r27/sticker_06_f.webp", "w": 320, "h": 180, "alt": "Стикеры путников на тропе"}], "15": [{"s": "r27/sticker_07.webp", "f": "r27/sticker_07_f.webp", "w": 320, "h": 180, "alt": "Стикеры путников на тропе"}]};
+/* r27: гранаты — к фразе «собираем гранаты в реке» в интро; дал-бат — к «Дал бат будет везде» */
+var SIDE = {"gr": [{"s": "r27/granat_01.webp", "f": "r27/granat_01_f.webp", "w": 180, "h": 320, "alt": "Гранат из реки"}, {"s": "r27/granat_02.webp", "f": "r27/granat_02_f.webp", "w": 180, "h": 320, "alt": "Гранат из реки"}, {"s": "r27/granat_03.webp", "f": "r27/granat_03_f.webp", "w": 180, "h": 320, "alt": "Гранат из реки"}, {"s": "r27/granat_04.webp", "f": "r27/granat_04_f.webp", "w": 180, "h": 320, "alt": "Гранат из реки"}, {"s": "r27/granat_05.webp", "f": "r27/granat_05_f.webp", "w": 320, "h": 180, "alt": "Гранат из реки"}], "dal": [{"s": "r27/pokhara_03.webp", "f": "r27/pokhara_03_f.webp", "w": 180, "h": 320, "alt": "Дал-бат"}]};
+setTimeout(function(){
+  function after(sel, re, list, label){ var ps=[].slice.call(document.querySelectorAll(sel)); for(var i=0;i<ps.length;i++){ if(re.test(ps[i].textContent)){ var sc=scat(list,label); sc.classList.add("dscat-side"); var at=ps[i].closest(".note-page")||ps[i]; at.parentNode.insertBefore(sc, at.nextSibling); return; } } }
+  after("#intro p", /гранаты/, SIDE.gr, "Гранаты");
+  after("#inside p", /Дал бат/, SIDE.dal, "Дал-бат");
+},0);
 function BUILD_DAYS(){
   /* days-v2 26.12: «День N · место», полароиды (по тапу крупно), текст, факты дня, быт вторым слоем, волшебство дня */
   var box = document.getElementById("days");
@@ -3193,7 +3203,7 @@ renderField();
   var im=dlg.querySelector("img"), cap=dlg.querySelector("figcaption"), bp=dlg.querySelector(".lb-p"), bn=dlg.querySelector(".lb-n"), set=[], cur=0;
   function show(i){ cur=(i+set.length)%set.length; var b=set[cur], s=b.querySelector("img"); im.src=b.getAttribute("data-full"); im.alt=s?s.alt:""; cap.textContent=""; bp.hidden=bn.hidden=set.length<2; }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-  box.addEventListener("click",function(e){ var b=e.target.closest(".dpol[data-full]"); if(!b) return; set=[].slice.call(b.parentNode.querySelectorAll(".dpol[data-full]")); show(set.indexOf(b)); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
+  document.addEventListener("click",function(e){ var b=e.target.closest(".dpol[data-full]"); if(!b) return; set=[].slice.call(b.parentNode.querySelectorAll(".dpol[data-full]")); show(set.indexOf(b)); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
   bp.addEventListener("click",function(e){ e.stopPropagation(); show(cur-1); });
   bn.addEventListener("click",function(e){ e.stopPropagation(); show(cur+1); });
   dlg.querySelector(".lb-x").addEventListener("click",close);
