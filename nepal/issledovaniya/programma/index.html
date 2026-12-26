@@ -1841,6 +1841,18 @@ html.fg-wind .fg.on .fl{animation-play-state:running}
 .mapwrap.ov-on .mapbar,.mapwrap.ov-on .maphint,.mapwrap.ov-on .maplibregl-ctrl-top-right{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.mapwrap .nov{transition:none;transform:none}}
 </style>
+<style id="r27-scatter">
+/* r27 (27.12): полароиды в днях — россыпь: маленькие (≈1/3 прежних), повёрнуты, слегка перекрываются; тянутся пальцем/мышкой в пределах блока; тап → крупно. Подписей нет. */
+.dscat{position:relative;margin:8px 0 10px;min-height:90px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dscat .dpol{position:absolute;left:0;top:0;margin:0;padding:3px 3px 9px;flex:none;width:auto;rotate:var(--r,0deg);translate:none;z-index:var(--z,1);touch-action:pan-y;transition:rotate .2s,box-shadow .2s;box-shadow:0 1px 5px rgba(40,30,20,.28);-webkit-user-drag:none}
+.dscat .dpol img,.dscat .dvid video{display:block;height:var(--ph,64px);width:auto;aspect-ratio:var(--ar,4/3);object-fit:cover;background:#EFE9DF;pointer-events:none;-webkit-user-drag:none}
+.dscat .dpol.drag{rotate:0deg;box-shadow:0 8px 20px rgba(40,30,20,.35);cursor:grabbing;transition:none}
+.dscat{--ph:clamp(58px,15vw,74px)}
+@media (hover:hover) and (pointer:fine){.dscat .dpol{cursor:grab}}
+@media (prefers-reduced-motion:reduce){.dscat .dpol{rotate:var(--r,0deg)!important}.dscat .dpol.drag{rotate:0deg!important}}
+.dpol .cap,.pt-by{display:none!important}
+dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
+</style>
 </head>
 <body>
 
@@ -2054,31 +2066,59 @@ function scroll(id, plain, opts){
 /* diary pages on lokta paper: date, photo, path and the magic of the day */
 var LOKTA = true; /* fin6: проверочная загрузка diary/lokta.png (258 КБ) убрана — фон книги сейчас не используется */
 /* 26.12: лента Патана для Дня 1 (фото Алины, patan/NN.webp + NN_f.webp) */
-function patanTape(LIST, DIR, NAME){
-  LIST = LIST || PATAN; DIR = DIR || "patan"; NAME = NAME || "Патан";
-  var tr = el("div",{class:"pt-track",tabindex:"0",role:"group","aria-label":NAME+": фото Алины, листай вбок"});
-  LIST.forEach(function(p){ var b;
-    if(p[4]==="v"){ /* fin5: видео-полароид — без звука, по кругу, играет только на экране */
-      var v = el("video",{muted:"",loop:"",playsinline:"","webkit-playsinline":"",preload:"none",poster:DIR+"/"+p[0]+"_poster.webp",width:String(p[1]),height:String(p[2]),"aria-label":p[3]+" — видео без звука","disablepictureinpicture":"","disableremoteplayback":""});
-      v.muted = true; v.appendChild(el("source",{src:DIR+"/"+p[0]+".mp4",type:"video/mp4"}));
-      b = el("div",{class:"dpol dvid"},[v]);
-    } else b = el("button",{type:"button",class:"dpol","data-full":DIR+"/"+p[0]+"_f.webp","data-cap":p[3]+" · фото: Алина Шикуть","aria-label":"Открыть фото: "+p[3]},[el("img",{src:DIR+"/"+p[0]+".webp",alt:p[3],width:String(p[1]),height:String(p[2]),loading:"lazy",decoding:"async"})]);
-    b.style.setProperty("--ar",p[1]+"/"+p[2]); tr.appendChild(b); });
-  var pb = el("button",{type:"button",class:"pt-arr pt-p","aria-label":"Назад",text:"‹"}), nb = el("button",{type:"button",class:"pt-arr pt-n","aria-label":"Дальше",text:"›"});
-  function step(s){ tr.scrollBy({left: s*tr.clientWidth*.8, behavior: (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth"}); }
-  function upd(){ pb.disabled = tr.scrollLeft < 4; nb.disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; }
-  pb.addEventListener("click", function(){ step(-1); }); nb.addEventListener("click", function(){ step(1); });
-  tr.addEventListener("scroll", upd, {passive:true}); setTimeout(upd, 0);
-  return el("div",{class:"ptape"},[tr, pb, nb, el("p",{class:"pt-by",text:"фото: Алина Шикуть"})]);
+function scatItems(LIST, DIR){ return LIST.map(function(p){ return p[4]==="v" ? {v:DIR+"/"+p[0]+".mp4",poster:DIR+"/"+p[0]+"_poster.webp",w:p[1],h:p[2],alt:p[3]} : {s:DIR+"/"+p[0]+".webp",f:DIR+"/"+p[0]+"_f.webp",w:p[1],h:p[2],alt:p[3]}; }); }
+function patanTape(LIST, DIR, NAME){ return scat(scatItems(LIST||PATAN, DIR||"patan"), NAME||"Patan"); }
+/* r27: россыпь полароидов — раскладка «как на столе» (детерминированно по номеру), перетаскивание, тап → лайтбокс */
+function scat(items, label){
+  var box = el("div",{class:"dscat",role:"group","aria-label":label});
+  items.forEach(function(p){ var b;
+    if(p.v){ var v = el("video",{muted:"",loop:"",playsinline:"","webkit-playsinline":"",preload:"none",poster:p.poster,"aria-label":p.alt+" — видео без звука","disablepictureinpicture":"","disableremoteplayback":""});
+      v.muted = true; v.appendChild(el("source",{src:p.v,type:"video/mp4"})); b = el("div",{class:"dpol dvid"},[v]);
+    } else b = el("button",{type:"button",class:"dpol","data-full":p.f,"aria-label":"Открыть фото: "+p.alt},[el("img",{src:p.s,alt:p.alt,loading:"lazy",decoding:"async",draggable:"false"})]);
+    b._ar = (p.w&&p.h) ? p.w/p.h : 4/3; b.style.setProperty("--ar", (p.w&&p.h) ? p.w+"/"+p.h : "4/3"); box.appendChild(b); });
+  scatInit(box); return box;
+}
+function scatLayout(box){
+  var cw = box.clientWidth; if(!cw) return; var ps = [].slice.call(box.children), ph = parseFloat(getComputedStyle(box).getPropertyValue("--ph")) || 0;
+  if(!ph){ var t = ps[0] && (ps[0].querySelector("img,video")); ph = t ? t.getBoundingClientRect().height || 64 : 64; }
+  var rows = [], row = [], x = 0, seed = box._seed || 7;
+  function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+  ps.forEach(function(p){ var w = Math.min(ph*p._ar, ph*1.7, cw*.45) + 6; if(row.length && x + w > cw){ rows.push({it:row, w:x}); row = []; x = 0; } row.push({p:p, x:x, w:w}); x += w*.66; });
+  if(row.length) rows.push({it:row, w:x + row[row.length-1].w*.34});
+  var sy = (ph+12)*.72, H = 0;
+  rows.forEach(function(r, ri){ var off = Math.max(0, (cw - r.w)/2);
+    r.it.forEach(function(o, i){ var L = Math.max(0, Math.min(cw - o.w, off + o.x + (rnd()-.5)*10)), T = Math.max(0, ri*sy + (rnd()-.5)*12 + (i%2 ? 6 : 0));
+      if(!o.p._moved){ o.p.style.left = L + "px"; o.p.style.top = T + "px"; }
+      o.p.style.setProperty("--r", ((rnd()-.5)*16).toFixed(1) + "deg"); o.p.style.setProperty("--z", 1 + Math.floor(rnd()*9));
+      o.p.querySelector("img,video").style.width = (o.w - 6) + "px"; H = Math.max(H, T + ph + 16); }); });
+  box.style.height = Math.ceil(H + 6) + "px";
+}
+var SCAT_Z = 20;
+function scatInit(box){
+  box._seed = 3 + (document.querySelectorAll(".dscat").length*17 % 97);
+  if("ResizeObserver" in window){ var lw = 0; new ResizeObserver(function(){ if(box.clientWidth !== lw){ lw = box.clientWidth; scatLayout(box); } }).observe(box); } else setTimeout(function(){ scatLayout(box); }, 0);
+  var cur = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, armed = false, tm = 0, pid = 0;
+  box.addEventListener("pointerdown", function(e){ var b = e.target.closest(".dpol"); if(!b || e.button > 0) return; cur = b; pid = e.pointerId; sx = e.clientX; sy = e.clientY; ox = parseFloat(b.style.left)||0; oy = parseFloat(b.style.top)||0; moved = armed = false;
+    clearTimeout(tm); if(e.pointerType !== "mouse") tm = setTimeout(function(){ armed = true; }, 150); else armed = true; });
+  box.addEventListener("pointermove", function(e){ if(!cur || e.pointerId !== pid) return; var dx = e.clientX - sx, dy = e.clientY - sy;
+    if(!moved){ if(Math.abs(dx) + Math.abs(dy) < 6) return; if(!armed && Math.abs(dy) > Math.abs(dx)){ cur = null; clearTimeout(tm); return; }
+      moved = true; cur._moved = true; cur.classList.add("drag"); cur.style.setProperty("--z", ++SCAT_Z); try{ cur.setPointerCapture(pid); }catch(_){ } }
+    var mx = box.clientWidth - cur.offsetWidth, my = box.clientHeight - cur.offsetHeight;
+    cur.style.left = Math.max(-6, Math.min(mx + 6, ox + dx)) + "px"; cur.style.top = Math.max(-6, Math.min(my + 6, oy + dy)) + "px"; });
+  function up(){ clearTimeout(tm); if(cur && moved){ var c = cur; c.classList.remove("drag"); c._justDragged = true; setTimeout(function(){ c._justDragged = false; }, 60); } cur = null; moved = armed = false; }
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  box.addEventListener("touchmove", function(e){ if(cur && (moved || armed)) e.preventDefault(); }, {passive:false});
+  box.addEventListener("click", function(e){ var b = e.target.closest(".dpol"); if(b && b._justDragged){ e.preventDefault(); e.stopPropagation(); } }, true);
+  box.addEventListener("dragstart", function(e){ e.preventDefault(); });
 }
 function BUILD_DAYS(){
   /* days-v2 26.12: «День N · место», полароиды (по тапу крупно), текст, факты дня, быт вторым слоем, волшебство дня */
   var box = document.getElementById("days");
   DAYS.forEach(function(d){
-    var n = d.ph.length, strip = el("div",{class:"dpols n"+Math.min(3,n)});
-    d.ph.forEach(function(p){ strip.appendChild(el("button",{type:"button",class:"dpol","data-full":p.f,"data-cap":p.by ? p.c+" · "+p.by+", "+p.lic : p.c,"aria-label":"Открыть фото: "+p.c},[el("img",{src:p.s,alt:p.c,loading:"lazy",decoding:"async"}), el("span",{class:"cap",text:p.c})])); });
-    var onMap = null; if(d.n===3 || d.n===16 || d.n===17){ onMap = el("button",{type:"button",class:"pg-map",text:"показать на карте"}); onMap.addEventListener("click", function(){ var m = document.getElementById("map"); window.scrollTo({top: m.getBoundingClientRect().top + window.scrollY - 50, behavior:"smooth"}); if(typeof openPanel==="function") openPanel("pokhara", true); }); }
-    var kids = [el("div",{class:"dn"},[el("h3",null,["День "+d.n, el("span",{class:"pl",text:" · "+d.t})]), onMap]), (d.n===1 && typeof PATAN!=="undefined") ? patanTape() : (d.n===2 && typeof TAMEL!=="undefined") ? patanTape(TAMEL,"tamel","Тамель") : (d.n===13 && typeof MUKTI!=="undefined") ? patanTape(MUKTI,"banya","Муктинатх") : n ? strip : null];
+    var items = (d.n===1 && typeof PATAN!=="undefined") ? scatItems(PATAN,"patan") : (d.n===2 && typeof TAMEL!=="undefined") ? scatItems(TAMEL,"tamel") : (d.n===13 && typeof MUKTI!=="undefined") ? scatItems(MUKTI,"banya") : d.ph.map(function(p){ return {s:p.s,f:p.f,alt:p.c}; });
+    if(typeof EXTRA!=="undefined" && EXTRA[d.n]) items = items.concat(EXTRA[d.n]);
+        var onMap = null; if(d.n===3 || d.n===16 || d.n===17){ onMap = el("button",{type:"button",class:"pg-map",text:"показать на карте"}); onMap.addEventListener("click", function(){ var m = document.getElementById("map"); window.scrollTo({top: m.getBoundingClientRect().top + window.scrollY - 50, behavior:"smooth"}); if(typeof openPanel==="function") openPanel("pokhara", true); }); }
+    var kids = [el("div",{class:"dn"},[el("h3",null,["День "+d.n, el("span",{class:"pl",text:" · "+d.t})]), onMap]), items.length ? scat(items, d.t) : null];
     d.a.forEach(function(t){ kids.push(el("p",{text:t})); });
     if(d.f.length){ var dl = el("dl",{class:"dfacts"}); d.f.forEach(function(x){ dl.appendChild(el("div",null,[el("dt",{text:x[0]}), el("dd",{text:x[1]})])); }); kids.push(dl); }
     if(d.b) kids.push(el("p",{class:"dbyt",text:d.b}));
@@ -2858,7 +2898,7 @@ renderField();
     dlg.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-p" aria-label="Предыдущее фото">‹</button><button type="button" class="lb-n" aria-label="Следующее фото">›</button><button type="button" class="lb-x" aria-label="Закрыть">×</button>';
     document.body.appendChild(dlg);
     var im=dlg.querySelector("img"), cap=dlg.querySelector("figcaption"), cur=0;
-    function show(i){ cur=(i+stamps.length)%stamps.length; var s=stamps[cur].querySelector("img"); im.src=s.currentSrc||s.src; im.alt=s.alt; cap.textContent=s.alt; }
+    function show(i){ cur=(i+stamps.length)%stamps.length; var s=stamps[cur].querySelector("img"); im.src=s.currentSrc||s.src; im.alt=s.alt; cap.textContent=""; }
     function open(i){ show(i); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); }
     function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
     stamps.forEach(function(b,i){ b.addEventListener("click",function(){ open(i); }); });
@@ -2935,9 +2975,12 @@ renderField();
   var tick=false;
   function upd(){ tick=false;
     /* fin4: scrub — камни падают ровно по прогрессу прокрутки (от конца первого экрана до низа страницы); вверх — поднимаются обратно */
-    var hd=document.getElementById("head"), h0=hd?hd.offsetTop+hd.offsetHeight:innerHeight, max=document.documentElement.scrollHeight-innerHeight-h0, p=max>0?(scrollY-h0*0.6)/max:0, VH=innerHeight;
+    var hd=document.getElementById("head"), h0=hd?hd.offsetTop+hd.offsetHeight:innerHeight, max=document.documentElement.scrollHeight-innerHeight-h0, p=max>0?(scrollY-h0*0.6)/max:0, VH=innerHeight, END=0.02+7*0.118+0.1;
+    /* p3: камни сложились → можно играть (p3-stones); прокрутили обратно вверх → игра выключается, снова scrub */
+    if(box.classList.contains("cg-play")){ if(p<END-0.01) box.dispatchEvent(new Event("cg-exit")); else return; }
     imgs.forEach(function(im,i){ var a=0.02+i*0.118, t=Math.max(0,Math.min(1,(p-a)/0.1)), f=1-t*t;   // f: 1 — ещё наверху, 0 — лёг на место (падение с ускорением)
       im.style.opacity=t>0?1:0; im.style.transform=f>0?"translate3d("+(-55*f).toFixed(1)+"px,"+(-0.62*VH*f).toFixed(1)+"px,0) rotate("+(-28*f).toFixed(1)+"deg)":"none"; });
+    if(p>=END) box.dispatchEvent(new Event("cg-ready"));
   }
   window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
   window.addEventListener("resize",upd); window.addEventListener("load",upd); upd(); setTimeout(upd,1500);
@@ -2994,14 +3037,130 @@ renderField();
   var imgs=ST.map(function(s,i){ var im=document.createElement("img"); im.src="stones/s"+(i+1)+".webp"; im.alt=""; im.decoding="async"; im.loading="lazy";
     im.style.left=((s[0]-OX)/BW*100).toFixed(2)+"%"; im.style.top=((s[1]-OY)/BH*100).toFixed(2)+"%"; im.style.width=(s[2]/BW*100).toFixed(2)+"%"; im.style.zIndex=i+1; box.appendChild(im); return im; });
   foot.parentNode.insertBefore(box,foot);
+  if(!RM){ var hint=document.createElement("p"); hint.className="b9-hint"; hint.textContent="Камни можно брать и ставить друг на друга"; foot.parentNode.insertBefore(hint,foot); }
   function all(){ imgs.forEach(function(im){ im.classList.add("on"); }); }
   if(RM||!("IntersectionObserver" in window)){ all(); return; }
   var done=false;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&!done){ done=true; io.disconnect();
-    imgs.forEach(function(im,i){ setTimeout(function(){ im.classList.add("on"); }, 120+i*330); }); } }); },{threshold:0.45});
+    imgs.forEach(function(im,i){ setTimeout(function(){ im.classList.add("on"); }, 120+i*330); });
+    setTimeout(function(){ box.dispatchEvent(new Event("cg-ready")); }, 120+7*330+820); } }); },{threshold:0.45});
   io.observe(box);
 })();
 </script>
+<script id="p3-stones">
+/* p3 26.12: камни-игра. Камни можно брать (палец/мышь) и ставить друг на друга. Своя лёгкая «физика»:
+   профиль камня (верх/низ по столбцам) и центр масс — из альфа-маски картинки; отпущенный камень падает до касания;
+   центр масс над площадкой опоры — стоит, иначе опрокидывается через край, слетает и катится по земле.
+   Включается: телефон — когда финал внизу сложился; десктоп — когда камни сложились по прокрутке. Считает только пока что-то движется
+   и блок на экране. prefers-reduced-motion — игры нет, пирамидка статична. */
+(function(){
+  if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ST=[[299,800,289,170],[405,736,165,117],[391,633,175,131],[340,520,219,129],[407,484,153,93],[385,389,161,108],[411,314,107,112],[414,264,59,62]], OX=297, OY=264, BW=302, GA=706, N=48, MASK=null;
+  function masks(imgs){ if(MASK) return MASK;
+    MASK = imgs.map(function(im){ var W=N, H=Math.max(8,Math.round(N*im.naturalHeight/Math.max(1,im.naturalWidth))), c=document.createElement("canvas"); c.width=W; c.height=H;
+      var x=c.getContext("2d"), d=null; try{ x.drawImage(im,0,0,W,H); d=x.getImageData(0,0,W,H).data; }catch(e){}
+      var top=[], bot=[], sx=0, sy=0, n=0;
+      for(var u=0;u<W;u++){ var t=-1, b=-1; for(var v=0;v<H;v++){ if(!d || d[(v*W+u)*4+3]>60){ if(t<0) t=v; b=v; sx+=u; sy+=v; n++; } } top.push(t<0?-1:t/H); bot.push(b<0?-1:(b+1)/H); }
+      var mb=0; bot.forEach(function(b){ if(b>mb) mb=b; });
+      return {top:top, bot:bot, mb:mb, cx:n?(sx/n+.5)/W:.5, cy:n?(sy/n+.5)/H:.5}; });
+    return MASK; }
+  function Game(box, desk){
+    var imgs=[].slice.call(box.querySelectorAll("img")), S=[], on=false, raf=0, tPrev=0, held=null, vis=true, G=0, K=1, W0=0, xmin=0, xmax=0, ytop=0;
+    var g=2600, FREE=true;
+    function bounds(){ var r=box.getBoundingClientRect(), cw=document.documentElement.clientWidth;
+      xmin = -r.left + 6; xmax = desk ? Math.max(r.width, (cw-1120)/2 - r.left - 6) : cw - r.left - 6; ytop = -r.top + (desk ? 70 : 8); }
+    function init(){ K=box.clientWidth/BW; W0=box.clientWidth; G=GA*K; var M=masks(imgs);
+      S=imgs.map(function(im,i){ var s=ST[i], o={i:i, im:im, m:M[i], w:s[2]*K, h:s[3]*K}; o.hcx=(s[0]-OX)*K+o.m.cx*o.w; o.hcy=(s[1]-OY)*K+o.m.cy*o.h;
+        o.cx=o.hcx; o.cy=o.hcy; o.th=0; o.st="rest"; o.a=null; im.style.transformOrigin=(o.m.cx*100).toFixed(1)+"% "+(o.m.cy*100).toFixed(1)+"%"; return o; });
+      S.forEach(function(o){ o.sup=drop(o, X(o), Y(o)).sup; }); }
+    function X(o){ return o.cx - o.m.cx*o.w; } function Y(o){ return o.cy - o.m.cy*o.h; }
+    function draw(o){ o.im.style.transform="translate3d("+(o.cx-o.hcx).toFixed(1)+"px,"+(o.cy-o.hcy).toFixed(1)+"px,0) rotate("+o.th.toFixed(3)+"rad)"; }
+    function zs(){ S.slice().sort(function(a,b){ return (b.back?1:0)-(a.back?1:0) || b.cy-a.cy; }).forEach(function(o,k){ o.im.style.zIndex = o===held ? 60 : 1+k; }); }
+    /* куда ляжет камень o, если отпустить его с левым краем x и верхом y0 */
+    function drop(o, x, y0){ var h=o.h, w=o.w, m=o.m, cons=[];
+      for(var c=0;c<N;c++){ if(m.bot[c]<0) continue; var xa=x+(c+.5)*w/N, b=h*m.bot[c]; cons.push([G-b, xa, -1]);
+        S.forEach(function(p){ if(p===o || p.back || !(p.st==="rest" || p.st==="fall")) return; var py=p.st==="fall" ? p.a.ty : Y(p), px=X(p);
+          if(xa<px || xa>=px+p.w) return; var cc=Math.floor((xa-px)/p.w*N); if(cc<0 || cc>=N || p.m.top[cc]<0) return; var tp=py+p.h*p.m.top[cc];
+          if(tp < y0+b-.35*h) return; cons.push([tp-b, xa, p.i]); }); }
+      var y=Infinity; cons.forEach(function(q){ if(q[0]<y) y=q[0]; });
+      var tol=Math.max(1,.045*h), lo=Infinity, hi=-Infinity, sp={}, ground=false;
+      cons.forEach(function(q){ if(q[0]<=y+tol){ lo=Math.min(lo,q[1]); hi=Math.max(hi,q[1]); if(q[2]<0) ground=true; else sp[q[2]]=1; } });
+      var com=x+m.cx*w, e=w/N;
+      return {y:y, lo:lo, hi:hi, sup:Object.keys(sp).map(Number), ground:ground, ok: com>=lo-e && com<=hi+e, dir: com<lo ? -1 : 1}; }
+    function fallTo(o, ty, r, depth){ o.st="fall"; o.a={k:"fall", ty:ty, vy:0, r:r, d:depth||0}; go(); }
+    function dependents(o){ return S.filter(function(p){ return p!==o && ((p.st==="rest" && p.sup.indexOf(o.i)>=0) || (p.st==="fall" && p.a.r.sup.indexOf(o.i)>=0)); }).sort(function(a,b){ return b.cy-a.cy; }); }
+    function resettle(o){ dependents(o).forEach(function(p){ var r=drop(p, X(p), Y(p)); if(p.st==="fall"){ p.a.ty=r.y; p.a.r=r; } else fallTo(p, r.y, r, 0); resettle(p); }); }
+    function land(o, r){ r = r || o.a.r; o.a=null; o.st="rest"; o.sup=r.sup;
+      if(!r.ok && !r.ground && (o.dep||0) < 3){ o.dep=(o.dep||0)+1; tip(o, r); } zs(); }
+    function tip(o, r){ var px = r.dir<0 ? r.lo : r.hi, py = Y(o) + o.h*o.m.mb; o.st="tip"; o.a={k:"tip", px:px, py:py, dx:o.cx-px, dy:o.cy-py, w:0, th:0, dir:r.dir}; resettle(o); go(); }
+    function roll(o, vx){ var rr=Math.max(4,o.h*.5), dir=vx<0?-1:1, gy=G-o.h*(o.m.mb-o.m.cy);
+      var want=o.cx+dir*Math.max(o.w*.6, Math.min(o.w*2.2, Math.abs(vx)*.35)); want=free(o, want);
+      o.back=!FREE; if(o.back) gy-=3; /* места на земле нет — ложится рядом «позади» соседа (галька в глубину) */
+      var dist=want-o.cx, th1=o.th+dist/rr, n=Math.round(th1/(2*Math.PI))*2*Math.PI;
+      o.st="roll"; o.a={k:"roll", t:0, T:Math.min(1.5,Math.max(.4,Math.abs(dist)/Math.max(80,Math.abs(vx))*1.6)), x0:o.cx, x1:want, y0:o.cy, y1:gy, t0:o.th, t1:n}; go(); }
+    function free(o, want){ /* ближайшее свободное место на земле: габариты не пересекаются с камнями, что лежат/катятся по земле */
+      var lo=xmin+o.m.cx*o.w, hi=xmax-(1-o.m.cx)*o.w; function clamp(v){ return Math.max(lo,Math.min(hi,v)); }
+      var occ=[]; S.forEach(function(p){ if(p===o) return; var cx, by;
+        if(p.st==="roll"){ cx=p.a.x1; by=G; } else if(p.st==="rest" || p.st==="fall"){ cx=p.cx; by=(p.st==="fall" ? p.a.ty : Y(p))+p.h*p.m.mb; } else return;
+        if(by < G-p.h*.5) return; occ.push([cx-p.m.cx*p.w+2, cx+(1-p.m.cx)*p.w-2]); });
+      function okAt(c){ var l=c-o.m.cx*o.w, r=c+(1-o.m.cx)*o.w; return occ.every(function(q){ return r<=q[0] || l>=q[1]; }); }
+      FREE=true; for(var s=0;s<90;s++){ for(var sg=-1;sg<=1;sg+=2){ var c=clamp(want+sg*s*4); if(okAt(c)) return c; } }
+      FREE=false; return clamp(want); }
+    function step(t){ raf=0; if(!vis) return; var dt=Math.min(1/30,(t-(tPrev||t))/1000); tPrev=t; var busy=false;
+      S.forEach(function(o){ var a=o.a; if(!a) return; busy=true;
+        if(a.k==="fall"){ a.vy+=g*dt; o.cy+=a.vy*dt; var ty=a.ty+o.m.cy*o.h;
+          if(o.cy>=ty){ o.cy=ty; var fr=drop(o, X(o), Y(o)-1); /* опора могла уйти, пока летели — проверяем заново */
+            if(fr.y>Y(o)+1){ a.ty=fr.y; a.r=fr; } else if(a.vy>520){ a.vy=-a.vy*.16; } else { a.r=fr; draw(o); land(o); return; } } }
+        else if(a.k==="tip"){ a.w+=a.dir*16*dt; a.th+=a.w*dt; var c=Math.cos(a.th), s=Math.sin(a.th); o.cx=a.px+a.dx*c-a.dy*s; o.cy=a.py+a.dx*s+a.dy*c; o.th=a.th;
+          if(Math.abs(a.th)>.95){ var dx2=a.dx*c-a.dy*s, dy2=a.dx*s+a.dy*c; o.st="fly"; o.a={k:"fly", vx:-a.w*dy2+a.dir*30, vy:a.w*dx2, w:a.w}; } }
+        else if(a.k==="fly"){ a.vy+=g*dt; o.cx+=a.vx*dt; o.cy+=a.vy*dt; o.th+=a.w*dt; var rr=o.h*.5;
+          if(o.cx<xmin+rr || o.cx>xmax-rr){ a.vx=-a.vx*.5; o.cx=Math.max(xmin+rr,Math.min(xmax-rr,o.cx)); }
+          if(a.vy>0){ var fr=drop(o, X(o), Y(o)-4); /* в полёте задел другой камень — ложится на него и выравнивается */
+            if(!fr.ground && Y(o)>=fr.y-1){ o.st="settle"; o.a={k:"settle", t:0, th0:o.th%(2*Math.PI), cy0:o.cy, cy1:fr.y+o.m.cy*o.h, r:fr}; if(Math.abs(o.a.th0)>Math.PI) o.a.th0-=Math.sign(o.a.th0)*2*Math.PI; draw(o); return; } }
+          if(o.cy+rr>=G){ o.cy=G-rr; draw(o); roll(o, a.vx); return; } }
+        else if(a.k==="settle"){ a.t+=dt; var q2=Math.min(1,a.t/.2); o.th=a.th0*(1-q2); o.cy=a.cy0+(a.cy1-a.cy0)*q2; if(q2>=1){ o.th=0; draw(o); land(o, a.r); return; } }
+        else if(a.k==="roll"){ a.t+=dt; var q=Math.min(1,a.t/a.T), e=1-Math.pow(1-q,3); o.cx=a.x0+(a.x1-a.x0)*e; o.cy=a.y0+(a.y1-a.y0)*e; o.th=a.t0+(a.t1-a.t0)*e;
+          if(q>=1){ o.th=0; o.a=null; o.st="rest"; o.sup=[]; zs(); } }
+        draw(o); });
+      if(busy || held) go(); }
+    function go(){ if(!raf && vis) { raf=requestAnimationFrame(step); } }
+    /* перетаскивание */
+    var off=[0,0], lastX=0, lastT=0, vx=0;
+    function pt(e){ var r=box.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+    box.addEventListener("pointerdown", function(e){ if(!on) return; var im=e.target; if(!im || im.tagName!=="IMG") return; var o=S[imgs.indexOf(im)]; if(!o) return;
+      e.preventDefault(); bounds(); try{ im.setPointerCapture(e.pointerId); }catch(_){}
+      var wasRest = o.st==="rest"; o.a=null; o.st="held"; o.dep=0; o.back=false; o.th=0; held=o; var p=pt(e); off=[p[0]-o.cx, p[1]-o.cy]; lastX=p[0]; lastT=performance.now(); vx=0;
+      box.classList.add("cg-grab"); if(wasRest) resettle(o); zs(); draw(o); });
+    box.addEventListener("pointermove", function(e){ if(!held) return; var o=held, p=pt(e), now=performance.now(), dt=Math.max(1,now-lastT);
+      vx=vx*.6+((p[0]-lastX)/dt*1000)*.4; lastX=p[0]; lastT=now;
+      o.cx=Math.max(xmin+o.m.cx*o.w, Math.min(xmax-(1-o.m.cx)*o.w, p[0]-off[0])); o.cy=Math.max(ytop+o.m.cy*o.h, Math.min(G-o.h*(o.m.mb-o.m.cy), p[1]-off[1]));
+      o.th=Math.max(-.3,Math.min(.3,vx*.0006)); draw(o); });
+    function release(){ if(!held) return; var o=held; held=null; box.classList.remove("cg-grab"); o.th=0;
+      var r=drop(o, X(o), Y(o)); if(r.y<Y(o)){ o.cy=r.y+o.m.cy*o.h; } fallTo(o, r.y, r, 0); draw(o); }
+    box.addEventListener("pointerup", release); box.addEventListener("pointercancel", release); box.addEventListener("lostpointercapture", release);
+    box.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    function start(){ if(on) return; if(imgs.some(function(im){ return !im.complete || !im.naturalWidth; })){ setTimeout(start, 300); return; }
+      bounds(); init(); on=true; box.classList.add("cg-play"); }
+    function stop(){ if(!on) return; on=false; held=null; if(raf) cancelAnimationFrame(raf); raf=0; box.classList.remove("cg-play","cg-grab");
+      imgs.forEach(function(im,i){ im.style.transform=""; im.style.zIndex=i+1; }); }
+    box.addEventListener("cg-ready", start); box.addEventListener("cg-exit", stop);
+    if("IntersectionObserver" in window && !desk) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; tPrev=0; if(vis) go(); }).observe(box);
+    document.addEventListener("visibilitychange", function(){ vis=!document.hidden; tPrev=0; if(vis) go(); });
+    window.addEventListener("resize", function(){ if(on && Math.abs(box.clientWidth-W0)>1){ stop(); start(); } else if(on) bounds(); });
+  }
+  var d=document.querySelector(".b6-cairn"), m=document.querySelector(".b9-ce");
+  if(d) Game(d, true); if(m) Game(m, false);
+})();
+</script>
+<style id="p3-stones-css">
+.b6-cairn.cg-play,.b9-ce.cg-play{pointer-events:none}
+.b6-cairn.cg-play img,.b9-ce.cg-play img{pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-drag:none;transition:none!important;will-change:transform}
+.cg-grab img{cursor:grabbing!important}
+.b9-hint{margin:0 auto 18px;text-align:center;font-size:13px!important;line-height:1.3;color:#8A7A66;opacity:0;transition:opacity .6s ease}
+.b9-ce.cg-play + .b9-hint{opacity:1}
+@media (min-width:1152px){.b9-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.b9-hint{display:none}}
+</style>
 <script id="days-v2">
 /* days-v2: полароиды дня — по тапу крупно (лайтбокс), листаются внутри дня */
 (function(){
@@ -3012,7 +3171,7 @@ renderField();
   dlg.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-p" aria-label="'+T.p+'">‹</button><button type="button" class="lb-n" aria-label="'+T.n+'">›</button><button type="button" class="lb-x" aria-label="'+T.x+'">×</button>';
   document.body.appendChild(dlg);
   var im=dlg.querySelector("img"), cap=dlg.querySelector("figcaption"), bp=dlg.querySelector(".lb-p"), bn=dlg.querySelector(".lb-n"), set=[], cur=0;
-  function show(i){ cur=(i+set.length)%set.length; var b=set[cur], s=b.querySelector("img"); im.src=b.getAttribute("data-full"); im.alt=s?s.alt:""; cap.textContent=b.getAttribute("data-cap")||""; bp.hidden=bn.hidden=set.length<2; }
+  function show(i){ cur=(i+set.length)%set.length; var b=set[cur], s=b.querySelector("img"); im.src=b.getAttribute("data-full"); im.alt=s?s.alt:""; cap.textContent=""; bp.hidden=bn.hidden=set.length<2; }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
   box.addEventListener("click",function(e){ var b=e.target.closest(".dpol[data-full]"); if(!b) return; set=[].slice.call(b.parentNode.querySelectorAll(".dpol[data-full]")); show(set.indexOf(b)); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
   bp.addEventListener("click",function(e){ e.stopPropagation(); show(cur-1); });

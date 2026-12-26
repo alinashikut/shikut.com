@@ -1267,6 +1267,18 @@ html:not(.past-hero) #topnav .nav-cta{opacity:0;visibility:hidden;pointer-events
 .mapwrap.ov-on .mapbar,.mapwrap.ov-on .maphint,.mapwrap.ov-on .maplibregl-ctrl-top-right{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.mapwrap .nov{transition:none;transform:none}}
 </style>
+<style id="r27-scatter">
+/* r27 (27.12): полароиды в днях — россыпь: маленькие (≈1/3 прежних), повёрнуты, слегка перекрываются; тянутся пальцем/мышкой в пределах блока; тап → крупно. Подписей нет. */
+.dscat{position:relative;margin:8px 0 10px;min-height:90px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dscat .dpol{position:absolute;left:0;top:0;margin:0;padding:3px 3px 9px;flex:none;width:auto;rotate:var(--r,0deg);translate:none;z-index:var(--z,1);touch-action:pan-y;transition:rotate .2s,box-shadow .2s;box-shadow:0 1px 5px rgba(40,30,20,.28);-webkit-user-drag:none}
+.dscat .dpol img,.dscat .dvid video{display:block;height:var(--ph,64px);width:auto;aspect-ratio:var(--ar,4/3);object-fit:cover;background:#EFE9DF;pointer-events:none;-webkit-user-drag:none}
+.dscat .dpol.drag{rotate:0deg;box-shadow:0 8px 20px rgba(40,30,20,.35);cursor:grabbing;transition:none}
+.dscat{--ph:clamp(58px,15vw,74px)}
+@media (hover:hover) and (pointer:fine){.dscat .dpol{cursor:grab}}
+@media (prefers-reduced-motion:reduce){.dscat .dpol{rotate:var(--r,0deg)!important}.dscat .dpol.drag{rotate:0deg!important}}
+.dpol .cap,.pt-by{display:none!important}
+dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
+</style>
 </head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/programma/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
 
@@ -1485,29 +1497,59 @@ function scroll(id, plain, opts){
 /* diary pages on lokta paper: date, photo, path and the magic of the day */
 var LOKTA = true; (function(){ var im = new Image(); im.onerror = function(){ LOKTA = false; var bk = document.querySelector(".book"); if(bk) bk.classList.add("no-lokta"); }; im.src = "diary/lokta.png"; })();
 /* 26.12: лента Патана для Дня 1 (фото Алины, patan/NN.webp + NN_f.webp) */
-function patanTape(LIST, DIR, NAME){
-  LIST = LIST || PATAN; DIR = DIR || "patan"; NAME = NAME || "Patan";
-  var tr = el("div",{class:"pt-track",tabindex:"0",role:"group","aria-label":NAME+": Alina's photos, swipe sideways"});
-  LIST.forEach(function(p){ var b;
-    if(p[4]==="v"){ var v = el("video",{muted:"",loop:"",playsinline:"","webkit-playsinline":"",preload:"none",poster:DIR+"/"+p[0]+"_poster.webp",width:String(p[1]),height:String(p[2]),"aria-label":p[3]+" — silent video","disablepictureinpicture":"","disableremoteplayback":""});
-      v.muted = true; v.appendChild(el("source",{src:DIR+"/"+p[0]+".mp4",type:"video/mp4"})); b = el("div",{class:"dpol dvid"},[v]);
-    } else b = el("button",{type:"button",class:"dpol","data-full":DIR+"/"+p[0]+"_f.webp","data-cap":p[3]+" · photo: Alina Shikut","aria-label":"Open photo: "+p[3]},[el("img",{src:DIR+"/"+p[0]+".webp",alt:p[3],width:String(p[1]),height:String(p[2]),loading:"lazy",decoding:"async"})]);
-    b.style.setProperty("--ar",p[1]+"/"+p[2]); tr.appendChild(b); });
-  var pb = el("button",{type:"button",class:"pt-arr pt-p","aria-label":"Previous photos",text:"‹"}), nb = el("button",{type:"button",class:"pt-arr pt-n","aria-label":"Next photos",text:"›"});
-  function step(s){ tr.scrollBy({left: s*tr.clientWidth*.8, behavior: (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth"}); }
-  function upd(){ pb.disabled = tr.scrollLeft < 4; nb.disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; }
-  pb.addEventListener("click", function(){ step(-1); }); nb.addEventListener("click", function(){ step(1); });
-  tr.addEventListener("scroll", upd, {passive:true}); setTimeout(upd, 0);
-  return el("div",{class:"ptape"},[tr, pb, nb, el("p",{class:"pt-by",text:"photo: Alina Shikut"})]);
+function scatItems(LIST, DIR){ return LIST.map(function(p){ return p[4]==="v" ? {v:DIR+"/"+p[0]+".mp4",poster:DIR+"/"+p[0]+"_poster.webp",w:p[1],h:p[2],alt:p[3]} : {s:DIR+"/"+p[0]+".webp",f:DIR+"/"+p[0]+"_f.webp",w:p[1],h:p[2],alt:p[3]}; }); }
+function patanTape(LIST, DIR, NAME){ return scat(scatItems(LIST||PATAN, DIR||"patan"), NAME||"Patan"); }
+/* r27: россыпь полароидов — раскладка «как на столе» (детерминированно по номеру), перетаскивание, тап → лайтбокс */
+function scat(items, label){
+  var box = el("div",{class:"dscat",role:"group","aria-label":label});
+  items.forEach(function(p){ var b;
+    if(p.v){ var v = el("video",{muted:"",loop:"",playsinline:"","webkit-playsinline":"",preload:"none",poster:p.poster,"aria-label":p.alt+" — silent video","disablepictureinpicture":"","disableremoteplayback":""});
+      v.muted = true; v.appendChild(el("source",{src:p.v,type:"video/mp4"})); b = el("div",{class:"dpol dvid"},[v]);
+    } else b = el("button",{type:"button",class:"dpol","data-full":p.f,"aria-label":"Open photo: "+p.alt},[el("img",{src:p.s,alt:p.alt,loading:"lazy",decoding:"async",draggable:"false"})]);
+    b._ar = (p.w&&p.h) ? p.w/p.h : 4/3; b.style.setProperty("--ar", (p.w&&p.h) ? p.w+"/"+p.h : "4/3"); box.appendChild(b); });
+  scatInit(box); return box;
+}
+function scatLayout(box){
+  var cw = box.clientWidth; if(!cw) return; var ps = [].slice.call(box.children), ph = parseFloat(getComputedStyle(box).getPropertyValue("--ph")) || 0;
+  if(!ph){ var t = ps[0] && (ps[0].querySelector("img,video")); ph = t ? t.getBoundingClientRect().height || 64 : 64; }
+  var rows = [], row = [], x = 0, seed = box._seed || 7;
+  function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+  ps.forEach(function(p){ var w = Math.min(ph*p._ar, ph*1.7, cw*.45) + 6; if(row.length && x + w > cw){ rows.push({it:row, w:x}); row = []; x = 0; } row.push({p:p, x:x, w:w}); x += w*.66; });
+  if(row.length) rows.push({it:row, w:x + row[row.length-1].w*.34});
+  var sy = (ph+12)*.72, H = 0;
+  rows.forEach(function(r, ri){ var off = Math.max(0, (cw - r.w)/2);
+    r.it.forEach(function(o, i){ var L = Math.max(0, Math.min(cw - o.w, off + o.x + (rnd()-.5)*10)), T = Math.max(0, ri*sy + (rnd()-.5)*12 + (i%2 ? 6 : 0));
+      if(!o.p._moved){ o.p.style.left = L + "px"; o.p.style.top = T + "px"; }
+      o.p.style.setProperty("--r", ((rnd()-.5)*16).toFixed(1) + "deg"); o.p.style.setProperty("--z", 1 + Math.floor(rnd()*9));
+      o.p.querySelector("img,video").style.width = (o.w - 6) + "px"; H = Math.max(H, T + ph + 16); }); });
+  box.style.height = Math.ceil(H + 6) + "px";
+}
+var SCAT_Z = 20;
+function scatInit(box){
+  box._seed = 3 + (document.querySelectorAll(".dscat").length*17 % 97);
+  if("ResizeObserver" in window){ var lw = 0; new ResizeObserver(function(){ if(box.clientWidth !== lw){ lw = box.clientWidth; scatLayout(box); } }).observe(box); } else setTimeout(function(){ scatLayout(box); }, 0);
+  var cur = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, armed = false, tm = 0, pid = 0;
+  box.addEventListener("pointerdown", function(e){ var b = e.target.closest(".dpol"); if(!b || e.button > 0) return; cur = b; pid = e.pointerId; sx = e.clientX; sy = e.clientY; ox = parseFloat(b.style.left)||0; oy = parseFloat(b.style.top)||0; moved = armed = false;
+    clearTimeout(tm); if(e.pointerType !== "mouse") tm = setTimeout(function(){ armed = true; }, 150); else armed = true; });
+  box.addEventListener("pointermove", function(e){ if(!cur || e.pointerId !== pid) return; var dx = e.clientX - sx, dy = e.clientY - sy;
+    if(!moved){ if(Math.abs(dx) + Math.abs(dy) < 6) return; if(!armed && Math.abs(dy) > Math.abs(dx)){ cur = null; clearTimeout(tm); return; }
+      moved = true; cur._moved = true; cur.classList.add("drag"); cur.style.setProperty("--z", ++SCAT_Z); try{ cur.setPointerCapture(pid); }catch(_){ } }
+    var mx = box.clientWidth - cur.offsetWidth, my = box.clientHeight - cur.offsetHeight;
+    cur.style.left = Math.max(-6, Math.min(mx + 6, ox + dx)) + "px"; cur.style.top = Math.max(-6, Math.min(my + 6, oy + dy)) + "px"; });
+  function up(){ clearTimeout(tm); if(cur && moved){ var c = cur; c.classList.remove("drag"); c._justDragged = true; setTimeout(function(){ c._justDragged = false; }, 60); } cur = null; moved = armed = false; }
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  box.addEventListener("touchmove", function(e){ if(cur && (moved || armed)) e.preventDefault(); }, {passive:false});
+  box.addEventListener("click", function(e){ var b = e.target.closest(".dpol"); if(b && b._justDragged){ e.preventDefault(); e.stopPropagation(); } }, true);
+  box.addEventListener("dragstart", function(e){ e.preventDefault(); });
 }
 function BUILD_DAYS(){
   /* days-v2 26.12: «День N · место», полароиды (по тапу крупно), текст, факты дня, быт вторым слоем, волшебство дня */
   var box = document.getElementById("days");
   DAYS.forEach(function(d){
-    var n = d.ph.length, strip = el("div",{class:"dpols n"+Math.min(3,n)});
-    d.ph.forEach(function(p){ strip.appendChild(el("button",{type:"button",class:"dpol","data-full":p.f,"data-cap":p.by ? p.c+" · "+p.by+", "+p.lic : p.c,"aria-label":"Open photo: "+p.c},[el("img",{src:p.s,alt:p.c,loading:"lazy",decoding:"async"}), el("span",{class:"cap",text:p.c})])); });
-    var onMap = null; if(d.n===3 || d.n===16 || d.n===17){ onMap = el("button",{type:"button",class:"pg-map",text:"show on map"}); onMap.addEventListener("click", function(){ var m = document.getElementById("map"); window.scrollTo({top: m.getBoundingClientRect().top + window.scrollY - 50, behavior:"smooth"}); if(typeof openPanel==="function") openPanel("pokhara", true); }); }
-    var kids = [el("div",{class:"dn"},[el("h3",null,["Day "+d.n, el("span",{class:"pl",text:" · "+d.t})]), onMap]), (d.n===1 && typeof PATAN!=="undefined") ? patanTape() : (d.n===2 && typeof TAMEL!=="undefined") ? patanTape(TAMEL,"tamel","Thamel") : (d.n===13 && typeof MUKTI!=="undefined") ? patanTape(MUKTI,"banya","Muktinath") : n ? strip : null];
+    var items = (d.n===1 && typeof PATAN!=="undefined") ? scatItems(PATAN,"patan") : (d.n===2 && typeof TAMEL!=="undefined") ? scatItems(TAMEL,"tamel") : (d.n===13 && typeof MUKTI!=="undefined") ? scatItems(MUKTI,"banya") : d.ph.map(function(p){ return {s:p.s,f:p.f,alt:p.c}; });
+    if(typeof EXTRA!=="undefined" && EXTRA[d.n]) items = items.concat(EXTRA[d.n]);
+        var onMap = null; if(d.n===3 || d.n===16 || d.n===17){ onMap = el("button",{type:"button",class:"pg-map",text:"show on map"}); onMap.addEventListener("click", function(){ var m = document.getElementById("map"); window.scrollTo({top: m.getBoundingClientRect().top + window.scrollY - 50, behavior:"smooth"}); if(typeof openPanel==="function") openPanel("pokhara", true); }); }
+    var kids = [el("div",{class:"dn"},[el("h3",null,["Day "+d.n, el("span",{class:"pl",text:" · "+d.t})]), onMap]), items.length ? scat(items, d.t) : null];
     d.a.forEach(function(t){ kids.push(el("p",{text:t})); });
     if(d.f.length){ var dl = el("dl",{class:"dfacts"}); d.f.forEach(function(x){ dl.appendChild(el("div",null,[el("dt",{text:x[0]}), el("dd",{text:x[1]})])); }); kids.push(dl); }
     if(d.b) kids.push(el("p",{class:"dbyt",text:d.b}));
@@ -2267,7 +2309,7 @@ renderField();
   dlg.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-p" aria-label="'+T.p+'">‹</button><button type="button" class="lb-n" aria-label="'+T.n+'">›</button><button type="button" class="lb-x" aria-label="'+T.x+'">×</button>';
   document.body.appendChild(dlg);
   var im=dlg.querySelector("img"), cap=dlg.querySelector("figcaption"), bp=dlg.querySelector(".lb-p"), bn=dlg.querySelector(".lb-n"), set=[], cur=0;
-  function show(i){ cur=(i+set.length)%set.length; var b=set[cur], s=b.querySelector("img"); im.src=b.getAttribute("data-full"); im.alt=s?s.alt:""; cap.textContent=b.getAttribute("data-cap")||""; bp.hidden=bn.hidden=set.length<2; }
+  function show(i){ cur=(i+set.length)%set.length; var b=set[cur], s=b.querySelector("img"); im.src=b.getAttribute("data-full"); im.alt=s?s.alt:""; cap.textContent=""; bp.hidden=bn.hidden=set.length<2; }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
   box.addEventListener("click",function(e){ var b=e.target.closest(".dpol[data-full]"); if(!b) return; set=[].slice.call(b.parentNode.querySelectorAll(".dpol[data-full]")); show(set.indexOf(b)); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); });
   bp.addEventListener("click",function(e){ e.stopPropagation(); show(cur-1); });
