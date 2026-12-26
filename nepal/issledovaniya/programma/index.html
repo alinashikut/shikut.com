@@ -1468,7 +1468,7 @@ section{padding-top:150px}
 </style>
 <style id="b9-paper">
 /* b9: записки на акварельных бумажках Алины (набор из 9 + бумага Патана), без листков в линейку */
-.intro .note-page{--pp:none;background:var(--pp) center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;filter:drop-shadow(0 5px 9px rgba(70,45,20,.17));color:#2A2018;container-type:inline-size;box-sizing:border-box}
+.intro .note-page{--pp:none;background:var(--pp) center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;filter:none!important;color:#2A2018;container-type:inline-size;box-sizing:border-box}
 .intro .note-page *{text-shadow:0 0 7px rgba(255,248,236,.9),0 0 2px rgba(255,248,236,.95)}
 /* 1 · Патан — маленькая горизонтальная записка */
 .intro .note-page{--w:min(80vw,410px);--pp:url("paper/patan.webp");width:var(--w)!important;max-width:none!important;aspect-ratio:900/647;height:auto;margin:14px 0 0 2px!important;padding:calc(var(--w)*0.086) calc(var(--w)*0.105) calc(var(--w)*0.078) calc(var(--w)*0.11)!important;transform:none!important;rotate:-1.6deg;display:flex;flex-direction:column;justify-content:center}
@@ -1480,7 +1480,7 @@ section{padding-top:150px}
 @media (prefers-reduced-motion:reduce){.intro .note-page{rotate:none!important}}
 </style>
 <style id="b9-paper-ru">
-.say.b5-first,.b3-words,.pc-flex,.pagefoot .say,#inside .sec-head .hand,#program .sec-head .hand,.cal-note,.b9-secret,.swipe-hint{background:var(--pp) center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:drop-shadow(0 5px 9px rgba(70,45,20,.17));container-type:inline-size;box-sizing:border-box}
+.say.b5-first,.b3-words,.pc-flex,.pagefoot .say,#inside .sec-head .hand,#program .sec-head .hand,.cal-note,.b9-secret,.swipe-hint{background:var(--pp) center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:none!important;container-type:inline-size;box-sizing:border-box}
 .say.b5-first,.say.b5-first *,.b3-words,.b3-words *,.pc-flex,.pc-flex *,.pagefoot .say,.pagefoot .say *,#inside .sec-head .hand,#inside .sec-head .hand *,#program .sec-head .hand,#program .sec-head .hand *,.cal-note,.cal-note *,.b9-secret,.b9-secret *,.swipe-hint,.swipe-hint *{text-shadow:0 0 7px rgba(255,248,236,.9),0 0 2px rgba(255,248,236,.95)}
 #inside .sec-head .hand,#program .sec-head .hand{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;font-family:var(--f)!important;font-style:normal!important;letter-spacing:.01em!important;color:#3A2A17!important;line-height:1.2!important;text-transform:none!important;margin-left:auto}
 @media (prefers-reduced-motion:reduce){.say.b5-first,.b3-words,.pc-flex,.pagefoot .say,#inside .sec-head .hand,#program .sec-head .hand,.cal-note,.b9-secret,.swipe-hint{rotate:none!important}}
@@ -1530,7 +1530,7 @@ section{padding-top:150px}
 <section id="intro" class="intro">
   <p class="say b5-first">Гора готова к тебе, а не ты к ней.</p>
   <p class="sub hand">полевой дневник экспедиции</p>
-  <div class="note-page"><span class="np-date">запись первая · Патан</span><p>Кольцо Аннапурны можно пробежать. Мы не будем. Идём медленно: сосны и берёзы с бумажной корой у Мананга, Ледяное озеро, перевал 5&nbsp;416&nbsp;м — и вниз, в пустыню Мустанга. Там в реке лежат окаменелые раковины: океан тут был раньше гор, у меня это до сих пор в голове не укладывается.</p><span class="np-sign">— Алина</span></div>
+  <div class="note-page"><p>Кольцо Аннапурны можно пробежать. Мы не&nbsp;будем. Идём медленно: сосны и берёзы с&nbsp;бумажной корой у&nbsp;Мананга, Ледяное озеро, перевал 5&nbsp;416&nbsp;м. А&nbsp;потом окажемся в&nbsp;пустыне Мустанга. Там в&nbsp;реке лежат окаменелые раковины. Только представь: до&nbsp;гор здесь было дно огромного океана.</p></div>
 </section>
 
 
@@ -2652,4 +2652,14 @@ body{font-family:var(--f);font-size:var(--fs-body);font-weight:400}
 :where(.b4-cta,.cta,.pc-cta,.ins-more,.ins-btn,.jr-toggle) :where(span,b){font:inherit!important;letter-spacing:inherit!important}
 /* жирное внутри мелкого/лейбла — того же размера */
 :where(.chip,.pts,.daytab,.credits) :where(b,span,small){font-size:inherit!important;letter-spacing:inherit!important;line-height:inherit!important}
+</style>
+<style id="notes-fix">
+/* notes-fix 26.12: край бумажки — чистая бумага на белом (без теней), Патан — новый текст, больше воздуха */
+.intro .note-page:not(#n):not(#n):not(#n){--w:min(90vw,470px);aspect-ratio:900/560!important;padding:calc(var(--w)*0.085) calc(var(--w)*0.15)!important;margin:18px auto 0!important;justify-content:center}
+.intro .note-page:not(#n):not(#n):not(#n) p{font-size:clamp(13.5px,4.95cqw,15.5px)!important;line-height:1.42!important;letter-spacing:.005em!important;font-weight:400!important;color:#2A2018!important;text-wrap:pretty}
+@media (max-width:400px){.intro .note-page:not(#n):not(#n):not(#n){--w:92vw;aspect-ratio:900/600!important;padding:calc(var(--w)*0.085) calc(var(--w)*0.14)!important}}
+/* «Гора готова к тебе…» — рукописный Caveat (OFL, локально из /nepal/fonts), белый текст; вариант А — тонкая тёмно-терракотовая обводка */
+@font-face{font-family:"Caveat";font-style:normal;font-weight:700;font-display:swap;src:url("../../fonts/caveat-cyrillic-700-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Caveat";font-style:normal;font-weight:700;font-display:swap;src:url("../../fonts/caveat-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+p.say.b5-first:not(#n):not(#n):not(#n){--w:min(74vw,300px);padding:calc(var(--w)*0.1) calc(var(--w)*0.17)!important;font-family:"Caveat",var(--f)!important;font-weight:700!important;font-size:clamp(19px,7.4cqw,23px)!important;line-height:1.12!important;letter-spacing:.01em!important;text-align:center;color:#fff!important;-webkit-text-stroke:2.4px #7A2C16;paint-order:stroke fill;text-shadow:0 1px 2px rgba(90,30,10,.4)!important}
 </style>
