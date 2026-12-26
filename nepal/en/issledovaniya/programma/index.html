@@ -1185,6 +1185,17 @@ body{font-family:var(--f);font-size:var(--fs-body);font-weight:400}
 @media (min-width:900px){.dpols{padding:0 8%}}
 .dlb figcaption{color:#5a5f5c!important}
 </style>
+<style id="map2">
+/* карта v2 (26.12): светлое поле вне растра, без тёмной рамки; маленькая подсказка вместо тёмного экрана «двигай пальцами» */
+.mapwrap,.mapwrap.sketch,.mapwrap.full .map-static{background:#F4F0E6}
+.mapwrap.sketch{background:#F3F2EF}
+@media (max-width:640px){.mapwrap:not(.full){height:clamp(290px,80vw,360px)}}
+#map .maphint{display:block;position:absolute;left:10px;bottom:8px;z-index:2;margin:0;pointer-events:none;font-family:var(--f);font-size:11px!important;line-height:1.3;letter-spacing:.02em;color:#4B4A44;background:rgba(255,255,255,.78);border-radius:4px;padding:2px 7px;max-width:calc(100% - 20px)}
+#map .maphint .mh-touch{display:none}
+@media (pointer:coarse){#map .maphint .mh-touch{display:inline}}
+.maplibregl-cooperative-gesture-screen{background:none!important;inset:auto auto 8px 10px!important;padding:0!important;font-size:11px!important;line-height:1.3!important;color:#fff!important;display:block!important;z-index:3!important}
+.maplibregl-cooperative-gesture-screen>div{font-family:var(--f);letter-spacing:.02em;background:var(--ember,#96402C);border-radius:4px;padding:2px 7px}
+</style>
 </head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/programma/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
 
@@ -1210,6 +1221,7 @@ body{font-family:var(--f);font-size:var(--fs-body);font-weight:400}
   <details class="daytab"><summary>days in numbers</summary><div class="daytab-wrap"><table id="daytab"></table></div></details>
   <div class="mapwrap">
     <div id="gmap"></div>
+    <span class="maphint" id="maphint" aria-hidden="true">Spin, tilt, zoom<span class="mh-touch"> · with two fingers</span></span>
     <div class="mapbar"><div class="mb-grp" role="group" aria-label="Map view"><button type="button" id="mbsk" aria-pressed="false" aria-label="Graphite: terrain in greyscale" data-tip="graphite"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/><path d="M4 20l4-1"/></g></svg></button><button type="button" id="mbsat" aria-pressed="true" aria-label="Colour satellite 3D" data-tip="satellite"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l6-8 4 5 3-3 5 6z"/><circle cx="17" cy="6" r="2"/></g></svg></button><button type="button" id="mbclr" aria-pressed="false" aria-label="Flat map with rivers" data-tip="map"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></g></svg></button></div><button type="button" id="mbfull" aria-pressed="false" aria-label="Open the map full screen" data-tip="full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></g></svg></button><button type="button" id="kml-btn" aria-label="Download the route for Google Maps and Google Earth" data-tip="route for Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0112 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></g></svg></button></div>
     <img class="map-static" id="map-static" src="map_static.jpg" alt="Route on a satellite image: numbered points and the trail" hidden>
     <div class="map-fallback" id="map-fallback" hidden></div>
@@ -1614,7 +1626,7 @@ setTimeout(function(){
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !s.hidden) shut(); }); })();
 var PNAME = {dharapani:"Dharapani", chame:"Chame", bhratang:"Bhratang", pisang:"Upper Pisang", ghyaru:"Ghyaru", ngawal:"Ngawal", humde:"Humde", braga:"Braga", icelake:"Ice Lake", manang:"Manang", yak:"Yak Kharka", ledar:"Ledar", pedi:"Thorong Phedi", highcamp:"High Camp", thorong:"Thorong La pass", mukti:"Muktinath", jharkot:"Jharkot", kagbeni:"Kagbeni", jomsom:"Jomsom", marpha:"Marpha", tatopani:"Tatopani", pokhara:"Pokhara"};
 var DAYTXT = {5:"Dharapani → Chame", 6:"Chame → Bhratang → Upper Pisang", 7:"→ Ghyaru → Ngawal", 8:"Ngawal → Humde → Braga", 9:"Ice Lake and back", 10:"Braga → Manang → Yak Kharka", 11:"→ Ledar → Thorong Phedi", 12:"Thorong La pass → Muktinath", 14:"Muktinath → Jharkot → Kagbeni, then by jeep"};
-var MODE = "sat", DL = null, R = null, MAP = null, MAPOK = false, SELDAY = null, SELPT = null, MK = {};
+var MODE = "sat", DL = null, R = null, MAP = null, FIT1 = false, MAPOK = false, SELDAY = null, SELPT = null, MK = {};
 var ORDER = ["dharapani","chame","bhratang","pisang","ghyaru","ngawal","humde","braga","icelake","manang","yak","ledar","pedi","highcamp","thorong","mukti","jharkot","kagbeni","jomsom","marpha","tatopani","pokhara"];
 var NIGHTS = ["dharapani","chame","pisang","ngawal","braga","yak","pedi","mukti","marpha","tatopani"];
 
@@ -1725,17 +1737,16 @@ function initMap(){
   setTimeout(function(){ if(!MAPOK) staticMap("The 3D map is taking a while — meanwhile here's the route on a satellite image. It will disappear once the map loads."); }, 14000);
   if(typeof maplibregl==="undefined"){ staticMap(); return; }
   var B = base(), src = {
-    dem:{type:"raster-dem",tiles:[B+"dem/{z}/{x}/{y}.png"],tileSize:256,encoding:"terrarium",minzoom:9,maxzoom:11},
-    hs:{type:"raster-dem",tiles:[B+"dem/{z}/{x}/{y}.png"],tileSize:256,encoding:"terrarium",minzoom:9,maxzoom:11}}, layers = [{id:"bg",type:"background",paint:{"background-color":"#0D1613"}}];
+    dem:{type:"raster-dem",tiles:[B+"dem/{z}/{x}/{y}.png"],tileSize:256,encoding:"terrarium",minzoom:9,maxzoom:11,bounds:[83.33,28.0,84.72,29.07]},
+    hs:{type:"raster-dem",tiles:[B+"dem/{z}/{x}/{y}.png"],tileSize:256,encoding:"terrarium",minzoom:9,maxzoom:11,bounds:[83.33,28.0,84.72,29.07]}}, layers = [{id:"bg",type:"background",paint:{"background-color":"#F4F0E6"}},{id:"hill",type:"hillshade",source:"hs",paint:{"hillshade-exaggeration":0.5,"hillshade-shadow-color":"#B3A78F","hillshade-highlight-color":"#FFFDF8","hillshade-accent-color":"#CEC4B0","hillshade-illumination-direction":315}}];
   R.sat.forEach(function(s,i){ src["sat"+i] = {type:"image",url:B+s.url,coordinates:s.coords}; layers.push({id:"sat"+i,type:"raster",source:"sat"+i,paint:{"raster-fade-duration":0,"raster-saturation":-0.15}}); });
-  layers.push({id:"hill",type:"hillshade",source:"hs",paint:{"hillshade-exaggeration":0.22,"hillshade-shadow-color":"#0D1613"}});
   try{
-    MAP = new maplibregl.Map({container:"gmap", cooperativeGestures:!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches), style:{version:8,sources:src,layers:layers,terrain:{source:"dem",exaggeration:1.4}},
-      center:[84.0,28.67], zoom:10.2, pitch:58, bearing:-12, maxPitch:80, minZoom:8.6, maxZoom:15.5, attributionControl:false, maxBounds:[[83.35,28.05],[84.65,29.0]]});
+    MAP = new maplibregl.Map({container:"gmap", cooperativeGestures:!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches), locale:{"CooperativeGesturesHandler.MobileHelpText":"Spin, tilt, zoom — with two fingers"}, style:{version:8,sources:src,layers:layers,terrain:{source:"dem",exaggeration:1.4}},
+      center:[84.07,28.64], zoom:9.2, pitch:52, bearing:178, maxPitch:68, minZoom:7.9, maxZoom:15.5, attributionControl:false, maxBounds:[[83.42,28.12],[84.58,28.98]]});
   }catch(e){ staticMap(); return; }
   MAP.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
   MAP.on("load", function(){
-    try{ MAP.setSky({"sky-color":"#0B1422","horizon-color":"#2B4049","fog-color":"#15262A","sky-horizon-blend":0.6,"horizon-fog-blend":0.6,"fog-ground-blend":0.4}); }catch(e){}
+    try{ MAP.setSky({"sky-color":"#E3ECEF","horizon-color":"#F4F0E6","fog-color":"#F4F0E6","sky-horizon-blend":0.55,"horizon-fog-blend":0.85,"fog-ground-blend":0.6,"atmosphere-blend":0}); }catch(e){}
     MAP.addSource("route",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
     MAP.addLayer({id:"jeep",type:"line",source:"route",filter:["==",["get","kind"],"jeep"],paint:{"line-color":"#EDEADF","line-width":1.6,"line-opacity":.7,"line-dasharray":[1,2]}});
     MAP.addLayer({id:"glow",type:"line",source:"route",filter:["==",["get","kind"],"walk"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#96402C","line-width":["case",["get","hl"],12,7],"line-opacity":["case",["get","hl"],.35,.15],"line-blur":4}});
@@ -1791,11 +1802,31 @@ function initMap(){
     MAP.setPaintProperty("walk","line-width", ["case",["get","hl"],3.2,2]); MAP.setPaintProperty("glow","line-opacity", k ? ["case",["get","hl"],.45,.28] : ["case",["get","hl"],.35,.15]);
     MAP.setPaintProperty("glow","line-color", "#FFFFFF"); MAP.setPaintProperty("glow","line-opacity", c ? 0 : ["case",["get","hl"],.55,.35]); MAP.setPaintProperty("glow","line-width", ["case",["get","hl"],6,4.5]); MAP.setPaintProperty("glow","line-blur", 1.5);
     MAP.setPaintProperty("jeep","line-color", c ? "#5A4A3A" : "rgba(255,255,255,.8)");
-    try{ MAP.setSky(k ? {"sky-color":"#141414","horizon-color":"#4A4744","fog-color":"#2A2826","sky-horizon-blend":0.6,"horizon-fog-blend":0.6,"fog-ground-blend":0.4} : {"sky-color":"#0B1422","horizon-color":"#2B4049","fog-color":"#15262A","sky-horizon-blend":0.6,"horizon-fog-blend":0.6,"fog-ground-blend":0.4}); }catch(e){}
+    try{ MAP.setSky(k ? {"sky-color":"#ECECEA","horizon-color":"#F3F2EF","fog-color":"#F3F2EF","sky-horizon-blend":0.55,"horizon-fog-blend":0.85,"fog-ground-blend":0.6,"atmosphere-blend":0} : {"sky-color":"#E3ECEF","horizon-color":"#F4F0E6","fog-color":"#F4F0E6","sky-horizon-blend":0.55,"horizon-fog-blend":0.85,"fog-ground-blend":0.6,"atmosphere-blend":0}); }catch(e){}
     MAP.setTerrain(c ? null : {source:"dem",exaggeration:1.4}); setTimeout(function(){ paintRoute(true); }, 50); }
   document.getElementById("mbsk").addEventListener("click", function(){ setMode("sk"); });
   document.getElementById("mbsat").addEventListener("click", function(){ setMode("sat"); });
   document.getElementById("mbclr").addEventListener("click", function(){ setMode("clr"); });
+}
+function camAll(){
+  var c0 = {center:MAP.getCenter(), zoom:MAP.getZoom(), bearing:MAP.getBearing(), pitch:MAP.getPitch()};
+  var cs = [].concat.apply([], R.days.map(function(d){ return d.coords; }));
+  R.points.forEach(function(p){ if(p.id!=="pokhara" && p.id!=="tatopani") cs.push([p.lon,p.lat]); });
+  var cv = MAP.getCanvas(), W = cv.clientWidth, H = cv.clientHeight, pl = 26, pr = W<700 ? 60 : 90, pt = Math.max(52, H*.16), pb = 46;
+  var x0 = 180, x1 = -180, y0 = 90, y1 = -90; cs.forEach(function(c){ x0 = Math.min(x0,c[0]); x1 = Math.max(x1,c[0]); y0 = Math.min(y0,c[1]); y1 = Math.max(y1,c[1]); });
+  var cam = {center:[(x0+x1)/2,(y0+y1)/2], zoom:9.4, bearing:178, pitch:W<700 ? 52 : 56};
+  var best = null;
+  for(var i=0;i<14;i++){ /* перспектива: шагаем с демпфированием, берём самый крупный кадр, где всё влезло */
+    MAP.jumpTo(cam); var a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    cs.forEach(function(q){ var p = MAP.project(q); a = Math.min(a,p.x); b = Math.max(b,p.x); c = Math.min(c,p.y); d = Math.max(d,p.y); });
+    var aw = W-pl-pr, ah = H-pt-pb, kw = aw/Math.max(1,b-a), kh = ah/Math.max(1,d-c), k = Math.min(kw, kh);
+    if(a>=pl-2 && b<=W-pr+2 && c>=pt-2 && d<=H-pb+2 && (!best || cam.zoom>best.zoom)) best = {center:cam.center.slice(), zoom:cam.zoom, bearing:cam.bearing, pitch:cam.pitch};
+    var dx = (a+b)/2 - (pl+aw/2), dy = kw<kh ? d - (H-pb) : (c+d)/2 - (pt+ah/2); /* упёрлись в ширину — маршрут к низу, сверху горы */
+    var m = MAP.unproject([W/2 + dx*.6, H/2 + dy*.6]);
+    cam.center = [m.lng, m.lat]; cam.zoom = Math.max(MAP.getMinZoom(), Math.min(12, cam.zoom + Math.log(k)/Math.LN2 * .6));
+  }
+  if(best) cam = best; else cam.zoom = Math.max(MAP.getMinZoom(), cam.zoom - .25);
+  MAP.jumpTo(c0); return cam;
 }
 function paintRoute(fit){
   if(!MAPOK) return;
@@ -1807,6 +1838,8 @@ function paintRoute(fit){
   f.push({type:"Feature",properties:{kind:"jeep"},geometry:{type:"LineString",coordinates:[P.tatopani,P.pokhara]}});
   MAP.getSource("route").setData({type:"FeatureCollection",features:f});
   if(fit){
+    /* карта v2: «весь путь» — свой ракурс: с севера на стену Аннапурны, весь маршрут в кадре (fitBounds с наклоном не вписывает) */
+    if(SELDAY===null && MODE!=="clr"){ var cam = camAll(); MAP.easeTo(Object.assign(cam,{duration: FIT1 ? 1200 : 0})); FIT1 = true; return; }
     var cs = SELDAY===null ? [].concat.apply([], R.days.map(function(d){ return d.coords; })) : R.days.filter(function(d){ return d.n===SELDAY; })[0].coords;
     var b = [[180,90],[-180,-90]]; cs.forEach(function(c){ b[0][0]=Math.min(b[0][0],c[0]); b[0][1]=Math.min(b[0][1],c[1]); b[1][0]=Math.max(b[1][0],c[0]); b[1][1]=Math.max(b[1][1],c[1]); });
     MAP.fitBounds(b,{padding:60,pitch: MODE==="clr" ? 0 : 52,bearing: MODE==="clr" ? 0 : -8,duration:1200,maxZoom:14});
