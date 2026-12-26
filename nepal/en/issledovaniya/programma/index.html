@@ -1053,7 +1053,7 @@ html,body{overflow-x:clip}
 .intro .note-page{--pp:none;background:var(--pp) center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important;filter:none!important;color:#2A2018;container-type:inline-size;box-sizing:border-box}
 .intro .note-page *{text-shadow:0 0 7px rgba(255,248,236,.9),0 0 2px rgba(255,248,236,.95)}
 /* 1 · Патан — маленькая горизонтальная записка */
-.intro .note-page{--w:min(80vw,410px);--pp:url("paper/patan.webp");width:var(--w)!important;max-width:none!important;aspect-ratio:900/647;height:auto;margin:14px 0 0 2px!important;padding:calc(var(--w)*0.086) calc(var(--w)*0.105) calc(var(--w)*0.078) calc(var(--w)*0.11)!important;transform:none!important;rotate:-1.6deg;display:flex;flex-direction:column;justify-content:center}
+.intro .note-page{--w:min(80vw,410px);--pp:-webkit-image-set(url("paper/patan.webp") 1x,url("paper/patan@2x.webp") 2x);width:var(--w)!important;max-width:none!important;aspect-ratio:900/647;height:auto;margin:14px 0 0 2px!important;padding:calc(var(--w)*0.086) calc(var(--w)*0.105) calc(var(--w)*0.078) calc(var(--w)*0.11)!important;transform:none!important;rotate:-1.6deg;display:flex;flex-direction:column;justify-content:center}
 .intro .note-page::before{display:none!important}
 .intro .note-page .np-date{padding-left:0!important;margin:0 0 .45em!important;color:#6A4429!important;font-size:var(--fs-small)!important;letter-spacing:.15em}
 .intro .note-page p{padding-left:0!important;margin:0!important;font-family:var(--f)!important;font-size:var(--fs-body)!important;line-height:1.36!important;color:#2A2018!important}
@@ -1067,19 +1067,19 @@ html,body{overflow-x:clip}
 #program .sec-head .hand,#inside .sec-head .hand,#price .sec-head .hand,.pagefoot .foot > .hand{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;font-family:var(--f)!important;font-style:normal!important;letter-spacing:.01em!important;color:#3A2A17!important;line-height:1.2!important;text-transform:none!important;margin-left:auto}
 @media (prefers-reduced-motion:reduce){.quickcal,.ins-words,#program .sec-head .hand,#inside .sec-head .hand,#price .sec-head .hand,#price > p.hand,.pagefoot .foot > .hand{rotate:none!important}}
 /* when and where — большая (вертикальная) */
-.quickcal{--w:min(90vw,370px);--pp:url("paper/big.webp");width:var(--w);max-width:none!important;aspect-ratio:720/1012;padding:calc(var(--w)*0.17) calc(var(--w)*0.15) calc(var(--w)*0.14) calc(var(--w)*0.17)!important;rotate:1.2deg;display:flex;flex-direction:column;justify-content:center}
+.quickcal{--w:min(90vw,370px);--pp:-webkit-image-set(url("paper/big.webp") 1x,url("paper/big@2x.webp") 2x);width:var(--w);max-width:none!important;aspect-ratio:720/1012;padding:calc(var(--w)*0.17) calc(var(--w)*0.15) calc(var(--w)*0.14) calc(var(--w)*0.17)!important;rotate:1.2deg;display:flex;flex-direction:column;justify-content:center}
 .quickcal .qc-grid{gap:1px 12px}
 .quickcal .qc-grid .d,.quickcal .qc-grid .p{font-size:clamp(12.5px,4cqw,14.5px)!important;line-height:1.22!important}
 .quickcal .qc-head{font-size:var(--fs-small)!important;margin-bottom:6px!important}
 /* practices — средняя */
-.ins-words{--w:min(62vw,236px);--pp:url("paper/medium.webp");width:var(--w);max-width:none!important;aspect-ratio:560/795;min-height:0!important;padding:calc(var(--w)*.16) calc(var(--w)*.12) calc(var(--w)*.14) calc(var(--w)*.14)!important;justify-self:center;rotate:-1.8deg}
+.ins-words{--w:min(62vw,236px);--pp:-webkit-image-set(url("paper/medium.webp") 1x,url("paper/medium@2x.webp") 2x);width:var(--w);max-width:none!important;aspect-ratio:560/795;min-height:0!important;padding:calc(var(--w)*.16) calc(var(--w)*.12) calc(var(--w)*.14) calc(var(--w)*.14)!important;justify-self:center;rotate:-1.8deg}
 .ins-words span,.ins-words span:nth-child(even){font-size:clamp(14px,6.4cqw,18px)!important}
 /* подписи */
-#program .sec-head .hand{text-wrap:balance;--w:150px;--pp:url("paper/round.webp");width:var(--w);aspect-ratio:340/283;padding:calc(var(--w)*0.12) calc(var(--w)*0.16)!important;font-size:var(--fs-body)!important;rotate:-4deg}
-#inside .sec-head .hand{--w:214px;--pp:url("paper/narrow_h.webp");width:var(--w);aspect-ratio:376/240;padding:calc(var(--w)*0.1) calc(var(--w)*0.13)!important;font-size:var(--fs-body)!important;rotate:2deg}
-#price .sec-head .hand{--w:150px;--pp:url("paper/tri_a.webp");width:var(--w);aspect-ratio:400/453;padding:calc(var(--w)*0.09) calc(var(--w)*0.07) calc(var(--w)*0.46) calc(var(--w)*0.28)!important;align-items:flex-start!important;justify-content:flex-end!important;text-align:right!important;font-size:var(--fs-body)!important;rotate:3deg}
-#price > p.hand{--w:min(84vw,360px);--pp:url("paper/small.webp");width:var(--w);aspect-ratio:449/326;padding:calc(var(--w)*0.1) calc(var(--w)*0.12)!important;margin:22px auto 0!important;display:flex;align-items:center;font-size:var(--fs-body)!important;line-height:1.35!important;color:#2A2018!important;rotate:-1deg}
-.pagefoot .foot > .hand{--w:min(82vw,340px);--pp:url("paper/strip.webp");width:var(--w);aspect-ratio:700/279;padding:0 calc(var(--w)*0.11)!important;font-size:var(--fs-body)!important;rotate:-1.2deg;margin:0 auto 8px}
+#program .sec-head .hand{text-wrap:balance;--w:150px;--pp:-webkit-image-set(url("paper/round.webp") 1x,url("paper/round@2x.webp") 2x);width:var(--w);aspect-ratio:340/283;padding:calc(var(--w)*0.12) calc(var(--w)*0.16)!important;font-size:var(--fs-body)!important;rotate:-4deg}
+#inside .sec-head .hand{--w:214px;--pp:-webkit-image-set(url("paper/narrow_h.webp") 1x,url("paper/narrow_h@2x.webp") 2x);width:var(--w);aspect-ratio:376/240;padding:calc(var(--w)*0.1) calc(var(--w)*0.13)!important;font-size:var(--fs-body)!important;rotate:2deg}
+#price .sec-head .hand{--w:150px;--pp:-webkit-image-set(url("paper/tri_a.webp") 1x,url("paper/tri_a@2x.webp") 2x);width:var(--w);aspect-ratio:400/453;padding:calc(var(--w)*0.09) calc(var(--w)*0.07) calc(var(--w)*0.46) calc(var(--w)*0.28)!important;align-items:flex-start!important;justify-content:flex-end!important;text-align:right!important;font-size:var(--fs-body)!important;rotate:3deg}
+#price > p.hand{--w:min(84vw,360px);--pp:-webkit-image-set(url("paper/small.webp") 1x,url("paper/small@2x.webp") 2x);width:var(--w);aspect-ratio:449/326;padding:calc(var(--w)*0.1) calc(var(--w)*0.12)!important;margin:22px auto 0!important;display:flex;align-items:center;font-size:var(--fs-body)!important;line-height:1.35!important;color:#2A2018!important;rotate:-1deg}
+.pagefoot .foot > .hand{--w:min(82vw,340px);--pp:-webkit-image-set(url("paper/strip.webp") 1x,url("paper/strip@2x.webp") 2x);width:var(--w);aspect-ratio:700/279;padding:0 calc(var(--w)*0.11)!important;font-size:var(--fs-body)!important;rotate:-1.2deg;margin:0 auto 8px}
 </style>
 </head>
 <body><nily-bar class="nily-bar"><a class="nily-back" href="../../en/">← Nepal, I love you</a><span class="lang nily-lang" aria-label="Language"><a href="../../issledovaniya/programma/" hreflang="ru" lang="ru">RU</a><span aria-hidden="true"> · </span><span aria-current="true">EN</span></span></nily-bar>
