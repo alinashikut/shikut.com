@@ -1817,6 +1817,30 @@ html.fg-wind .fg.on .fl{animation-play-state:running}
 .book{filter:none!important}
 .seal svg{filter:none!important}
 </style>
+<style id="p2-map">
+/* p2 26.12: карта выше на десктопе (меньше «щель» → снимок заполняет кадр); рисованный обзор Непала поверх карты */
+@media (min-width:641px){.mapwrap:not(.full){height:clamp(340px,40vw,540px)}}
+.mapwrap .nov{position:absolute;inset:0;z-index:6;background:#F4F0E6;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(1.35);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none;touch-action:pan-y}
+.mapwrap .nov.on{opacity:1;transform:none;pointer-events:auto}
+.mapwrap .nov svg{width:100%;height:100%;max-width:none;display:block;padding:14px 10px 40px;box-sizing:border-box}
+.nov .nv-land{fill:#EDE4D0;stroke:#5A4A3A;stroke-width:1.6;stroke-linejoin:round}
+.nov .nv-peak{fill:none;stroke:#8C7B66;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.nov .nv-area{fill:rgba(150,64,44,.08);stroke:#96402C;stroke-width:1;stroke-dasharray:3 3;cursor:pointer}
+.nov .nv-ring{fill:none;stroke:#96402C;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.nov .nv-jeep{fill:none;stroke:#96402C;stroke-width:1.2;stroke-dasharray:2 3;opacity:.7}
+.nov .nv-dot{fill:#3A2E25}
+.nov text{font-family:var(--f,"Jost",sans-serif);fill:#3A2E25}
+.nov .nv-t{font-size:15px;letter-spacing:.02em}
+.nov .nv-pk{font-size:13px;fill:#6B5B4A}
+.nov .nv-end{text-anchor:end}
+.nov .nv-pkm{fill:#6B5B4A}
+.nov .nv-our{font-size:14px;fill:#96402C}
+.nov .nv-cty{font-size:13px;letter-spacing:.14em;text-transform:uppercase;fill:#9A8B78;text-anchor:middle}
+.nov .nv-name{font-size:30px;letter-spacing:.32em;fill:#5A4A3A;opacity:.55;text-anchor:middle}
+.mapwrap .nov-back{position:absolute;left:10px;bottom:10px;z-index:2;font-family:var(--f);font-size:13px;line-height:1.2;padding:6px 11px;border:0;border-radius:6px;background:#96402C;color:#fff;cursor:pointer}
+.mapwrap.ov-on .mapbar,.mapwrap.ov-on .maphint,.mapwrap.ov-on .maplibregl-ctrl-top-right{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.mapwrap .nov{transition:none;transform:none}}
+</style>
 </head>
 <body>
 
@@ -2395,7 +2419,7 @@ function initMap(){
     MAP.addLayer({id:"jeep",type:"line",source:"route",filter:["==",["get","kind"],"jeep"],paint:{"line-color":"#EDEADF","line-width":1.6,"line-opacity":.7,"line-dasharray":[1,2]}});
     MAP.addLayer({id:"glow",type:"line",source:"route",filter:["==",["get","kind"],"walk"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#96402C","line-width":["case",["get","hl"],12,7],"line-opacity":["case",["get","hl"],.35,.15],"line-blur":4}});
     MAP.addLayer({id:"walk",type:"line",source:"route",filter:["==",["get","kind"],"walk"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["case",["get","hl"],"#96402C","#EDEADF"],"line-width":["case",["get","hl"],4,2.4],"line-opacity":["case",["get","dim"],.35,1]}});
-    MAPOK = true; document.getElementById("map-static").hidden = true; fb.hidden = true;
+    MAPOK = true; document.getElementById("map-static").hidden = true; fb.hidden = true; satGuard();
     MAP.addLayer({id:"s-bg",type:"background",layout:{visibility:"none"},paint:{"background-color":"#F1ECE0"}},"jeep");
     MAP.addLayer({id:"s-hill",type:"hillshade",source:"hs",layout:{visibility:"none"},paint:{"hillshade-exaggeration":0.45,"hillshade-shadow-color":"#5B5650","hillshade-highlight-color":"#FFFDF7","hillshade-accent-color":"#9A938A","hillshade-illumination-direction":315}},"jeep");
     if(window.mlcontour){ try{
@@ -2452,7 +2476,136 @@ function initMap(){
   document.getElementById("mbsat").addEventListener("click", function(){ setMode("sat"); });
   document.getElementById("mbclr").addEventListener("click", function(){ setMode("clr"); });
 }
+/* p2 26.12: край спутникового снимка никогда не в кадре (отдаление/наклон/сдвиг упираются мягко), а попытка отдалить дальше
+   плавно уводит в рисованный обзор Непала. Проверка — по углам и краям кадра (плоская проекция, без ожидания кадра). */
+var SATIN = [83.585, 28.228, 84.418, 28.843], P2FIX = false, P2BUSY = 0, P2EN = /^en/i.test(document.documentElement.lang||"");
+function p2ll(x, y, tr){ try{ return (tr || MAP.transform).screenPointToLocation(new maplibregl.Point(x, y)); }catch(e){ return tr ? null : MAP.unproject([x, y]); } }
+function viewOk(tr){
+  var cv = MAP.getCanvas(), W = cv.clientWidth, H = cv.clientHeight; if(!W || !H) return true;
+  var ys = [0, .15, .5, 1], xs = [0, .5, 1];
+  for(var j=0;j<ys.length;j++) for(var i=0;i<xs.length;i++){ var ll = p2ll(xs[i]*(W-1), ys[j]*(H-1), tr);
+    if(!ll || !(ll.lng>=SATIN[0] && ll.lng<=SATIN[2] && ll.lat>=SATIN[1] && ll.lat<=SATIN[3])) return false; }
+  return true;
+}
+function p2snap(){ var c = MAP.getCenter(); return {center:[c.lng, c.lat], zoom:MAP.getZoom(), bearing:MAP.getBearing(), pitch:MAP.getPitch()}; }
+var P2TR = null;
+function p2try(c){ /* проверка на копии камеры — без перерисовки и событий */
+  try{ if(!P2TR) P2TR = MAP.transform.clone(); P2TR.setPitch(c.pitch); P2TR.setBearing(c.bearing); P2TR.setZoom(c.zoom); P2TR.setCenter(new maplibregl.LngLat(c.center[0], c.center[1])); return viewOk(P2TR); }
+  catch(e){ P2BUSY++; MAP.jumpTo(c); var ok = viewOk(); P2BUSY--; return ok; } }
+/* ближайший к c «чистый» вид: сперва приближаем, если мало — тянем центр к середине снимка и уменьшаем наклон */
+function validCam(c){
+  var mid = [(SATIN[0]+SATIN[2])/2, (SATIN[1]+SATIN[3])/2], best = null, bestCost = 1e9; P2TR = null;
+  [0, 8, 16, 26, 40].forEach(function(dp){ var p = Math.max(0, c.pitch - dp); if(bestCost < .5) return;
+    [0, .25, .5, .75, 1].forEach(function(t){ if(bestCost < .5) return; var cen = [c.center[0] + (mid[0]-c.center[0])*t, c.center[1] + (mid[1]-c.center[1])*t];
+      var lo = c.zoom, hi = Math.min(14, c.zoom + 3.5);
+      if(!p2try({center:cen, zoom:hi, bearing:c.bearing, pitch:p})) return;
+      if(p2try({center:cen, zoom:lo, bearing:c.bearing, pitch:p})) hi = lo;
+      else for(var k=0;k<10;k++){ var m = (lo+hi)/2; if(p2try({center:cen, zoom:m, bearing:c.bearing, pitch:p})) hi = m; else lo = m; }
+      var cost = (hi - c.zoom) + t*.6 + (c.pitch - p)/30;
+      if(cost < bestCost){ bestCost = cost; best = {center:cen, zoom:hi + .04, bearing:c.bearing, pitch:p}; } }); });
+  return best || c;
+}
+function satGuard(){
+  var last = viewOk() ? p2snap() : null, push = 0, pushT = 0, userT = 0, down = null, cv = MAP.getCanvas(), cont = MAP.getCanvasContainer(), mw = document.querySelector(".mapwrap");
+  /* «жест пользователя» = колесо, перетаскивание по холсту, касания, клавиши и кнопки ± / компас; клики по точкам и дням — программные перелёты */
+  function mark(){ userT = Date.now(); }
+  function user(){ return !!down || Date.now() - userT < 1100; }
+  cont.addEventListener("wheel", mark, {passive:true, capture:true});
+  cont.addEventListener("touchmove", mark, {passive:true, capture:true});
+  cont.addEventListener("keydown", mark, true);
+  cv.addEventListener("pointerdown", function(e){ down = {x:e.clientX, y:e.clientY, m:false}; }, true);
+  window.addEventListener("pointermove", function(e){ if(down && !down.m && Math.abs(e.clientX-down.x) + Math.abs(e.clientY-down.y) > 4){ down.m = true; } if(down && down.m) mark(); }, {passive:true, capture:true});
+  function up(){ if(down && down.m) mark(); down = null; }
+  window.addEventListener("pointerup", up, true); window.addEventListener("pointercancel", up, true);
+  if(mw) mw.addEventListener("click", function(e){ if(e.target.closest && e.target.closest(".maplibregl-ctrl")) mark(); }, true);
+  MAP.on("move", function(){
+    if(P2BUSY || P2FIX) return;
+    if(viewOk()){ last = p2snap(); return; }
+    if(!user()) return; /* программные перелёты не трогаем — поправим по moveend */
+    if(!last) last = validCam(p2snap());
+    var dz = last.zoom - MAP.getZoom(), now = Date.now();
+    if(now - pushT > 900) push = 0; pushT = now;
+    if(dz > 0.0005){ push += dz; if(push > 0.3) nepalOv(true); }
+    P2BUSY++; MAP.jumpTo(last); P2BUSY--;
+  });
+  MAP.on("moveend", function(){ if(P2BUSY) return; if(P2FIX){ P2FIX = false; if(viewOk()) last = p2snap(); return; }
+    setTimeout(function(){ if(P2BUSY || MAP.isMoving() || viewOk()) return; var v = validCam(p2snap()); P2FIX = true; MAP.easeTo(Object.assign(v, {duration: RMQ() ? 0 : 450})); }, 30); });
+  MAP.on("resize", function(){ setTimeout(function(){ if(!MAP.isMoving() && !viewOk()) MAP.jumpTo(validCam(p2snap())); }, 80); });
+  if(!last) MAP.jumpTo(validCam(p2snap()));
+}
+function RMQ(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+/* рисованный обзор Непала: контур (упрощённый, по опорным точкам границы), Катманду, Покхара, Аннапурна, Эверест, наше кольцо */
+var NPL = [[80.06,28.83],[80.25,29.15],[80.3,29.45],[80.55,29.85],[80.85,30.1],[81.05,30.22],[81.25,30.42],[81.55,30.38],[82.1,30.07],[82.5,29.95],[83.1,29.6],[83.55,29.2],[83.72,29.25],[83.95,29.33],[84.2,29.22],[84.25,28.95],[84.5,28.75],[84.85,28.6],[85.1,28.65],[85.38,28.27],[85.7,28.35],[85.95,27.95],[86.2,28.1],[86.55,28.05],[86.92,27.99],[87.3,27.85],[87.85,27.95],[88.15,27.75],[88.12,27.4],[88.03,26.95],[88.1,26.55],[87.95,26.4],[87.35,26.36],[86.75,26.42],[86.1,26.6],[85.55,26.78],[84.87,26.98],[84.65,27.05],[84.25,27.4],[84.1,27.44],[83.85,27.35],[83.4,27.35],[83.0,27.45],[82.7,27.5],[82.4,27.65],[81.9,27.85],[81.6,28.05],[81.2,28.35],[80.85,28.55],[80.55,28.68]];
+var NOV = null;
+function nepalOv(on){
+  var mw = document.querySelector(".mapwrap"); if(!mw) return;
+  if(on && !NOV) NOV = buildNepalOv(mw);
+  if(!NOV) return;
+  if(on === NOV.classList.contains("on")) return;
+  NOV.hidden = false; void NOV.offsetWidth;
+  NOV.classList.toggle("on", on); mw.classList.toggle("ov-on", on);
+  NOV.setAttribute("aria-hidden", on ? "false" : "true");
+  if(!on){ if(MAPOK) MAP.easeTo(Object.assign(camAll(), {duration: RMQ() ? 0 : 900})); setTimeout(function(){ if(!NOV.classList.contains("on")) NOV.hidden = true; }, 700); }
+}
+function buildNepalOv(mw){
+  var X0 = 79.75, Y0 = 30.75, K = 100, CS = Math.cos(28.4*Math.PI/180);
+  function px(c){ return [((c[0]-X0)*K*CS).toFixed(1), ((Y0-c[1])*K).toFixed(1)]; }
+  function pts(a){ return a.map(function(c){ return px(c).join(","); }).join(" "); }
+  var NS = "http://www.w3.org/2000/svg";
+  function s(tag, at, txt){ var e = document.createElementNS(NS, tag); for(var k in at) e.setAttribute(k, at[k]); if(txt) e.textContent = txt; return e; }
+  var box = document.createElement("div"); box.className = "nov"; box.hidden = true; box.setAttribute("aria-hidden","true");
+  var svg = s("svg", {viewBox:"0 0 760 470", preserveAspectRatio:"xMidYMid meet", role:"img", "aria-label": P2EN ? "Nepal overview: Kathmandu, Pokhara, the Annapurna massif and our circuit" : "Непал в общих чертах: Катманду, Покхара, массив Аннапурны и наше кольцо"});
+  svg.appendChild(s("polygon", {points:pts(NPL), class:"nv-land"}));
+  /* гребень Гималаев — штрихи-«домики» вдоль северной границы */
+  var ridge = [[81.4,30.05],[82.2,29.75],[82.9,29.35],[83.6,28.95],[84.3,28.62],[85.0,28.4],[85.6,28.15],[86.3,27.95],[87.6,27.7]];
+  ridge.forEach(function(c){ var p = px(c), x = +p[0], y = +p[1]; svg.appendChild(s("path", {d:"M"+(x-9)+","+(y+6)+" L"+x+","+(y-6)+" L"+(x+9)+","+(y+6), class:"nv-peak"})); });
+  var R0 = R && R.days ? [].concat.apply([], R.days.map(function(d){ return d.coords; })) : [];
+  var sat = [[SATIN[0],SATIN[3]],[SATIN[2],SATIN[3]],[SATIN[2],SATIN[1]],[SATIN[0],SATIN[1]]];
+  var back = s("polygon", {points:pts(sat), class:"nv-area"}); svg.appendChild(back);
+  if(R0.length) svg.appendChild(s("polyline", {points:pts(R0.filter(function(c, i){ return i % 3 === 0 || i === R0.length-1; })), class:"nv-ring"}));
+  function q(id){ var p = PT(id); return p ? [p.lon, p.lat] : null; }
+  [["pokhara","dharapani"],["marpha","tatopani"],["tatopani","pokhara"]].forEach(function(l){ var a = q(l[0]), b = q(l[1]); if(a && b) svg.appendChild(s("polyline", {points:pts([a,b]), class:"nv-jeep"})); });
+  function city(c, name, dx, dy, cls){ var p = px(c); svg.appendChild(s("circle", {cx:p[0], cy:p[1], r:3.6, class:"nv-dot"})); svg.appendChild(s("text", {x:+p[0]+dx, y:+p[1]+dy, class:"nv-t "+(cls||"")}, name)); }
+  function peak(c, name, end){ var p = px(c), x = +p[0], y = +p[1]; svg.appendChild(s("path", {d:"M"+(x-5)+","+(y+4)+" L"+x+","+(y-5)+" L"+(x+5)+","+(y+4)+"Z", class:"nv-pkm"})); svg.appendChild(s("text", {x: end ? x-9 : x+9, y:y+4, class:"nv-t nv-pk"+(end ? " nv-end" : "")}, name)); }
+  city([85.324,27.717], P2EN ? "Kathmandu" : "Катманду", 9, 5);
+  city([83.986,28.209], P2EN ? "Pokhara" : "Покхара", 8, 16);
+  peak([83.82,28.596], P2EN ? "Annapurna" : "Аннапурна", true);
+  peak([86.925,27.988], P2EN ? "Everest" : "Эверест", false);
+  var ap = px([84.43,28.86]); svg.appendChild(s("text", {x:+ap[0]+6, y:+ap[1]-6, class:"nv-t nv-our"}, P2EN ? "our circuit" : "наше кольцо"));
+  svg.appendChild(s("text", {x:380, y:440, class:"nv-cty"}, P2EN ? "India" : "Индия"));
+  svg.appendChild(s("text", {x:250, y:40, class:"nv-cty"}, P2EN ? "Tibet (China)" : "Тибет (Китай)"));
+  svg.appendChild(s("text", {x:520, y:330, class:"nv-name"}, P2EN ? "NEPAL" : "НЕПАЛ"));
+  box.appendChild(svg);
+  var btn = document.createElement("button"); btn.type = "button"; btn.className = "nov-back"; btn.textContent = P2EN ? "← back to the circuit" : "← к нашему маршруту";
+  btn.addEventListener("click", function(){ nepalOv(false); }); box.appendChild(btn);
+  back.addEventListener("click", function(){ nepalOv(false); });
+  box.addEventListener("wheel", function(e){ e.preventDefault(); if(e.deltaY < -2) nepalOv(false); }, {passive:false});
+  var d0 = 0; box.addEventListener("touchstart", function(e){ d0 = e.touches.length === 2 ? Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY) : 0; }, {passive:true});
+  box.addEventListener("touchmove", function(e){ if(d0 && e.touches.length === 2){ var d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); if(d > d0*1.18){ d0 = 0; nepalOv(false); } } }, {passive:true});
+  box.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.stopPropagation(); nepalOv(false); } });
+  mw.appendChild(box); return box;
+}
+/* стартовый вид: перебираем наклон и центр (внутри снимка), для каждого — минимальный «чистый» зум;
+   берём вид, где в кадре больше всего маршрута, с небольшим бонусом за наклон (объём гор) */
+function p2bestAll(cam, cs, pl, pr, pt, pb){
+  var cv = MAP.getCanvas(), W = cv.clientWidth, H = cv.clientHeight, best = null, bestF = -1, pts = cs.filter(function(q, i){ return i % 4 === 0; });
+  P2TR = null;
+  [cam.pitch, cam.pitch - 8, cam.pitch - 16, cam.pitch - 24, cam.pitch - 34].forEach(function(p){ p = Math.max(0, p);
+    for(var gx = 0; gx <= 4; gx++) for(var gy = 0; gy <= 4; gy++){
+      var cen = [SATIN[0] + (SATIN[2]-SATIN[0])*(.3 + gx*.1), SATIN[1] + (SATIN[3]-SATIN[1])*(.3 + gy*.1)];
+      var lo = 7.9, hi = 13.5, c = {center:cen, zoom:hi, bearing:cam.bearing, pitch:p};
+      if(!p2try(c)) continue;
+      for(var k=0;k<10;k++){ c.zoom = (lo+hi)/2; if(p2try(c)) hi = c.zoom; else lo = c.zoom; }
+      c.zoom = hi + .04; if(!p2try(c)) continue;
+      var n = 0; pts.forEach(function(q){ var sp = P2TR.locationToScreenPoint(new maplibregl.LngLat(q[0], q[1])); if(sp.x >= pl*.5 && sp.x <= W - pr*.5 && sp.y >= pt*.5 && sp.y <= H - pb*.5) n++; });
+      var fr = n / Math.max(1, pts.length) + p/260;
+     
+      if(fr > bestF + .001){ bestF = fr; best = {center:cen, zoom:c.zoom, bearing:cam.bearing, pitch:p}; }
+    } });
+  return best || validCam(cam);
+}
 function camAll(){
+  P2BUSY++;
   var c0 = {center:MAP.getCenter(), zoom:MAP.getZoom(), bearing:MAP.getBearing(), pitch:MAP.getPitch()};
   var cs = [].concat.apply([], R.days.map(function(d){ return d.coords; }));
   R.points.forEach(function(p){ if(p.id!=="pokhara" && p.id!=="tatopani") cs.push([p.lon,p.lat]); });
@@ -2470,7 +2623,8 @@ function camAll(){
     cam.center = [m.lng, m.lat]; cam.zoom = Math.max(MAP.getMinZoom(), Math.min(12, cam.zoom + Math.log(k)/Math.LN2 * .6));
   }
   if(best) cam = best; else cam.zoom = Math.max(MAP.getMinZoom(), cam.zoom - .25);
-  MAP.jumpTo(c0); return cam;
+  cam = p2bestAll(cam, cs, pl, pr, pt, pb); /* p2: край снимка не в кадре; из «чистых» видов — где виден почти весь маршрут */
+  MAP.jumpTo(c0); P2BUSY--; return cam;
 }
 function paintRoute(fit){
   if(!MAPOK) return;
