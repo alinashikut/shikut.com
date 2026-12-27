@@ -1505,13 +1505,19 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
 </aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js"></script>
+<style id="r29-ios">/* r29: iPhone — под открытым лайтбоксом страница не едет; взятый полароид чуть приподнят */
+html:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain}
+.dscat .dpol.armed{scale:1.06;box-shadow:0 6px 16px rgba(40,30,20,.35)}
+</style>
 <style id="r29-map-css">/* r29: рисованный обзор + живая карта на телефоне */
 .mapwrap,.mapwrap.sketch,.mapwrap.full .map-static{background:#E2D5B7}
 .mapwrap .maplibregl-marker .mk,.mapwrap .lbl,.mapwrap .daylbl{transition:opacity .35s ease}
 .mapwrap.drawn .mk,.mapwrap.drawn .lbl,.mapwrap.drawn .daylbl{opacity:0!important;pointer-events:none!important}
 @media (pointer:coarse){#gmap .maplibregl-canvas,#gmap .maplibregl-canvas-container{touch-action:pan-y!important}
 .mapwrap.live #gmap .maplibregl-canvas,.mapwrap.live #gmap .maplibregl-canvas-container,.mapwrap.full #gmap .maplibregl-canvas,.mapwrap.full #gmap .maplibregl-canvas-container{touch-action:none!important}
-#map .maphint{font-size:12px!important;padding:4px 9px;bottom:10px;background:rgba(255,253,247,.9);box-shadow:0 1px 4px rgba(40,30,20,.18);max-width:calc(100% - 110px)}}
+#map .maphint{font-size:12px!important;padding:4px 9px;bottom:10px;background:rgba(255,253,247,.9);box-shadow:0 1px 4px rgba(40,30,20,.18);max-width:calc(100% - 20px)}
+.mapwrap.live .maphint{max-width:calc(100% - 110px)}}
 .mapwrap.live{box-shadow:0 0 0 2px #C8161E}
 .mapwrap .r29-done{position:absolute;right:10px;bottom:10px;z-index:4;font-family:var(--f);font-size:14px;line-height:1;padding:9px 14px;border:0;border-radius:6px;background:#C8161E;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 5px rgba(40,30,20,.25)}
 .mapwrap .r29-done[hidden]{display:none}
@@ -1614,16 +1620,16 @@ function scatLayout(box){
 var SCAT_Z = 20;
 function scatInit(box){
   var lb = box.getAttribute("aria-label") || "", hs = 0; for(var q=0;q<lb.length;q++) hs = (hs*31 + lb.charCodeAt(q)) % 233280; box._seed = 3 + hs + box.children.length*17;
-  if("ResizeObserver" in window){ var lw = 0; new ResizeObserver(function(){ if(box.clientWidth !== lw){ lw = box.clientWidth; scatLayout(box); } }).observe(box); } else setTimeout(function(){ scatLayout(box); }, 0);
+  if("ResizeObserver" in window){ var lw = 0; new ResizeObserver(function(){ if(box.clientWidth !== lw){ lw = box.clientWidth; requestAnimationFrame(function(){ scatLayout(box); }); } }).observe(box); } else setTimeout(function(){ scatLayout(box); }, 0);
   var cur = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, armed = false, tm = 0, pid = 0;
   box.addEventListener("pointerdown", function(e){ var b = e.target.closest(".dpol"); if(!b || e.button > 0) return; cur = b; pid = e.pointerId; sx = e.clientX; sy = e.clientY; ox = parseFloat(b.style.left)||0; oy = parseFloat(b.style.top)||0; moved = armed = false;
-    clearTimeout(tm); if(e.pointerType !== "mouse") tm = setTimeout(function(){ armed = true; }, 150); else armed = true; });
+    clearTimeout(tm); if(e.pointerType !== "mouse") tm = setTimeout(function(){ if(cur && !moved){ armed = true; cur.classList.add("armed"); } }, 420); else armed = true; }); /* r29: на телефоне перетаскивание — только после долгого нажатия 0.42 с (было 0.15 — медленный свайп по фото держал страницу) */
   box.addEventListener("pointermove", function(e){ if(!cur || e.pointerId !== pid) return; var dx = e.clientX - sx, dy = e.clientY - sy;
-    if(!moved){ if(Math.abs(dx) + Math.abs(dy) < 6) return; if(!armed && Math.abs(dy) > Math.abs(dx)){ cur = null; clearTimeout(tm); return; }
+    if(!moved){ if(Math.abs(dx) + Math.abs(dy) < 6) return; if(!armed && Math.abs(dy) > Math.abs(dx)){ cur = null; clearTimeout(tm); return; } cur.classList.remove("armed");
       moved = true; cur._moved = true; cur.classList.add("drag"); cur.style.setProperty("--z", ++SCAT_Z); try{ cur.setPointerCapture(pid); }catch(_){ } }
     var mx = box.clientWidth - cur.offsetWidth, my = box.clientHeight - cur.offsetHeight;
     cur.style.left = Math.max(-6, Math.min(mx + 6, ox + dx)) + "px"; cur.style.top = Math.max(-6, Math.min(my + 6, oy + dy)) + "px"; });
-  function up(){ clearTimeout(tm); if(cur && moved){ var c = cur; c.classList.remove("drag"); c._justDragged = true; setTimeout(function(){ c._justDragged = false; }, 60); } cur = null; moved = armed = false; }
+  function up(){ clearTimeout(tm); if(cur) cur.classList.remove("armed"); if(cur && moved){ var c = cur; c.classList.remove("drag"); c._justDragged = true; setTimeout(function(){ c._justDragged = false; }, 60); } cur = null; moved = armed = false; }
   box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
   box.addEventListener("touchmove", function(e){ if(cur && (moved || armed)) e.preventDefault(); }, {passive:false});
   box.addEventListener("click", function(e){ var b = e.target.closest(".dpol"); if(b && b._justDragged){ e.preventDefault(); e.stopPropagation(); } }, true);
@@ -1982,7 +1988,7 @@ function initMap(){
     setMode(MODE);
     fetch("../../en/issledovaniya/programma/clear.json").then(function(r){ return r.json(); }).then(function(g){
       MAP.addSource("clr",{type:"geojson",data:{type:"FeatureCollection",features:g.features}});
-      MAP.addLayer({id:"c-bg",type:"background",layout:{visibility:"none"},paint:{"background-color":"#ECE4CF","background-opacity":["interpolate",["linear"],["zoom"],8.55,0,9.15,1]}},"jeep");
+      MAP.addLayer({id:"c-bg",type:"background",layout:{visibility:"none"},paint:{"background-color":"#ECE4CF","background-opacity":["interpolate",["linear"],["zoom"],8.35,0,8.95,1]}},"jeep");
       MAP.addLayer({id:"c-hill",type:"hillshade",source:"hs",layout:{visibility:"none"},paint:{"hillshade-exaggeration":0.55,"hillshade-shadow-color":"#7D6B4E","hillshade-highlight-color":"#FFFDF5","hillshade-accent-color":"#A08A66"}},"jeep");
       MAP.addLayer({id:"c-lake",type:"fill",source:"clr",filter:["==",["get","k"],"lake"],layout:{visibility:"none"},paint:{"fill-color":"#9DC0D8"}},"jeep");
       MAP.addLayer({id:"c-river",type:"line",source:"clr",filter:["==",["get","k"],"river"],layout:{visibility:"none","line-cap":"round"},paint:{"line-color":"#5E8FB8","line-width":["interpolate",["linear"],["zoom"],10,1,14,2.6]}},"jeep");
@@ -2021,7 +2027,7 @@ function initMap(){
     MAP.setPaintProperty("walk","line-color", ["case",["get","hl"],"#A84630","#C8161E"]);
     MAP.setPaintProperty("walk","line-width", ["case",["get","hl"],3.2,2]); MAP.setPaintProperty("glow","line-opacity", k ? ["case",["get","hl"],.45,.28] : ["case",["get","hl"],.35,.15]);
     MAP.setPaintProperty("glow","line-color", "#FFFFFF"); MAP.setPaintProperty("glow","line-opacity", c ? 0 : ["case",["get","hl"],.55,.35]); MAP.setPaintProperty("glow","line-width", ["case",["get","hl"],6,4.5]); MAP.setPaintProperty("glow","line-blur", 1.5);
-    MAP.setPaintProperty("jeep","line-color", c ? "#5A4A3A" : ["interpolate",["linear"],["zoom"],8.55,"#7A6650",9.15,"rgba(255,255,255,.8)"]);
+    MAP.setPaintProperty("jeep","line-color", c ? "#5A4A3A" : ["interpolate",["linear"],["zoom"],8.35,"#7A6650",8.95,"rgba(255,255,255,.8)"]);
     try{ MAP.setSky(k ? {"sky-color":"#ECECEA","horizon-color":"#F3F2EF","fog-color":"#F3F2EF","sky-horizon-blend":0.55,"horizon-fog-blend":0.85,"fog-ground-blend":0.6,"atmosphere-blend":0} : {"sky-color":"#E3ECEF","horizon-color":"#F4F0E6","fog-color":"#F4F0E6","sky-horizon-blend":0.55,"horizon-fog-blend":0.85,"fog-ground-blend":0.6,"atmosphere-blend":0}); }catch(e){}
     MAP.setTerrain(c ? null : {source:"dem",exaggeration:1.4}); setTimeout(function(){ paintRoute(true); }, 50); }
   document.getElementById("mbsk").addEventListener("click", function(){ setMode("sk"); });
@@ -2407,19 +2413,19 @@ renderField();
    (2) телефон: тап по карте → «живая» карта: один палец двигает, два — зум и поворот; «Готово», тап мимо карты или
    уход карты с экрана — снова листается страница. Значки — свои (canvas), эталон не копируется. */
 var R29B = 0;            /* куда смотрит обзор: 0 — север вверху (ветка map-north-down: 180) */
-var R29Z0 = 8.55, R29Z1 = 9.15; /* ниже Z0 — только рисованная карта, выше Z1 — снимок */
+var R29Z0 = 8.35, R29Z1 = 8.95; /* ниже Z0 — только рисованная карта, выше Z1 — снимок */
 var R29T = P2EN ? {
   ring:"Annapurna Circuit", nepal:"N E P A L", tibet:"TIBET (CHINA)", india:"INDIA", ktm:"Kathmandu", pkr:"Pokhara",
   places:{dharapani:"Dharapani", chame:"Chame", manang:"Manang", thorong:"Thorong La 5,416", mukti:"Muktinath", jomsom:"Jomsom", marpha:"Marpha", tatopani:"Tatopani", pokhara:"Pokhara"},
   rivers:{kali:"Kali Gandaki", mars:"Marsyangdi", karnali:"Karnali", kosi:"Sapt Kosi", yarlung:"Yarlung Tsangpo"}, tilicho:"Tilicho Lake",
   peaks:{"Аннапурна II":"Annapurna II", "Гангапурна":"Gangapurna", "Тиличо":"Tilicho", "Нилгири":"Nilgiri", "Мачапучаре":"Machapuchare"},
-  live:"Tap the map to move it with one finger", done:"Done", liveOn:"One finger moves · two zoom and turn"
+  live:"Tap, then drag with a finger", done:"Done", liveOn:"1 finger moves · 2 zoom"
 } : {
   ring:"Кольцо Аннапурны", nepal:"Н Е П А Л", tibet:"ТИБЕТ (КИТАЙ)", india:"ИНДИЯ", ktm:"Катманду", pkr:"Покхара",
   places:{dharapani:"Дарапани", chame:"Чаме", manang:"Мананг", thorong:"Торонг-Ла 5 416", mukti:"Муктинатх", jomsom:"Джомсом", marpha:"Марфа", tatopani:"Татопани", pokhara:"Покхара"},
   rivers:{kali:"Кали-Гандаки", mars:"Марсъянди", karnali:"Карнали", kosi:"Сапт-Коси", yarlung:"Ярлунг-Цангпо"}, tilicho:"озеро Тиличо",
   peaks:{"Аннапурна II":"Аннапурна II", "Гангапурна":"Гангапурна", "Тиличо":"Тиличо", "Нилгири":"Нилгири", "Мачапучаре":"Мачапучаре"},
-  live:"Нажми на карту — и двигай одним пальцем", done:"Готово", liveOn:"Один палец двигает · два — зум и поворот"
+  live:"Нажми — и двигай пальцем", done:"Готово", liveOn:"1 палец — двигать · 2 — зум"
 };
 function r29lerp(z, a, b){ return Math.max(0, Math.min(1, (z - a) / (b - a))); }
 /* ---------- значки и подписи: рисуем на canvas сами ---------- */
