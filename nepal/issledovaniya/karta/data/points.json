@@ -1,11 +1,363 @@
 {
  "type": "FeatureCollection",
  "_meta": {
-  "status": "черновик Шага 1, 2026-12-27",
+  "status": "Шаг 3, 2026-12-27: Вау-рейтинг v2 (весна 30.03–15.04.2027)",
   "generator": "Аннапурна/Система/рабочие/karta_step1/build_points.js",
-  "note": "Схема — SPEC.md §6. Доп. поля: subcat, days, night, also_at, source, coords_src, icon_queue (1 — первая очередь из списка находок 27.12), legend (шанс 0–1), draft_text (текст написан агентом, на вычитку), needs_coords."
+  "note": "Схема — SPEC.md §6. Доп. поля: subcat, days, night, also_at, source, coords_src, icon_queue (1 — первая очередь из списка находок 27.12), legend (шанс 0–1), draft_text (текст написан агентом, на вычитку), needs_coords.",
+  "step3": "Аннапурна/Система/рабочие/karta_step3/patch_points.py поверх Шага 1. Доп. поля: label_by, merged, chance_note.",
+  "zoom": {
+   "1": "сцена (всегда)",
+   "2": "z 10.6+",
+   "3": "z 12.2+"
+  }
  },
  "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.24235,
+     28.55073
+    ]
+   },
+   "properties": {
+    "id": "v_chame",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 2670,
+    "day": 5,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Чаме",
+     "en": "Chame"
+    },
+    "subtitle": {
+     "ru": "2 670 м",
+     "en": "2,670 m"
+    },
+    "note": {
+     "ru": "Административный центр Мананга: сосны Валлиха, горячий ручей у реки и Аннапурна II прямо над крышами.",
+     "en": "Manang's district centre: blue pines, a hot stream by the river and Annapurna II right above the roofs."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     5
+    ],
+    "night": true,
+    "coords_src": "ring_route.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.15303,
+     28.61636
+    ]
+   },
+   "properties": {
+    "id": "v_pisang",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 3300,
+    "day": 6,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Верхний Писанг",
+     "en": "Upper Pisang"
+    },
+    "subtitle": {
+     "ru": "3 300 м",
+     "en": "3,300 m"
+    },
+    "note": {
+     "ru": "Верхний Писанг — каменная деревня на склоне с монастырём. Вечером отсюда видно, как Аннапурна II краснеет на закате.",
+     "en": "Upper Pisang is a stone village on a slope with a monastery. In the evening you can watch Annapurna II turn red at sunset."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     6
+    ],
+    "night": true,
+    "coords_src": "ring_route.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.10125,
+     28.64902
+    ]
+   },
+   "properties": {
+    "id": "v_ngawal",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 3660,
+    "day": 7,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Нгавал",
+     "en": "Ngawal"
+    },
+    "subtitle": {
+     "ru": "3 660 м",
+     "en": "3,660 m"
+    },
+    "note": {
+     "ru": "Тибетская деревня с плоскими крышами, где сушат зерно и дрова. Йога на крыше и ткачество у соседей.",
+     "en": "A Tibetan village with flat roofs for drying grain and firewood. Rooftop yoga and weaving with the neighbours."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     7
+    ],
+    "night": true,
+    "coords_src": "ring_route.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.04078,
+     28.65707
+    ]
+   },
+   "properties": {
+    "id": "v_braga",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 3475,
+    "day": 8,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Брага",
+     "en": "Braga"
+    },
+    "subtitle": {
+     "ru": "3 475 м",
+     "en": "3,475 m"
+    },
+    "note": {
+     "ru": "Монастырь на скале над деревней и отмели Марсъянди с облепихой. Две ночи, отсюда выходим к Ледяному озеру.",
+     "en": "A monastery on the rock above the village and sea buckthorn on the Marsyangdi shoals. Two nights; from here we hike to the Ice Lake."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     8,
+     9
+    ],
+    "night": true,
+    "coords_src": "ring_route.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.02312,
+     28.66611
+    ]
+   },
+   "properties": {
+    "id": "v_manang",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 3540,
+    "day": 10,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Мананг",
+     "en": "Manang"
+    },
+    "subtitle": {
+     "ru": "3 540 м",
+     "en": "3,540 m"
+    },
+    "note": {
+     "ru": "Главная деревня долины: пекарни, кино про горную болезнь, медпункт Гималайской ассоциации спасения.",
+     "en": "The main village of the valley: bakeries, a cinema showing altitude-sickness films, the Himalayan Rescue Association clinic."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     10
+    ],
+    "night": false,
+    "coords_src": "ring_route.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.86459,
+     28.81619
+    ]
+   },
+   "properties": {
+    "id": "v_mukti",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 3700,
+    "day": 12,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Муктинатх",
+     "en": "Muktinath"
+    },
+    "subtitle": {
+     "ru": "3 700 м",
+     "en": "3,700 m"
+    },
+    "note": {
+     "ru": "Храм Муктинатх: 108 источников и огонь, который горит прямо из воды. Святыня индуистов и буддистов.",
+     "en": "Muktinath temple: 108 springs and a flame that burns right out of the water. Sacred to both Hindus and Buddhists."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     12,
+     13
+    ],
+    "night": true,
+    "coords_src": "ring_route.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.7848,
+     28.8384
+    ]
+   },
+   "properties": {
+    "id": "v_kagbeni",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 2810,
+    "day": 14,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Кагбени",
+     "en": "Kagbeni"
+    },
+    "subtitle": {
+     "ru": "2 810 м",
+     "en": "2,810 m"
+    },
+    "note": {
+     "ru": "Средневековая деревня у слияния рек и ворота в Верхний Мустанг. Заходим по пути: ищем шалиграмы в русле, обедаем, дальше — джип до Марфы.",
+     "en": "A medieval village where rivers meet, the gate to Upper Mustang. We stop on the way: look for shaligrams in the riverbed, have lunch, then a jeep to Marpha."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     14
+    ],
+    "night": false,
+    "coords_src": "ring_route.json"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.68623,
+     28.75191
+    ]
+   },
+   "properties": {
+    "id": "v_marpha",
+    "category": "village",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": null,
+    "iconScale": 1,
+    "elevation_m": 2670,
+    "day": 14,
+    "chance": null,
+    "season": null,
+    "title": {
+     "ru": "Марфа",
+     "en": "Marpha"
+    },
+    "subtitle": {
+     "ru": "2 670 м",
+     "en": "2,670 m"
+    },
+    "note": {
+     "ru": "Белая деревня тхакали: узкие улицы, яблони, сушёные абрикосы и местный сидр.",
+     "en": "A white Thakali village: narrow streets, apple trees, dried apricots and local cider."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "days": [
+     14
+    ],
+    "night": true,
+    "coords_src": "ring_route.json"
+   }
+  },
   {
    "type": "Feature",
    "geometry": {
@@ -44,49 +396,6 @@
     },
     "days": [
      4,
-     5
-    ],
-    "night": true,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.24235,
-     28.55073
-    ]
-   },
-   "properties": {
-    "id": "v_chame",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 2670,
-    "day": 5,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Чаме",
-     "en": "Chame"
-    },
-    "subtitle": {
-     "ru": "2 670 м",
-     "en": "2,670 m"
-    },
-    "note": {
-     "ru": "Административный центр Мананга: сосны Валлиха, горячий ручей у реки и Аннапурна II прямо над крышами.",
-     "en": "Manang's district centre: blue pines, a hot stream by the river and Annapurna II right above the roofs."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
      5
     ],
     "night": true,
@@ -141,49 +450,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.15303,
-     28.61636
-    ]
-   },
-   "properties": {
-    "id": "v_pisang",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 3300,
-    "day": 6,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Верхний Писанг",
-     "en": "Upper Pisang"
-    },
-    "subtitle": {
-     "ru": "3 300 м",
-     "en": "3,300 m"
-    },
-    "note": {
-     "ru": "Верхний Писанг — каменная деревня на склоне с монастырём. Вечером отсюда видно, как Аннапурна II краснеет на закате.",
-     "en": "Upper Pisang is a stone village on a slope with a monastery. In the evening you can watch Annapurna II turn red at sunset."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
-     6
-    ],
-    "night": true,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      84.13727,
      28.6418
     ]
@@ -219,49 +485,6 @@
      7
     ],
     "night": false,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.10125,
-     28.64902
-    ]
-   },
-   "properties": {
-    "id": "v_ngawal",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 3660,
-    "day": 7,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Нгавал",
-     "en": "Ngawal"
-    },
-    "subtitle": {
-     "ru": "3 660 м",
-     "en": "3,660 m"
-    },
-    "note": {
-     "ru": "Тибетская деревня с плоскими крышами, где сушат зерно и дрова. Йога на крыше и ткачество у соседей.",
-     "en": "A Tibetan village with flat roofs for drying grain and firewood. Rooftop yoga and weaving with the neighbours."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
-     7
-    ],
-    "night": true,
     "coords_src": "ring_route.json"
    }
   },
@@ -313,50 +536,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.04078,
-     28.65707
-    ]
-   },
-   "properties": {
-    "id": "v_braga",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 3475,
-    "day": 8,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Брага",
-     "en": "Braga"
-    },
-    "subtitle": {
-     "ru": "3 475 м",
-     "en": "3,475 m"
-    },
-    "note": {
-     "ru": "Монастырь на скале над деревней и отмели Марсъянди с облепихой. Две ночи, отсюда выходим к Ледяному озеру.",
-     "en": "A monastery on the rock above the village and sea buckthorn on the Marsyangdi shoals. Two nights; from here we hike to the Ice Lake."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
-     8,
-     9
-    ],
-    "night": true,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      84.06142,
      28.67974
     ]
@@ -392,50 +571,8 @@
      9
     ],
     "night": false,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.02312,
-     28.66611
-    ]
-   },
-   "properties": {
-    "id": "v_manang",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 3540,
-    "day": 10,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Мананг",
-     "en": "Manang"
-    },
-    "subtitle": {
-     "ru": "3 540 м",
-     "en": "3,540 m"
-    },
-    "note": {
-     "ru": "Главная деревня долины: пекарни, кино про горную болезнь, медпункт Гималайской ассоциации спасения.",
-     "en": "The main village of the valley: bakeries, a cinema showing altitude-sickness films, the Himalayan Rescue Association clinic."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
-     10
-    ],
-    "night": false,
-    "coords_src": "ring_route.json"
+    "coords_src": "ring_route.json",
+    "label_by": "icelake_lake"
    }
   },
   {
@@ -650,51 +787,8 @@
      12
     ],
     "night": false,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.86459,
-     28.81619
-    ]
-   },
-   "properties": {
-    "id": "v_mukti",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 3700,
-    "day": 12,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Муктинатх",
-     "en": "Muktinath"
-    },
-    "subtitle": {
-     "ru": "3 700 м",
-     "en": "3,700 m"
-    },
-    "note": {
-     "ru": "Храм Муктинатх: 108 источников и огонь, который горит прямо из воды. Святыня индуистов и буддистов.",
-     "en": "Muktinath temple: 108 springs and a flame that burns right out of the water. Sacred to both Hindus and Buddhists."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
-     12,
-     13
-    ],
-    "night": true,
-    "coords_src": "ring_route.json"
+    "coords_src": "ring_route.json",
+    "label_by": "thorong_pass"
    }
   },
   {
@@ -728,49 +822,6 @@
     "note": {
      "ru": "Старая крепость и красный монастырь на краю обрыва — по дороге вниз к Кагбени.",
      "en": "An old fortress and a red monastery on the edge of a cliff — on the way down to Kagbeni."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
-     14
-    ],
-    "night": false,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.7848,
-     28.8384
-    ]
-   },
-   "properties": {
-    "id": "v_kagbeni",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 2810,
-    "day": 14,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Кагбени",
-     "en": "Kagbeni"
-    },
-    "subtitle": {
-     "ru": "2 810 м",
-     "en": "2,810 m"
-    },
-    "note": {
-     "ru": "Средневековая деревня у слияния рек и ворота в Верхний Мустанг. Заходим по пути: ищем шалиграмы в русле, обедаем, дальше — джип до Марфы.",
-     "en": "A medieval village where rivers meet, the gate to Upper Mustang. We stop on the way: look for shaligrams in the riverbed, have lunch, then a jeep to Marpha."
     },
     "facts": {
      "ru": [],
@@ -823,49 +874,6 @@
      15
     ],
     "night": false,
-    "coords_src": "ring_route.json"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.68623,
-     28.75191
-    ]
-   },
-   "properties": {
-    "id": "v_marpha",
-    "category": "village",
-    "tier": 1,
-    "anchor": "bottom",
-    "icon": null,
-    "iconScale": 1,
-    "elevation_m": 2670,
-    "day": 14,
-    "chance": null,
-    "season": null,
-    "title": {
-     "ru": "Марфа",
-     "en": "Marpha"
-    },
-    "subtitle": {
-     "ru": "2 670 м",
-     "en": "2,670 m"
-    },
-    "note": {
-     "ru": "Белая деревня тхакали: узкие улицы, яблони, сушёные абрикосы и местный сидр.",
-     "en": "A white Thakali village: narrow streets, apple trees, dried apricots and local cider."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "days": [
-     14
-    ],
-    "night": true,
     "coords_src": "ring_route.json"
    }
   },
@@ -1177,92 +1185,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.814,
-     28.6816
-    ]
-   },
-   "properties": {
-    "id": "peak_tilicho",
-    "category": "peak",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "peak_tilicho.webp",
-    "iconScale": 1,
-    "elevation_m": 7134,
-    "day": null,
-    "chance": 5,
-    "season": {
-     "ru": "лучше всего утром до ~11:00",
-     "en": "best in the morning until ~11:00"
-    },
-    "title": {
-     "ru": "Тиличо",
-     "en": "Tilicho Peak"
-    },
-    "subtitle": {
-     "ru": "7 134 м",
-     "en": "7,134 m"
-    },
-    "note": {
-     "ru": "Над самым высоким озером такого размера.",
-     "en": "Above one of the highest lakes of its size."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "drawn.json:dem_peaks (ближайшая вершина DEM, 7126 м) — сверить",
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.744,
-     28.69
-    ]
-   },
-   "properties": {
-    "id": "peak_nilgiri",
-    "category": "peak",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "peak_nilgiri.webp",
-    "iconScale": 1,
-    "elevation_m": 7061,
-    "day": null,
-    "chance": 5,
-    "season": {
-     "ru": "лучше всего утром до ~11:00",
-     "en": "best in the morning until ~11:00"
-    },
-    "title": {
-     "ru": "Нилгири",
-     "en": "Nilgiri"
-    },
-    "subtitle": {
-     "ru": "7 061 м",
-     "en": "7,061 m"
-    },
-    "note": {
-     "ru": "Белая стена над Джомсомом и Марфой.",
-     "en": "The white wall above Jomsom and Marpha."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "drawn.json:dem_peaks (ближайшая вершина DEM, 6957 м) — сверить",
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      83.493,
      28.697
     ]
@@ -1392,6 +1314,92 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     83.814,
+     28.6816
+    ]
+   },
+   "properties": {
+    "id": "peak_tilicho",
+    "category": "peak",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "peak_tilicho.webp",
+    "iconScale": 1,
+    "elevation_m": 7134,
+    "day": null,
+    "chance": 5,
+    "season": {
+     "ru": "лучше всего утром до ~11:00",
+     "en": "best in the morning until ~11:00"
+    },
+    "title": {
+     "ru": "Тиличо",
+     "en": "Tilicho Peak"
+    },
+    "subtitle": {
+     "ru": "7 134 м",
+     "en": "7,134 m"
+    },
+    "note": {
+     "ru": "Над самым высоким озером такого размера.",
+     "en": "Above one of the highest lakes of its size."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "drawn.json:dem_peaks (ближайшая вершина DEM, 7126 м) — сверить",
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.744,
+     28.69
+    ]
+   },
+   "properties": {
+    "id": "peak_nilgiri",
+    "category": "peak",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "peak_nilgiri.webp",
+    "iconScale": 1,
+    "elevation_m": 7061,
+    "day": null,
+    "chance": 5,
+    "season": {
+     "ru": "лучше всего утром до ~11:00",
+     "en": "best in the morning until ~11:00"
+    },
+    "title": {
+     "ru": "Нилгири",
+     "en": "Nilgiri"
+    },
+    "subtitle": {
+     "ru": "7 061 м",
+     "en": "7,061 m"
+    },
+    "note": {
+     "ru": "Белая стена над Джомсомом и Марфой.",
+     "en": "The white wall above Jomsom and Marpha."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "drawn.json:dem_peaks (ближайшая вершина DEM, 6957 м) — сверить",
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      84.1862,
      28.6478
     ]
@@ -1435,6 +1443,1475 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     83.78083,
+     28.83667
+    ]
+   },
+   "properties": {
+    "id": "shaligram",
+    "category": "stone",
+    "tier": 1,
+    "anchor": "center",
+    "icon": "stone_shaligram.webp",
+    "iconScale": 1,
+    "elevation_m": 2810,
+    "day": 14,
+    "chance": 4,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Шалиграм — аммонит",
+     "en": "Shaligram — ammonite"
+    },
+    "subtitle": {
+     "ru": "юрский период, 150 млн лет",
+     "en": "Jurassic, 150 million years"
+    },
+    "note": {
+     "ru": "Чёрные гладкие камни, тяжелее обычных, а внутри — спираль древней раковины. Индуисты почитают их как Вишну.",
+     "en": "Smooth black stones, heavier than ordinary ones, with the spiral of an ancient shell inside. Hindus revere them as Vishnu."
+    },
+    "facts": {
+     "ru": [
+      "Найти в русле расколотый камень со спиралью и сфотографировать.",
+      "Не разбиваем и не вывозим — оставляем реке."
+     ],
+     "en": [
+      "Find a split stone with a spiral in the riverbed and photograph it.",
+      "We don't break or take them — we leave them to the river."
+     ]
+    },
+    "subcat": "stone",
+    "also_at": [
+     "jomsom",
+     "mukti"
+    ],
+    "source": "исследование Алины «Секреты Кольца»",
+    "icon_queue": 1,
+    "coords_src": "Журнал_Gravity_Falls_v2: 28°50′12″N 83°46′51″E"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.244,
+     28.5482
+    ]
+   },
+   "properties": {
+    "id": "gneiss",
+    "category": "stone",
+    "tier": 1,
+    "anchor": "center",
+    "icon": "stone_gneiss.webp",
+    "iconScale": 1,
+    "elevation_m": 2670,
+    "day": 5,
+    "chance": 4,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Гранаты в реке",
+     "en": "Garnets in the river"
+    },
+    "subtitle": {
+     "ru": "красные зёрна в речной гальке",
+     "en": "red grains among the river pebbles"
+    },
+    "note": {
+     "ru": "Тёмно-красные зёрна граната вымывает из сланцев, и они блестят среди мокрой гальки в русле Марсъянди. Алина сама находила и собирала гранаты в реке.",
+     "en": "Dark red garnet grains wash out of the schist and glint among the wet pebbles of the Marsyangdi. Alina has found and picked up garnets in a river herself."
+    },
+    "facts": {
+     "ru": [
+      "Искать на отмелях у воды, где галька мокрая.",
+      "Лупа ×10, фото и зарисовка."
+     ],
+     "en": [
+      "Look on the gravel bars by the water, where the pebbles are wet.",
+      "10× loupe, photos and sketches."
+     ]
+    },
+    "coords_src": "village:chame",
+    "subcat": "stone",
+    "also_at": [
+     "dharapani"
+    ],
+    "source": "исследование Алины «Секреты Кольца»",
+    "icon_queue": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.97649,
+     28.72139
+    ]
+   },
+   "properties": {
+    "id": "yak",
+    "category": "fauna",
+    "tier": 1,
+    "anchor": "center",
+    "icon": "fauna_yak.webp",
+    "iconScale": 1,
+    "elevation_m": 4050,
+    "day": 10,
+    "chance": 5,
+    "season": {
+     "ru": "Весь день",
+     "en": "All day"
+    },
+    "title": {
+     "ru": "Яки",
+     "en": "Yaks"
+    },
+    "subtitle": {
+     "ru": "Bos grunniens",
+     "en": "Bos grunniens"
+    },
+    "note": {
+     "ru": "Пастбища от Мананга до Торонг Педи",
+     "en": "Pastures from Manang to Thorong Phedi"
+    },
+    "facts": {
+     "ru": [
+      "Обходить стадо со стороны склона, не обрыва"
+     ],
+     "en": [
+      "Pass a herd on the slope side, never the cliff side"
+     ]
+    },
+    "coords_src": "village:yak",
+    "subcat": "fauna",
+    "source": "общие знания · фото: travelwayoflife, CC BY-SA 2.0",
+    "icon_queue": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.215,
+     28.565
+    ]
+   },
+   "properties": {
+    "id": "monal",
+    "category": "bird",
+    "tier": 1,
+    "anchor": "center",
+    "icon": "bird_monal.webp",
+    "iconScale": 1,
+    "elevation_m": 3000,
+    "day": 6,
+    "chance": 3,
+    "season": {
+     "ru": "ранним утром; с апреля брачный сезон — самцы громко кричат",
+     "en": "early morning; from April it is mating season and males call loudly"
+    },
+    "title": {
+     "ru": "Монал · Данфе",
+     "en": "Monal · Danphe"
+    },
+    "subtitle": {
+     "ru": "Lophophorus impejanus",
+     "en": "Lophophorus impejanus"
+    },
+    "note": {
+     "ru": "Лес между Чаме и Писангом, 2700–3500 м",
+     "en": "Forest between Chame and Pisang, 2,700–3,500 m"
+    },
+    "facts": {
+     "ru": [
+      "Тишина на рассвете; тревожный крик — замереть. На Марди данфе нам показали непальцы прямо на тропе — спрашивай у местных"
+     ],
+     "en": [
+      "Silence at dawn; if you hear an alarm call, freeze. On Mardi, Nepalis pointed out a danphe to us right on the trail — ask the locals"
+     ]
+    },
+    "coords_src": "village:chame",
+    "subcat": "bird",
+    "source": "исследование Алины · фото: H005, Public domain",
+    "icon_queue": 2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.93876,
+     28.79353
+    ]
+   },
+   "properties": {
+    "id": "thorong_pass",
+    "category": "landmark",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": "landmark_thorong_pass.webp",
+    "iconScale": 1,
+    "elevation_m": 5416,
+    "day": 12,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Перевал Торонг-Ла с флажками",
+     "en": "Thorong La pass with prayer flags"
+    },
+    "subtitle": {
+     "ru": "5 416 м",
+     "en": "5,416 m"
+    },
+    "note": {
+     "ru": "Самая высокая точка Кольца, 5 416 м. Тур из камней, гирлянды флажков лунгта, чай из термоса и вид на две долины сразу. Пять цветов флажков — небо, ветер, огонь, вода, земля: ветер «читает» молитвы и разносит их по долинам.",
+     "en": "The highest point of the Circuit, 5,416 m. A stone cairn, strings of lungta prayer flags, tea from a thermos and two valleys at once. The five colours are sky, wind, fire, water and earth: the wind “reads” the prayers and carries them through the valleys."
+    },
+    "facts": {
+     "ru": [
+      "Повесить свои флаги на перевале."
+     ],
+     "en": [
+      "Hang our own flags on the pass."
+     ]
+    },
+    "coords_src": "village:thorong",
+    "subcat": "pass",
+    "source": "PNOTE.thorong",
+    "icon_queue": 1,
+    "also_at": [
+     "ghyaru"
+    ],
+    "merged": [
+     "flags"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.86614,
+     28.81362
+    ]
+   },
+   "properties": {
+    "id": "springs108",
+    "category": "landmark",
+    "tier": 1,
+    "anchor": "bottom",
+    "icon": "landmark_springs108.webp",
+    "iconScale": 1,
+    "elevation_m": 3700,
+    "day": 13,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "108 источников Муктинатха",
+     "en": "The 108 springs of Muktinath"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "108 струй из бронзовых голов быков вокруг храма — паломники пробегают под всеми.",
+     "en": "108 spouts shaped as bulls' heads ring the temple; pilgrims run under every one."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:mukti",
+    "subcat": "sacred",
+    "source": "Находки 27.12 №14",
+    "icon_queue": 1,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.04,
+     28.684
+    ]
+   },
+   "properties": {
+    "id": "yeti",
+    "category": "fauna",
+    "tier": 1,
+    "anchor": "center",
+    "icon": "fauna_yeti.webp",
+    "iconScale": 1,
+    "elevation_m": 4200,
+    "day": 10,
+    "chance": 0,
+    "season": {
+     "ru": "всегда — это легенда",
+     "en": "always — it is a legend"
+    },
+    "title": {
+     "ru": "Йети",
+     "en": "The Yeti"
+    },
+    "subtitle": {
+     "ru": "легенда",
+     "en": "a legend"
+    },
+    "note": {
+     "ru": "Самый сильный миф Гималаев. У местных три разных йети: маленький, который ворует еду, большой, который таскает яков, и тот, кого лучше не встречать.",
+     "en": "The strongest myth of the Himalaya. Locals speak of three different yetis: a small one that steals food, a big one that carries off yaks, and one you had better not meet."
+    },
+    "facts": {
+     "ru": [
+      "Спросить в Мананге, какого йети видели в этом году."
+     ],
+     "en": [
+      "Ask in Manang which yeti was seen this year."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "fauna",
+    "legend": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.3,
+     28.539
+    ]
+   },
+   "properties": {
+    "id": "rhododendron",
+    "category": "flora",
+    "tier": 1,
+    "anchor": "center",
+    "icon": "flora_rhododendron.webp",
+    "iconScale": 1,
+    "elevation_m": 2500,
+    "day": 5,
+    "chance": 4,
+    "season": {
+     "ru": "конец марта — апрель",
+     "en": "late March – April"
+    },
+    "title": {
+     "ru": "Цветущий рододендрон",
+     "en": "Rhododendron in bloom"
+    },
+    "subtitle": {
+     "ru": "лали гуранс, национальный цветок",
+     "en": "lali gurans, the national flower"
+    },
+    "note": {
+     "ru": "Главная примета весны: в конце марта — апреле леса между Дарапани, Тимангом и Чаме на 2 000–2 700 м становятся красными.",
+     "en": "The surest sign of spring: in late March and April the forests between Dharapani, Timang and Chame at 2,000–2,700 m turn red."
+    },
+    "facts": {
+     "ru": [
+      "Выше в долине цветёт позже — смотреть, как граница цветения поднимается вместе с нами."
+     ],
+     "en": [
+      "Higher up the valley it blooms later — watch the bloom line climb with us."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "tree",
+    "days": [
+     4,
+     5
+    ],
+    "also_at": [
+     "dharapani",
+     "chame"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.10417,
+     28.64834
+    ]
+   },
+   "properties": {
+    "id": "wheels",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_wheels.webp",
+    "iconScale": 1,
+    "elevation_m": 3660,
+    "day": 7,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Молитвенные барабаны",
+     "en": "Prayer wheels"
+    },
+    "subtitle": {
+     "ru": "мани-кхорло",
+     "en": "mani khorlo"
+    },
+    "note": {
+     "ru": "Ряды барабанов вдоль стен монастырей. Внутри — свитки с мантрой, один оборот равен прочитанной молитве.",
+     "en": "Rows of wheels along monastery walls. Inside are scrolls with a mantra; one turn equals a prayer read."
+    },
+    "facts": {
+     "ru": [
+      "Пройти вдоль ряда по часовой стрелке и прокрутить каждый."
+     ],
+     "en": [
+      "Walk along the row clockwise and turn each one."
+     ]
+    },
+    "coords_src": "village:ngawal",
+    "subcat": "craft",
+    "also_at": [
+     "pisang",
+     "braga",
+     "manang"
+    ],
+    "source": "общие знания",
+    "icon_queue": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.86451,
+     28.81919
+    ]
+   },
+   "properties": {
+    "id": "fire",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_fire.webp",
+    "iconScale": 1,
+    "elevation_m": 3700,
+    "day": 12,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Огонь из воды",
+     "en": "Fire from water"
+    },
+    "subtitle": {
+     "ru": "храм Джвала Маи в Муктинатхе",
+     "en": "Jwala Mai temple in Muktinath"
+    },
+    "note": {
+     "ru": "Внутри небольшого храма из-под камня с журчащей водой горит голубое пламя природного газа.",
+     "en": "Inside a small temple a blue flame of natural gas burns from under a stone with running water."
+    },
+    "facts": {
+     "ru": [
+      "Тихо посмотреть, как вода и огонь живут вместе."
+     ],
+     "en": [
+      "Quietly watch water and fire living together."
+     ]
+    },
+    "coords_src": "village:mukti",
+    "subcat": "sacred",
+    "also_at": [],
+    "source": "общие знания",
+    "icon_queue": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.02467,
+     28.66868
+    ]
+   },
+   "properties": {
+    "id": "lammergeier",
+    "category": "bird",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "bird_lammergeier.webp",
+    "iconScale": 1,
+    "elevation_m": 3540,
+    "day": 10,
+    "chance": 4,
+    "season": {
+     "ru": "Днём, в тёплых потоках",
+     "en": "Daytime, riding thermals"
+    },
+    "title": {
+     "ru": "Бородач",
+     "en": "Bearded vulture"
+    },
+    "subtitle": {
+     "ru": "Gypaetus barbatus",
+     "en": "Gypaetus barbatus"
+    },
+    "note": {
+     "ru": "Над Манангом, Як Кхаркой и ущельем Кали-Гандаки",
+     "en": "Above Manang, Yak Kharka and the Kali Gandaki gorge"
+    },
+    "facts": {
+     "ru": [
+      "Смотреть вверх после 10 утра: размах крыльев почти 3 метра, клиновидный хвост"
+     ],
+     "en": [
+      "Look up after 10 a.m.: a wingspan of almost 3 metres and a wedge-shaped tail"
+     ]
+    },
+    "coords_src": "village:manang",
+    "subcat": "bird",
+    "source": "исследование Алины · фото: Giles Laurent, CC BY-SA 4.0",
+    "icon_queue": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.97092,
+     28.72188
+    ]
+   },
+   "properties": {
+    "id": "bharal",
+    "category": "fauna",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "fauna_bharal.webp",
+    "iconScale": 1,
+    "elevation_m": 4050,
+    "day": 10,
+    "chance": 4,
+    "season": {
+     "ru": "Утром и вечером на склонах над тропой",
+     "en": "Mornings and evenings on the slopes above the trail"
+    },
+    "title": {
+     "ru": "Голубой баран",
+     "en": "Blue sheep"
+    },
+    "subtitle": {
+     "ru": "Pseudois nayaur",
+     "en": "Pseudois nayaur"
+    },
+    "note": {
+     "ru": "Склоны над Як Кхаркой, Ледаром и у Ледяного озера",
+     "en": "Slopes above Yak Kharka, Ledar and near the Ice Lake"
+    },
+    "facts": {
+     "ru": [
+      "Подходить по касательной и иногда садиться: стадо само подпускает на 20–30 метров"
+     ],
+     "en": [
+      "Approach at an angle and sit down now and then: the herd lets you come within 20–30 metres"
+     ]
+    },
+    "coords_src": "village:yak",
+    "subcat": "fauna",
+    "source": "исследование Алины · фото: Sirsendu Gayen, CC BY-SA 4.0",
+    "icon_queue": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.02581,
+     28.66743
+    ]
+   },
+   "properties": {
+    "id": "snowleopard",
+    "category": "fauna",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "fauna_snowleopard.webp",
+    "iconScale": 1,
+    "elevation_m": 3540,
+    "day": 10,
+    "chance": 0,
+    "season": {
+     "ru": "—",
+     "en": "—"
+    },
+    "title": {
+     "ru": "Снежный барс",
+     "en": "Snow leopard"
+    },
+    "subtitle": {
+     "ru": "Panthera uncia",
+     "en": "Panthera uncia"
+    },
+    "note": {
+     "ru": "Живёт на скалах над Манангом",
+     "en": "Lives on the cliffs above Manang"
+    },
+    "facts": {
+     "ru": [
+      "Видят единицы за сезон. Реально — следы на снегу и рассказы пастухов"
+     ],
+     "en": [
+      "Only a handful of people see one each season. Realistically — tracks in the snow and herders' stories"
+     ]
+    },
+    "coords_src": "village:manang",
+    "subcat": "fauna",
+    "source": "исследование Алины · фото: Tambako The Jaguar, CC BY-SA 2.0",
+    "icon_queue": 2,
+    "legend": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.09837,
+     28.64987
+    ]
+   },
+   "properties": {
+    "id": "view",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_view.webp",
+    "iconScale": 1,
+    "elevation_m": 3660,
+    "day": 7,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Вид на Аннапурны II–IV и Гангапурну",
+     "en": "View of Annapurna II–IV and Gangapurna"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Вставать к рассвету: утром горы чище всего, к обеду облака",
+     "en": "Get up for sunrise: the mountains are clearest in the morning, clouds come by lunchtime"
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:ngawal",
+    "subcat": "view",
+    "source": "SPECIES.view",
+    "icon_queue": 1,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.06142,
+     28.67974
+    ]
+   },
+   "properties": {
+    "id": "icelake_lake",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_icelake_lake.webp",
+    "iconScale": 1,
+    "elevation_m": 4620,
+    "day": 9,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Ледяное озеро Кичо Тал",
+     "en": "Ice Lake (Kicho Tal)"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Озеро Кичо Тал, 4620 м. Радиальный выход: поднимаемся, смотрим на Аннапурны сверху и спускаемся ночевать ниже.",
+     "en": "Kicho Tal lake, 4,620 m. A day hike: we climb, look down on the Annapurnas and descend to sleep lower."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:icelake",
+    "subcat": "lake",
+    "source": "PNOTE.icelake",
+    "icon_queue": 1,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.86519,
+     28.81913
+    ]
+   },
+   "properties": {
+    "id": "banya",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_banya.webp",
+    "iconScale": 1,
+    "elevation_m": 3700,
+    "day": 13,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Баня с травами",
+     "en": "Herbal bath ceremony"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Банная церемония с травами в Муктинатхе после перевала.",
+     "en": "A herbal bath ceremony in Muktinath after the pass."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:mukti",
+    "subcat": "ritual",
+    "source": "Находки 27.12 №15; «Входит» на странице",
+    "icon_queue": 1,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.6838,
+     28.75015
+    ]
+   },
+   "properties": {
+    "id": "marpha_pie",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_marpha_pie.webp",
+    "iconScale": 1,
+    "elevation_m": 2670,
+    "day": 14,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Яблочный пирог и сидр Марфы",
+     "en": "Marpha apple pie and cider"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Пирог почти в каждом лодже, сидр — на прощальный вечер.",
+     "en": "Pie in almost every lodge, cider for the farewell evening."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:marpha",
+    "subcat": "food",
+    "source": "Находки 27.12 №17 (FIELD.apples)",
+    "icon_queue": 1,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.65725,
+     28.49639
+    ]
+   },
+   "properties": {
+    "id": "tatopani_springs",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_tatopani_springs.webp",
+    "iconScale": 1,
+    "elevation_m": 1190,
+    "day": 15,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Горячие источники Татопани",
+     "en": "Tatopani hot springs"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "«Горячая вода» по-непальски. Источники у реки и субтропики после пустыни.",
+     "en": "“Hot water” in Nepali. Springs by the river and the subtropics after the desert."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:tatopani",
+    "subcat": "springs",
+    "source": "PNOTE.tatopani",
+    "icon_queue": 1,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.98364,
+     28.21187
+    ]
+   },
+   "properties": {
+    "id": "boat_tea",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_boat_tea.webp",
+    "iconScale": 1,
+    "elevation_m": 820,
+    "day": 17,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Чай в лодке на рассвете",
+     "en": "Tea in a boat at sunrise"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Озеро Фева, рассвет, лодка и чайник.",
+     "en": "Phewa Lake, sunrise, a boat and a teapot."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:pokhara",
+    "subcat": "ritual",
+    "source": "Находки 27.12 №19",
+    "icon_queue": 1,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.04069,
+     28.65407
+    ]
+   },
+   "properties": {
+    "id": "braga_gompa",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_braga_gompa.webp",
+    "iconScale": 1,
+    "elevation_m": 3475,
+    "day": 8,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Монастырь Браги",
+     "en": "Braga monastery"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Монастырь на скале над деревней.",
+     "en": "The monastery on the cliff above the village."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:braga",
+    "subcat": "monastery",
+    "source": "PNOTE.braga",
+    "icon_queue": 2,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.85183,
+     28.81986
+    ]
+   },
+   "properties": {
+    "id": "jharkot_fort",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_jharkot_fort.webp",
+    "iconScale": 1,
+    "elevation_m": 3550,
+    "day": 14,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Крепость и красный монастырь Джаркота",
+     "en": "Jharkot fort and red monastery"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Старая крепость и красный монастырь на краю обрыва — по дороге вниз к Кагбени.",
+     "en": "An old fortress and a red monastery on the edge of a cliff — on the way down to Kagbeni."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:jharkot",
+    "subcat": "fort",
+    "source": "PNOTE.jharkot",
+    "icon_queue": 2,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.18735,
+     28.57265
+    ]
+   },
+   "properties": {
+    "id": "paungda_danda",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_paungda_danda.webp",
+    "iconScale": 1,
+    "elevation_m": 2850,
+    "day": 6,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Скала Паунда-Данда",
+     "en": "Paungda Danda rock face"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Огромная гладкая скала — «врата в рай» для местных.",
+     "en": "A huge smooth rock face, the 'gateway to heaven' for locals."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "coords_src": "village:bhratang",
+    "subcat": "rock",
+    "source": "PNOTE.bhratang",
+    "icon_queue": 2,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.6353,
+     28.5236
+    ]
+   },
+   "properties": {
+    "id": "rupse_falls",
+    "category": "waterfall",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "waterfall_rupse_falls.webp",
+    "iconScale": 1,
+    "elevation_m": null,
+    "day": 15,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Водопад Рупсе",
+     "en": "Rupse waterfall"
+    },
+    "subtitle": {
+     "ru": "",
+     "en": ""
+    },
+    "note": {
+     "ru": "Высокий водопад у дороги между Марфой и Татопани — видно из джипа.",
+     "en": "A tall roadside waterfall between Marpha and Tatopani, seen from the jeep."
+    },
+    "facts": {
+     "ru": [],
+     "en": []
+    },
+    "subcat": "waterfall",
+    "source": "общие знания; координаты нужны",
+    "icon_queue": 2,
+    "draft_text": true,
+    "coords_src": "ориентировочно, задача Алины 27.12 (Шаг 2) [?] сверить на месте"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.07,
+     28.669
+    ]
+   },
+   "properties": {
+    "id": "milkyway",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_milkyway.webp",
+    "iconScale": 1,
+    "elevation_m": 3600,
+    "day": 7,
+    "chance": 4,
+    "season": {
+     "ru": "05–09.04.2027, новолуние ~6–7.04",
+     "en": "5–9 Apr 2027, new moon ~6–7 Apr"
+    },
+    "title": {
+     "ru": "Млечный Путь",
+     "en": "The Milky Way"
+    },
+    "subtitle": {
+     "ru": "звёзды без луны",
+     "en": "stars, no moon"
+    },
+    "note": {
+     "ru": "Трек попадает на новолуние (~6–7.04), а ночуем выше 3 500 м. С 05 по 09.04 луны нет всю ночь или она заходит сразу после заката. Яркая середина Млечного Пути поднимается после ~02:00, к 04:00 стоит над юго-востоком.",
+     "en": "The trek falls on the new moon (~6–7 Apr) while we sleep above 3,500 m. From 5 to 9 Apr there is no moon all night, or it sets right after dusk. The bright core of the Milky Way rises after ~02:00 and by 04:00 stands over the south-east."
+    },
+    "facts": {
+     "ru": [
+      "Лучшее окно: Нгавал → Брага → Як Кхарка → Торонг Педи, 05–09.04.",
+      "Смотреть после 21:00 или перед рассветом — днём облака, ночью расчищается."
+     ],
+     "en": [
+      "Best window: Ngawal → Braga → Yak Kharka → Thorong Phedi, 5–9 Apr.",
+      "Look after 21:00 or before dawn: clouds by day, clear at night."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "sky",
+    "days": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "also_at": [
+     "ngawal",
+     "braga",
+     "yak",
+     "pedi"
+    ],
+    "night": true,
+    "merged": [
+     "darksky",
+     "moonsky"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.99,
+     28.752
+    ]
+   },
+   "properties": {
+    "id": "crescent",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_crescent.webp",
+    "iconScale": 1,
+    "elevation_m": 4250,
+    "day": 10,
+    "chance": 4,
+    "season": {
+     "ru": "08–09.04.2027, вечер",
+     "en": "8–9 Apr 2027, evening"
+    },
+    "title": {
+     "ru": "Тонкий серп месяца",
+     "en": "A thin crescent moon"
+    },
+    "subtitle": {
+     "ru": "над горами после заката",
+     "en": "over the mountains after dusk"
+    },
+    "note": {
+     "ru": "После новолуния молодой месяц появляется на западе сразу после заката и уходит за хребет около 20:00–21:00. Потом небо снова тёмное до утра.",
+     "en": "After the new moon a young crescent shows in the west right after sunset and drops behind the ridge around 20:00–21:00. Then the sky is dark again until morning."
+    },
+    "facts": {
+     "ru": [
+      "8.04 Як Кхарка: серп заходит ~20:00.",
+      "9.04 Торонг Педи: серп заходит ~21:00, утром выходим на перевал под Млечным Путём."
+     ],
+     "en": [
+      "8 Apr, Yak Kharka: the crescent sets ~20:00.",
+      "9 Apr, Thorong Phedi: it sets ~21:00; at dawn we climb to the pass under the Milky Way."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "sky",
+    "days": [
+     10,
+     11
+    ],
+    "also_at": [
+     "yak",
+     "pedi"
+    ],
+    "night": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.756,
+     28.811
+    ]
+   },
+   "properties": {
+    "id": "mules",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_mules.webp",
+    "iconScale": 1,
+    "elevation_m": 2800,
+    "day": 14,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Караван мулов",
+     "en": "A mule caravan"
+    },
+    "subtitle": {
+     "ru": "колокольчики и плюмажи",
+     "en": "bells and plumes"
+    },
+    "note": {
+     "ru": "Мулы до сих пор возят грузы между деревнями. Караван слышно раньше, чем видно: колокольчики и цветные плюмажи на головах.",
+     "en": "Mules still carry loads between the villages. You hear a caravan before you see it: bells and bright plumes on their heads."
+    },
+    "facts": {
+     "ru": [
+      "Пропускать караван, стоя со стороны склона, не обрыва."
+     ],
+     "en": [
+      "Let a caravan pass while standing on the slope side, never the cliff side."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "fauna",
+    "also_at": [
+     "manang",
+     "kagbeni",
+     "jomsom"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.335,
+     28.5345
+    ]
+   },
+   "properties": {
+    "id": "bridge",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_bridge.webp",
+    "iconScale": 1,
+    "elevation_m": 2100,
+    "day": 5,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Подвесной мост с флажками",
+     "en": "Suspension bridge with prayer flags"
+    },
+    "subtitle": {
+     "ru": "ущелье Марсъянди",
+     "en": "the Marsyangdi gorge"
+    },
+    "note": {
+     "ru": "Стальные мосты над Марсъянди увешаны флажками. Мост качается под шагами, а внизу шумит река.",
+     "en": "Steel bridges over the Marsyangdi are hung with prayer flags. The bridge sways underfoot while the river roars below."
+    },
+    "facts": {
+     "ru": [
+      "Пропускать встречных мулов и яков до того, как ступить на мост."
+     ],
+     "en": [
+      "Let oncoming mules and yaks cross before stepping onto the bridge."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "craft"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.7866,
+     28.8368
+    ]
+   },
+   "properties": {
+    "id": "guardians",
+    "category": "landmark",
+    "tier": 2,
+    "anchor": "bottom",
+    "icon": "landmark_guardians.webp",
+    "iconScale": 1,
+    "elevation_m": 2810,
+    "day": 14,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Хранители у ворот",
+     "en": "Guardians at the gate"
+    },
+    "subtitle": {
+     "ru": "глиняные кени Кагбени",
+     "en": "the clay kheni of Kagbeni"
+    },
+    "note": {
+     "ru": "У входа в Кагбени стоят глиняные фигуры — мужская и женская. Они охраняют деревню от злых духов. Такие же есть в Джаркоте.",
+     "en": "Clay figures, a male and a female, stand at the entrance to Kagbeni. They guard the village from evil spirits. Jharkot has them too."
+    },
+    "facts": {
+     "ru": [
+      "Найти обоих хранителей и не фотографировать их со вспышкой."
+     ],
+     "en": [
+      "Find both guardians, and no flash photos."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "sacred",
+    "also_at": [
+     "jharkot"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.012,
+     28.6735
+    ]
+   },
+   "properties": {
+    "id": "lama",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_lama.webp",
+    "iconScale": 1,
+    "elevation_m": 3945,
+    "day": 10,
+    "chance": 3,
+    "season": {
+     "ru": "день акклиматизации в Мананге",
+     "en": "the acclimatisation day in Manang"
+    },
+    "title": {
+     "ru": "Благословение ламы",
+     "en": "A lama’s blessing"
+    },
+    "subtitle": {
+     "ru": "гомпа над Манангом",
+     "en": "the gompa above Manang"
+    },
+    "note": {
+     "ru": "Над Манангом в гомпе Пракен живёт лама, который благословляет идущих на перевал и повязывает белый шарф-хадак.",
+     "en": "In the Praken gompa above Manang lives a lama who blesses those heading for the pass and ties a white khata scarf."
+    },
+    "facts": {
+     "ru": [
+      "Подняться утром в день акклиматизации, оставить пожертвование."
+     ],
+     "en": [
+      "Walk up in the morning on the acclimatisation day and leave a donation."
+     ]
+    },
+    "coords_src": "Шаг 3, ориентировочно",
+    "source": "Вау-рейтинг v2 (27.12.2026)",
+    "icon_queue": 1,
+    "draft_text": true,
+    "subcat": "ritual",
+    "chance_note": "уточняется у местного гида"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      84.09348,
      28.63822
     ]
@@ -1454,12 +2931,12 @@
      "en": "no berries in spring — juice and tea in the lodges"
     },
     "title": {
-     "ru": "Тибетская облепиха",
-     "en": "Tibetan sea buckthorn"
+     "ru": "Облепиховый чай",
+     "en": "Sea buckthorn tea"
     },
     "subtitle": {
-     "ru": "Hippophae tibetana",
-     "en": "Hippophae tibetana"
+     "ru": "Hippophae tibetana · свежих ягод весной нет",
+     "en": "Hippophae tibetana · no fresh berries in spring"
     },
     "note": {
      "ru": "Низкий колючий кустарник на отмелях Марсъянди. Ягоды собирают осенью, весной на ветках их уже нет — но в лоджах Мананга облепиховый сок есть всегда.",
@@ -1770,27 +3247,27 @@
     "day": 6,
     "chance": 5,
     "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
+     "ru": "цветение — апрель",
+     "en": "blossom in April"
     },
     "title": {
-     "ru": "Яблоки и сидр Марфы",
-     "en": "Marpha apples and cider"
+     "ru": "Цветущие яблоневые сады",
+     "en": "Apple orchards in bloom"
     },
     "subtitle": {
-     "ru": "сады тхакали",
-     "en": "Thakali orchards"
+     "ru": "весна в Бхратанге",
+     "en": "spring in Bhratang"
     },
     "note": {
-     "ru": "В Марфе яблоки повсюду: пироги, сушёные дольки, сидр и яблочный бренди. Сады есть и в Бхратанге. Яблочный пирог пекут почти в каждом лодже района Аннапурны — на фото наш, из Гандрука.",
-     "en": "Apples are everywhere in Marpha: pies, dried slices, cider and apple brandy. Bhratang has orchards too. Almost every lodge in the Annapurna region bakes apple pie — the one in the photo is ours, from Ghandruk."
+     "ru": "Весной сады Бхратанга и Марфы стоят в бело-розовом цвету. Яблоки будут осенью, а пирог и сидр — уже сейчас, в Марфе.",
+     "en": "In spring the orchards of Bhratang and Marpha are white and pink with blossom. The apples come in autumn; the pie and cider are in Marpha now."
     },
     "facts": {
      "ru": [
-      "Яблочный пирог в Марфе и бутылка сидра на прощальный вечер."
+      "Сравнить: в Бхратанге сады цветут раньше, чем в Марфе?"
      ],
      "en": [
-      "Apple pie in Marpha and a bottle of cider for the farewell evening."
+      "Compare: do the Bhratang orchards bloom earlier than Marpha’s?"
      ]
     },
     "coords_src": "village:bhratang",
@@ -1912,116 +3389,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.97104,
-     28.72389
-    ]
-   },
-   "properties": {
-    "id": "yarsa",
-    "category": "flora",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "flora_yarsa.webp",
-    "iconScale": 1,
-    "elevation_m": 4050,
-    "day": 10,
-    "chance": 0,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Ярсагумба",
-     "en": "Yarsagumba"
-    },
-    "subtitle": {
-     "ru": "Ophiocordyceps sinensis",
-     "en": "Ophiocordyceps sinensis"
-    },
-    "note": {
-     "ru": "Гриб, который растёт из гусеницы. Самая дорогая «трава» Гималаев — пастбища со сбором закрыты для чужих.",
-     "en": "A fungus that grows out of a caterpillar. The most expensive “herb” in the Himalaya — the harvest pastures are closed to outsiders."
-    },
-    "facts": {
-     "ru": [
-      "Только послушать истории пастухов.",
-      "Сушёную у случайных продавцов не покупаем — много подделок."
-     ],
-     "en": [
-      "Just listen to the herders' stories.",
-      "Don't buy dried ones from random sellers — many are fake."
-     ]
-    },
-    "coords_src": "village:yak",
-    "subcat": "fungus",
-    "also_at": [
-     "ledar"
-    ],
-    "source": "исследование Алины «Промыслы»",
-    "icon_queue": 2,
-    "legend": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.78083,
-     28.83667
-    ]
-   },
-   "properties": {
-    "id": "shaligram",
-    "category": "stone",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "stone_shaligram.webp",
-    "iconScale": 1,
-    "elevation_m": 2810,
-    "day": 14,
-    "chance": 4,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Шалиграм — аммонит",
-     "en": "Shaligram — ammonite"
-    },
-    "subtitle": {
-     "ru": "юрский период, 150 млн лет",
-     "en": "Jurassic, 150 million years"
-    },
-    "note": {
-     "ru": "Чёрные гладкие камни, тяжелее обычных, а внутри — спираль древней раковины. Индуисты почитают их как Вишну.",
-     "en": "Smooth black stones, heavier than ordinary ones, with the spiral of an ancient shell inside. Hindus revere them as Vishnu."
-    },
-    "facts": {
-     "ru": [
-      "Найти в русле расколотый камень со спиралью и сфотографировать.",
-      "Не разбиваем и не вывозим — оставляем реке."
-     ],
-     "en": [
-      "Find a split stone with a spiral in the riverbed and photograph it.",
-      "We don't break or take them — we leave them to the river."
-     ]
-    },
-    "subcat": "stone",
-    "also_at": [
-     "jomsom",
-     "mukti"
-    ],
-    "source": "исследование Алины «Секреты Кольца»",
-    "icon_queue": 1,
-    "coords_src": "Журнал_Gravity_Falls_v2: 28°50′12″N 83°46′51″E"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      83.94001,
      28.7908
     ]
@@ -2075,60 +3442,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.24328,
-     28.55358
-    ]
-   },
-   "properties": {
-    "id": "gneiss",
-    "category": "stone",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "stone_gneiss.webp",
-    "iconScale": 1,
-    "elevation_m": 2670,
-    "day": 5,
-    "chance": 4,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Сланцы с гранатом",
-     "en": "Schist with garnets"
-    },
-    "subtitle": {
-     "ru": "кристаллические породы",
-     "en": "crystalline rocks"
-    },
-    "note": {
-     "ru": "В полосатых сланцах нижней долины попадаются тёмно-красные зёрна граната. На Марди Алина нашла гранаты прямо в речном песке каньона между Ландруком и Гандруком.",
-     "en": "The striped schists of the lower valley hold dark red garnet grains. On Mardi, Alina found garnets right in the river sand of the canyon between Landruk and Ghandruk."
-    },
-    "facts": {
-     "ru": [
-      "Лупа ×10: найти гранат в камне у тропы.",
-      "Только фото и зарисовка."
-     ],
-     "en": [
-      "10× loupe: find a garnet in a stone by the trail.",
-      "Photos and sketches only."
-     ]
-    },
-    "coords_src": "village:chame",
-    "subcat": "stone",
-    "also_at": [
-     "dharapani"
-    ],
-    "source": "исследование Алины «Секреты Кольца»",
-    "icon_queue": 1
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      84.18774,
      28.57135
     ]
@@ -2175,112 +3488,6 @@
     ],
     "source": "общая геология",
     "icon_queue": 2
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.10417,
-     28.64834
-    ]
-   },
-   "properties": {
-    "id": "wheels",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_wheels.webp",
-    "iconScale": 1,
-    "elevation_m": 3660,
-    "day": 7,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Молитвенные барабаны",
-     "en": "Prayer wheels"
-    },
-    "subtitle": {
-     "ru": "мани-кхорло",
-     "en": "mani khorlo"
-    },
-    "note": {
-     "ru": "Ряды барабанов вдоль стен монастырей. Внутри — свитки с мантрой, один оборот равен прочитанной молитве.",
-     "en": "Rows of wheels along monastery walls. Inside are scrolls with a mantra; one turn equals a prayer read."
-    },
-    "facts": {
-     "ru": [
-      "Пройти вдоль ряда по часовой стрелке и прокрутить каждый."
-     ],
-     "en": [
-      "Walk along the row clockwise and turn each one."
-     ]
-    },
-    "coords_src": "village:ngawal",
-    "subcat": "craft",
-    "also_at": [
-     "pisang",
-     "braga",
-     "manang"
-    ],
-    "source": "общие знания",
-    "icon_queue": 1
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.93707,
-     28.79601
-    ]
-   },
-   "properties": {
-    "id": "flags",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_flags.webp",
-    "iconScale": 1,
-    "elevation_m": 5416,
-    "day": 12,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Флаги лунгта",
-     "en": "Lungta prayer flags"
-    },
-    "subtitle": {
-     "ru": "пять цветов — пять стихий",
-     "en": "five colours — five elements"
-    },
-    "note": {
-     "ru": "Синий, белый, красный, зелёный, жёлтый — небо, ветер, огонь, вода, земля. Ветер «читает» молитвы и разносит их по долинам.",
-     "en": "Blue, white, red, green, yellow — sky, wind, fire, water, earth. The wind “reads” the prayers and carries them through the valleys."
-    },
-    "facts": {
-     "ru": [
-      "Повесить свои флаги на перевале."
-     ],
-     "en": [
-      "Hang our own flags on the pass."
-     ]
-    },
-    "coords_src": "village:thorong",
-    "subcat": "craft",
-    "also_at": [
-     "ghyaru"
-    ],
-    "source": "общие знания",
-    "icon_queue": 1
    }
   },
   {
@@ -2349,7 +3556,7 @@
    "properties": {
     "id": "mill",
     "category": "landmark",
-    "tier": 2,
+    "tier": 3,
     "anchor": "bottom",
     "icon": "landmark_mill.webp",
     "iconScale": 1,
@@ -2455,7 +3662,7 @@
    "properties": {
     "id": "stonehouse",
     "category": "landmark",
-    "tier": 2,
+    "tier": 3,
     "anchor": "bottom",
     "icon": "landmark_stonehouse.webp",
     "iconScale": 1,
@@ -2494,56 +3701,6 @@
      "marpha"
     ],
     "source": "исследование Алины «Промыслы»",
-    "icon_queue": 1
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.86451,
-     28.81919
-    ]
-   },
-   "properties": {
-    "id": "fire",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_fire.webp",
-    "iconScale": 1,
-    "elevation_m": 3700,
-    "day": 12,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Огонь из воды",
-     "en": "Fire from water"
-    },
-    "subtitle": {
-     "ru": "храм Джвала Маи в Муктинатхе",
-     "en": "Jwala Mai temple in Muktinath"
-    },
-    "note": {
-     "ru": "Внутри небольшого храма из-под камня с журчащей водой горит голубое пламя природного газа.",
-     "en": "Inside a small temple a blue flame of natural gas burns from under a stone with running water."
-    },
-    "facts": {
-     "ru": [
-      "Тихо посмотреть, как вода и огонь живут вместе."
-     ],
-     "en": [
-      "Quietly watch water and fire living together."
-     ]
-    },
-    "coords_src": "village:mukti",
-    "subcat": "sacred",
-    "also_at": [],
-    "source": "общие знания",
     "icon_queue": 1
    }
   },
@@ -2658,311 +3815,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.97137,
-     28.72449
-    ]
-   },
-   "properties": {
-    "id": "moonsky",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "phenomenon_moonsky.webp",
-    "iconScale": 1,
-    "elevation_m": 4050,
-    "day": 10,
-    "chance": 1,
-    "season": {
-     "ru": "полнолуние ~20.04.2027 — уже после трека",
-     "en": "full moon ~20 Apr 2027, after the trek"
-    },
-    "title": {
-     "ru": "Полнолуние над снегами",
-     "en": "Full moon over the snow"
-    },
-    "subtitle": {
-     "ru": "ночи около полнолуния",
-     "en": "nights around the full moon"
-    },
-    "note": {
-     "ru": "Около полнолуния ночи светлые: горы светятся до утра. Но в апреле 2027 полнолуние около 20-го — уже после Кольца, так что шанс небольшой.",
-     "en": "Around the full moon the nights are bright: the mountains glow until morning. But in April 2027 the full moon falls around the 20th, after the Circuit, so the chance is small."
-    },
-    "facts": {
-     "ru": [
-      "Выйти из лоджа в полночь и посмотреть на Гангапурну."
-     ],
-     "en": [
-      "Step out of the lodge at midnight and look at Gangapurna."
-     ]
-    },
-    "coords_src": "village:yak",
-    "subcat": "sky",
-    "also_at": [
-     "braga",
-     "pedi",
-     "thorong"
-    ],
-    "source": "расчёт фазы Луны",
-    "icon_queue": 2,
-    "legend": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.68682,
-     28.74897
-    ]
-   },
-   "properties": {
-    "id": "darksky",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "phenomenon_darksky.webp",
-    "iconScale": 1,
-    "elevation_m": 2670,
-    "day": 14,
-    "chance": 4,
-    "season": {
-     "ru": "новолуние ~06.04.2027",
-     "en": "new moon ~6 Apr 2027"
-    },
-    "title": {
-     "ru": "Тёмные вечера Мустанга",
-     "en": "Dark Mustang evenings"
-    },
-    "subtitle": {
-     "ru": "убывающая луна",
-     "en": "waning moon"
-    },
-    "note": {
-     "ru": "Когда луна встаёт поздно, а воздух Мустанга сухой и прозрачный, Плеяды, Орион, туманность Андромеды видны глазами. Новолуние в апреле 2027 — около 6-го: самые тёмные ночи выпадут на Брагу и Як Кхарку.",
-     "en": "When the moon rises late and the Mustang air is dry and clear, the Pleiades, Orion and the Andromeda galaxy are visible to the naked eye. The new moon in April 2027 falls around the 6th, so the darkest nights land on Braga and Yak Kharka."
-    },
-    "facts": {
-     "ru": [
-      "Звёздная сессия на крыше в Марфе: 20 минут молчания.",
-      "Только красный свет фонарика."
-     ],
-     "en": [
-      "A star session on a rooftop in Marpha: 20 minutes of silence.",
-      "Red headlamp light only."
-     ]
-    },
-    "coords_src": "village:marpha",
-    "subcat": "sky",
-    "also_at": [
-     "kagbeni"
-    ],
-    "source": "исследование Алины «Секреты Кольца»",
-    "icon_queue": 2
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.02467,
-     28.66868
-    ]
-   },
-   "properties": {
-    "id": "lammergeier",
-    "category": "bird",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "bird_lammergeier.webp",
-    "iconScale": 1,
-    "elevation_m": 3540,
-    "day": 10,
-    "chance": 4,
-    "season": {
-     "ru": "Днём, в тёплых потоках",
-     "en": "Daytime, riding thermals"
-    },
-    "title": {
-     "ru": "Бородач",
-     "en": "Bearded vulture"
-    },
-    "subtitle": {
-     "ru": "Gypaetus barbatus",
-     "en": "Gypaetus barbatus"
-    },
-    "note": {
-     "ru": "Над Манангом, Як Кхаркой и ущельем Кали-Гандаки",
-     "en": "Above Manang, Yak Kharka and the Kali Gandaki gorge"
-    },
-    "facts": {
-     "ru": [
-      "Смотреть вверх после 10 утра: размах крыльев почти 3 метра, клиновидный хвост"
-     ],
-     "en": [
-      "Look up after 10 a.m.: a wingspan of almost 3 metres and a wedge-shaped tail"
-     ]
-    },
-    "coords_src": "village:manang",
-    "subcat": "bird",
-    "source": "исследование Алины · фото: Giles Laurent, CC BY-SA 4.0",
-    "icon_queue": 1
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.97092,
-     28.72188
-    ]
-   },
-   "properties": {
-    "id": "bharal",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "fauna_bharal.webp",
-    "iconScale": 1,
-    "elevation_m": 4050,
-    "day": 10,
-    "chance": 4,
-    "season": {
-     "ru": "Утром и вечером на склонах над тропой",
-     "en": "Mornings and evenings on the slopes above the trail"
-    },
-    "title": {
-     "ru": "Голубой баран",
-     "en": "Blue sheep"
-    },
-    "subtitle": {
-     "ru": "Pseudois nayaur",
-     "en": "Pseudois nayaur"
-    },
-    "note": {
-     "ru": "Склоны над Як Кхаркой, Ледаром и у Ледяного озера",
-     "en": "Slopes above Yak Kharka, Ledar and near the Ice Lake"
-    },
-    "facts": {
-     "ru": [
-      "Подходить по касательной и иногда садиться: стадо само подпускает на 20–30 метров"
-     ],
-     "en": [
-      "Approach at an angle and sit down now and then: the herd lets you come within 20–30 metres"
-     ]
-    },
-    "coords_src": "village:yak",
-    "subcat": "fauna",
-    "source": "исследование Алины · фото: Sirsendu Gayen, CC BY-SA 4.0",
-    "icon_queue": 1
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.97649,
-     28.72139
-    ]
-   },
-   "properties": {
-    "id": "yak",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "fauna_yak.webp",
-    "iconScale": 1,
-    "elevation_m": 4050,
-    "day": 10,
-    "chance": 5,
-    "season": {
-     "ru": "Весь день",
-     "en": "All day"
-    },
-    "title": {
-     "ru": "Яки",
-     "en": "Yaks"
-    },
-    "subtitle": {
-     "ru": "Bos grunniens",
-     "en": "Bos grunniens"
-    },
-    "note": {
-     "ru": "Пастбища от Мананга до Торонг Педи",
-     "en": "Pastures from Manang to Thorong Phedi"
-    },
-    "facts": {
-     "ru": [
-      "Обходить стадо со стороны склона, не обрыва"
-     ],
-     "en": [
-      "Pass a herd on the slope side, never the cliff side"
-     ]
-    },
-    "coords_src": "village:yak",
-    "subcat": "fauna",
-    "source": "общие знания · фото: travelwayoflife, CC BY-SA 2.0",
-    "icon_queue": 1
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.24126,
-     28.55353
-    ]
-   },
-   "properties": {
-    "id": "monal",
-    "category": "bird",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "bird_monal.webp",
-    "iconScale": 1,
-    "elevation_m": 3000,
-    "day": 6,
-    "chance": 2,
-    "season": {
-     "ru": "Ранним утром",
-     "en": "Early morning"
-    },
-    "title": {
-     "ru": "Монал · Данфе",
-     "en": "Monal · Danphe"
-    },
-    "subtitle": {
-     "ru": "Lophophorus impejanus",
-     "en": "Lophophorus impejanus"
-    },
-    "note": {
-     "ru": "Лес между Чаме и Писангом, 2700–3500 м",
-     "en": "Forest between Chame and Pisang, 2,700–3,500 m"
-    },
-    "facts": {
-     "ru": [
-      "Тишина на рассвете; тревожный крик — замереть. На Марди данфе нам показали непальцы прямо на тропе — спрашивай у местных"
-     ],
-     "en": [
-      "Silence at dawn; if you hear an alarm call, freeze. On Mardi, Nepalis pointed out a danphe to us right on the trail — ask the locals"
-     ]
-    },
-    "coords_src": "village:chame",
-    "subcat": "bird",
-    "source": "исследование Алины · фото: H005, Public domain",
-    "icon_queue": 2
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      83.98451,
      28.20681
     ]
@@ -3012,562 +3864,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.02581,
-     28.66743
-    ]
-   },
-   "properties": {
-    "id": "snowleopard",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "fauna_snowleopard.webp",
-    "iconScale": 1,
-    "elevation_m": 3540,
-    "day": 10,
-    "chance": 0,
-    "season": {
-     "ru": "—",
-     "en": "—"
-    },
-    "title": {
-     "ru": "Снежный барс",
-     "en": "Snow leopard"
-    },
-    "subtitle": {
-     "ru": "Panthera uncia",
-     "en": "Panthera uncia"
-    },
-    "note": {
-     "ru": "Живёт на скалах над Манангом",
-     "en": "Lives on the cliffs above Manang"
-    },
-    "facts": {
-     "ru": [
-      "Видят единицы за сезон. Реально — следы на снегу и рассказы пастухов"
-     ],
-     "en": [
-      "Only a handful of people see one each season. Realistically — tracks in the snow and herders' stories"
-     ]
-    },
-    "coords_src": "village:manang",
-    "subcat": "fauna",
-    "source": "исследование Алины · фото: Tambako The Jaguar, CC BY-SA 2.0",
-    "icon_queue": 2,
-    "legend": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.09837,
-     28.64987
-    ]
-   },
-   "properties": {
-    "id": "view",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "phenomenon_view.webp",
-    "iconScale": 1,
-    "elevation_m": 3660,
-    "day": 7,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Вид на Аннапурны II–IV и Гангапурну",
-     "en": "View of Annapurna II–IV and Gangapurna"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Вставать к рассвету: утром горы чище всего, к обеду облака",
-     "en": "Get up for sunrise: the mountains are clearest in the morning, clouds come by lunchtime"
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:ngawal",
-    "subcat": "view",
-    "source": "SPECIES.view",
-    "icon_queue": 1,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.06142,
-     28.67974
-    ]
-   },
-   "properties": {
-    "id": "icelake_lake",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_icelake_lake.webp",
-    "iconScale": 1,
-    "elevation_m": 4620,
-    "day": 9,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Ледяное озеро Кичо Тал",
-     "en": "Ice Lake (Kicho Tal)"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Озеро Кичо Тал, 4620 м. Радиальный выход: поднимаемся, смотрим на Аннапурны сверху и спускаемся ночевать ниже.",
-     "en": "Kicho Tal lake, 4,620 m. A day hike: we climb, look down on the Annapurnas and descend to sleep lower."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:icelake",
-    "subcat": "lake",
-    "source": "PNOTE.icelake",
-    "icon_queue": 1,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.93876,
-     28.79353
-    ]
-   },
-   "properties": {
-    "id": "thorong_pass",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_thorong_pass.webp",
-    "iconScale": 1,
-    "elevation_m": 5416,
-    "day": 12,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Перевал Торонг-Ла",
-     "en": "Thorong La pass"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Перевал Торонг-Ла, 5416 м. Флаги, чай из термоса и вид на две долины сразу.",
-     "en": "Thorong La pass, 5,416 m. Flags, tea from a thermos and two valleys at once."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:thorong",
-    "subcat": "pass",
-    "source": "PNOTE.thorong",
-    "icon_queue": 2,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.86614,
-     28.81362
-    ]
-   },
-   "properties": {
-    "id": "springs108",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_springs108.webp",
-    "iconScale": 1,
-    "elevation_m": 3700,
-    "day": 13,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "108 источников Муктинатха",
-     "en": "The 108 springs of Muktinath"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "108 струй из бронзовых голов быков вокруг храма — паломники пробегают под всеми.",
-     "en": "108 spouts shaped as bulls' heads ring the temple; pilgrims run under every one."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:mukti",
-    "subcat": "sacred",
-    "source": "Находки 27.12 №14",
-    "icon_queue": 1,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.86519,
-     28.81913
-    ]
-   },
-   "properties": {
-    "id": "banya",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "phenomenon_banya.webp",
-    "iconScale": 1,
-    "elevation_m": 3700,
-    "day": 13,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Баня с травами",
-     "en": "Herbal bath ceremony"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Банная церемония с травами в Муктинатхе после перевала.",
-     "en": "A herbal bath ceremony in Muktinath after the pass."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:mukti",
-    "subcat": "ritual",
-    "source": "Находки 27.12 №15; «Входит» на странице",
-    "icon_queue": 1,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.6838,
-     28.75015
-    ]
-   },
-   "properties": {
-    "id": "marpha_pie",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "phenomenon_marpha_pie.webp",
-    "iconScale": 1,
-    "elevation_m": 2670,
-    "day": 14,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Яблочный пирог и сидр Марфы",
-     "en": "Marpha apple pie and cider"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Пирог почти в каждом лодже, сидр — на прощальный вечер.",
-     "en": "Pie in almost every lodge, cider for the farewell evening."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:marpha",
-    "subcat": "food",
-    "source": "Находки 27.12 №17 (FIELD.apples)",
-    "icon_queue": 1,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.65725,
-     28.49639
-    ]
-   },
-   "properties": {
-    "id": "tatopani_springs",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_tatopani_springs.webp",
-    "iconScale": 1,
-    "elevation_m": 1190,
-    "day": 15,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Горячие источники Татопани",
-     "en": "Tatopani hot springs"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "«Горячая вода» по-непальски. Источники у реки и субтропики после пустыни.",
-     "en": "“Hot water” in Nepali. Springs by the river and the subtropics after the desert."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:tatopani",
-    "subcat": "springs",
-    "source": "PNOTE.tatopani",
-    "icon_queue": 1,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.98364,
-     28.21187
-    ]
-   },
-   "properties": {
-    "id": "boat_tea",
-    "category": "phenomenon",
-    "tier": 3,
-    "anchor": "center",
-    "icon": "phenomenon_boat_tea.webp",
-    "iconScale": 1,
-    "elevation_m": 820,
-    "day": 17,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Чай в лодке на рассвете",
-     "en": "Tea in a boat at sunrise"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Озеро Фева, рассвет, лодка и чайник.",
-     "en": "Phewa Lake, sunrise, a boat and a teapot."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:pokhara",
-    "subcat": "ritual",
-    "source": "Находки 27.12 №19",
-    "icon_queue": 1,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.04069,
-     28.65407
-    ]
-   },
-   "properties": {
-    "id": "braga_gompa",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_braga_gompa.webp",
-    "iconScale": 1,
-    "elevation_m": 3475,
-    "day": 8,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Монастырь Браги",
-     "en": "Braga monastery"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Монастырь на скале над деревней.",
-     "en": "The monastery on the cliff above the village."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:braga",
-    "subcat": "monastery",
-    "source": "PNOTE.braga",
-    "icon_queue": 2,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     83.85183,
-     28.81986
-    ]
-   },
-   "properties": {
-    "id": "jharkot_fort",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_jharkot_fort.webp",
-    "iconScale": 1,
-    "elevation_m": 3550,
-    "day": 14,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Крепость и красный монастырь Джаркота",
-     "en": "Jharkot fort and red monastery"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Старая крепость и красный монастырь на краю обрыва — по дороге вниз к Кагбени.",
-     "en": "An old fortress and a red monastery on the edge of a cliff — on the way down to Kagbeni."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:jharkot",
-    "subcat": "fort",
-    "source": "PNOTE.jharkot",
-    "icon_queue": 2,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     84.18735,
-     28.57265
-    ]
-   },
-   "properties": {
-    "id": "paungda_danda",
-    "category": "landmark",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "landmark_paungda_danda.webp",
-    "iconScale": 1,
-    "elevation_m": 2850,
-    "day": 6,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Скала Паунда-Данда",
-     "en": "Paungda Danda rock face"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Огромная гладкая скала — «врата в рай» для местных.",
-     "en": "A huge smooth rock face, the 'gateway to heaven' for locals."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "coords_src": "village:bhratang",
-    "subcat": "rock",
-    "source": "PNOTE.bhratang",
-    "icon_queue": 2,
-    "draft_text": true
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      84.025,
      28.6375
     ]
@@ -3575,7 +3871,7 @@
    "properties": {
     "id": "milarepa_cave",
     "category": "landmark",
-    "tier": 2,
+    "tier": 3,
     "anchor": "bottom",
     "icon": "landmark_milarepa_cave.webp",
     "iconScale": 1,
@@ -3614,52 +3910,6 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.6353,
-     28.5236
-    ]
-   },
-   "properties": {
-    "id": "rupse_falls",
-    "category": "waterfall",
-    "tier": 2,
-    "anchor": "bottom",
-    "icon": "waterfall_rupse_falls.webp",
-    "iconScale": 1,
-    "elevation_m": null,
-    "day": 15,
-    "chance": 5,
-    "season": {
-     "ru": "апрель 2027",
-     "en": "April 2027"
-    },
-    "title": {
-     "ru": "Водопад Рупсе",
-     "en": "Rupse waterfall"
-    },
-    "subtitle": {
-     "ru": "",
-     "en": ""
-    },
-    "note": {
-     "ru": "Высокий водопад у дороги между Марфой и Татопани — видно из джипа.",
-     "en": "A tall roadside waterfall between Marpha and Tatopani, seen from the jeep."
-    },
-    "facts": {
-     "ru": [],
-     "en": []
-    },
-    "subcat": "waterfall",
-    "source": "общие знания; координаты нужны",
-    "icon_queue": 2,
-    "draft_text": true,
-    "coords_src": "ориентировочно, задача Алины 27.12 (Шаг 2) [?] сверить на месте"
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
      84.413,
      28.477
     ]
@@ -3667,7 +3917,7 @@
    "properties": {
     "id": "marsyangdi_falls",
     "category": "waterfall",
-    "tier": 2,
+    "tier": 3,
     "anchor": "bottom",
     "icon": "waterfall_marsyangdi_falls.webp",
     "iconScale": 1,
@@ -3758,7 +4008,7 @@
    },
    "properties": {
     "id": "tahr",
-    "category": "phenomenon",
+    "category": "fauna",
     "tier": 3,
     "anchor": "center",
     "icon": "fauna_tahr.webp",

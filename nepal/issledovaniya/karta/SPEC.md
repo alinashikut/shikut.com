@@ -1,12 +1,12 @@
 # SPEC — 3D арт-карта Кольца Аннапурны
-> Сохранено из задачи Алины 27.12.2026 (Шаг 1). Источник правды для следующих шагов.
+> Сохранено из задачи Алины 27.12.2026 (Шаг 1), обновлено в Шаге 3 (фон, чистый DEM, fauna, 3 уровня зума). Источник правды для следующих шагов.
 
 ### 1. Расположение и стек
 - **Папка проекта (в `shikut.com_repo`):** `nepal/issledovaniya/karta/`
 - **ЗАПРЕЩЕНО трогать:** `nepal/issledovaniya/programma/index.html` и `nepal/en/issledovaniya/programma/index.html` (их параллельно правит другой исполнитель).
 - **Переиспользуемые файлы (только чтение):**
   - Трек: `../programma/ring_route.json`
-  - Рельеф DEM: `../programma/dem/{z}/{x}/{y}.png` (новые тайлы z12–13 НЕ добавлять, чтобы не раздувать `.git`)
+  - Рельеф DEM: исходник `../programma/dem/{z}/{x}/{y}.png` не трогаем. Карта читает **чистую копию** `./dem/{z}/{x}/{y}.png` (Шаг 3): битые пиксели-провалы и иглы SRTM убраны скриптом вне репо `Аннапурна/Система/рабочие/karta_step1/clean_dem.py`, `exaggeration` прежний. Новые тайлы z12–13 НЕ добавлять, чтобы не раздувать `.git`.
   - Локальные шрифты: `/fonts/jost-*.woff2` (UI), `../../fonts/` (`PT Mono`, `Lora`, `Caveat`)
 - **Стек:** Чистый статический HTML + CSS + Vanilla JS (без npm, без сборщика, без TypeScript).
 - **Библиотеки:** `MapLibre GL JS 5.24.0` (cdnjs) + `maplibre-contour 0.1.1` (jsDelivr).
@@ -18,19 +18,22 @@
 - **РАЗРЕШЕНО:** геометрия трека (пунктир по `ring_route.json`), векторные горизонтали `maplibre-contour`, мягкий WebGL `hillshade`, 1px технические кнопки (`+`, `–`, `3D/2D`, `×`). До загрузки финальных WebP использовать только нейтральные технические заглушки (пунктирная рамка с текстом `id` файла).
 
 ### 3. Визуальный стиль (Style Bible)
-- **Основа карты:** тёплая бумага `#F5F1E8` + мягкий `hillshade` + тонкие графитовые горизонтали `#1B1A18` + оверлей текстуры бумаги (`mix-blend-mode: multiply`, `pointer-events: none`).
+- **Основа карты:** тёплая бумага `#F4F0E6` (как на shikut.com, Шаг 3) + мягкий `hillshade` + тонкие графитовые горизонтали `#1B1A18` + оверлей текстуры бумаги (`mix-blend-mode: multiply`, `pointer-events: none`).
 - **Трек:** пунктир-следы `#1B1A18`, выбранный день подсвечивается акцентом `#C8161E` (красный со страницы сайта).
 - **Цвета — только со страницы сайта** (красный `#C8161E` и палитра `programma`). Терракота убрана (решение Алины 27.12.2026). Акцент в коде — одна CSS-переменная `--accent` в `karta.css`.
 - **Карточка полевого дневника:** боковая панель справа на десктопе (до 360px) и выезжающая bottom sheet на мобильном; фон `#F9F6EF` с еле заметной сеткой в точку (dot-grid).
 
 ### 4. Производительность и 3 уровня зума (Semantic Zoom)
 - **Никаких DOM-маркеров (`new maplibregl.Marker()`):** все 30–80 иллюстраций рендерятся строго через WebGL `symbol`-слои (`map.loadImage` / `map.addImage`).
-- **Без перекрытий:** нативные коллизии MapLibre (`text-allow-overlap: false`, `text-optional: true`, `text-halo-color: "#F5F1E8"`).
-- **Точки привязки:** `peak`, `landmark`, `waterfall` → `icon-anchor: "bottom"`; `bird`, `flora`, `stone`, `phenomenon` → `icon-anchor: "center"`.
-- **Уровни зума:**
-  1. Макро (`z 8.5–10.6`): силуэт кольца, главные пики (`peak`), 6–8 ключевых деревень (`village`).
-  2. Мезо (`z 10.6–12.2`): водопады, ступы/монастыри, перевалы, дни трека.
-  3. Микро (`z 12.2+`): птицы, травы/цветы, камни, локальные явления (с ленивой подгрузкой WebP).
+- **Без перекрытий:** нативные коллизии MapLibre (`text-allow-overlap: false`, `text-optional: true`, `symbol-sort-key` по `tier`, `text-halo-color: "#F4F0E6"`). Подписи — WebGL-текст шрифтом сайта Jost 500 (локальные SDF-глифы `karta/glyphs/`, сборщик `Аннапурна/Система/рабочие/karta_step3/make_glyphs.py`).
+- **Без фильтров категорий:** никаких кнопок/пилюль «флора / фауна / …». Что видно — решает только зум (решение Алины 27.12).
+- **Точки привязки:** `peak`, `landmark`, `waterfall` → `icon-anchor: "bottom"`; `bird`, `flora`, `fauna`, `stone`, `phenomenon` → `icon-anchor: "center"`.
+- **Уровни зума (Шаг 3, по Вау-рейтингу v2):**
+  1. Сцена (видна всегда): главные пики (`peak`, `tier: 1`) + 8 главных «вау» (`tier: 1`: Торонг-Ла с флажками, Гранаты в реке, Монал, Яки, Йети, Шалиграм, Муктинатх 108, Рододендрон) + ключевые деревни (`village`, `tier: 1`). Иконки сцены не прячутся коллизиями (`icon-allow-overlap: true`), подписи — прячутся.
+  2. Средний зум (`tier: 2`, `z 10.6+`): остальные пики и все точки `tier: 2`, остальные деревни.
+  3. Ближний зум (`tier: 3`, `z 12.2+`): микро-находки.
+  Плавное появление — `icon-opacity`/`text-opacity` по зуму за 0.35 до порога. На старте грузится только `tier: 1`; `tier: 2/3` (источник, слой, картинки) подгружаются, когда пользователь приближает карту.
+- **Иллюстрации:** `karta/art/{icon}`. Список готовых файлов — `karta/art/manifest.json`; если файла в списке нет, в памяти строится техническая заглушка (прозрачный прямоугольник, пунктир `#1B1A18`, имя файла).
 
 ### 5. Google Earth и экспорт трека
 - Кнопка «Открыть в Google Earth» с динамической ссылкой по текущим координатам камеры (`https://earth.google.com/web/@{lat},{lng},{alt}a,{dist}d,35y,{bearing}h,{pitch}t,0r`).
@@ -38,7 +41,9 @@
 
 ### 6. Схема данных (`nepal/issledovaniya/karta/data/points.json`)
 GeoJSON `FeatureCollection`, где у каждой точки в `properties`:
-`id`, `category` (`peak` | `village` | `waterfall` | `landmark` | `bird` | `flora` | `stone` | `phenomenon`), `tier` (`1` | `2` | `3`), `anchor` (`"bottom"` | `"center"`), `icon` (имя `.webp`), `iconScale`, `elevation_m`, `day`, `chance`, `season` (`{ru, en}`), `title` (`{ru, en}`), `subtitle` (`{ru, en}`), `note` (`{ru, en}`), `facts` (`{ru: [], en: []}`).
+`id`, `category` (`peak` | `village` | `waterfall` | `landmark` | `bird` | `flora` | `fauna` | `stone` | `phenomenon`), `tier` (`1` | `2` | `3`), `anchor` (`"bottom"` | `"center"`), `icon` (имя `.webp`), `iconScale`, `elevation_m`, `day`, `chance`, `season` (`{ru, en}`), `title` (`{ru, en}`), `subtitle` (`{ru, en}`), `note` (`{ru, en}`), `facts` (`{ru: [], en: []}`).
 
 ### 7. Конвейер графики (на одном из следующих шагов)
 Скрипт `process_art.py` (Python 3.9 + Pillow + numpy + cv2 + cwebp) будем хранить ВНЕ git-репозитория (`Spatial Experience/Система/рабочие/karta_art/`), чтобы не раздувать `.git`.
+
+Доп. поля (Шаг 3): `label_by` — подпись деревни не дублируется, её даёт иконка с этим id; `merged` — какие старые точки слиты в эту; `legend`, `night`, `chance_note`. Категория `fauna` (звери, якорь `center`) — решение Алины 27.12.
