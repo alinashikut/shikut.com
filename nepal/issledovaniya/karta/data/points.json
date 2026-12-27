@@ -3611,7 +3611,13 @@
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.6353,
+     28.5236
+    ]
+   },
    "properties": {
     "id": "rupse_falls",
     "category": "waterfall",
@@ -3646,12 +3652,18 @@
     "source": "общие знания; координаты нужны",
     "icon_queue": 2,
     "draft_text": true,
-    "needs_coords": true
+    "coords_src": "ориентировочно, задача Алины 27.12 (Шаг 2) [?] сверить на месте"
    }
   },
   {
    "type": "Feature",
-   "geometry": null,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.413,
+     28.477
+    ]
+   },
    "properties": {
     "id": "marsyangdi_falls",
     "category": "waterfall",
@@ -3686,7 +3698,7 @@
     "source": "[?] точное место не выбрано",
     "icon_queue": 2,
     "draft_text": true,
-    "needs_coords": true
+    "coords_src": "ориентировочно, задача Алины 27.12 (Шаг 2) [?] сверить на месте"
    }
   },
   {
