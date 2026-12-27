@@ -1904,9 +1904,10 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
 </style>
 <style id="r31">
 /* r31 (27.12, Алина): первый экран — даты и барабаны у нижнего края экрана; подписи мелкими буквами; «ПОКРУТИ» меньше капсом */
-#head.b6hero{justify-content:flex-start!important;padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
-#head .b6-art{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0}
-#head .b6-bar{margin-top:auto!important;padding-top:18px;gap:14px!important}
+/* r31b (27.12 вечер, Алина): «слишком низко» — глаза и горы ровно как до r31 (раскладка первого экрана не тронута),
+   блок дат + барабаны + ПОКРУТИ только сдвинут вниз transform'ом (на раскладку и глаза не влияет): ≈ 50px на 932, ≈ 36px на 667 */
+#head .b6-bar{transform:translateY(clamp(0px,5.4svh,56px));margin-bottom:-16px}
+@media (max-width:380px){#head .b6-bar{margin-bottom:-8px}} /* компенсация: строка дат в r31 выше прежней, колонка центрируется — без этого глаза уезжают вверх на 4–8px */
 #head#head#head .b6-bar .b4-facts{text-transform:none!important;letter-spacing:.02em!important;font-size:14px!important;line-height:1.45!important;gap:2px 14px!important;padding:0 14px!important;max-width:100%;box-sizing:border-box;justify-content:center}
 #head#head#head .b6-bar .b4-facts li{white-space:nowrap;text-transform:none!important;letter-spacing:.02em!important;font-size:inherit!important;line-height:inherit!important;font-weight:400!important}
 #head#head#head .b6-bar .b4-facts li:first-child{flex-basis:100%;font-size:15px!important;letter-spacing:.03em!important}
