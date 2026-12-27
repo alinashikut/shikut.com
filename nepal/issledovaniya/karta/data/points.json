@@ -11,7 +11,8 @@
    "3": "z 12.2+"
   },
   "step4": "Аннапурна/Система/рабочие/karta_step4/patch_points.py: monal → Дхукур-Похари, точки Мананга/Браги разведены по долине (ориентировочно).",
-  "step5": "Аннапурна/Система/рабочие/karta_step5/patch_points.py: Муктинатх — 108 источников, огонь из воды и баня разведены по комплексу и Чонгуру (ориентировочно); Дарапани и Татопани (концы кольца) — tier 1."
+  "step5": "Аннапурна/Система/рабочие/karta_step5/patch_points.py: Муктинатх — 108 источников, огонь из воды и баня разведены по комплексу и Чонгуру (ориентировочно); Дарапани и Татопани (концы кольца) — tier 1.",
+  "step7b": "Аннапурна/Система/рабочие/karta_step7b/patch_points.py: incense — верёвочки в бумаге локта; новая точка phenomenon_women у Мананга (tier 2)."
  },
  "features": [
   {
@@ -3627,12 +3628,12 @@
      "en": "Stickless incense"
     },
     "subtitle": {
-     "ru": "можжевельник, рододендрон, полынь",
-     "en": "juniper, rhododendron, wormwood"
+     "ru": "верёвочки, скрученные в бумаге локта",
+     "en": "rope incense twisted in lokta paper"
     },
     "note": {
-     "ru": "Травы перетирают со смолой, раскатывают в «макаронины» и сушат на солнце. Продают связками у монастырей.",
-     "en": "Herbs are ground with resin, rolled into “noodles” and dried in the sun. Sold in bundles by monasteries."
+     "ru": "Травяной порошок насыпают в полоску тонкой бумаги локта и скручивают в тугую верёвочку, иногда сворачивают кольцом. Поджигают кончик — тлеет медленно, без палочки. Продают связками у монастырей.",
+     "en": "Herbal powder is laid on a strip of thin lokta paper and twisted into a tight rope, sometimes coiled. Light the tip and it smoulders slowly, no stick needed. Sold in bundles by the monasteries."
     },
     "facts": {
      "ru": [
@@ -3648,8 +3649,9 @@
      "mukti",
      "kagbeni"
     ],
-    "source": "исследование Алины «Промыслы»",
-    "icon_queue": 2
+    "source": "исследование Алины «Промыслы»; уточнение Алины 28.12.2026",
+    "icon_queue": 2,
+    "draft_text": true
    }
   },
   {
@@ -4041,6 +4043,59 @@
     "coords_src": "village:chame",
     "subcat": "fauna",
     "source": "Журнал_Gravity_Falls_v2 — сверить",
+    "icon_queue": 2,
+    "draft_text": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.0135,
+     28.6628
+    ]
+   },
+   "properties": {
+    "id": "phenomenon_women",
+    "category": "phenomenon",
+    "tier": 2,
+    "anchor": "center",
+    "icon": "phenomenon_women.webp",
+    "iconScale": 1,
+    "elevation_m": 3540,
+    "day": 10,
+    "chance": 5,
+    "season": {
+     "ru": "апрель 2027",
+     "en": "April 2027"
+    },
+    "title": {
+     "ru": "Женщины Мананга и Мустанга",
+     "en": "Women of Manang and Mustang"
+    },
+    "subtitle": {
+     "ru": "ребёнок за спиной, передник пангден",
+     "en": "a baby on the back, a pangden apron"
+    },
+    "note": {
+     "ru": "Малыша носят за спиной, подвязав шалью, — так и в поле, и у очага, и на тропе. Полосатый шерстяной передник пангден — знак замужней женщины; ткут его здесь же, на ручных станках.",
+     "en": "Babies ride on their mothers' backs, tied in a shawl, in the fields, by the hearth and on the trail. The striped woollen pangden apron is the sign of a married woman, woven right here on hand looms."
+    },
+    "facts": {
+     "ru": [
+      "Спросить разрешения, прежде чем фотографировать."
+     ],
+     "en": [
+      "Ask before taking a photo."
+     ]
+    },
+    "coords_src": "Шаг 7b: у Мананга, к западу от деревни (ориентировочно)",
+    "subcat": "people",
+    "also_at": [
+     "kagbeni"
+    ],
+    "source": "Алина, 28.12.2026",
     "icon_queue": 2,
     "draft_text": true
    }
