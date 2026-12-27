@@ -1902,19 +1902,62 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
 @keyframes r28lbImg{from{opacity:.25}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.b4lb[open],.b4lb[open]::backdrop,.dlb img.in{animation:none}}
 </style>
+<style id="r31">
+/* r31 (27.12, Алина): первый экран — даты и барабаны у нижнего края экрана; подписи мелкими буквами; «ПОКРУТИ» меньше капсом */
+#head.b6hero{justify-content:flex-start!important;padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+#head .b6-art{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0}
+#head .b6-bar{margin-top:auto!important;padding-top:18px;gap:14px!important}
+#head#head#head .b6-bar .b4-facts{text-transform:none!important;letter-spacing:.02em!important;font-size:14px!important;line-height:1.45!important;gap:2px 14px!important;padding:0 14px!important;max-width:100%;box-sizing:border-box;justify-content:center}
+#head#head#head .b6-bar .b4-facts li{white-space:nowrap;text-transform:none!important;letter-spacing:.02em!important;font-size:inherit!important;line-height:inherit!important;font-weight:400!important}
+#head#head#head .b6-bar .b4-facts li:first-child{flex-basis:100%;font-size:15px!important;letter-spacing:.03em!important}
+@media (max-width:380px){#head#head#head .b6-bar .b4-facts{font-size:13px!important;gap:0 10px!important}#head#head#head .b6-bar .b4-facts li:first-child{font-size:14px!important}}
+#head#head#head .b4-drums .dr-cap{font-size:10.5px!important;letter-spacing:.2em!important;text-transform:uppercase!important;font-weight:500!important;margin-top:2px}
+/* барабаны: спрайт поверх постера, видео больше не грузим */
+.b4-drums video{display:none!important}
+.b4-drums .dr-spr{position:absolute;inset:0;background:url("hero/drums_sprite.webp") 0 0/100% 2000% no-repeat;opacity:0;pointer-events:none}
+.b4-drums.play .dr-spr{opacity:1}
+.b4-drums{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* меню = заголовки разделов; переход по меню — заголовок сразу под меню (без двойного отступа) */
+html{scroll-padding-top:calc(var(--navh,60px) + 14px)!important}
+section[id],section{scroll-margin-top:0!important}
+.b4nav .b4-links a{white-space:nowrap}
+@media (max-width:860px){
+  .b4nav .b4-links{min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .b4nav .b4-links ul{justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;gap:20px;height:42px!important;padding-right:30px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .b4nav .b4-links ul::-webkit-scrollbar{display:none}
+  .b4nav .b4-links a::after{bottom:3px!important}
+}
+/* листалка дней под картой */
+.daychips.r31{display:block!important;margin:14px 0 0;padding:0}
+.r31-pg{display:flex;align-items:center;gap:8px}
+.r31-pg button.r31-ar{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line,#ddd);border-radius:7px;background:#fff;color:var(--chalk,#222);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
+.r31-pg button.r31-ar:disabled{opacity:.3;cursor:default}
+.r31-mid{flex:1 1 auto;min-width:0;text-align:center}
+.r31-ttl{font-size:16px;font-weight:500;color:var(--chalk,#222);line-height:1.25}
+.r31-ttl b{color:#C8161E;font-weight:500}
+.r31-meta{font-size:12.5px;color:var(--mist,#777);margin-top:2px}
+.r31-txt{font-size:14px;line-height:1.45;color:var(--chalk-soft,#444);margin:8px 2px 0;text-align:center;min-height:2.9em}
+.r31-dots{display:flex;justify-content:center;gap:5px;margin:10px 0 0}
+.r31-dots i{width:6px;height:6px;border-radius:50%;background:var(--line,#ddd);display:block}
+.r31-dots i.on{background:#C8161E}
+.r31-dots i.w{width:14px;border-radius:3px}
+.r31-sub{display:flex;justify-content:center;gap:16px;margin-top:8px}
+.r31-sub button{background:none;border:0;padding:4px 2px;font:inherit;font-size:12.5px;color:var(--mist,#777);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+.r31-sub button[aria-pressed="true"]{color:#C8161E}
+</style>
 </head>
 <body>
 
 <span id="top"></span>
 <div class="wrap">
-<nav class="topnav b4nav" id="topnav" aria-label="Разделы"><ul><li class="b4-back"><a class="b4-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.6V20h4.4v-5.2h3.2V20H18V9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li><li class="b4-links"><ul><li><a href="#map">Маршрут</a></li><li><a href="#program">Дни</a></li><li><a href="#inside">Находки</a></li><li><a href="#roles">Кто мы</a></li><li><a href="#price">Цена</a></li><li><a href="#faq">Вопросы</a></li></ul></li><li class="b4-lang" aria-label="Язык"><span aria-current="true">RU</span><span aria-hidden="true">·</span><a href="../../en/issledovaniya/programma/" hreflang="en" lang="en">EN</a></li><li class="nav-cta"><a href="#join">Хочу в экспедицию</a></li></ul></nav>
+<nav class="topnav b4nav" id="topnav" aria-label="Разделы"><ul><li class="b4-back"><a class="b4-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Наверх" title="Наверх"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.5 11.2 12 4l8.5 7.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.6V20h4.4v-5.2h3.2V20H18V9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></li><li class="b4-links"><ul><li><a href="#program">Дневник по дням</a></li><li><a href="#map">Маршрут</a></li><li><a href="#inside">Кого и что встретим</a></li><li><a href="#roles">Кто мы</a></li><li><a href="#price">Сколько стоит</a></li><li><a href="#faq">Вопросы</a></li></ul></li><li class="b4-lang" aria-label="Язык"><span aria-current="true">RU</span><span aria-hidden="true">·</span><a href="../../en/issledovaniya/programma/" hreflang="en" lang="en">EN</a></li><li class="nav-cta"><a href="#join">Хочу в экспедицию</a></li></ul></nav>
 
 
 <header class="b4hero b6hero" id="head">
   <h1 class="b4-vh">Кольцо Аннапурны — экспедиция в Непал, апрель 2027</h1>
   <!-- batch6: первый экран — рисунок Алины «глаза над горами»: горы — картинка на белом, глаза — живой SVG (как на /nepal/) -->
   <div class="b6-art"><svg class="b6-eyes" viewBox="120 70 2448 1480" role="img" aria-label="Глаза Будды над Гималаями — рисунок Алины" focusable="false"><image href="hero/b6_mountains.webp" x="120" y="920" width="2448" height="630"/><g transform="matrix(.588 0 0 .588 572 50)"><defs><clipPath id="b6-clip"><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z"/></clipPath></defs><path d="M1285,80 C1330,150 1402,222 1402,292 A117,117 0 1 1 1168,292 C1168,222 1240,150 1285,80 Z" fill="#111"/><path d="M1285,130 C1320,186 1370,242 1370,302 A85,85 0 1 1 1200,302 C1200,242 1250,186 1285,130 Z" fill="#C8161E"/><g><path d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z" fill="#C8161E"/><path d="M428,666 C520,606 640,594 720,596 C850,600 962,642 1044,692 C972,752 862,790 720,792 C590,792 482,742 428,666 Z" fill="#fff"/><g clip-path="url(#b6-clip)"><g class="be-ball"><g class="be-iris" data-side="l"><circle cx="735" cy="694" r="182" fill="#111"/><circle cx="745" cy="684" r="108" fill="#fff"/><circle cx="757" cy="672" r="86" fill="#111"/><path d="M700,650 A62,62 0 0 0 752,740" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g></g></g><path class="be-lidc" d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,700 880,640 720,640 C560,640 400,640 240,632 Z" fill="#111"/><path d="M232,568 C420,538 560,494 720,500 C930,510 1118,600 1214,760" fill="none" stroke="#C8161E" stroke-width="13" stroke-linecap="round"/><path d="M225,335 C330,270 520,205 720,215 C930,225 1120,380 1250,575 C1262,600 1235,615 1215,598 C1090,440 920,300 720,295 C540,290 380,330 262,375 C225,388 205,350 225,335 Z" fill="#111"/></g><g transform="matrix(-1 0 0 1 2576 0)"><path d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,792 880,826 720,824 C560,822 400,722 240,632 Z" fill="#111"/><path d="M302,634 C450,612 580,586 720,590 C880,594 1030,662 1166,749 C1030,771 880,796 720,796 C570,796 420,712 302,634 Z" fill="#C8161E"/><path d="M428,666 C520,606 640,594 720,596 C850,600 962,642 1044,692 C972,752 862,790 720,792 C590,792 482,742 428,666 Z" fill="#fff"/><g clip-path="url(#b6-clip)"><g class="be-ball"><g class="be-iris" data-side="r"><circle cx="735" cy="694" r="182" fill="#111"/><circle cx="745" cy="684" r="108" fill="#fff"/><circle cx="757" cy="672" r="86" fill="#111"/><path d="M700,650 A62,62 0 0 0 752,740" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g></g></g><path class="be-lidc" d="M240,632 C420,600 560,550 720,556 C900,562 1060,640 1192,756 C1040,700 880,640 720,640 C560,640 400,640 240,632 Z" fill="#111"/><path d="M232,568 C420,538 560,494 720,500 C930,510 1118,600 1214,760" fill="none" stroke="#C8161E" stroke-width="13" stroke-linecap="round"/><path d="M225,335 C330,270 520,205 720,215 C930,225 1120,380 1250,575 C1262,600 1235,615 1215,598 C1090,440 920,300 720,295 C540,290 380,330 262,375 C225,388 205,350 225,335 Z" fill="#111"/></g><path d="M1291,972 C1302,957 1281,942 1268,957 C1254,974 1276,998 1302,992 C1334,984 1344,940 1314,914 C1281,887 1224,903 1208,950 C1192,1001 1229,1042 1276,1052 C1303,1058 1322,1078 1301,1113 C1279,1152 1250,1183 1265,1233 C1277,1272 1300,1302 1289,1345" fill="none" stroke="#C8161E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-  <div class="b6-bar"><ul class="b4-facts"><li>≈ 30 марта — 15 апреля 2027</li><li>+3 дня гибкости</li><li>17 дней</li><li>до 8 человек</li><li>англоговорящий гид</li></ul><a class="b4-drums" id="drums" href="#intro" aria-label="Покрути молитвенные барабаны — и дальше, к рассказу об экспедиции"><span class="dr-box"><img src="hero/drums_poster.webp" width="720" height="330" alt="" decoding="async"><video muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="hero/drums_spin.mp4" type="video/mp4"><source src="hero/drums_spin.webm" type="video/webm"></video></span><span class="dr-cap">Покрути</span></a></div>
+  <div class="b6-bar"><ul class="b4-facts"><li>≈ 30 марта — 15 апреля 2027</li><li>+3 дня гибкости</li><li>17 дней</li><li>до 8 человек</li><li>англоговорящий гид</li></ul><a class="b4-drums" id="drums" href="#intro" aria-label="Покрути молитвенные барабаны — и дальше, к рассказу об экспедиции"><span class="dr-box"><img src="hero/drums_poster.webp" width="720" height="330" alt="" decoding="async"></span><span class="dr-cap">Покрути</span></a></div>
 </header>
 
 
@@ -1972,10 +2015,10 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
     <div class="ins-art ins-words b3-words" aria-label="Записка"><span>Какао на закате</span><span>Перевал на рассвете</span><span>Чай из облепихи</span><span>Яблочный пирог</span><span>И они</span><span>ГОРЫ</span></div>
     <div class="b3-gifts"><h3 class="b5-gh">Подарки, которые пригодятся</h3><p>От мастеров Патана и горных деревень — дарим в начале пути. Что-то тёплое для тропы и что-то, что приятно держать в руках.</p><p class="b9-secret">Что именно — секрет.</p><!-- batch5: место для фото подарков от Алины — вставить сюда <img src="gifts.jpg" alt="…"> --></div>
   </div>
-  <button type="button" class="jr-toggle" id="jr-open" aria-expanded="false" aria-controls="journal">Открыть полевой журнал</button>
+  <button type="button" class="jr-toggle" id="jr-open" aria-expanded="false" aria-controls="journal">Смотреть все находки</button>
   <div class="journal" id="journal" hidden>
     <div class="inside">
-    <article class="ins ins-field ins-wide"><div class="ins-art ins-grid ins-grid6" id="tz-field"></div><div class="ins-body"><span class="ins-k">полевой журнал натуралиста · что найдём на Кольце</span><h3 id="tz-field-h">Находки на тропе</h3><p>Двенадцать кадров для затравки. Дал бат будет везде, и всегда с добавкой.</p><a class="ins-more ins-btn" href="#field">смотреть все находки <span aria-hidden="true">↓</span></a></div></article>
+    
     </div>
     <div id="field">
       <div class="sec-head"><h2><span class="hu">Полевой журнал натуралиста</span></h2></div>
@@ -2029,7 +2072,7 @@ dialog figcaption,.dlb figcaption,.b4lb figcaption{display:none!important}
 
 <section id="faq">
   <div class="sec-head"><h2><span class="hu">Вопросы</span></h2></div>
-  <details class="qa"><summary>Нужна ли подготовка?</summary><p>Техника не нужна, нужна выносливость: в среднем 7 часов ходьбы в день. Самый трудный — перевал: выходим около четырёх утра, идём 8–10 часов. Выдерживаешь 3–5 часов подъёма — справишься, темп подстраиваем под группу.</p></details>
+  <details class="qa"><summary>Нужна ли подготовка?</summary><p>Техника не нужна, нужна выносливость: обычно 4–6 часов ходьбы в день. Самый трудный — перевал: выходим около четырёх утра, идём 8–10 часов. Выдерживаешь 3–5 часов подъёма — справишься, темп подстраиваем под группу.</p></details>
   <details class="qa"><summary>5 416 м — это опасно?</summary><p>Высоту набираем медленно: две ночи в Браге, выход к Ледяному озеру, запасной день после перевала. По самочувствию решает лицензированный гид. Страховка с эвакуацией обязательна — подскажем какую.</p></details>
   <details class="qa"><summary>Будет холодно?</summary><p>Внизу цветут рододендроны, наверху ещё зима: ночью в Торонг Педи сильный мороз. На Марди ночью было так холодно, что я не вылезла снимать звёзды, поэтому про спальник не шучу. Комнаты не отапливаются: нужен пуховик и спальник до −10 °C. Всё можно взять в аренду в Тамеле, поможем.</p></details>
   <details class="qa"><summary>Что нести самому?</summary><p>Свой рюкзак 6–8 кг: тёплое, вода, личное. Общие вещи несёт портер. Со снаряжением поможем — есть конструктор рюкзака и гайд.</p></details>
@@ -2465,12 +2508,26 @@ fetch("ring_route.json").then(function(r){ if(!r.ok) throw new Error(r.status); 
 }).catch(function(e){ var fb = document.getElementById("map-fallback"); fb.hidden = false; fb.textContent = "Данные карты не загрузились ("+e.message+")."; renderSpecies(); });
 
 function renderDayChips(){
-  var box = document.getElementById("daychips"); box.innerHTML = "";
-  var all = el("button",{type:"button",class:"chip","aria-pressed":String(SELDAY===null),text:"весь путь"}); all.addEventListener("click", function(){ selDay(null); }); box.appendChild(all); var top = el("button",{type:"button",class:"chip r29-top",text:"всё кольцо сверху"}); top.addEventListener("click", function(){ r29Top(); }); box.appendChild(top);
-  R.days.forEach(function(d){
-    var last = d.seq[d.seq.length-1]; var b = el("button",{type:"button",class:"chip","aria-pressed":String(SELDAY===d.n),title:"день "+d.n+": "+ru(d.km)+" км, набор "+d.up+" м, сброс "+d.dn+" м"},[el("b",{text:"день "+d.n}), " · "+PNAME[last]]);
-    b.addEventListener("click", function(){ selDay(d.n); }); box.appendChild(b);
-  });
+  /* r31: листалка дней «‹ день 7 ›» вместо россыпи кнопок: по порядку, с днём отдыха 13, коротко — что на этой точке */
+  var box = document.getElementById("daychips"); box.innerHTML = ""; box.classList.add("r31"); box.setAttribute("aria-label", 'Дни на тропе: листай');
+  var LINES = {5:'Чаме, 2 670 м — сосновый лес, берёзы с бумажной корой, первые виды на Аннапурну II',6:'Верхний Писанг, 3 300 м — яблоневые сады Бхратанга, тропа по скальной полке над рекой',7:'Нгавал, 3 660 м — верхняя тропа без машин, каменная деревня Гьяру, напротив Аннапурны',8:'Брага, 3 475 м — короткий день, долина Мананга, облепиха; к обеду на месте',9:'Ледяное озеро, 4 620 м — налегке к Кичо Тал, Гангапурна с ледником; ночуем снова в Браге',10:'Як Кхарка, 4 050 м — последние пекарни Мананга, пастбища, яки, голубые бараны',11:'Торонг Педи, 4 540 м — тихий день среди камней, последний лодж перед перевалом',12:'Торонг-Ла, 5 416 м — главный день: перевал на рассвете и спуск в Муктинатх',13:'Муктинатх, 3 760 м — отдыхаем: баня с травами, храм и 108 источников',14:'Кагбени → Марфа — спуск в пустыню Мустанга, шалиграмы в реке Кали-Гандаки'};
+  var ns = R.days.map(function(d){ return d.n; }); if(ns.indexOf(13)<0){ ns.push(13); ns.sort(function(a,b){ return a-b; }); }
+  var seq = [null].concat(ns), cur = (window.R31DAY===undefined) ? null : window.R31DAY, i = seq.indexOf(cur); if(i<0) i = 0;
+  function set(k){ window.R31DAY = seq[k]; var n = seq[k], has = n!==null && R.days.some(function(d){ return d.n===n; }); selDay(has ? n : null); }
+  var prev = el("button",{type:"button",class:"r31-ar","aria-label":'предыдущий день',text:"‹"}), next = el("button",{type:"button",class:"r31-ar","aria-label":'следующий день',text:"›"});
+  if(i===0) prev.disabled = true; if(i===seq.length-1) next.disabled = true;
+  prev.addEventListener("click", function(){ if(i>0) set(i-1); }); next.addEventListener("click", function(){ if(i<seq.length-1) set(i+1); });
+  var n = seq[i], d = R.days.filter(function(x){ return x.n===n; })[0], ttl, meta, txt;
+  if(n===null){ ttl = el("div",{class:"r31-ttl",text:'весь путь'}); meta = el("div",{class:"r31-meta",text:'12 дней в горах · ≈ 105 км · листай по дням'}); txt = null; }
+  else { ttl = el("div",{class:"r31-ttl"},[el("b",{text:'день'+" "+n}), " · "+(LINES[n]||"").split(" — ")[0]]);
+    meta = el("div",{class:"r31-meta",text: d ? (ru(d.km)+" км ·"+(d.up?" ↑"+d.up:"")+(d.dn?" ↓"+d.dn:"")+" м") : 'день без тропы'});
+    txt = el("p",{class:"r31-txt",text:(LINES[n]||"").split(" — ").slice(1).join(" — ")}); }
+  box.appendChild(el("div",{class:"r31-pg"},[prev, el("div",{class:"r31-mid","aria-live":"polite"},[ttl, meta]), next]));
+  if(txt) box.appendChild(txt);
+  var dots = el("div",{class:"r31-dots","aria-hidden":"true"}); seq.forEach(function(x,k){ dots.appendChild(el("i",{class:(k===0?"w":"")+(k===i?" on":"")})); }); box.appendChild(dots);
+  var sub = el("div",{class:"r31-sub"}); var all = el("button",{type:"button","aria-pressed":String(n===null),text:'весь путь'}); all.addEventListener("click", function(){ set(0); });
+  var top = el("button",{type:"button",class:"r29-top",text:'всё кольцо сверху'}); top.addEventListener("click", function(){ r29Top(); });
+  sub.appendChild(all); sub.appendChild(top); box.appendChild(sub);
 }
 function selDay(n){ SELDAY = n; SELPT = null; renderDayChips(); renderProfile(); paintRoute(true); if(MAPOK){ updateLabels(); dayLabel(); } }
 function dayLabel(){ if(!DL) return; if(SELDAY===null){ DL.remove(); return; } var d = R.days.filter(function(x){ return x.n===SELDAY; })[0]; var c = d.coords[Math.floor(d.coords.length/2)];
@@ -2968,15 +3025,29 @@ function openPanel(id, fly){
 renderField();
 
 
-/* top nav: scrollspy */
+/* top nav: scrollspy — r31: порядок как на странице, точка на разделе, который сейчас на экране; переход — заголовок сразу под меню */
 (function(){
   var nav = document.getElementById("topnav"); if(!nav) return;
-  nav.addEventListener("click", function(e){ var a = e.target.closest("a[href^='#']"); if(!a) return; var id = a.getAttribute("href").slice(1), t = id==="top" ? document.body : document.getElementById(id); if(!t) return; e.preventDefault(); var y = id==="top" ? 0 : t.getBoundingClientRect().top + window.scrollY - 50; window.scrollTo({top:y, behavior:"smooth"}); });
-  var links = [].slice.call(nav.querySelectorAll("a[href^='#']")).filter(function(a){ return a.getAttribute("href").length>1 && !a.classList.contains("brand"); });
+  function navH(){ return Math.round(nav.getBoundingClientRect().height); }
+  function head(t){ return t.querySelector(".sec-head h2, h2") || t; }
+  function goTo(id, smooth){ var t = document.getElementById(id); if(!t) return;
+    var y = Math.max(0, head(t).getBoundingClientRect().top + window.scrollY - navH() - 14);
+    window.scrollTo({top:y, behavior:smooth?"smooth":"auto"}); }
+  window.r31GoTo = goTo;
+  nav.addEventListener("click", function(e){ var a = e.target.closest("a[href^='#']"); if(!a) return; var id = a.getAttribute("href").slice(1);
+    if(id==="top"){ e.preventDefault(); e.stopImmediatePropagation(); window.scrollTo({top:0, behavior:"smooth"}); return; }
+    if(!document.getElementById(id)) return; e.preventDefault(); e.stopImmediatePropagation(); goTo(id, true); if(history.replaceState) history.replaceState(null, "", "#"+id); });
+  var links = [].slice.call(nav.querySelectorAll(".b4-links a[href^='#']"));
   var secs = links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
-  function spy(){ var cur = -1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top <= 90) cur = i; });
-    links.forEach(function(a,i){ if(i===cur){ if(a.getAttribute("aria-current")!=="true"){ a.setAttribute("aria-current","true"); var ul = a.parentNode.parentNode; var l = a.offsetLeft - 40; if(ul.scrollTo) ul.scrollTo({left:l, behavior:"smooth"}); } } else a.removeAttribute("aria-current"); }); }
-  window.addEventListener("scroll", spy, {passive:true}); window.addEventListener("hashchange", function(){ setTimeout(spy, 60); }); spy();
+  var last = null, tick = false;
+  function spy(){ tick = false; var line = navH() + Math.min(innerHeight*0.35, 220), cur = null, best = -1e9;
+    secs.forEach(function(s,i){ if(!s) return; var r = s.getBoundingClientRect(); if(r.top <= line && r.bottom > navH() && r.top > best){ best = r.top; cur = i; } });
+    if(cur === last) return; last = cur;
+    links.forEach(function(a,i){ if(i===cur){ a.setAttribute("aria-current","true"); var ul = a.parentNode.parentNode; if(ul.scrollTo) ul.scrollTo({left:Math.max(0, a.offsetLeft - (ul.clientWidth - a.offsetWidth)/2), behavior:"smooth"}); } else a.removeAttribute("aria-current"); }); }
+  window.addEventListener("scroll", function(){ if(!tick){ tick = true; requestAnimationFrame(spy); } }, {passive:true});
+  window.addEventListener("resize", spy); window.addEventListener("hashchange", function(){ setTimeout(spy, 60); });
+  if(location.hash && location.hash.length>1 && document.getElementById(location.hash.slice(1))) window.addEventListener("load", function(){ setTimeout(function(){ goTo(location.hash.slice(1), false); spy(); }, 300); });
+  spy();
 })();
 /* ==== r29-map ==== */
 /* r29 27.12: КАРТА — (1) рисованный обзор внутри самой карты: при отдалении снимок и рельеф плавно растворяются,
@@ -3149,7 +3220,7 @@ window.__r29 = {map: function(){ return MAP; }, top: function(){ r29Top(); }};
   if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{rootMargin:"0px 0px -10% 0px"}); [].forEach.call(says,function(s){ io.observe(s); }); }
   else [].forEach.call(says,function(s){ s.classList.add("in"); });
   var j=document.getElementById("journal"), op=document.getElementById("jr-open"); if(!j||!op) return;
-  function set(open){ j.hidden=!open; op.setAttribute("aria-expanded",String(open)); op.textContent=open?"Закрыть журнал":"Открыть полевой журнал"; }
+  function set(open){ j.hidden=!open; op.setAttribute("aria-expanded",String(open)); op.textContent=open?"Закрыть журнал":"Смотреть все находки"; }
   op.addEventListener("click",function(){ set(j.hidden); });
   [].forEach.call(j.querySelectorAll(".jr-close"),function(b){ b.addEventListener("click",function(){ set(false); op.scrollIntoView({block:"center"}); }); });
   window.openJournal=function(){ set(true); };
@@ -3183,6 +3254,7 @@ window.__r29 = {map: function(){ return MAP; }, top: function(){ r29Top(); }};
   var nav=document.getElementById("topnav"); if(nav) nav.addEventListener("click",function(e){
     var a=e.target.closest("a[href^='#']"); if(!a) return; var id=a.getAttribute("href").slice(1), t=id==="top"?null:document.getElementById(id); if(id!=="top"&&!t) return;
     e.preventDefault(); e.stopImmediatePropagation();
+    if(t&&window.r31GoTo){ window.r31GoTo(id,!matchMedia("(prefers-reduced-motion: reduce)").matches); if(history.replaceState) history.replaceState(null,"","#"+id); return; }
     var y=t?t.getBoundingClientRect().top+scrollY-nav.getBoundingClientRect().height-14:0;
     window.scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   },true);
@@ -3257,43 +3329,26 @@ window.__r29 = {map: function(){ return MAP; }, top: function(){ r29Top(); }};
 })();
 </script>
 <script id="drums">
-/* 26.12 w2: молитвенные барабаны — анимация Алины (hero/drums_spin.mp4/.webm, 2.2 с, из Проект/Исходники/барабаны_молитвенные_анимация_2026-12-26.mp4).
-   Покой — постер (первый чистый кадр). Тап/клик/свайп → видео один раз → плавная прокрутка к следующему блоку (#intro, не к заявке).
-   reduced-motion — видео не грузится, тап просто прокручивает. */
+/* r31 (27.12): барабаны — спрайт из 20 кадров анимации Алины (hero/drums_sprite.webp), без видео: крутятся сразу на касание, ≈ 1,2 с (два оборота, быстрее прежнего),
+   потом страница плавно едет к рассказу (#intro). Свайп страницы по барабанам — только крутит, не уводит. reduced-motion — без анимации, тап прокручивает. */
 (function(){
-  /* r27: без задержки — видео грузится сразу (preload=auto), декодер прогревается (play→pause на 0), старт на pointerdown; начало ролика обрезано на 0,2 с.
-     Прокрутка к рассказу — только если это был тап/свайп, а не начало прокрутки страницы. */
   var a=document.getElementById("drums"); if(!a) return;
-  var v=a.querySelector("video"), RMq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
+  var box=a.querySelector(".dr-box"), RMq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
   function rm(){ return !!(RMq&&RMq.matches); }
-  function go(smooth){ var t=document.getElementById("intro"); if(!t) return;
-    var nav=document.getElementById("topnav"), h=nav?nav.getBoundingClientRect().height:0;
-    window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-h), behavior:smooth?"smooth":"auto"}); }
-  var ready=false, warm=false, busy=false, want=false, safety=0;
-  function prep(){ if(ready||!v||rm()) return; ready=true; v.muted=true; v.setAttribute("playsinline",""); v.preload="auto"; try{ v.load(); }catch(e){}
-    v.addEventListener("canplay",function w(){ v.removeEventListener("canplay",w); if(warm||busy) return; warm=true;
-      var p=v.play(); if(p&&p.then) p.then(function(){ if(!busy){ v.pause(); try{ v.currentTime=0; }catch(e){} } }).catch(function(){}); else { v.pause(); } }); }
-  if(v&&!rm()){ v.preload="auto"; prep(); }
-  function end(){ if(!busy) return; busy=false; clearTimeout(safety); a.classList.remove("play");
-    try{ v.pause(); v.currentTime=0; }catch(e){} if(want){ want=false; go(true); } }
-  function spin(nav){
-    if(nav) want=true;
-    if(!v||rm()){ if(want){ want=false; go(false); } return; }
-    if(busy) return; busy=true; prep();
-    a.classList.add("play"); v.onended=end;
-    try{ if(v.currentTime>0.05) v.currentTime=0; }catch(e){}
-    var p=v.play(); if(p&&p.catch) p.catch(function(){ a.classList.remove("play"); busy=false; if(want){ want=false; go(true); } });
-    safety=setTimeout(end,4000);
-  }
+  var N=20, FPS=34, LOOPS=2, spr=document.createElement("span"); spr.className="dr-spr"; spr.setAttribute("aria-hidden","true"); box.appendChild(spr);
+  var img=new Image(), loaded=false; img.onload=function(){ loaded=true; a.classList.add("spr-ok"); }; img.decoding="async"; img.src="hero/drums_sprite.webp";
+  function go(){ if(window.r31GoTo){ window.r31GoTo("intro", true); return; } var t=document.getElementById("intro"); if(t) t.scrollIntoView({behavior:"smooth"}); }
+  var raf=0, t0=0, want=false;
+  function frame(t){ if(!t0) t0=t; var k=Math.floor((t-t0)*FPS/1000);
+    if(k>=N*LOOPS){ spr.style.backgroundPositionY="0%"; a.classList.remove("play"); raf=0; t0=0; if(want){ want=false; go(); } return; }
+    spr.style.backgroundPositionY=((k%N)/(N-1)*100)+"%"; raf=requestAnimationFrame(frame); }
+  function spin(){ if(rm()||!loaded){ return false; } if(raf){ t0=performance.now()-N*1000/FPS*0.5; return true; } a.classList.add("play"); t0=0; raf=requestAnimationFrame(frame); return true; }
   var sx=0, sy=0, down=false, moved=false;
-  a.addEventListener("pointerdown",function(e){ if(e.button>0) return; down=true; moved=false; want=false; sx=e.clientX; sy=e.clientY; spin(false); },{passive:true});
-  a.addEventListener("pointermove",function(e){ if(!down) return; var dx=e.clientX-sx, dy=e.clientY-sy;
-    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)) moved=true;
-    else if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*1.3){ want=true; } },{passive:true});
-  a.addEventListener("pointerup",function(){ if(down&&!moved){ want=true; if(!busy) end_or_go(); } down=false; },{passive:true});
+  a.addEventListener("pointerdown",function(e){ if(e.button>0) return; down=true; moved=false; want=false; sx=e.clientX; sy=e.clientY; spin(); },{passive:true});
+  a.addEventListener("pointermove",function(e){ if(!down) return; var dx=e.clientX-sx, dy=e.clientY-sy; if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)) moved=true; },{passive:true});
+  a.addEventListener("pointerup",function(){ if(down&&!moved){ if(raf) want=true; else go(); } down=false; },{passive:true});
   a.addEventListener("pointercancel",function(){ down=false; },{passive:true});
-  function end_or_go(){ if(want){ want=false; go(true); } }
-  a.addEventListener("click",function(e){ e.preventDefault(); if(e.detail===0) spin(true); });
+  a.addEventListener("click",function(e){ e.preventDefault(); if(e.detail===0){ if(spin()) want=true; else go(); } });
 })();
 /* шапка: «Хочу в экспедицию» и камни — только после первого экрана */
 (function(){
