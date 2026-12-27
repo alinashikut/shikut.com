@@ -1,4 +1,4 @@
-/* Карта Кольца — Шаг 4. Цвета: акцент — красный со страницы сайта. */
+/* Карта Кольца — Шаг 5 (вуаль под кнопками при открытой шторке, лента дней без пунктирных рамок). Цвета: акцент — красный со страницы сайта. */
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}
@@ -54,13 +54,21 @@ body{overflow:hidden;overscroll-behavior:none}
 .kdays-row{pointer-events:auto;display:flex;gap:4px;max-width:100%;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px}
 .kdays-row::-webkit-scrollbar{display:none}
 .karta .kday{flex:0 0 auto;min-width:32px;height:32px;padding:0 4px;font:400 12px/1 var(--f-mono);letter-spacing:0}
-.karta .kday.is-off{border-style:dashed;color:rgba(27,26,24,.55)}
+/* Шаг 5: дни без пешего отрезка (1–4, 13, 15–17) выглядят как остальные — без пунктирных рамок-заглушек */
 .karta .kday[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:var(--accent);border-style:solid}
 .kdays-info{pointer-events:auto;margin:0;max-width:100%;padding:7px 10px;background:var(--paper);border:1px solid var(--ink);font:400 13px/1.35 var(--f-serif);display:flex;flex-wrap:wrap;gap:2px 10px}
 .kdays-info b{font:500 12px/1.6 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .kdays-info .kd-num{font:400 12px/1.6 var(--f-mono)}
 .kdays-info[hidden]{display:none}
 
+/* Шаг 5: вуаль под верхними кнопками на телефоне при открытой шторке — подписи карты, срезанные краем, уходят под мягкий
+   градиент цвета бумаги и не спорят с текстом кнопок Earth/KML. Только цвет фона, без рисунка. */
+.karta-veil{display:none}
+@media (max-width:899px){
+  .karta-veil{display:block;position:absolute;z-index:3;left:0;right:0;top:0;height:calc(150px + env(safe-area-inset-top));pointer-events:none;
+    background:linear-gradient(to bottom,rgba(244,240,230,.94) 0,rgba(244,240,230,.82) 55%,rgba(244,240,230,0) 100%);opacity:0;transition:opacity .3s ease}
+  .karta.has-card .karta-veil{opacity:1}
+}
 /* на телефоне Earth/KML уезжают наверх влево, низ — ленте дней */
 @media (max-width:899px){
   .karta-out{top:max(12px,env(safe-area-inset-top));bottom:auto;right:auto;flex-direction:column;align-items:flex-start}

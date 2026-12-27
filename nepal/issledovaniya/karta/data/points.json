@@ -10,7 +10,8 @@
    "2": "z 10.6+",
    "3": "z 12.2+"
   },
-  "step4": "Аннапурна/Система/рабочие/karta_step4/patch_points.py: monal → Дхукур-Похари, точки Мананга/Браги разведены по долине (ориентировочно)."
+  "step4": "Аннапурна/Система/рабочие/karta_step4/patch_points.py: monal → Дхукур-Похари, точки Мананга/Браги разведены по долине (ориентировочно).",
+  "step5": "Аннапурна/Система/рабочие/karta_step5/patch_points.py: Муктинатх — 108 источников, огонь из воды и баня разведены по комплексу и Чонгуру (ориентировочно); Дарапани и Татопани (концы кольца) — tier 1."
  },
  "features": [
   {
@@ -371,7 +372,7 @@
    "properties": {
     "id": "v_dharapani",
     "category": "village",
-    "tier": 2,
+    "tier": 1,
     "anchor": "bottom",
     "icon": null,
     "iconScale": 1,
@@ -890,7 +891,7 @@
    "properties": {
     "id": "v_tatopani",
     "category": "village",
-    "tier": 2,
+    "tier": 1,
     "anchor": "bottom",
     "icon": null,
     "iconScale": 1,
@@ -1706,8 +1707,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.86614,
-     28.81362
+     83.8714,
+     28.8167
     ]
    },
    "properties": {
@@ -1740,7 +1741,7 @@
      "ru": [],
      "en": []
     },
-    "coords_src": "village:mukti",
+    "coords_src": "Шаг 5, разведено по комплексу Муктинатха (ориентировочно): храм Вишну, 108 струй — верхний уступ комплекса",
     "subcat": "sacred",
     "source": "Находки 27.12 №14",
     "icon_queue": 1,
@@ -1915,8 +1916,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.86451,
-     28.81919
+     83.8682,
+     28.8157
     ]
    },
    "properties": {
@@ -1953,7 +1954,7 @@
       "Quietly watch water and fire living together."
      ]
     },
-    "coords_src": "village:mukti",
+    "coords_src": "Шаг 5, разведено по комплексу Муктинатха (ориентировочно): Джвала-Маи, ниже храма, у ворот комплекса на тропе из Ранипаувы",
     "subcat": "sacred",
     "also_at": [],
     "source": "общие знания",
@@ -2205,8 +2206,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     83.86519,
-     28.81913
+     83.8722,
+     28.825
     ]
    },
    "properties": {
@@ -2239,7 +2240,7 @@
      "ru": [],
      "en": []
     },
-    "coords_src": "village:mukti",
+    "coords_src": "Шаг 5, разведено по комплексу Муктинатха (ориентировочно): баня при Panorama Inn Mustang, Чонгур, ~0,9 км к северу от храма",
     "subcat": "ritual",
     "source": "Находки 27.12 №15; «Входит» на странице",
     "icon_queue": 1,

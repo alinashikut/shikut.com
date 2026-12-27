@@ -1,4 +1,4 @@
-/* Карта Кольца Аннапурны — Шаг 4: рельеф (чистая копия DEM в ./dem), горизонтали, трек, Google Earth, KML,
+/* Карта Кольца Аннапурны — Шаг 5 (камера обзора на телефоне, мелкие значки на обзоре, без рамок-заглушек в ленте дней); Шаг 4: рельеф (чистая копия DEM в ./dem), горизонтали, трек, Google Earth, KML,
    точки data/points.json — только WebGL symbol-слои, 3 уровня зума;
    карточка полевого дневника (панель справа / bottom sheet) и лента дней трека. */
 (function () {
@@ -165,11 +165,15 @@
     R.days.forEach(function (d) { d.coords.forEach(function (c) { b.extend(c); }); });
     return b;
   }
-  /* Поля под кнопки и ленту дней. На узком экране: сверху — кнопки Earth/KML слева и столбик +/–/3D справа, снизу — лента дней.
-     Обзор «Всё Кольцо» на 375 px упирается в minZoom 8.0 (ниже у DEM нет тайлов), поэтому поля минимальные. */
+  /* Поля под кнопки и ленту дней. На узком экране (Шаг 5) поля меряются по самим кнопкам: сверху — низ столбика +/–/3D/«Всё Кольцо»,
+     снизу — верх ленты дней; по бокам — запас под подписи крайних точек (Марфа, Шалиграм, Чаме), чтобы они не резались краем. */
   function pad() {
     var w = map.getContainer().clientWidth, h = map.getContainer().clientHeight;
-    return w < 600 ? { top: 96, bottom: 96, left: 6, right: 6 } : { top: Math.round(h * .1), bottom: Math.round(h * .14), left: Math.round(w * .08), right: Math.round(w * .08) };
+    if (w >= 600) return { top: Math.round(h * .1), bottom: Math.round(h * .14), left: Math.round(w * .08), right: Math.round(w * .08) };
+    var top = 96, bottom = 96, c = document.querySelector(".karta-ctrl"), d = document.querySelector(".kdays-row");
+    if (c) top = Math.round(c.getBoundingClientRect().bottom) + 12;
+    if (d && d.offsetHeight) bottom = Math.round(h - d.getBoundingClientRect().top) + 12;
+    return { top: top, bottom: bottom, left: 40, right: 40 };
   }
   function addPad(a, b) { return { top: a.top + b.top, bottom: a.bottom + b.bottom, left: a.left + b.left, right: a.right + b.right }; }
   /* «Всё Кольцо»: пеший трек + западная дуга до Татопани (Джомсом, Марфа, Шалиграм у Кагбени) */
@@ -216,8 +220,9 @@
   /* размер заглушки/иконки в CSS-px: пики — горизонтальные (тип A), ориентиры и водопады — на ровном нижнем крае (B),
      птицы, флора, фауна, камни, явления — виньетка по центру (C) */
   function boxOf(cat) { return cat === "peak" ? [76, 44] : CENTER[cat] ? [52, 52] : [56, 50]; }
-  /* Шаг 4: добавлена ступень z 8 (обзор телефона ≈ 8.45): рамки сцены мельче, чтобы ключевые «вау» помещались рядом */
-  var ZS = [8, 8.5, Z2, Z3, 14], ICON = [0.5, 0.62, 0.8, 1, 1.2], TXT = [10, 10.5, 11.5, 12.5, 13];
+  /* Шаг 5: значки на общем зуме мельче (обзор телефона z ≈ 9.2, десктопа ≈ 9.4), чтобы сцена не забивала кольцо;
+     с z 10.6 — прежние размеры Шага 4 */
+  var ZS = [8, 9.3, Z2, Z3, 14], ICON = [0.4, 0.5, 0.8, 1, 1.2], TXT = [10, 10.5, 11.5, 12.5, 13];
   function byZoom(vals) { var e = ["interpolate", ["linear"], ["zoom"]]; ZS.forEach(function (z, i) { e.push(z, vals[i]); }); return e; }
   /* подпись под иконкой: у центральной — на половину высоты иконки ниже точки, у нижней — сразу под точкой */
   function textOffset() {
@@ -397,6 +402,7 @@
       if (done) break;
     }
     map.jumpTo(saved);
+    if (opt.dry) return cam;
     if (opt.duration) map.easeTo(Object.assign({ duration: opt.duration, essential: true }, cam));
     else map.jumpTo(cam);
     return cam;
@@ -407,10 +413,34 @@
     return out.concat(state.west || []);
   }
   state.fitCam = fitCam;
+  /* Шаг 5. Обзор «Всё Кольцо»: кольцо вытянуто с запада на восток (≈ 70 × 40 км), а экран телефона — вертикальный.
+     С севером вверху на 375 px кольцо упирается в ширину и занимает треть высоты. Поэтому в 3D камера примеряет два ракурса —
+     обычный (север вверху, BEARING3D) и «с востока» (запад вверху: начало трека у Дарапани внизу, перевал и Муктинатх выше,
+     Марфа у верхнего края) — и берёт тот, где кольцо крупнее. На широком экране выигрывает обычный, на телефоне — повёрнутый.
+     Наклон на обзоре телефона мягче (OV_PITCH_NARROW), чтобы ближний край листа не раздувался и не вылезал за экран. */
+  var OV_BEARINGS = [BEARING3D, -90], OV_PITCH_NARROW = 42, OV_GAIN = 0.25;
+  function overviewCam() {
+    var coords = ringCoords(), p = fitPad();
+    if (!state.is3d) return fitCam(coords, p, { pitch: 0, bearing: 0, maxZoom: 11.5, dry: true });
+    var W = map.getContainer().clientWidth, H = map.getContainer().clientHeight, narrow = W < 600, best = null;
+    /* повёрнутый ракурс примеряется только на вертикальном экране; десктоп и альбомная ориентация — всегда север вверху */
+    (H > W ? OV_BEARINGS : [BEARING3D]).forEach(function (b, i) {
+      /* в повёрнутом ракурсе справа — север: подпись Муктинатха уходит вправо от точки, ей нужен запас (375 px → +14, 430 → +24;
+         больше на 375 нельзя — подпись уступает рамкам перевала и Шалиграма и пропадает) */
+      var pp = narrow && b === -90 ? Object.assign({}, p, { right: p.right + Math.max(0, Math.round(W * 0.18 - 53)) }) : p;
+      var cam = fitCam(coords, pp, { pitch: narrow ? OV_PITCH_NARROW : PITCH3D, bearing: b, maxZoom: 11.5, dry: true });
+      if (!best || cam.zoom > best.zoom + (i ? OV_GAIN : 0)) best = cam;
+    });
+    return best;
+  }
   function resetCam(animate) {
     if (!state.route) return;
-    fitCam(ringCoords(), fitPad(), { pitch: state.is3d ? PITCH3D : 0, bearing: state.is3d ? BEARING3D : 0, duration: animate ? 900 : 0, maxZoom: 11.5 });
+    var cam = overviewCam();
+    state.overview = { zoom: +cam.zoom.toFixed(2), bearing: cam.bearing, pitch: cam.pitch };
+    if (animate) map.easeTo(Object.assign({ duration: 900, essential: true }, cam));
+    else map.jumpTo(cam);
   }
+  state.resetCam = resetCam;
   function set3d(on) {
     state.is3d = on;
     var b = document.querySelector("[data-act=dim]");
