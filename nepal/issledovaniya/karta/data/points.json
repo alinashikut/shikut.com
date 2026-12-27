@@ -9,7 +9,8 @@
    "1": "сцена (всегда)",
    "2": "z 10.6+",
    "3": "z 12.2+"
-  }
+  },
+  "step4": "Аннапурна/Система/рабочие/karta_step4/patch_points.py: monal → Дхукур-Похари, точки Мананга/Браги разведены по долине (ориентировочно)."
  },
  "features": [
   {
@@ -1601,8 +1602,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.215,
-     28.565
+     84.1835,
+     28.5985
     ]
    },
    "properties": {
@@ -1639,7 +1640,7 @@
       "Silence at dawn; if you hear an alarm call, freeze. On Mardi, Nepalis pointed out a danphe to us right on the trail — ask the locals"
      ]
     },
-    "coords_src": "village:chame",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): лес Дхукур-Похари, тропа дня 6",
     "subcat": "bird",
     "source": "исследование Алины · фото: H005, Public domain",
     "icon_queue": 2
@@ -1964,8 +1965,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.02467,
-     28.66868
+     84.006,
+     28.6545
     ]
    },
    "properties": {
@@ -2002,7 +2003,7 @@
       "Look up after 10 a.m.: a wingspan of almost 3 metres and a wedge-shaped tail"
      ]
     },
-    "coords_src": "village:manang",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): скалы у озера Гангапурны (смотровая Чонгкор)",
     "subcat": "bird",
     "source": "исследование Алины · фото: Giles Laurent, CC BY-SA 4.0",
     "icon_queue": 1
@@ -2062,8 +2063,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.02581,
-     28.66743
+     84.0005,
+     28.6905
     ]
    },
    "properties": {
@@ -2100,7 +2101,7 @@
       "Only a handful of people see one each season. Realistically — tracks in the snow and herders' stories"
      ]
     },
-    "coords_src": "village:manang",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): северные склоны над Гунсангом, тропа дня 10",
     "subcat": "fauna",
     "source": "исследование Алины · фото: Tambako The Jaguar, CC BY-SA 2.0",
     "icon_queue": 2,
@@ -2388,8 +2389,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.04069,
-     28.65407
+     84.0392,
+     28.664
     ]
    },
    "properties": {
@@ -2422,7 +2423,7 @@
      "ru": [],
      "en": []
     },
-    "coords_src": "village:braga",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): монастырь на скале над Брагой (северный склон)",
     "subcat": "monastery",
     "source": "PNOTE.braga",
     "icon_queue": 2,
@@ -2861,8 +2862,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.012,
-     28.6735
+     84.0215,
+     28.6815
     ]
    },
    "properties": {
@@ -2899,7 +2900,7 @@
       "Walk up in the morning on the acclimatisation day and leave a donation."
      ]
     },
-    "coords_src": "Шаг 3, ориентировочно",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): Пракен-гомпа на склоне над Манангом",
     "source": "Вау-рейтинг v2 (27.12.2026)",
     "icon_queue": 1,
     "draft_text": true,
@@ -2965,8 +2966,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.02091,
-     28.66814
+     84.006,
+     28.67
     ]
    },
    "properties": {
@@ -3003,7 +3004,7 @@
       "Ask the lodge for dal with jimbu."
      ]
     },
-    "coords_src": "village:manang",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): склоны к западу от Мананга, к Тенки",
     "subcat": "herb",
     "also_at": [
      "kagbeni",
@@ -3284,8 +3285,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.02172,
-     28.66346
+     84.0205,
+     28.6612
     ]
    },
    "properties": {
@@ -3322,7 +3323,7 @@
       "Try tsampa with tea — warm, straight from the mill."
      ]
     },
-    "coords_src": "village:manang",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): чайные дома в нижней части Мананга, у реки",
     "subcat": "food",
     "also_at": [
      "mukti",
@@ -3602,8 +3603,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     84.03778,
-     28.65724
+     84.0315,
+     28.6595
     ]
    },
    "properties": {
@@ -3640,7 +3641,7 @@
       "Buy a bundle from the monks for evenings in the lodges."
      ]
     },
-    "coords_src": "village:braga",
+    "coords_src": "Шаг 4, разведено по местности (ориентировочно): между Брагой и Манангом, у тропы",
     "subcat": "craft",
     "also_at": [
      "mukti",

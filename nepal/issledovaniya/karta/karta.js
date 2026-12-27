@@ -1,5 +1,6 @@
-/* Карта Кольца Аннапурны — Шаг 3: рельеф (чистая копия DEM в ./dem), горизонтали, трек, Google Earth, KML,
-   точки data/points.json — только WebGL symbol-слои, 3 уровня зума. Карточка дневника — Шаг 4. */
+/* Карта Кольца Аннапурны — Шаг 4: рельеф (чистая копия DEM в ./dem), горизонтали, трек, Google Earth, KML,
+   точки data/points.json — только WebGL symbol-слои, 3 уровня зума;
+   карточка полевого дневника (панель справа / bottom sheet) и лента дней трека. */
 (function () {
   "use strict";
 
@@ -8,12 +9,34 @@
     ru: { title: "Карта Кольца Аннапурны", reset: "Всё Кольцо", earth: "Открыть в Google Earth", kml: "Скачать трек (.kml)",
           zin: "Приблизить", zout: "Отдалить", to2d: "2D", to3d: "3D", map: "Карта Кольца Аннапурны",
           err: "Карта не загрузилась. Обновите страницу или откройте её в другом браузере.",
-          day: "День", kmlName: "Кольцо Аннапурны — наш трек", kmlDesc: "Весна 2027 · 30.03–15.04 · shikut.com" },
+          day: "День", kmlName: "Кольцо Аннапурны — наш трек", kmlDesc: "Весна 2027 · 30.03–15.04 · shikut.com",
+          close: "Закрыть", days: "Дни трека", alt: "Высота", when: "День", chance: "Шанс", season: "Когда", facts: "Заметки",
+          of5: "из 5", legend: "легенда — шанса нет, есть рассказы", km: "км", noTrack: "без пешего отрезка", offMap: "Катманду — за краем карты",
+          night: "ночуем", cat: { peak: "Вершина", village: "Деревня", waterfall: "Водопад", landmark: "Место", bird: "Птица",
+            flora: "Растение", fauna: "Зверь", stone: "Камень", phenomenon: "Явление" } },
     en: { title: "Annapurna Circuit map", reset: "Whole circuit", earth: "Open in Google Earth", kml: "Download track (.kml)",
           zin: "Zoom in", zout: "Zoom out", to2d: "2D", to3d: "3D", map: "Annapurna Circuit map",
           err: "The map did not load. Refresh the page or open it in another browser.",
-          day: "Day", kmlName: "Annapurna Circuit — our track", kmlDesc: "Spring 2027 · 30 Mar – 15 Apr · shikut.com" }
+          day: "Day", kmlName: "Annapurna Circuit — our track", kmlDesc: "Spring 2027 · 30 Mar – 15 Apr · shikut.com",
+          close: "Close", days: "Trek days", alt: "Altitude", when: "Day", chance: "Chance", season: "When", facts: "Notes",
+          of5: "of 5", legend: "a legend — no odds, only stories", km: "km", noTrack: "no walking section", offMap: "Kathmandu — off the map",
+          night: "overnight", cat: { peak: "Peak", village: "Village", waterfall: "Waterfall", landmark: "Place", bird: "Bird",
+            flora: "Plant", fauna: "Animal", stone: "Stone", phenomenon: "Moment" } }
   }[LANG];
+
+  /* 17 дней программы — названия со страницы programma (RU/EN). place — куда вести камеру, если пешего отрезка в ring_route.json нет. */
+  var DAYS = [
+    { ru: "Патан", en: "Patan" }, { ru: "Тамель", en: "Thamel" }, { ru: "Покхара", en: "Pokhara", place: "v_pokhara" },
+    { ru: "Дарапани", en: "Dharapani", place: "v_dharapani" }, { ru: "Чаме", en: "Chame" }, { ru: "Верхний Писанг", en: "Upper Pisang" },
+    { ru: "Нгавал", en: "Ngawal" }, { ru: "Брага", en: "Braga" }, { ru: "Ледяное озеро", en: "Ice Lake" }, { ru: "Як Кхарка", en: "Yak Kharka" },
+    { ru: "Торонг Педи", en: "Thorong Phedi" }, { ru: "Перевал Торонг-Ла", en: "Thorong La pass" }, { ru: "Муктинатх", en: "Muktinath", place: "v_mukti" },
+    { ru: "Кагбени → Марфа", en: "Kagbeni → Marpha" }, { ru: "Татопани", en: "Tatopani", place: "v_tatopani" },
+    { ru: "Покхара", en: "Pokhara", place: "v_pokhara" }, { ru: "Покхара", en: "Pokhara", place: "v_pokhara" }
+  ];
+  /* Вау-рейтинг v2 (Аннапурна/Система/рабочие/karta_wow): порядок важности находок сцены. 1–6 — ключевые, видны с обзора;
+     7–8 — второстепенные заглушки сцены, проявляются с z 10.5 (на обзоре не налезают на ключевые и на подписи пиков). */
+  var WOW = { thorong_pass: 1, gneiss: 2, monal: 3, yak: 4, yeti: 5, shaligram: 6, springs108: 7, rhododendron: 8 };
+  var Z1B = 10.5, T1_LABELS = 9.6;
 
   document.documentElement.lang = LANG;
   document.title = T.title;
@@ -26,6 +49,7 @@
   function cssVar(n) { return css.getPropertyValue(n).trim(); }
   var PAPER = cssVar("--paper") || "#F4F0E6";
   var INK = cssVar("--ink") || "#1B1A18";
+  var ACCENT = cssVar("--accent") || "#C8161E";
   function inkA(a) {
     var h = INK.replace("#", "");
     return "rgba(" + parseInt(h.slice(0, 2), 16) + "," + parseInt(h.slice(2, 4), 16) + "," + parseInt(h.slice(4, 6), 16) + "," + a + ")";
@@ -36,7 +60,7 @@
   /* Один «лист» карты: тайл z9 375/213. Внутри него у DEM есть все соседи (maplibre-contour читает 3×3),
      поэтому рельеф, тень и горизонтали обрываются по одной и той же границе, а весь трек внутри. */
   var DEM_BOUNDS = [83.6720, 28.3045, 84.3749, 28.9215];
-  var EXAG = 1.4, PITCH3D = 50, BEARING3D = -12;
+  var EXAG = 1.4, PITCH3D = 50, BEARING3D = -12, DAY_PITCH = 40;
 
   var state = { is3d: true, route: null, bounds: null, worker: { requested: true, created: 0, error: null, fallback: false, contourTiles: 0 } };
   window.__karta = state; // для проверки в консоли
@@ -116,8 +140,9 @@
       bounds: [[83.75, 28.45], [84.42, 28.88]],
       fitBoundsOptions: { padding: 30 },
       pitch: PITCH3D, bearing: BEARING3D,
-      minZoom: 8.3, maxZoom: 14.5, maxPitch: 70,
-      maxBounds: [[83.35, 28.05], [84.7, 29.15]],
+      minZoom: 8.0, maxZoom: 14.5, maxPitch: 70,
+      /* Шаг 4: рамка шире — на портретном 375×812 старая рамка не пускала камеру ниже z 8.83, и запад трека обрезался */
+      maxBounds: [[82.6, 27.5], [85.4, 29.7]],
       renderWorldCopies: false,
       attributionControl: { compact: true, customAttribution: (LANG === "en" ? "Terrain" : "Рельеф") + ": Terrarium (Mapzen/AWS)" },
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
@@ -140,23 +165,43 @@
     R.days.forEach(function (d) { d.coords.forEach(function (c) { b.extend(c); }); });
     return b;
   }
+  /* Поля под кнопки и ленту дней. На узком экране: сверху — кнопки Earth/KML слева и столбик +/–/3D справа, снизу — лента дней.
+     Обзор «Всё Кольцо» на 375 px упирается в minZoom 8.0 (ниже у DEM нет тайлов), поэтому поля минимальные. */
   function pad() {
     var w = map.getContainer().clientWidth, h = map.getContainer().clientHeight;
-    return w < 600 ? { top: 70, bottom: 110, left: 24, right: 64 } : { top: Math.round(h * .12), bottom: Math.round(h * .12), left: Math.round(w * .1), right: Math.round(w * .1) };
+    return w < 600 ? { top: 96, bottom: 96, left: 6, right: 6 } : { top: Math.round(h * .1), bottom: Math.round(h * .14), left: Math.round(w * .08), right: Math.round(w * .08) };
   }
+  function addPad(a, b) { return { top: a.top + b.top, bottom: a.bottom + b.bottom, left: a.left + b.left, right: a.right + b.right }; }
+  /* «Всё Кольцо»: пеший трек + западная дуга до Татопани (Джомсом, Марфа, Шалиграм у Кагбени) */
+  var WEST = ["v_jomsom", "v_marpha", "v_tatopani", "shaligram"];
 
   var routeP = fetch(ROUTE_URL).then(function (r) { if (!r.ok) throw new Error("ring_route.json " + r.status); return r.json(); });
 
   map.on("load", function () {
-    routeP.then(function (R) {
+    Promise.all([routeP, ptsP]).then(function (r) {
+      var R = r[0];
       state.route = R;
       state.bounds = boundsOf(R);
+      state.west = [];
+      r[1].features.forEach(function (f) { if (WEST.indexOf(f.properties.id) >= 0) { state.bounds.extend(f.geometry.coordinates); state.west.push(f.geometry.coordinates); } });
       map.addSource("route", { type: "geojson", data: routeGeo(R), tolerance: 0.25 });
       /* подложка-«бумага» под пунктиром, чтобы следы читались поверх горизонталей */
       map.addLayer({ id: "route-halo", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" },
         paint: { "line-color": PAPER, "line-opacity": 0.75, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 13, 7] } });
       map.addLayer({ id: "route", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" },
         paint: { "line-color": INK, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 13, 2.6], "line-dasharray": [0.1, 2.2] } });
+      /* выбранный день — тот же пунктир-следы, но акцентом и чуть толще */
+      map.addLayer({ id: "route-day", type: "line", source: "route", filter: ["==", ["get", "day"], -1],
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": ACCENT, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 2.6, 13, 4], "line-dasharray": [0.1, 1.6] } });
+      /* выбранная точка: тонкое кольцо акцентом под иконкой (геометрия, не иллюстрация). Вокруг центральной виньетки —
+         по её краю, у пиков/мест/деревень — маленькое кольцо в основании */
+      map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      var selR = ["interpolate", ["linear"], ["zoom"]];
+      ZS.forEach(function (z, i) { selR.push(z, ["case", ["==", ["get", "anchor"], "center"], Math.round(52 / 2 * ICON[i] + 5), 5]); }); // ZS/ICON — ступени иконок (ниже)
+      map.addLayer({ id: "sel", type: "circle", source: "sel", paint: { "circle-radius": selR, "circle-color": "rgba(0,0,0,0)",
+        "circle-stroke-color": ACCENT, "circle-stroke-width": 1.5, "circle-pitch-alignment": "viewport" } });
+      days.build(R);
       resetCam(false);
       points.start();
     }).catch(fail);
@@ -171,23 +216,23 @@
   /* размер заглушки/иконки в CSS-px: пики — горизонтальные (тип A), ориентиры и водопады — на ровном нижнем крае (B),
      птицы, флора, фауна, камни, явления — виньетка по центру (C) */
   function boxOf(cat) { return cat === "peak" ? [76, 44] : CENTER[cat] ? [52, 52] : [56, 50]; }
-  var ZS = [8.5, Z2, Z3, 14], ICON = [0.62, 0.8, 1, 1.2], TXT = [10.5, 11.5, 12.5, 13];
+  /* Шаг 4: добавлена ступень z 8 (обзор телефона ≈ 8.45): рамки сцены мельче, чтобы ключевые «вау» помещались рядом */
+  var ZS = [8, 8.5, Z2, Z3, 14], ICON = [0.5, 0.62, 0.8, 1, 1.2], TXT = [10, 10.5, 11.5, 12.5, 13];
   function byZoom(vals) { var e = ["interpolate", ["linear"], ["zoom"]]; ZS.forEach(function (z, i) { e.push(z, vals[i]); }); return e; }
   /* подпись под иконкой: у центральной — на половину высоты иконки ниже точки, у нижней — сразу под точкой */
   function textOffset() {
-    var e = ["interpolate", ["linear"], ["zoom"]];
+    var e = ["interpolate", ["linear"], ["zoom"]], x = 0;
     ZS.forEach(function (z, i) {
-      var em = Math.round((52 / 2 * ICON[i] / TXT[i] + 0.2) * 100) / 100;
-      e.push(z, ["case", ["==", ["get", "anchor"], "center"], ["literal", [0, em]], ["literal", [0, 0.3]]]);
+      var em = Math.round((52 / 2 * ICON[i] / TXT[i] + 0.2 + x) * 100) / 100;
+      e.push(z, ["case", ["==", ["get", "anchor"], "center"], ["literal", [0, em]], ["literal", [0, 0.3 + x]]]);
     });
     return e;
   }
-  function fadeIn(tier) {
-    return tier === 1 ? 1 : ["interpolate", ["linear"], ["zoom"], (tier === 2 ? Z2 : Z3) - FADE, 0, tier === 2 ? Z2 : Z3, 1];
-  }
+  function fadeFrom(z) { return ["interpolate", ["linear"], ["zoom"], z - FADE, 0, z, 1]; }
+  function fadeIn(tier) { return tier === 1 ? 1 : fadeFrom(tier === 2 ? Z2 : Z3); }
   function minZ(tier) { return tier === 1 ? 0 : (tier === 2 ? Z2 : Z3) - FADE; }
 
-  var pts = { groups: {}, loading: {}, art: [], images: { art: 0, stub: 0 } };
+  var pts = { groups: {}, loading: {}, art: [], images: { art: 0, stub: 0 }, raw: {} };
   state.points = pts;
   var ptsP = fetch("data/points.json").then(function (r) { if (!r.ok) throw new Error("points.json " + r.status); return r.json(); });
   /* art/manifest.json — список готовых WebP. Файл из списка грузится, остальное — техническая заглушка.
@@ -199,16 +244,25 @@
     var s = String(Math.round(m)).replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "en" ? "," : "\u00a0");
     return s + (LANG === "en" ? " m" : "\u00a0м");
   }
+  /* слой точки: pk — пики сцены (ставятся первыми, их подписи важнее рамок заглушек), t1 — ключевые «вау»,
+     t1b — второстепенные заглушки сцены (с z 10.5), v1/v2 — деревни, t2/t3 — средний и ближний зум */
+  function groupOf(p) {
+    var t = +p.tier;
+    if (p.category === "village") return "v" + t;
+    if (t === 1) return p.category === "peak" ? "pk" : (WOW[p.id] || 9) <= 6 ? "t1" : "t1b";
+    return "t" + t;
+  }
   function prep(f) {
-    var p = f.properties, cat = p.category;
+    var p = f.properties, cat = p.category, t = +p.tier;
+    /* symbol-sort-key: меньше — важнее. Пики — по высоте, находки сцены — по Вау-рейтингу, дальше tier, внутри tier — пики, затем находки */
+    var sort = cat === "peak" && t === 1 ? 9000 - (p.elevation_m || 0) : t === 1 && WOW[p.id] ? WOW[p.id] : t * 10 + (cat === "peak" ? 0 : 1);
     return { type: "Feature", geometry: f.geometry, properties: {
-      id: p.id, cat: cat, tier: +p.tier, icon: p.icon || "",
+      id: p.id, cat: cat, tier: t, icon: p.icon || "", grp: groupOf(p),
       img: cat === "village" ? "" : "ic-" + p.id,
       anchor: p.anchor || (CENTER[cat] ? "center" : "bottom"),
       label: (p.title && (p.title[LANG] || p.title.ru)) || p.id,
       sub: cat === "peak" && p.elevation_m ? fmtM(p.elevation_m) : "",
-      /* меньше — важнее: tier, внутри tier — пики, затем находки */
-      sort: +p.tier * 10 + (cat === "peak" ? 0 : 1)
+      sort: sort
     } };
   }
 
@@ -239,50 +293,61 @@
     return Promise.resolve();
   }
 
-  /* порядок слоёв снизу вверх; MapLibre расставляет символы сверху вниз, поэтому tier 1 выигрывает коллизии */
-  var ORDER = ["t3", "t2", "v2", "v1", "t1"];
+  /* порядок слоёв снизу вверх; MapLibre расставляет символы сверху вниз, поэтому верхние слои выигрывают коллизии:
+     t1 — ключевые «вау» (ставятся первыми; их подписи включаются с z 9.6, чтобы на обзоре телефона подпись одной находки
+     не выталкивала рамку соседней), pk — пики (рамка + обязательная подпись, важнее остальных рамок), дальше второстепенное.
+     symbol-sort-key работает внутри тайла; на стыке тайлов порядок может отличаться — это поведение MapLibre. */
+  var ORDER = ["t3", "t2", "v2", "v1", "t1b", "pk", "t1"];
   function beforeOf(key) {
     for (var i = ORDER.indexOf(key) + 1; i < ORDER.length; i++) if (map.getLayer("pts-" + ORDER[i])) return "pts-" + ORDER[i];
     return undefined;
   }
   var HALO = { "text-color": INK, "text-halo-color": PAPER, "text-halo-width": 1.6, "text-halo-blur": 0.4 };
-  function addLayer(key, feats, tier, village) {
-    map.addSource("pts-" + key, { type: "geojson", data: { type: "FeatureCollection", features: feats } });
-    var op = fadeIn(tier), L;
-    if (village) {
-      L = { id: "pts-" + key, type: "symbol", source: "pts-" + key, minzoom: minZ(tier),
+  function addLayer(key, feats, tier) {
+    var src = "pts-" + key;
+    map.addSource(src, { type: "geojson", data: { type: "FeatureCollection", features: feats } });
+    var op = key === "t1b" ? fadeFrom(Z1B) : fadeIn(tier), L;
+    var mz = key === "t1b" ? Z1B - FADE : minZ(tier);
+    if (key.charAt(0) === "v") {
+      L = { id: "pts-" + key, type: "symbol", source: src, minzoom: mz,
         layout: {
-          "text-field": ["get", "label"], "text-font": FONT, "text-size": byZoom([10, 10.5, 11.5, 12]),
+          "text-field": ["get", "label"], "text-font": FONT, "text-size": byZoom([9.5, 10, 10.5, 11.5, 12]),
           "text-transform": "uppercase", "text-letter-spacing": 0.12,
           "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.45, "text-justify": "auto",
-          "text-allow-overlap": false, "text-padding": 3, "symbol-sort-key": ["get", "sort"]
+          "text-allow-overlap": false, "text-padding": 4, "symbol-sort-key": ["get", "sort"]
         },
         paint: Object.assign({ "text-opacity": op }, HALO) };
     } else {
-      L = { id: "pts-" + key, type: "symbol", source: "pts-" + key, minzoom: minZ(tier),
+      L = { id: "pts-" + key, type: "symbol", source: src, minzoom: mz,
         layout: {
           "icon-image": ["get", "img"], "icon-size": byZoom(ICON), "icon-anchor": ["get", "anchor"],
-          /* сцена (tier 1) видна всегда; tier 2/3 уступают место тем, кто важнее */
-          "icon-allow-overlap": tier === 1, "icon-padding": 2,
+          /* Шаг 4: коллизии включены и для сцены — рамки не налезают друг на друга и на подписи;
+             кто важнее, решает symbol-sort-key (пики — по высоте, находки — по Вау-рейтингу) */
+          "icon-allow-overlap": false, "icon-padding": key === "t1" ? 2 : 4,
           "text-field": ["case", ["==", ["get", "sub"], ""], ["get", "label"],
             ["format", ["get", "label"], {}, "\n", {}, ["get", "sub"], { "font-scale": 0.82 }]],
           "text-font": FONT, "text-size": byZoom(TXT), "text-anchor": "top", "text-offset": textOffset(),
-          "text-max-width": 8, "text-line-height": 1.15, "text-padding": 2,
-          "text-optional": true, "text-allow-overlap": false, "symbol-sort-key": ["get", "sort"]
+          "text-max-width": 8, "text-line-height": 1.15, "text-padding": 4,
+          /* у пиков подпись обязательна: вершина без названия не показывается */
+          "text-optional": key !== "pk", "text-allow-overlap": false, "symbol-sort-key": ["get", "sort"]
         },
         paint: Object.assign({ "icon-opacity": op, "text-opacity": op }, HALO) };
+      if (key === "t1") L.layout["text-field"] = ["step", ["zoom"], "", T1_LABELS, L.layout["text-field"]];
     }
     map.addLayer(L, beforeOf(key));
+    state.layers.push("pts-" + key);
   }
+  state.layers = [];
   function loadTier(tier) {
     if (pts.loading[tier] || !pts.all) return pts.loading[tier];
     var t0 = performance.now();
-    var finds = pts.all.filter(function (f) { return f.properties.tier === tier && f.properties.cat !== "village"; });
-    var vill = pts.all.filter(function (f) { return f.properties.tier === tier && f.properties.cat === "village"; });
-    pts.loading[tier] = Promise.all(finds.map(function (f) { return addIcon(f.properties); })).then(function () {
-      if (vill.length) addLayer("v" + tier, vill, tier, true);
-      addLayer("t" + tier, finds, tier, false);
-      pts.groups[tier] = { icons: finds.length, villages: vill.length, ms: Math.round(performance.now() - t0), atZoom: +map.getZoom().toFixed(2) };
+    var mine = pts.all.filter(function (f) { return f.properties.tier === tier; });
+    pts.loading[tier] = Promise.all(mine.map(function (f) { return addIcon(f.properties); })).then(function () {
+      var by = {};
+      mine.forEach(function (f) { (by[f.properties.grp] = by[f.properties.grp] || []).push(f); });
+      Object.keys(by).forEach(function (k) { addLayer(k, by[k], tier); });
+      pts.groups[tier] = { layers: Object.keys(by).map(function (k) { return k + ":" + by[k].length; }).join(" "),
+        ms: Math.round(performance.now() - t0), atZoom: +map.getZoom().toFixed(2) };
     });
     return pts.loading[tier];
   }
@@ -295,19 +360,56 @@
     Promise.all([ptsP, artP, fontP]).then(function (r) {
       var d = r[0];
       pts.art = Array.isArray(r[1]) ? r[1] : [];
+      d.features.forEach(function (f) { pts.raw[f.properties.id] = f; });
       pts.all = d.features.filter(function (f) {
         var p = f.properties;
         return f.geometry && f.geometry.coordinates && !p.label_by; // подпись деревни, совпадающая с иконкой, не дублируется
       }).map(prep);
       /* на старте — только tier 1; tier 2/3 подгружаются, когда пользователь сам приближает карту */
-      return loadTier(1).then(function () { map.on("zoom", want); });
+      return loadTier(1).then(function () { map.on("zoom", want); want(); });
     }).catch(fail);
   } };
 
   /* ---------- камера и кнопки ---------- */
+  /* Подгонка камеры по экранным координатам. Штатный fitBounds считает рамку без наклона: в 3D (pitch 50°) на узком экране
+     край трека уезжал за экран (на 375 px — Татопани и Дарапани). Здесь камера примеряется синхронно (jumpTo до отрисовки кадра),
+     по project() точек уточняются зум и центр, затем исходная камера возвращается и запускается одна плавная анимация. */
+  function fitCam(coords, padding, opt) {
+    opt = opt || {};
+    var W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
+    var pitch = opt.pitch != null ? opt.pitch : map.getPitch(), bearing = opt.bearing != null ? opt.bearing : map.getBearing();
+    var aw = Math.max(40, W - padding.left - padding.right), ah = Math.max(40, H - padding.top - padding.bottom);
+    var ax = padding.left + aw / 2, ay = padding.top + ah / 2;
+    var b = new maplibregl.LngLatBounds(); coords.forEach(function (c) { b.extend(c); });
+    var c0 = map.cameraForBounds(b, { padding: padding, bearing: bearing }) || { center: b.getCenter(), zoom: map.getZoom() };
+    var saved = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+    var cam = { center: maplibregl.LngLat.convert(c0.center), zoom: Math.min(c0.zoom, opt.maxZoom || 14), pitch: pitch, bearing: bearing };
+    for (var i = 0; i < 10; i++) {
+      map.jumpTo(cam);
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      coords.forEach(function (c) { var q = map.project(c); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); });
+      var s = Math.min(aw / Math.max(1, x1 - x0), ah / Math.max(1, y1 - y0));
+      var dz = Math.log(s) / Math.LN2;
+      var nc = map.unproject([W / 2 + (x0 + x1) / 2 - ax, H / 2 + (y0 + y1) / 2 - ay]);
+      var nz = Math.max(map.getMinZoom(), Math.min(opt.maxZoom || 14, cam.zoom + dz * 0.9));
+      var done = Math.abs(nz - cam.zoom) < 0.01 && Math.abs((x0 + x1) / 2 - ax) < 2 && Math.abs((y0 + y1) / 2 - ay) < 2;
+      cam = { center: nc, zoom: nz, pitch: pitch, bearing: bearing };
+      if (done) break;
+    }
+    map.jumpTo(saved);
+    if (opt.duration) map.easeTo(Object.assign({ duration: opt.duration, essential: true }, cam));
+    else map.jumpTo(cam);
+    return cam;
+  }
+  function ringCoords() {
+    var out = [];
+    state.route.days.forEach(function (d) { d.coords.forEach(function (c, i) { if (i % 6 === 0 || i === d.coords.length - 1) out.push(c); }); });
+    return out.concat(state.west || []);
+  }
+  state.fitCam = fitCam;
   function resetCam(animate) {
-    if (!state.bounds) return;
-    map.fitBounds(state.bounds, { padding: pad(), pitch: state.is3d ? PITCH3D : 0, bearing: state.is3d ? BEARING3D : 0, duration: animate ? 900 : 0, maxZoom: 11.5 });
+    if (!state.route) return;
+    fitCam(ringCoords(), fitPad(), { pitch: state.is3d ? PITCH3D : 0, bearing: state.is3d ? BEARING3D : 0, duration: animate ? 900 : 0, maxZoom: 11.5 });
   }
   function set3d(on) {
     state.is3d = on;
@@ -326,6 +428,210 @@
       map.once("moveend", function () { if (!state.is3d) map.setMaxPitch(0); });
     }
   }
+
+  /* ---------- карточка полевого дневника и лента дней ---------- */
+  var ZERO = { top: 0, bottom: 0, left: 0, right: 0 };
+  var cardEl = document.querySelector(".kcard"), cardBody = cardEl.querySelector(".kcard-body");
+  var kartaEl = document.querySelector(".karta");
+  function isWide() { return window.innerWidth >= 900; }
+  /* сколько места занимает открытая карточка — его камера оставляет свободным */
+  function cardPad() {
+    if (!state.card) return ZERO;
+    if (isWide()) return { top: 0, bottom: 0, left: 0, right: cardEl.offsetWidth + 12 };
+    return { top: 0, bottom: Math.max(0, sheetH() - pad().bottom + 16), left: 0, right: 0 };
+  }
+  function fitPad() { return addPad(pad(), cardPad()); }
+  function sheetH() { return Math.round(window.innerHeight * 0.5); }
+
+  function txt(o) { return o ? (o[LANG] || o.ru || "") : ""; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function norm(s) { return String(s).replace(/[\s\u00a0,]/g, ""); }
+  function dayList(p) { return (p.days && p.days.length ? p.days : (p.day ? [p.day] : [])); }
+
+  function earthAt(lng, lat, alt) {
+    return "https://earth.google.com/web/@" + lat.toFixed(5) + "," + lng.toFixed(5) + "," + Math.round(alt) + "a,3200d,35y," +
+      (((map.getBearing() % 360) + 360) % 360).toFixed(1) + "h,60t,0r";
+  }
+
+  function fillCard(f) {
+    var p = f.properties, c = f.geometry.coordinates;
+    cardBody.textContent = "";
+    cardBody.scrollTop = 0;
+    cardBody.appendChild(el("p", "kc-cat", (T.cat[p.category] || p.category) + (p.night ? " · " + T.night : "")));
+    var h = el("h2", "kc-title", txt(p.title) || p.id); h.id = "kcard-title"; cardBody.appendChild(h);
+    var sub = txt(p.subtitle);
+    if (sub && !(p.elevation_m && norm(sub) === norm(fmtM(p.elevation_m)))) cardBody.appendChild(el("p", "kc-sub", sub));
+
+    /* превью арта: готовый WebP из manifest или техническая заглушка с именем файла (DOM, без canvas) */
+    if (p.category !== "village") {
+      var fig = el("figure", "kc-art" + (p.category === "peak" ? " is-wide" : ""));
+      if (p.icon && pts.art.indexOf(p.icon) >= 0) {
+        var img = el("img"); img.src = "art/" + p.icon; img.alt = txt(p.title); img.decoding = "async"; fig.appendChild(img);
+      } else {
+        fig.classList.add("is-stub"); fig.appendChild(el("span", null, (p.icon || p.id).replace(/\.webp$/, "")));
+      }
+      cardBody.appendChild(fig);
+    }
+
+    var dl = el("dl", "kc-meta");
+    function row(k, v, node) { var d = el("div"); d.appendChild(el("dt", null, k)); var dd = el("dd", null, node ? null : v); if (node) dd.appendChild(node); d.appendChild(dd); dl.appendChild(d); }
+    if (p.elevation_m) row(T.alt, fmtM(p.elevation_m));
+    var dd = dayList(p);
+    if (dd.length) {
+      var wrap = el("span", "kc-days");
+      dd.forEach(function (n) {
+        var b = el("button", "kc-day", String(n)); b.type = "button"; b.setAttribute("data-act", "day"); b.setAttribute("data-day", n);
+        b.title = T.day + " " + n + " · " + DAYS[n - 1][LANG]; wrap.appendChild(b);
+      });
+      wrap.appendChild(el("span", "kc-dayname", DAYS[dd[0] - 1] ? DAYS[dd[0] - 1][LANG] + (dd.length > 1 ? " …" : "") : ""));
+      row(T.when, null, wrap);
+    }
+    if (p.legend) row(T.chance, T.legend);
+    else if (p.chance) {
+      row(T.chance, p.chance + " " + T.of5 + (LANG === "ru" && p.chance_note ? " · " + p.chance_note : ""));
+    }
+    if (p.season) row(T.season, txt(p.season));
+    cardBody.appendChild(dl);
+
+    var note = txt(p.note);
+    if (note) cardBody.appendChild(el("p", "kc-note", note));
+    var facts = p.facts && (p.facts[LANG] && p.facts[LANG].length ? p.facts[LANG] : p.facts.ru) || [];
+    if (facts.length) {
+      cardBody.appendChild(el("p", "kc-h", T.facts));
+      var ul = el("ul", "kc-facts");
+      facts.forEach(function (s) { ul.appendChild(el("li", null, s)); });
+      cardBody.appendChild(ul);
+    }
+    var a = el("a", "kc-earth", T.earth);
+    a.href = earthAt(c[0], c[1], p.elevation_m || nearestAlt(c[0], c[1])); a.target = "_blank"; a.rel = "noopener";
+    cardBody.appendChild(a);
+  }
+
+  function setSel(f) {
+    var s = map.getSource("sel");
+    if (!s) return;
+    var p = f && f.properties, anchor = p && p.category !== "village" ? (p.anchor || (CENTER[p.category] ? "center" : "bottom")) : "bottom";
+    s.setData({ type: "FeatureCollection", features: f ? [{ type: "Feature", properties: { anchor: anchor }, geometry: f.geometry }] : [] });
+  }
+  function openCard(id) {
+    var f = pts.raw[id];
+    if (!f) return;
+    state.card = id;
+    fillCard(f);
+    cardEl.hidden = false;
+    cardEl.classList.remove("is-full");
+    cardEl.style.transform = "";
+    kartaEl.classList.add("has-card");
+    requestAnimationFrame(function () { cardEl.classList.add("is-open"); });
+    setSel(f);
+    /* плавный flyTo: точка встаёт в центр свободной от карточки части экрана (offset не меняет padding карты) */
+    var t = +f.properties.tier, z = map.getZoom();
+    var need = t === 3 ? Z3 + 0.3 : t === 2 ? Z2 + 0.3 : 10.8;
+    var cp = cardPad();
+    map.flyTo({ center: f.geometry.coordinates, zoom: Math.min(13.2, Math.max(z, need)),
+      offset: [-cp.right / 2, -cp.bottom / 2], duration: 1100, essential: true });
+    state.touched = true;
+  }
+  function closeCard() {
+    if (!state.card) return;
+    state.card = null;
+    cardEl.classList.remove("is-open", "is-full");
+    cardEl.style.transform = "";
+    kartaEl.classList.remove("has-card");
+    setSel(null);
+    setTimeout(function () { if (!state.card) cardEl.hidden = true; }, 320);
+  }
+  state.openCard = openCard; state.closeCard = closeCard;
+
+  /* bottom sheet: потянуть вверх — на весь экран, вниз — закрыть */
+  (function () {
+    var grip = cardEl.querySelector(".kcard-grip"), y0 = null, dy = 0;
+    grip.addEventListener("pointerdown", function (e) { if (isWide()) return; y0 = e.clientY; dy = 0; grip.setPointerCapture(e.pointerId); cardEl.classList.add("is-drag"); });
+    grip.addEventListener("pointermove", function (e) {
+      if (y0 === null) return;
+      dy = e.clientY - y0;
+      var full = cardEl.classList.contains("is-full");
+      cardEl.style.transform = "translateY(" + Math.max(full ? 0 : -window.innerHeight * 0.35, dy) + "px)";
+    });
+    function end() {
+      if (y0 === null) return;
+      y0 = null; cardEl.classList.remove("is-drag"); cardEl.style.transform = "";
+      var full = cardEl.classList.contains("is-full");
+      if (dy > 80) { if (full) cardEl.classList.remove("is-full"); else closeCard(); }
+      else if (dy < -60) cardEl.classList.add("is-full");
+      else if (Math.abs(dy) < 6) cardEl.classList.toggle("is-full");
+    }
+    grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
+  })();
+
+  /* клик по точке: ищем символ в небольшом квадрате вокруг пальца/курсора */
+  function hit(pt) {
+    var r = 6, ls = state.layers.filter(function (l) { return map.getLayer(l); });
+    if (!ls.length) return null;
+    var fs = map.queryRenderedFeatures([[pt.x - r, pt.y - r], [pt.x + r, pt.y + r]], { layers: ls });
+    return fs.length ? fs[0].properties.id : null;
+  }
+  map.on("click", function (e) { var id = hit(e.point); if (id) openCard(id); else closeCard(); });
+  map.on("mousemove", function (e) { map.getCanvas().style.cursor = hit(e.point) ? "pointer" : ""; });
+
+  /* ---------- лента дней ---------- */
+  var daysEl = document.querySelector(".kdays"), rowEl = daysEl.querySelector(".kdays-row"), infoEl = daysEl.querySelector(".kdays-info");
+  daysEl.setAttribute("aria-label", T.days);
+  function num(n, d) { return LANG === "en" ? n.toFixed(d) : n.toFixed(d).replace(".", ","); }
+  function fmtInt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "en" ? "," : "\u00a0"); }
+  var days = {
+    byN: {},
+    build: function (R) {
+      R.days.forEach(function (d) { days.byN[d.n] = d; });
+      DAYS.forEach(function (D, i) {
+        var n = i + 1, b = el("button", "kday" + (days.byN[n] ? "" : " is-off"), String(n));
+        b.type = "button"; b.setAttribute("data-act", "day"); b.setAttribute("data-day", n);
+        b.setAttribute("aria-pressed", "false"); b.title = T.day + " " + n + " · " + D[LANG];
+        rowEl.appendChild(b);
+      });
+      daysEl.hidden = false;
+    },
+    name: function (id) { var f = pts.raw["v_" + id]; return f ? txt(f.properties.title) : id; },
+    select: function (n) {
+      if (state.day === n) { days.clear(); return; }
+      state.day = n;
+      Array.prototype.forEach.call(rowEl.children, function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-day") === n ? "true" : "false"); });
+      var sel = rowEl.children[n - 1]; if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      var d = days.byN[n], D = DAYS[n - 1];
+      infoEl.textContent = "";
+      infoEl.appendChild(el("b", null, T.day + " " + n));
+      if (d) {
+        map.setFilter("route-day", ["==", ["get", "day"], n]);
+        var seq = d.seq.filter(function (s, i) { return i === 0 || s !== d.seq[i - 1]; });
+        infoEl.appendChild(el("span", "kd-way", seq.map(days.name).join(" → ")));
+        infoEl.appendChild(el("span", "kd-num", num(d.km, 1) + "\u00a0" + T.km + " · +" + fmtInt(d.up) + " / −" + fmtInt(d.dn) + (LANG === "en" ? " m" : "\u00a0м")));
+        /* камера дня: рамка отрезка считается без наклона (точно), затем мягкий наклон 40° и зум на полступени меньше,
+           чтобы склоны не закрывали тропу; fitCam по экранным точкам на крупном зуме в 3D ненадёжен (точки за склонами) */
+        var b = new maplibregl.LngLatBounds(); d.coords.forEach(function (c) { b.extend(c); });
+        var cam = map.cameraForBounds(b, { padding: fitPad(), bearing: map.getBearing() });
+        if (cam) map.easeTo({ center: cam.center, zoom: Math.min(12.4, cam.zoom - (state.is3d ? 0.5 : 0)),
+          pitch: state.is3d ? DAY_PITCH : 0, bearing: map.getBearing(), duration: 1200, essential: true });
+      } else {
+        map.setFilter("route-day", ["==", ["get", "day"], -1]);
+        infoEl.appendChild(el("span", "kd-way", D[LANG]));
+        infoEl.appendChild(el("span", "kd-num", D.place ? T.noTrack : T.offMap));
+        var f = D.place && pts.raw[D.place];
+        if (f) {
+          var cp = cardPad();
+          map.flyTo({ center: f.geometry.coordinates, zoom: Math.max(map.getZoom(), 11), offset: [-cp.right / 2, -cp.bottom / 2], duration: 1200, essential: true });
+        }
+      }
+      infoEl.hidden = false;
+      state.touched = true;
+    },
+    clear: function () {
+      state.day = null;
+      if (map.getLayer("route-day")) map.setFilter("route-day", ["==", ["get", "day"], -1]);
+      Array.prototype.forEach.call(rowEl.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+      infoEl.hidden = true;
+    }
+  };
+  state.days = days;
 
   /* Google Earth: та же точка, азимут, наклон и примерно та же дальность. */
   function nearestAlt(lng, lat) {
@@ -390,12 +696,16 @@
       case "zin": map.zoomIn({ duration: 300 }); break;
       case "zout": map.zoomOut({ duration: 300 }); break;
       case "dim": set3d(!state.is3d); break;
-      case "reset": resetCam(true); break;
+      case "reset": days.clear(); resetCam(true); break;
+      case "close": closeCard(); break;
+      case "day": days.select(+b.getAttribute("data-day")); break;
       case "earth": window.open(earthUrl(), "_blank", "noopener"); break;
       case "kml": downloadKml(); break;
     }
   });
   document.querySelector("[data-act=dim]").setAttribute("aria-pressed", "false");
 
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCard(); });
+  cardEl.querySelector("[data-act=close]").setAttribute("aria-label", T.close);
   var rz; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { map.resize(); }, 120); });
 })();

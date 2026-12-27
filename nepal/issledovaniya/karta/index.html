@@ -25,6 +25,17 @@
     <button type="button" data-act="kml" data-t="kml">Скачать трек (.kml)</button>
   </div>
 
+  <nav class="kdays" hidden>
+    <p class="kdays-info" aria-live="polite" hidden></p>
+    <div class="kdays-row"></div>
+  </nav>
+
+  <aside class="kcard" role="dialog" aria-labelledby="kcard-title" hidden>
+    <div class="kcard-grip" aria-hidden="true"><i></i></div>
+    <button type="button" class="kcard-x" data-act="close" aria-label="Закрыть">×</button>
+    <div class="kcard-body"></div>
+  </aside>
+
   <p class="karta-err" hidden></p>
 </main>
 
