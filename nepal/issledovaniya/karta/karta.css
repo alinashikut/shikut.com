@@ -1,4 +1,4 @@
-/* Карта Кольца — Шаг 2 (greybox). Цвета: акцент — красный со страницы сайта. */
+/* Карта Кольца — Шаг 3. Цвета: акцент — красный со страницы сайта. */
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}
@@ -10,7 +10,7 @@
 @font-face{font-family:"Caveat";font-weight:500;font-display:swap;src:url(../../fonts/caveat-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 
 :root{
-  --paper:#F5F1E8;      /* фон полотна (Style Bible) */
+  --paper:#F4F0E6;      /* фон полотна — как на shikut.com */
   --ink:#1B1A18;        /* тушь: трек, горизонтали, рамки кнопок */
   --accent:#C8161E;     /* единственный акцент — красный со страницы сайта */
   --f-ui:"Jost",system-ui,sans-serif;
@@ -29,7 +29,7 @@ body{overflow:hidden;overscroll-behavior:none}
 .karta-ctrl,.karta-out{position:absolute;z-index:3;display:flex;gap:6px}
 .karta-ctrl{top:max(12px,env(safe-area-inset-top));right:12px;flex-direction:column;align-items:flex-end}
 .karta-out{left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:flex-start}
-.karta button{appearance:none;-webkit-appearance:none;margin:0;font:500 15px/1 var(--f-ui);color:var(--ink);background:rgba(245,241,232,.88);border:1px solid var(--ink);border-radius:0;min-width:40px;height:40px;padding:0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.karta button{appearance:none;-webkit-appearance:none;margin:0;font:500 15px/1 var(--f-ui);color:var(--ink);background:rgba(244,240,230,.88);border:1px solid var(--ink);border-radius:0;min-width:40px;height:40px;padding:0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .karta button.is-txt,.karta-out button{font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
 .karta-ctrl button[data-act=zin],.karta-ctrl button[data-act=zout]{width:40px;padding:0;font-size:20px;font-weight:400}
 .karta button:hover{background:var(--paper)}
@@ -41,7 +41,7 @@ body{overflow:hidden;overscroll-behavior:none}
 
 .karta{overflow:hidden}
 /* штатная атрибуция MapLibre — тихо, моноширинным */
-.maplibregl-ctrl-attrib{font:400 10px/1.3 var(--f-mono);background:rgba(245,241,232,.7)!important}
+.maplibregl-ctrl-attrib{font:400 10px/1.3 var(--f-mono);background:rgba(244,240,230,.7)!important}
 .maplibregl-ctrl-bottom-right{bottom:calc(112px + env(safe-area-inset-bottom))}
 @media (min-width:900px){
   .karta-out{left:auto;right:12px;justify-content:flex-end}

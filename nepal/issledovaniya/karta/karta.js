@@ -1,5 +1,5 @@
-/* Карта Кольца Аннапурны — Шаг 2 (greybox): рельеф, горизонтали, трек, Google Earth, KML.
-   Точки (data/points.json) и карточки дневника — Шаги 3–4, здесь не подключены. */
+/* Карта Кольца Аннапурны — Шаг 3: рельеф (чистая копия DEM в ./dem), горизонтали, трек, Google Earth, KML,
+   точки data/points.json — только WebGL symbol-слои, 3 уровня зума. Карточка дневника — Шаг 4. */
 (function () {
   "use strict";
 
@@ -24,14 +24,14 @@
 
   var css = getComputedStyle(document.documentElement);
   function cssVar(n) { return css.getPropertyValue(n).trim(); }
-  var PAPER = cssVar("--paper") || "#F5F1E8";
+  var PAPER = cssVar("--paper") || "#F4F0E6";
   var INK = cssVar("--ink") || "#1B1A18";
   function inkA(a) {
     var h = INK.replace("#", "");
     return "rgba(" + parseInt(h.slice(0, 2), 16) + "," + parseInt(h.slice(2, 4), 16) + "," + parseInt(h.slice(4, 6), 16) + "," + a + ")";
   }
 
-  var DEM_URL = new URL("../programma/dem/{z}/{x}/{y}.png", location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}");
+  var DEM_URL = new URL("./dem/{z}/{x}/{y}.png", location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}");
   var ROUTE_URL = "../programma/ring_route.json";
   /* Один «лист» карты: тайл z9 375/213. Внутри него у DEM есть все соседи (maplibre-contour читает 3×3),
      поэтому рельеф, тень и горизонтали обрываются по одной и той же границе, а весь трек внутри. */
@@ -77,6 +77,8 @@
 
   var style = {
     version: 8,
+    /* SDF-глифы шрифта сайта Jost 500, собраны локально (Аннапурна/Система/рабочие/karta_step3/make_glyphs.py) */
+    glyphs: new URL("./glyphs/{fontstack}/{range}.pbf", location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}"),
     sources: {
       dem: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: 9, maxzoom: 11, bounds: DEM_BOUNDS },
       hs: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: 9, maxzoom: 11, bounds: DEM_BOUNDS }
@@ -156,8 +158,151 @@
       map.addLayer({ id: "route", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" },
         paint: { "line-color": INK, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 13, 2.6], "line-dasharray": [0.1, 2.2] } });
       resetCam(false);
+      points.start();
     }).catch(fail);
   });
+
+  /* ---------- точки: только WebGL symbol-слои (никаких DOM-маркеров), 3 уровня зума ---------- */
+  var FONT = ["jost-500"];
+  var Z2 = 10.6, Z3 = 12.2;   // средний зум (tier 2) и ближний (tier 3)
+  var FADE = 0.35;            // за сколько зума до порога точки начинают проявляться
+  var PRELOAD = 0.5;          // ленивая подгрузка tier 2/3 начинается ещё раньше, чтобы к проявлению всё было готово
+  var CENTER = { bird: 1, flora: 1, fauna: 1, stone: 1, phenomenon: 1 };
+  /* размер заглушки/иконки в CSS-px: пики — горизонтальные (тип A), ориентиры и водопады — на ровном нижнем крае (B),
+     птицы, флора, фауна, камни, явления — виньетка по центру (C) */
+  function boxOf(cat) { return cat === "peak" ? [76, 44] : CENTER[cat] ? [52, 52] : [56, 50]; }
+  var ZS = [8.5, Z2, Z3, 14], ICON = [0.62, 0.8, 1, 1.2], TXT = [10.5, 11.5, 12.5, 13];
+  function byZoom(vals) { var e = ["interpolate", ["linear"], ["zoom"]]; ZS.forEach(function (z, i) { e.push(z, vals[i]); }); return e; }
+  /* подпись под иконкой: у центральной — на половину высоты иконки ниже точки, у нижней — сразу под точкой */
+  function textOffset() {
+    var e = ["interpolate", ["linear"], ["zoom"]];
+    ZS.forEach(function (z, i) {
+      var em = Math.round((52 / 2 * ICON[i] / TXT[i] + 0.2) * 100) / 100;
+      e.push(z, ["case", ["==", ["get", "anchor"], "center"], ["literal", [0, em]], ["literal", [0, 0.3]]]);
+    });
+    return e;
+  }
+  function fadeIn(tier) {
+    return tier === 1 ? 1 : ["interpolate", ["linear"], ["zoom"], (tier === 2 ? Z2 : Z3) - FADE, 0, tier === 2 ? Z2 : Z3, 1];
+  }
+  function minZ(tier) { return tier === 1 ? 0 : (tier === 2 ? Z2 : Z3) - FADE; }
+
+  var pts = { groups: {}, loading: {}, art: [], images: { art: 0, stub: 0 } };
+  state.points = pts;
+  var ptsP = fetch("data/points.json").then(function (r) { if (!r.ok) throw new Error("points.json " + r.status); return r.json(); });
+  /* art/manifest.json — список готовых WebP. Файл из списка грузится, остальное — техническая заглушка.
+     Так нет 404 на каждую ещё не нарисованную иллюстрацию. */
+  var artP = fetch("art/manifest.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  var fontP = document.fonts && document.fonts.load ? document.fonts.load("20px 'PT Mono'").catch(function () {}) : Promise.resolve();
+
+  function fmtM(m) {
+    var s = String(Math.round(m)).replace(/\B(?=(\d{3})+(?!\d))/g, LANG === "en" ? "," : "\u00a0");
+    return s + (LANG === "en" ? " m" : "\u00a0м");
+  }
+  function prep(f) {
+    var p = f.properties, cat = p.category;
+    return { type: "Feature", geometry: f.geometry, properties: {
+      id: p.id, cat: cat, tier: +p.tier, icon: p.icon || "",
+      img: cat === "village" ? "" : "ic-" + p.id,
+      anchor: p.anchor || (CENTER[cat] ? "center" : "bottom"),
+      label: (p.title && (p.title[LANG] || p.title.ru)) || p.id,
+      sub: cat === "peak" && p.elevation_m ? fmtM(p.elevation_m) : "",
+      /* меньше — важнее: tier, внутри tier — пики, затем находки */
+      sort: +p.tier * 10 + (cat === "peak" ? 0 : 1)
+    } };
+  }
+
+  /* Техническая заглушка (не иллюстрация): прозрачный прямоугольник, тонкая пунктирная рамка тушью и имя файла. */
+  function stub(icon, cat) {
+    var r = 2, b = boxOf(cat), w = b[0] * r, h = b[1] * r;
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.strokeStyle = INK; g.lineWidth = r; g.setLineDash([3 * r, 2 * r]);
+    g.strokeRect(r / 2, r / 2, w - r, h - r);
+    var lines = icon.replace(/\.webp$/, "").split("_"), fs = 9 * r;
+    g.font = fs + "px 'PT Mono', monospace";
+    var widest = Math.max.apply(null, lines.map(function (l) { return g.measureText(l).width; }));
+    fs = Math.max(5 * r, Math.min(fs, fs * (w - 6 * r) / widest, (h - 6 * r) / (lines.length * 1.15)));
+    g.font = fs + "px 'PT Mono', monospace";
+    g.fillStyle = INK; g.textAlign = "center"; g.textBaseline = "middle";
+    lines.forEach(function (l, i) { g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * fs * 1.15); });
+    return g.getImageData(0, 0, w, h);
+  }
+  function addIcon(p) {
+    if (!p.img || map.hasImage(p.img)) return Promise.resolve();
+    var put = function (data) { if (!map.hasImage(p.img)) map.addImage(p.img, data, { pixelRatio: 2 }); };
+    if (p.icon && pts.art.indexOf(p.icon) >= 0) {
+      return map.loadImage("art/" + p.icon).then(function (res) { put(res.data); pts.images.art++; })
+        .catch(function () { put(stub(p.icon, p.cat)); pts.images.stub++; });
+    }
+    put(stub(p.icon || p.id, p.cat)); pts.images.stub++;
+    return Promise.resolve();
+  }
+
+  /* порядок слоёв снизу вверх; MapLibre расставляет символы сверху вниз, поэтому tier 1 выигрывает коллизии */
+  var ORDER = ["t3", "t2", "v2", "v1", "t1"];
+  function beforeOf(key) {
+    for (var i = ORDER.indexOf(key) + 1; i < ORDER.length; i++) if (map.getLayer("pts-" + ORDER[i])) return "pts-" + ORDER[i];
+    return undefined;
+  }
+  var HALO = { "text-color": INK, "text-halo-color": PAPER, "text-halo-width": 1.6, "text-halo-blur": 0.4 };
+  function addLayer(key, feats, tier, village) {
+    map.addSource("pts-" + key, { type: "geojson", data: { type: "FeatureCollection", features: feats } });
+    var op = fadeIn(tier), L;
+    if (village) {
+      L = { id: "pts-" + key, type: "symbol", source: "pts-" + key, minzoom: minZ(tier),
+        layout: {
+          "text-field": ["get", "label"], "text-font": FONT, "text-size": byZoom([10, 10.5, 11.5, 12]),
+          "text-transform": "uppercase", "text-letter-spacing": 0.12,
+          "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.45, "text-justify": "auto",
+          "text-allow-overlap": false, "text-padding": 3, "symbol-sort-key": ["get", "sort"]
+        },
+        paint: Object.assign({ "text-opacity": op }, HALO) };
+    } else {
+      L = { id: "pts-" + key, type: "symbol", source: "pts-" + key, minzoom: minZ(tier),
+        layout: {
+          "icon-image": ["get", "img"], "icon-size": byZoom(ICON), "icon-anchor": ["get", "anchor"],
+          /* сцена (tier 1) видна всегда; tier 2/3 уступают место тем, кто важнее */
+          "icon-allow-overlap": tier === 1, "icon-padding": 2,
+          "text-field": ["case", ["==", ["get", "sub"], ""], ["get", "label"],
+            ["format", ["get", "label"], {}, "\n", {}, ["get", "sub"], { "font-scale": 0.82 }]],
+          "text-font": FONT, "text-size": byZoom(TXT), "text-anchor": "top", "text-offset": textOffset(),
+          "text-max-width": 8, "text-line-height": 1.15, "text-padding": 2,
+          "text-optional": true, "text-allow-overlap": false, "symbol-sort-key": ["get", "sort"]
+        },
+        paint: Object.assign({ "icon-opacity": op, "text-opacity": op }, HALO) };
+    }
+    map.addLayer(L, beforeOf(key));
+  }
+  function loadTier(tier) {
+    if (pts.loading[tier] || !pts.all) return pts.loading[tier];
+    var t0 = performance.now();
+    var finds = pts.all.filter(function (f) { return f.properties.tier === tier && f.properties.cat !== "village"; });
+    var vill = pts.all.filter(function (f) { return f.properties.tier === tier && f.properties.cat === "village"; });
+    pts.loading[tier] = Promise.all(finds.map(function (f) { return addIcon(f.properties); })).then(function () {
+      if (vill.length) addLayer("v" + tier, vill, tier, true);
+      addLayer("t" + tier, finds, tier, false);
+      pts.groups[tier] = { icons: finds.length, villages: vill.length, ms: Math.round(performance.now() - t0), atZoom: +map.getZoom().toFixed(2) };
+    });
+    return pts.loading[tier];
+  }
+  function want() {
+    var z = map.getZoom();
+    if (z >= Z2 - FADE - PRELOAD) loadTier(2);
+    if (z >= Z3 - FADE - PRELOAD) loadTier(3);
+  }
+  var points = { start: function () {
+    Promise.all([ptsP, artP, fontP]).then(function (r) {
+      var d = r[0];
+      pts.art = Array.isArray(r[1]) ? r[1] : [];
+      pts.all = d.features.filter(function (f) {
+        var p = f.properties;
+        return f.geometry && f.geometry.coordinates && !p.label_by; // подпись деревни, совпадающая с иконкой, не дублируется
+      }).map(prep);
+      /* на старте — только tier 1; tier 2/3 подгружаются, когда пользователь сам приближает карту */
+      return loadTier(1).then(function () { map.on("zoom", want); });
+    }).catch(fail);
+  } };
 
   /* ---------- камера и кнопки ---------- */
   function resetCam(animate) {
