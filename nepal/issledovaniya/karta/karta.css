@@ -1,4 +1,4 @@
-/* Карта Кольца — Шаг 6 (подложка под Earth/KML на телефоне всегда, затухание ленты дней, кнопка и оверлей «Вид с тропы»); Шаг 5 (вуаль под кнопками при открытой шторке, лента дней без пунктирных рамок). Цвета: акцент — красный со страницы сайта. */
+/* Карта Кольца — Шаг 7 (карточка — просто белая и компактнее; небо с Млечным Путём; мини-карта Непала); Шаг 6 (подложка под Earth/KML на телефоне всегда, затухание ленты дней, кнопка и оверлей «Вид с тропы»); Шаг 5 (вуаль под кнопками при открытой шторке, лента дней без пунктирных рамок). Цвета: акцент — красный со страницы сайта. */
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}
@@ -84,75 +84,76 @@ body{overflow:hidden;overscroll-behavior:none}
 @media (min-width:900px){
   .kdays{right:auto;max-width:calc(100% - 420px)}
   .karta-ctrl,.karta-out{transition:right .3s ease}
-  .karta.has-card .karta-ctrl,.karta.has-card .karta-out{right:384px}
+  .karta.has-card .karta-ctrl,.karta.has-card .karta-out{right:364px}
 }
 
-/* ---------- Шаг 4: карточка полевого дневника ---------- */
+/* ---------- Шаг 4: карточка полевого дневника ----------
+   Шаг 7 (решение Алины, главнее SPEC): фон просто белый — без бежевой бумаги и без сетки точек; рисунок прямо на белом,
+   без квадрата и рамки; карточка компактнее (десктоп — по высоте содержимого, телефон — шторка 42%). */
 .kcard{
-  --card:#F9F6EF;
+  --card:#FFFFFF;
   position:absolute;z-index:5;display:flex;flex-direction:column;
-  background-color:var(--card);
-  background-image:radial-gradient(rgba(27,26,24,.11) 1px,transparent 1px);background-size:16px 16px;background-position:8px 8px;
+  background:var(--card);
   border:1px solid var(--ink);color:var(--ink);
   transition:transform .32s cubic-bezier(.2,.7,.2,1),height .32s cubic-bezier(.2,.7,.2,1);
 }
 .kcard[hidden]{display:none}
 .kcard.is-drag{transition:none}
-.kcard-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:4px 20px 22px}
+.kcard-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2px 16px 16px}
 .karta .kcard-x{position:absolute;top:8px;right:8px;width:36px;min-width:36px;height:36px;padding:0;font:400 22px/1 var(--f-ui);background:var(--card)}
 .kcard-grip{display:none}
 
-.kc-cat{margin:14px 44px 4px 0;font:400 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.kc-title{margin:0 44px 2px 0;font:400 25px/1.15 var(--f-serif)}
-.kc-sub{margin:2px 0 0;font:500 21px/1.15 var(--f-hand);color:rgba(27,26,24,.78)}
-.kc-art{margin:14px 0 4px;width:168px;height:168px;display:flex;align-items:center;justify-content:center;background:#fff}
-.kc-art.is-wide{width:100%;max-width:300px;height:auto;aspect-ratio:76/44}
+.kc-cat{margin:12px 44px 3px 0;font:400 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.kc-title{margin:0 44px 2px 0;font:400 21px/1.15 var(--f-serif)}
+.kc-sub{margin:1px 0 0;font:500 18px/1.15 var(--f-hand);color:rgba(27,26,24,.78)}
+.kc-art{margin:8px 0 0;width:124px;height:124px;display:flex;align-items:center;justify-content:center;background:none}
+.kc-art.is-wide{width:100%;max-width:240px;height:auto;aspect-ratio:76/44}
 .kc-art img{width:100%;height:100%;object-fit:contain}
 .kc-art.is-stub{background:transparent;border:1px dashed var(--ink)}
 .kc-art.is-stub span{font:400 11px/1.3 var(--f-mono);color:rgba(27,26,24,.7);padding:8px;text-align:center;word-break:break-all}
-.kc-meta{margin:14px 0 0;display:grid;gap:7px}
-.kc-meta>div{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline}
+.kc-meta{margin:10px 0 0;display:grid;gap:4px}
+.kc-meta>div{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:baseline}
 .kc-meta dt{font:400 11px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(27,26,24,.6)}
-.kc-meta dd{margin:0;font:400 14px/1.4 var(--f-ui)}
+.kc-meta dd{margin:0;font:400 13.5px/1.35 var(--f-ui)}
 .kc-days{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
-.karta .kc-day{min-width:28px;height:28px;padding:0 4px;font:400 12px/1 var(--f-mono);background:transparent}
+.karta .kc-day{min-width:26px;height:26px;padding:0 4px;font:400 12px/1 var(--f-mono);background:transparent}
 .karta .kc-day[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
 .kc-dayname{margin-left:4px}
-.kc-note{margin:16px 0 0;font:400 16px/1.5 var(--f-serif)}
-.kc-h{margin:16px 0 4px;font:400 11px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(27,26,24,.6)}
-.kc-facts{margin:0;padding:0 0 0 16px;font:400 15px/1.5 var(--f-serif)}
-.kc-facts li{margin:0 0 6px}
+.kc-note{margin:10px 0 0;font:400 15px/1.45 var(--f-serif)}
+.kc-h{margin:10px 0 3px;font:400 11px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(27,26,24,.6)}
+.kc-facts{margin:0;padding:0 0 0 16px;font:400 14px/1.45 var(--f-serif)}
+.kc-facts li{margin:0 0 4px}
 .kc-facts li::marker{color:var(--accent)}
-.kc-earth{display:inline-flex;align-items:center;margin-top:18px;height:40px;padding:0 12px;border:1px solid var(--ink);color:var(--ink);background:rgba(244,240,230,.88);text-decoration:none;font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.kc-earth{display:inline-flex;align-items:center;margin-top:12px;height:36px;padding:0 12px;border:1px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
 .kc-earth:hover{border-color:var(--accent);color:var(--accent)}
 .kc-earth:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
 
 /* десктоп: панель справа до 360px */
 @media (min-width:900px){
-  .kcard{top:12px;right:12px;bottom:12px;width:360px;transform:translateX(calc(100% + 24px))}
+  .kcard{top:12px;right:12px;width:340px;max-height:calc(100% - 24px);transform:translateX(calc(100% + 24px))}
   .kcard.is-open{transform:none}
 }
 /* телефон: bottom sheet 50% высоты, потянуть вверх — почти на весь экран, вниз — закрыть */
 @media (max-width:899px){
-  .kcard{left:0;right:0;bottom:0;height:50vh;height:50dvh;border-width:1px 0 0;transform:translateY(105%);padding-bottom:env(safe-area-inset-bottom)}
+  .kcard{left:0;right:0;bottom:0;height:42vh;height:42dvh;border-width:1px 0 0;transform:translateY(105%);padding-bottom:env(safe-area-inset-bottom)}
   .kcard.is-open{transform:none}
   .kcard.is-full{height:88vh;height:88dvh}
-  .kcard-grip{display:flex;justify-content:center;align-items:center;flex:0 0 auto;height:22px;cursor:grab;touch-action:none}
+  .kcard-grip{display:flex;justify-content:center;align-items:center;flex:0 0 auto;height:18px;cursor:grab;touch-action:none}
   .kcard-grip i{width:44px;height:3px;background:var(--ink);opacity:.5}
-  .karta .kcard-x{top:16px}
+  .karta .kcard-x{top:12px}
   .kc-cat{margin-top:2px}
 }
 
 /* ---------- Шаг 6: «Вид с тропы» ---------- */
-.karta .kc-trail{display:flex;align-items:center;gap:8px;margin-top:18px;height:40px;padding:0 14px;font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border-color:var(--accent)}
-.kc-trail::before{content:"";width:14px;height:14px;flex:0 0 auto;border:1px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 7px currentColor}
+.karta .kc-trail{display:flex;align-items:center;gap:8px;margin-top:12px;height:36px;background:#fff;padding:0 14px;font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border-color:var(--accent)}
+.kc-trail::before{content:"";width:14px;height:14px;flex:0 0 auto;border:1px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px currentColor}
 .kc-trail+.kc-earth{margin-top:8px}
 .ktrail{position:absolute;inset:0;z-index:4;pointer-events:none}
 .ktrail[hidden]{display:none}
 .karta .ktrail-back{pointer-events:auto;position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;height:40px;padding:0 14px;font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
 .ktrail-note{pointer-events:auto;position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));max-width:min(360px,calc(100% - 24px));display:flex;gap:12px;align-items:center;padding:10px 14px 10px 10px;
-  background-color:#F9F6EF;background-image:radial-gradient(rgba(27,26,24,.11) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--ink)}
-.ktrail-art{margin:0;flex:0 0 auto;width:72px;height:72px;background:#fff;display:flex;align-items:center;justify-content:center}
+  background:#fff;border:1px solid var(--ink)}
+.ktrail-art{margin:0;flex:0 0 auto;width:72px;height:72px;background:none;display:flex;align-items:center;justify-content:center}
 .ktrail-art[hidden]{display:none}
 .ktrail-art img{width:100%;height:100%;object-fit:contain}
 .ktrail-k{margin:0;font:400 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -162,3 +163,30 @@ body{overflow:hidden;overscroll-behavior:none}
 .karta.is-trail .karta-ctrl,.karta.is-trail .karta-out,.karta.is-trail .kdays,.karta.is-trail .karta-veil,.karta.is-trail .maplibregl-ctrl-bottom-right{display:none}
 .karta.is-trail .maplibregl-canvas-container{touch-action:none;cursor:grab}
 .karta.is-trail .maplibregl-canvas-container:active{cursor:grabbing}
+
+/* ---------- Шаг 7: небо (Млечный Путь, серп месяца) ----------
+   Слой над холстом, под бумажной текстурой и кнопками. Положение считает karta.js по азимуту и наклону камеры. */
+.ksky{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .25s linear}
+.ksky[hidden]{display:none}
+.karta .ksky-o{position:absolute;left:0;top:0;pointer-events:auto;min-width:0;height:auto;padding:0;border:0;background:none;will-change:transform}
+.karta .ksky-o:hover,.karta .ksky-o:active{background:none}
+.ksky-o[hidden]{display:none}
+.ksky-o img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.karta .ksky-o.is-stub{border:1px dashed var(--ink)}
+.ksky-o.is-stub span{display:block;padding:4px;font:400 10px/1.2 var(--f-mono);color:rgba(27,26,24,.7);word-break:break-all;text-transform:none;letter-spacing:0}
+
+/* ---------- Шаг 7: мини-карта Непала (где это) ---------- */
+.kinset{position:absolute;z-index:3;left:12px;top:max(12px,env(safe-area-inset-top));transition:opacity .25s linear}
+.kinset[hidden]{display:none}
+.karta .kinset-b{position:relative;display:block;height:auto;min-width:0;padding:6px 8px 5px;background:rgba(255,255,255,.72);border:1px solid rgba(27,26,24,.35);text-align:left}
+.kinset-b svg{display:block}
+.kinset-t{display:block;margin-top:3px;font:400 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.kinset-k{position:absolute;width:44px;text-align:right;font:400 8.5px/1 var(--f-mono);color:rgba(27,26,24,.7);text-transform:none;letter-spacing:0}
+@media (max-width:899px){
+  /* на телефоне — под кнопками Earth/KML слева; ниже вуали */
+  .kinset{top:calc(max(12px,env(safe-area-inset-top)) + 82px);z-index:4}
+  .karta .kinset-b{padding:4px 6px 4px}
+  .kinset-b svg{width:112px;height:auto}
+  .kinset-k{display:none}
+}
+.karta.is-trail .kinset,.karta.has-card .kinset{display:none}

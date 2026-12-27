@@ -1,4 +1,5 @@
-/* Карта Кольца Аннапурны — Шаг 6 (3 уровня погружения: обзор-гравюра с севером вверху; 3D-макет — наклейки пиков тают при наклоне и
+/* Карта Кольца Аннапурны — Шаг 7 «Живая карта» (мягкий край листа вместо обреза, лес, реки, граница Непала, подписи района,
+   раскрытие деталей по зуму, наклейки сцены не мигают, Млечный Путь и серп месяца — в небе); Шаг 6 (3 уровня погружения: обзор-гравюра с севером вверху; 3D-макет — наклейки пиков тают при наклоне и
    приближении, тёплый hillshade, туман, красная нитка трека; «Вид с тропы» — камера на 2 м над рельефом, осмотр 360°); Шаг 5 (камера обзора на телефоне, мелкие значки на обзоре, без рамок-заглушек в ленте дней); Шаг 4: рельеф (чистая копия DEM в ./dem), горизонтали, трек, Google Earth, KML,
    точки data/points.json — только WebGL symbol-слои, 3 уровня зума;
    карточка полевого дневника (панель справа / bottom sheet) и лента дней трека. */
@@ -63,8 +64,15 @@
   /* Один «лист» карты: тайл z9 375/213. Внутри него у DEM есть все соседи (maplibre-contour читает 3×3),
      поэтому рельеф, тень и горизонтали обрываются по одной и той же границе, а весь трек внутри. */
   var DEM_BOUNDS = [83.6720, 28.3045, 84.3749, 28.9215];
+  /* Шаг 7: вокруг листа — кольцо соседних тайлов (≈ 34 км). Рельеф в нём к краю «тонет» в ноль, а маска data/edge.png
+     (цвет бумаги, прозрачность растёт наружу) растворяет тень, горизонтали и лес — у карты нет видимого обреза.
+     Сборщик: Аннапурна/Система/рабочие/karta_step7/build_live.py */
+  var RING_BOUNDS = [83.3204, 27.9945, 84.7265, 29.2288]; // чуть внутри тайлов кольца — без запросов за его край
+  var RING_IMG = [[RING_BOUNDS[0], RING_BOUNDS[3]], [RING_BOUNDS[2], RING_BOUNDS[3]], [RING_BOUNDS[2], RING_BOUNDS[1]], [RING_BOUNDS[0], RING_BOUNDS[1]]];
+  var RIVER = "#56798A"; // реки — приглушённая синяя тушь
   /* Шаг 6: наклон обзора 40° (десктоп) — на границе, с которой наклейки пиков начинают таять (SCENE_PITCH); на телефоне ещё ниже */
-  var EXAG = 1.4, PITCH3D = 40, BEARING3D = -12, DAY_PITCH = 40;
+  /* Шаг 7: MAX_PITCH 85 — можно запрокинуть взгляд к небу (Млечный Путь, серп месяца) */
+  var EXAG = 1.4, PITCH3D = 40, BEARING3D = -12, DAY_PITCH = 40, MAX_PITCH = 85;
 
   var state = { is3d: true, route: null, bounds: null, worker: { requested: true, created: 0, error: null, fallback: false, contourTiles: 0 } };
   window.__karta = state; // для проверки в консоли
@@ -113,11 +121,21 @@
     /* SDF-глифы шрифта сайта Jost 500, собраны локально (Аннапурна/Система/рабочие/karta_step3/make_glyphs.py) */
     glyphs: new URL("./glyphs/{fontstack}/{range}.pbf", location.href).href.replace(/%7B/g, "{").replace(/%7D/g, "}"),
     sources: {
-      dem: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: 9, maxzoom: 11, bounds: DEM_BOUNDS },
-      hs: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: 9, maxzoom: 11, bounds: DEM_BOUNDS }
+      dem: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: 9, maxzoom: 11, bounds: RING_BOUNDS },
+      hs: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: 9, maxzoom: 11, bounds: RING_BOUNDS },
+      forest: { type: "image", url: "data/forest.webp", coordinates: RING_IMG },
+      edge: { type: "image", url: "data/edge.png", coordinates: RING_IMG },
+      rivers: { type: "geojson", data: "data/rivers.geojson" },
+      border: { type: "geojson", data: "data/border.geojson" },
+      paths: { type: "geojson", data: "data/paths.geojson" },
+      places: { type: "geojson", data: "data/places.geojson" },
+      labels: { type: "geojson", data: "data/labels.geojson" }
     },
     layers: [
       { id: "paper", type: "background", paint: { "background-color": PAPER } },
+      /* Шаг 7: лес — мягкий тон ниже ~3 500 м (без сухого Мустанга и Тибета); на обзоре едва заметен, к z 10.5 — полный */
+      { id: "forest", type: "raster", source: "forest", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 8.5, 0.4, 10.5, 1],
+          "raster-fade-duration": 0, "raster-resampling": "linear" } },
       /* мягкий объём: палитра карандашного режима карты programma, без «пластикового» контраста */
       /* Шаг 6: тёплый свет — тени сепией в тон бумаги, свет с северо-запада, на крупном зуме объём чуть сильнее (нырок в ущелье) */
       { id: "hill", type: "hillshade", source: "hs", paint: {
@@ -134,13 +152,64 @@
   if (contourUrl) {
     /* overzoom 0: горизонтали z9 строятся из DEM z9 (тайлов DEM ниже z9 нет). Векторный источник в MapLibre 5 — только 512px,
        поэтому на обзоре телефона (z≈8.4) горизонталей нет: они появляются с z9, объём до этого даёт hillshade + 3D. */
-    style.sources.contours = { type: "vector", tiles: [contourUrl], minzoom: 9, maxzoom: 15, bounds: DEM_BOUNDS };
+    style.sources.contours = { type: "vector", tiles: [contourUrl], minzoom: 9, maxzoom: 15, bounds: RING_BOUNDS };
     style.layers.push({ id: "cont", type: "line", source: "contours", "source-layer": "contours",
       layout: { "line-join": "round" },
       paint: {
         "line-color": ["match", ["get", "level"], 1, inkA(0.55), inkA(0.26)],
         "line-width": ["interpolate", ["linear"], ["zoom"], 9, ["match", ["get", "level"], 1, 0.7, 0.35], 13, ["match", ["get", "level"], 1, 1.1, 0.6]]
       } });
+  }
+  /* ---------- Шаг 7: «живые» слои над рельефом ---------- */
+  function zr(a) { var e = ["interpolate", ["linear"], ["zoom"]]; for (var i = 0; i < a.length; i++) e.push(a[i]); return e; }
+  var NAME = ["get", LANG];
+  style.layers.push(
+    /* мягкий край: тень, горизонтали и лес растворяются в бумаге */
+    { id: "edge", type: "raster", source: "edge", paint: { "raster-opacity": 1, "raster-fade-duration": 0, "raster-resampling": "linear" } },
+    /* тропы OSM вокруг трека — раскрываются с z 11.4 */
+    { id: "paths", type: "line", source: "paths", minzoom: 11.2, layout: { "line-join": "round", "line-cap": "round" },
+      paint: { "line-color": inkA(0.5), "line-width": zr([11.4, 0.5, 14, 1.1]), "line-dasharray": [2.4, 1.8], "line-opacity": zr([11.2, 0, 11.8, 1]) } },
+    /* реки: Марсъянди и Кали-Гандаки видны с обзора; главные притоки — с z 9.6, остальные — с z 11 */
+    { id: "rivers", type: "line", source: "rivers", layout: { "line-join": "round", "line-cap": "round", "line-sort-key": ["-", 0, ["get", "rank"]] },
+      paint: { "line-color": RIVER,
+        "line-width": zr([8.5, ["match", ["get", "rank"], 1, 1.1, 2, 0.35, 0.2], 11, ["match", ["get", "rank"], 1, 1.9, 2, 1, 0.6],
+          14, ["match", ["get", "rank"], 1, 3.4, 2, 1.8, 1.1]]),
+        "line-opacity": zr([9.4, ["match", ["get", "rank"], 1, 0.9, 2, 0, 0], 10.2, ["match", ["get", "rank"], 1, 0.9, 2, 0.75, 0],
+          10.8, ["match", ["get", "rank"], 1, 0.9, 2, 0.8, 0], 11.6, ["match", ["get", "rank"], 1, 0.9, 2, 0.8, 0.7]]) } },
+    /* граница Непала: штрих-пунктир тушью поверх бумажной подложки */
+    { id: "border-halo", type: "line", source: "border", layout: { "line-join": "round" },
+      paint: { "line-color": PAPER, "line-width": zr([8, 3, 12, 5]), "line-opacity": 0.7 } },
+    { id: "border", type: "line", source: "border", layout: { "line-join": "round" },
+      paint: { "line-color": inkA(0.7), "line-width": zr([8, 1.1, 12, 1.6]), "line-dasharray": [5, 2, 1, 2] } }
+  );
+
+  /* подписи «живого» слоя: районы и страна (на обзоре), долины (средний зум), реки, мелкие деревни OSM (крупный зум).
+     Подписи районов не участвуют в коллизиях (allow/ignore) — они крупные и бледные, лежат «под» находками и не мигают. */
+  function addLiveLabels(before) {
+    var H = { "text-halo-color": PAPER, "text-halo-width": 1.4, "text-halo-blur": 0.4 };
+    map.addLayer({ id: "river-lbl", type: "symbol", source: "rivers", filter: ["<=", ["get", "rank"], 2],
+      layout: { "symbol-placement": "line", "text-field": NAME, "text-font": FONT, "symbol-spacing": 420, "text-max-angle": 28,
+        "text-size": zr([9.5, 10, 13, 12.5]), "text-letter-spacing": 0.14, "text-padding": 2, "text-keep-upright": true,
+        "symbol-sort-key": ["get", "rank"] },
+      paint: Object.assign({ "text-color": RIVER, "text-opacity": zr([9.2, ["match", ["get", "rank"], 1, 0, 0], 9.6, ["match", ["get", "rank"], 1, 1, 0],
+        11, ["match", ["get", "rank"], 1, 1, 0], 11.5, 1]) }, H) }, before);
+    map.addLayer({ id: "places-dot", type: "circle", source: "places", minzoom: 11.6,
+      paint: { "circle-radius": zr([11.6, 1, 13, 2]), "circle-color": inkA(0.7), "circle-opacity": zr([11.6, 0, 12.1, 1]), "circle-pitch-alignment": "map" } }, before);
+    map.addLayer({ id: "places-lbl", type: "symbol", source: "places", minzoom: 11.6,
+      layout: { "text-field": NAME, "text-font": FONT, "text-size": zr([11.6, 9.5, 14, 11.5]), "text-anchor": "left", "text-offset": [0.5, 0],
+        "text-padding": 2, "text-letter-spacing": 0.04 },
+      paint: Object.assign({ "text-color": inkA(0.72), "text-opacity": zr([11.6, 0, 12.1, 1]) }, H) }, before);
+    var LBL = { "text-allow-overlap": true, "text-ignore-placement": true, "text-font": FONT, "text-field": NAME, "text-max-width": 30, "text-pitch-alignment": "viewport" };
+    map.addLayer({ id: "region-lbl", type: "symbol", source: "labels", filter: ["!=", ["get", "kind"], "valley"],
+      layout: Object.assign({}, LBL, { "text-transform": "uppercase",
+        "text-size": ["match", ["get", "kind"], "country", 15, 12.5],
+        "text-letter-spacing": ["match", ["get", "kind"], "country", 0.7, 0.45] }),
+      paint: Object.assign({ "text-color": ["match", ["get", "kind"], "country", inkA(0.6), inkA(0.5)],
+        "text-opacity": zr([10.6, 1, 11.4, 0]) }, H) }, before);
+    /* подписи долин уступают находкам и подписям деревень (не лезут на них), сами место не занимают */
+    map.addLayer({ id: "valley-lbl", type: "symbol", source: "labels", filter: ["==", ["get", "kind"], "valley"],
+      layout: Object.assign({}, LBL, { "text-size": 12, "text-letter-spacing": 0.12, "text-allow-overlap": false }),
+      paint: Object.assign({ "text-color": RIVER, "text-opacity": zr([9.6, 0, 10.2, 0.95, 12.4, 0.95, 13, 0]) }, H) }, before);
   }
 
   var map;
@@ -151,18 +220,34 @@
       bounds: [[83.75, 28.45], [84.42, 28.88]],
       fitBoundsOptions: { padding: 30 },
       pitch: PITCH3D, bearing: BEARING3D,
-      minZoom: 8.0, maxZoom: 14.5, maxPitch: 70,
+      minZoom: 8.0, maxZoom: 14.5, maxPitch: MAX_PITCH,
       /* Шаг 4: рамка шире — на портретном 375×812 старая рамка не пускала камеру ниже z 8.83, и запад трека обрезался */
       maxBounds: [[82.6, 27.5], [85.4, 29.7]],
       renderWorldCopies: false,
-      attributionControl: { compact: true, customAttribution: (LANG === "en" ? "Terrain" : "Рельеф") + ": Terrarium (Mapzen/AWS)" },
+      attributionControl: { compact: true, customAttribution: (LANG === "en" ? "Terrain" : "Рельеф") + ": Terrarium (Mapzen/AWS) · " + (LANG === "en" ? "rivers, border, paths" : "реки, граница, тропы") + ": © OpenStreetMap · Natural Earth" },
       pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-      fadeDuration: 150
+      /* Шаг 7: короткое растворение — если символ всё же уступает место, он тает, а не «моргает» */
+      fadeDuration: 220
     });
   } catch (e) { fail(e); return; }
   state.map = map;
 
   map.on("error", function (e) { if (e && e.error) console.warn("[karta]", e.error.message || e.error); });
+  /* Шаг 7: после easeTo/flyTo MapLibre 5.24 оставляет высоту центра той, что была на старте анимации (на телефоне с обзора — 0 м,
+     рельеф там ещё не загружен). Камера тогда висит «внутри» гор: на телефоне при наклоне вместо карты — полосы и пустая бумага.
+     По окончании движения высота центра пересчитывается (jumpTo на тот же центр), если разошлась с рельефом больше чем на 300 м
+     (MapLibre и queryTerrainElevation берут высоту с разных зумов DEM — расхождение до ~100 м нормально). Один раз на остановку. */
+  var elevGuard = false;
+  function fixElevation() {
+    if (elevGuard) { elevGuard = false; return; }
+    if (state.trail || !state.is3d || !map.getTerrain()) return;
+    var g = map.queryTerrainElevation(map.getCenter()), tr = map.transform;
+    if (g == null || tr.elevation == null || Math.abs(tr.elevation - g) < 300) return;
+    state.elevFix = (state.elevFix || 0) + 1;
+    elevGuard = true;
+    map.jumpTo({ center: map.getCenter() });
+  }
+  map.on("moveend", function () { setTimeout(fixElevation, 0); });
   map.on("sourcedata", function (e) { if (e.sourceId === "contours" && e.tile && e.isSourceLoaded !== undefined) state.worker.contourTiles++; });
 
   /* ---------- трек ---------- */
@@ -202,11 +287,12 @@
       map.addSource("route", { type: "geojson", data: routeGeo(R), tolerance: 0.25 });
       /* подложка-«бумага» под пунктиром, чтобы следы читались поверх горизонталей */
       map.addLayer({ id: "route-halo", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" },
-        paint: { "line-color": PAPER, "line-opacity": 0.75, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 13, 7] } });
+        paint: { "line-color": PAPER, "line-opacity": 0.75, "line-width": ["interpolate", ["linear"], ["zoom"], 9, 3.6, 12, 6.5, 14, 9] } });
       map.addLayer({ id: "route", type: "line", source: "route", layout: { "line-join": "round", "line-cap": "round" },
         /* Шаг 6: на обзоре — тушь (гравюра), в 3D-макете — красная нитка #C8161E по рельефу */
         paint: { "line-color": ["interpolate", ["linear"], ["zoom"], 10.6, INK, 11.4, ACCENT],
-          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.6, 13, 2.6, 15, 3.4], "line-dasharray": [0.1, 2.2] } });
+          /* Шаг 7: нитка заметно толще при приближении — раскрытие деталей */
+          "line-width": ["interpolate", ["linear"], ["zoom"], 9, 1.5, 11, 2.2, 13, 3.6, 14.5, 4.8], "line-dasharray": [0.1, 2.2] } });
       /* выбранный день — тот же пунктир-следы, но акцентом и чуть толще */
       map.addLayer({ id: "route-day", type: "line", source: "route", filter: ["==", ["get", "day"], -1],
         layout: { "line-join": "round", "line-cap": "round" },
@@ -216,6 +302,7 @@
       map.addSource("sel", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       var selR = ["interpolate", ["linear"], ["zoom"]];
       ZS.forEach(function (z, i) { selR.push(z, ["case", ["==", ["get", "anchor"], "center"], Math.round(52 / 2 * ICON[i] + 5), 5]); }); // ZS/ICON — ступени иконок (ниже)
+      addLiveLabels("route-halo");
       map.addLayer({ id: "sel", type: "circle", source: "sel", paint: { "circle-radius": selR, "circle-color": "rgba(0,0,0,0)",
         "circle-stroke-color": ACCENT, "circle-stroke-width": 1.5, "circle-pitch-alignment": "viewport" } });
       days.build(R);
@@ -281,6 +368,8 @@
       anchor: p.anchor || (CENTER[cat] ? "center" : "bottom"),
       label: (p.title && (p.title[LANG] || p.title.ru)) || p.id,
       sub: cat === "peak" && p.elevation_m ? fmtM(p.elevation_m) : "",
+      /* Шаг 7: подпись деревни — с постоянной стороны (без перебора вариантов, чтобы не прыгала); у восточного края листа — слева */
+      la: f.geometry.coordinates[0] > 84.3 ? "right" : "left",
       sort: sort
     } };
   }
@@ -348,6 +437,57 @@
   map.on("move", scene.update);
   state.scene = scene;
 
+  /* ---------- Шаг 7: небо — Млечный Путь и серп месяца ----------
+     Звёзды «на бесконечности»: их место на экране зависит только от направления взгляда (азимут и наклон камеры),
+     а не от того, где камера. Поэтому они не symbol-слой на склоне (там Млечный Путь «уходил в гору»), а лёгкий слой
+     над холстом: x — по разнице азимутов, y — в полосе неба над линией горизонта. Видны, когда карту запрокинули к небу
+     (полоса неба ≥ 70 px), и в «Виде с тропы». Клик — карточка находки. Без готового арта — техническая заглушка с именем файла. */
+  var SKY = {
+    milkyway: { az: 178, at: 0.45, size: 0.95, max: 360 },  // на юг — над стеной Аннапурн, если смотреть из долины Мананга
+    crescent: { az: 204, at: 0.3, size: 0.32, max: 120 }    // юго-юго-запад — серп над Гангапурной; на десктопе оба видны одним взглядом
+  };
+  var LIVE = ["river-lbl", "places-dot", "places-lbl", "region-lbl", "valley-lbl"];
+  var skyEl = document.querySelector(".ksky");
+  var sky = { els: {},
+    build: function () {
+      Object.keys(SKY).forEach(function (id) {
+        var f = pts.raw[id]; if (!f) return;
+        var p = f.properties, b = el("button", "ksky-o" + (id === "crescent" ? " is-moon" : ""));
+        b.type = "button"; b.setAttribute("data-act", "sky"); b.setAttribute("data-id", id);
+        b.setAttribute("aria-label", txt(p.title) || id); b.title = txt(p.title) || id;
+        if (p.icon && pts.art.indexOf(p.icon) >= 0) { var im = el("img"); im.src = "art/" + p.icon; im.alt = ""; im.decoding = "async"; b.appendChild(im); }
+        else { b.classList.add("is-stub"); b.appendChild(el("span", null, (p.icon || id).replace(/\.webp$/, ""))); }
+        skyEl.appendChild(b); sky.els[id] = b;
+      });
+      sky.update();
+    },
+    update: function () {
+      var ids = Object.keys(sky.els); if (!ids.length) return;
+      var W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
+      var fov = (map.transform && map.transform.fovInRadians) || 0.6435, f = 0.5 * H / Math.tan(fov / 2);
+      var pitch = map.getPitch(), brg = map.getBearing();
+      /* линия горизонта: центр экрана смотрит на (pitch − 90)° от горизонта */
+      var hy = pitch >= 179 ? H : H / 2 - Math.tan((90 - pitch) * D2R) * f;
+      var band = Math.max(0, Math.min(H, hy));
+      var vis = state.is3d ? ramp(band, 40, 110) : 0;
+      state.skyBand = Math.round(band);
+      skyEl.style.opacity = vis.toFixed(2);
+      skyEl.hidden = vis <= 0;
+      if (vis <= 0) return;
+      ids.forEach(function (id) {
+        var c = SKY[id], e = sky.els[id];
+        var da = ((c.az - brg) % 360 + 540) % 360 - 180;
+        if (Math.abs(da) > 70) { e.hidden = true; return; }
+        var sz = Math.min(c.max, Math.max(56, band * c.size)), x = W / 2 + Math.tan(da * D2R) * f, y = band * c.at;
+        e.hidden = false;
+        e.style.width = Math.round(sz) + "px"; e.style.height = Math.round(sz * (id === "milkyway" ? 0.7 : 1)) + "px";
+        e.style.transform = "translate(" + Math.round(x - sz / 2) + "px," + Math.round(y - sz / 2) + "px)";
+      });
+    } };
+  map.on("move", function () { sky.update(); });
+  map.on("resize", function () { sky.update(); });
+  state.sky = sky;
+
   var HALO = { "text-color": INK, "text-halo-color": PAPER, "text-halo-width": 1.6, "text-halo-blur": 0.4 };
   function addLayer(key, feats, tier) {
     var src = "pts-" + key;
@@ -355,12 +495,17 @@
     var op = key === "t1b" ? fadeFrom(Z1B) : fadeIn(tier), L;
     var mz = key === "t1b" ? Z1B - FADE : minZ(tier);
     if (key.charAt(0) === "v") {
+      /* Шаг 7: точка деревни проявляется при приближении (с z 10.4) — раскрытие деталей */
+      map.addLayer({ id: "dot-" + key, type: "circle", source: src, minzoom: Math.max(mz, 10.2),
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 10.2, 1.5, 13, 3], "circle-color": INK, "circle-stroke-color": PAPER,
+          "circle-stroke-width": 1, "circle-opacity": ["interpolate", ["linear"], ["zoom"], 10.2, 0, 10.8, 0.85], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 10.2, 0, 10.8, 0.85],
+          "circle-pitch-alignment": "map" } }, beforeOf(key));
       L = { id: "pts-" + key, type: "symbol", source: src, minzoom: mz,
         layout: {
           "text-field": ["get", "label"], "text-font": FONT, "text-size": byZoom([9.5, 10, 10.5, 11.5, 12]),
           "text-transform": "uppercase", "text-letter-spacing": 0.12,
-          "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.45, "text-justify": "auto",
-          "text-allow-overlap": false, "text-padding": 4, "symbol-sort-key": ["get", "sort"]
+          "text-anchor": ["get", "la"], "text-offset": ["case", ["==", ["get", "la"], "right"], ["literal", [-0.55, 0]], ["literal", [0.55, 0]]],
+          "text-allow-overlap": false, "text-padding": 2, "symbol-sort-key": ["get", "sort"]
         },
         paint: Object.assign({ "text-opacity": op }, HALO) };
     } else {
@@ -369,13 +514,16 @@
           "icon-image": ["get", "img"], "icon-size": byZoom(ICON), "icon-anchor": ["get", "anchor"],
           /* Шаг 4: коллизии включены и для сцены — рамки не налезают друг на друга и на подписи;
              кто важнее, решает symbol-sort-key (пики — по высоте, находки — по Вау-рейтингу) */
-          "icon-allow-overlap": false, "icon-padding": key === "t1" ? 2 : 4,
+          /* Шаг 7: картинки сцены (ключевые находки и пики tier 1) больше не участвуют в перекладке коллизий — при быстром
+             движении карты они не исчезают и не «прыгают»; уступить место может только их подпись. Остальные (tier 2/3, t1b)
+             по-прежнему уступают важным, но с меньшими полями, чтобы реже переключаться на границе. */
+          "icon-allow-overlap": key === "t1" || key === "pk", "icon-padding": key === "t1" || key === "pk" ? 0 : 2,
           "text-field": ["case", ["==", ["get", "sub"], ""], ["get", "label"],
             ["format", ["get", "label"], {}, "\n", {}, ["get", "sub"], { "font-scale": 0.82 }]],
           "text-font": FONT, "text-size": byZoom(TXT), "text-anchor": "top", "text-offset": textOffset(),
-          "text-max-width": 8, "text-line-height": 1.15, "text-padding": 4,
-          /* у пиков подпись обязательна: вершина без названия не показывается */
-          "text-optional": key !== "pk", "text-allow-overlap": false, "symbol-sort-key": ["get", "sort"]
+          "text-max-width": 8, "text-line-height": 1.15, "text-padding": 2,
+          /* у пиков 2/3 tier подпись обязательна: вершина без названия не показывается; у пиков сцены картинка стоит всегда */
+          "text-optional": key !== "pk2" && key !== "pk3", "text-allow-overlap": false, "symbol-sort-key": ["get", "sort"]
         },
         paint: Object.assign({ "icon-opacity": op, "text-opacity": op }, HALO) };
       if (key === "t1") L.layout["text-field"] = ["step", ["zoom"], "", T1_LABELS, L.layout["text-field"]];
@@ -384,8 +532,9 @@
     state.layers.push("pts-" + key);
     if (key.slice(0, 2) === "pk") { scene.base["pts-" + key] = tier; scene.k = -1; scene.update(); }
     if (state.trail) map.setLayoutProperty("pts-" + key, "visibility", "none");
+    if (key.charAt(0) === "v") { state.dots.push("dot-" + key); if (state.trail) map.setLayoutProperty("dot-" + key, "visibility", "none"); }
   }
-  state.layers = [];
+  state.layers = []; state.dots = [];
   function loadTier(tier) {
     if (pts.loading[tier] || !pts.all) return pts.loading[tier];
     var t0 = performance.now();
@@ -411,9 +560,11 @@
       d.features.forEach(function (f) { pts.raw[f.properties.id] = f; });
       pts.all = d.features.filter(function (f) {
         var p = f.properties;
-        return f.geometry && f.geometry.coordinates && !p.label_by; // подпись деревни, совпадающая с иконкой, не дублируется
+        /* подпись деревни, совпадающая с иконкой, не дублируется; Млечный Путь и серп месяца — не на склоне, а в небе (sky) */
+        return f.geometry && f.geometry.coordinates && !p.label_by && !SKY[p.id];
       }).map(prep);
       /* на старте — только tier 1; tier 2/3 подгружаются, когда пользователь сам приближает карту */
+      sky.build();
       return loadTier(1).then(function () { map.on("zoom", want); want(); });
     }).catch(fail);
   } };
@@ -487,7 +638,7 @@
     b.textContent = on ? T.to2d : T.to3d;
     b.setAttribute("aria-pressed", on ? "false" : "true");
     if (on) {
-      map.setMaxPitch(70);
+      map.setMaxPitch(MAX_PITCH);
       map.setTerrain({ source: "dem", exaggeration: EXAG });
       map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); map.touchPitch.enable();
       map.easeTo({ pitch: PITCH3D, bearing: map.getBearing() || BEARING3D, duration: 700 });
@@ -513,7 +664,7 @@
     return { top: 0, bottom: Math.max(0, sheetH() - pad().bottom + 16), left: 0, right: 0 };
   }
   function fitPad() { return addPad(pad(), cardPad()); }
-  function sheetH() { return Math.round(window.innerHeight * 0.5); }
+  function sheetH() { return Math.round(window.innerHeight * 0.42); }
 
   function txt(o) { return o ? (o[LANG] || o.ru || "") : ""; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -598,7 +749,8 @@
     cardEl.classList.remove("is-full");
     cardEl.style.transform = "";
     kartaEl.classList.add("has-card");
-    requestAnimationFrame(function () { cardEl.classList.add("is-open"); });
+    /* Шаг 7: после «← На карту» фокус кнопки прокручивал шторку — заголовок срезался; начинаем всегда с верха */
+    requestAnimationFrame(function () { cardEl.classList.add("is-open"); cardBody.scrollTop = 0; });
     setSel(f);
     if (still) return;
     /* плавный flyTo: точка встаёт в центр свободной от карточки части экрана (offset не меняет padding карты) */
@@ -780,7 +932,7 @@
     handlers: ["dragPan", "dragRotate", "scrollZoom", "boxZoom", "doubleClickZoom", "touchZoomRotate", "touchPitch", "keyboard"],
     interact: function (on) { trail.handlers.forEach(function (h) { if (map[h]) map[h][on ? "enable" : "disable"](); }); },
     layers: function (vis) {
-      state.layers.concat(["sel"]).forEach(function (l) { if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", vis); });
+      state.layers.concat(state.dots, LIVE, ["sel"]).forEach(function (l) { if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", vis); });
     },
     fill: function (f) {
       var p = f.properties, fig = trailEl.querySelector(".ktrail-art");
@@ -892,7 +1044,7 @@
         if (state.trail) return;
         map.setCenterClampedToGround(true);
         map.jumpTo({ center: t.eye, zoom: 13, pitch: 62, bearing: brg, roll: 0 });
-        map.setMaxPitch(70); map.setMaxZoom(14.5);
+        map.setMaxPitch(MAX_PITCH); map.setMaxZoom(14.5);
         if (t.bounds) map.setMaxBounds(t.bounds);
         map.setSky(SKY_MAP);
         if (map.getLayer("cont")) map.setPaintProperty("cont", "line-opacity", 1);
@@ -925,6 +1077,37 @@
     box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
     box.addEventListener("wheel", function (e) { if (state.trail) e.preventDefault(); }, { passive: false });
   })();
+
+  /* ---------- Шаг 7: где это — мини-карта Непала ----------
+     Контур Непала (Natural Earth 50m, упрощённый), красный прямоугольник — лист этой карты, точка — Катманду.
+     Видна на обзоре, тает при приближении (z 10.2 → 10.8); клик — «Всё Кольцо». */
+  var insetEl = document.querySelector(".kinset");
+  fetch("data/nepal_inset.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    var x0 = 80, x1 = 88.3, y0 = 26.3, y1 = 30.5, W = 150, k = W / (x1 - x0), Hh = Math.round((y1 - y0) * k * 1.12);
+    function px(c) { return [((c[0] - x0) * k).toFixed(1), ((y1 - c[1]) * k * 1.12).toFixed(1)]; }
+    var path = d.nepal.map(function (c, i) { var q = px(c); return (i ? "L" : "M") + q[0] + " " + q[1]; }).join("") + "Z";
+    var a = px([d.sheet[0], d.sheet[3]]), b = px([d.sheet[2], d.sheet[1]]), kt = px(d.kathmandu);
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + Hh); svg.setAttribute("width", W); svg.setAttribute("height", Hh);
+    svg.innerHTML = '<path d="' + path + '" fill="none" stroke="' + INK + '" stroke-width="1" stroke-linejoin="round"/>' +
+      '<rect x="' + a[0] + '" y="' + a[1] + '" width="' + (b[0] - a[0]).toFixed(1) + '" height="' + (b[1] - a[1]).toFixed(1) + '" fill="' + ACCENT + '" fill-opacity=".85"/>' +
+      '<circle cx="' + kt[0] + '" cy="' + kt[1] + '" r="2" fill="' + INK + '"/>';
+    var btn = el("button", "kinset-b"); btn.type = "button"; btn.setAttribute("data-act", "inset");
+    btn.setAttribute("aria-label", LANG === "en" ? "Nepal — where this map is" : "Непал — где эта карта");
+    btn.appendChild(svg);
+    btn.appendChild(el("span", "kinset-t", LANG === "en" ? "Nepal" : "Непал"));
+    btn.appendChild(el("span", "kinset-k", LANG === "en" ? "Kathmandu" : "Катманду"));
+    btn.querySelector(".kinset-k").style.left = (+kt[0] - 46) + "px";
+    btn.querySelector(".kinset-k").style.top = (+kt[1] + 3) + "px";
+    insetEl.appendChild(btn);
+    insetUpd();
+  }).catch(function () {});
+  function insetUpd() {
+    var v = state.trail ? 0 : 1 - ramp(map.getZoom(), 10.2, 10.8);
+    insetEl.style.opacity = v.toFixed(2); insetEl.hidden = v <= 0;
+  }
+  map.on("zoom", insetUpd);
 
   /* Google Earth: та же точка, азимут, наклон и примерно та же дальность. */
   function nearestAlt(lng, lat) {
@@ -996,6 +1179,8 @@
       case "kml": downloadKml(); break;
       case "trail": if (state.card) trail.enter(state.card); break;
       case "trail-back": trail.exit(); break;
+      case "sky": openCard(b.getAttribute("data-id"), true); break;
+      case "inset": days.clear(); closeCard(); resetCam(true); break;
     }
   });
   document.querySelector("[data-act=dim]").setAttribute("aria-pressed", "false");
