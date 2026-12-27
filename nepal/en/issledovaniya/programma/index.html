@@ -2157,13 +2157,20 @@ function camAll(){
   var x0 = 180, x1 = -180, y0 = 90, y1 = -90; cs.forEach(function(c){ x0 = Math.min(x0,c[0]); x1 = Math.max(x1,c[0]); y0 = Math.min(y0,c[1]); y1 = Math.max(y1,c[1]); });
   var cam = {center:[(x0+x1)/2,(y0+y1)/2], zoom:9.4, bearing:178, pitch:W<700 ? 52 : 56};
   var best = null;
+  /* r28 27.12: подбор кадра — на копии камеры (как p2try), без настоящих MAP.jumpTo: раньше каждый из 14 шагов двигал карту → все маркеры пересчитывались (≈22 000 project) + события move → 3–5 с блокировки, лаги скролла ниже карты. Результат тот же. */
+  var TR = null; try{ TR = MAP.transform.clone(); }catch(e){ TR = null; }
+  /* точки для подбора: каждая 4-я точка трека (как в p2bestAll) + начало/конец каждого дня и точки стоянок — рамка та же, считать в 4 раза меньше */
+  var csf = cs.filter(function(q, i){ return i % 4 === 0; }); R.days.forEach(function(dd){ if(dd.coords.length){ csf.push(dd.coords[0]); csf.push(dd.coords[dd.coords.length-1]); } }); csf = csf.concat(cs.slice(cs.length - R.points.length));
+  function camSet(o){ if(!TR){ MAP.jumpTo(o); return; } TR.setZoom(o.zoom); TR.setCenter(new maplibregl.LngLat(o.center[0], o.center[1])); TR.setBearing(o.bearing); TR.setPitch(o.pitch); }
+  function camProj(q){ return TR ? TR.locationToScreenPoint(new maplibregl.LngLat(q[0], q[1]), MAP.style && MAP.terrain) : MAP.project(q); }
+  function camUnproj(xy){ return TR ? TR.screenPointToLocation(new maplibregl.Point(xy[0], xy[1]), MAP.terrain) : MAP.unproject(xy); }
   for(var i=0;i<14;i++){ /* перспектива: шагаем с демпфированием, берём самый крупный кадр, где всё влезло */
-    MAP.jumpTo(cam); var a = 1e9, b = -1e9, c = 1e9, d = -1e9;
-    cs.forEach(function(q){ var p = MAP.project(q); a = Math.min(a,p.x); b = Math.max(b,p.x); c = Math.min(c,p.y); d = Math.max(d,p.y); });
+    camSet(cam); var a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    csf.forEach(function(q){ var p = camProj(q); a = Math.min(a,p.x); b = Math.max(b,p.x); c = Math.min(c,p.y); d = Math.max(d,p.y); });
     var aw = W-pl-pr, ah = H-pt-pb, kw = aw/Math.max(1,b-a), kh = ah/Math.max(1,d-c), k = Math.min(kw, kh);
     if(a>=pl-2 && b<=W-pr+2 && c>=pt-2 && d<=H-pb+2 && (!best || cam.zoom>best.zoom)) best = {center:cam.center.slice(), zoom:cam.zoom, bearing:cam.bearing, pitch:cam.pitch};
     var dx = (a+b)/2 - (pl+aw/2), dy = kw<kh ? d - (H-pb) : (c+d)/2 - (pt+ah/2); /* упёрлись в ширину — маршрут к низу, сверху горы */
-    var m = MAP.unproject([W/2 + dx*.6, H/2 + dy*.6]);
+    var m = camUnproj([W/2 + dx*.6, H/2 + dy*.6]);
     cam.center = [m.lng, m.lat]; cam.zoom = Math.max(MAP.getMinZoom(), Math.min(12, cam.zoom + Math.log(k)/Math.LN2 * .6));
   }
   if(best) cam = best; else cam.zoom = Math.max(MAP.getMinZoom(), cam.zoom - .25);
