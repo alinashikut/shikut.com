@@ -1,4 +1,4 @@
-/* Карта Кольца — Шаг 5 (вуаль под кнопками при открытой шторке, лента дней без пунктирных рамок). Цвета: акцент — красный со страницы сайта. */
+/* Карта Кольца — Шаг 6 (подложка под Earth/KML на телефоне всегда, затухание ленты дней, кнопка и оверлей «Вид с тропы»); Шаг 5 (вуаль под кнопками при открытой шторке, лента дней без пунктирных рамок). Цвета: акцент — красный со страницы сайта. */
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Jost";font-weight:300 700;font-display:swap;src:url(../../../fonts/jost-latin-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}
@@ -53,6 +53,10 @@ body{overflow:hidden;overscroll-behavior:none}
 .kdays{position:absolute;z-index:3;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
 .kdays-row{pointer-events:auto;display:flex;gap:4px;max-width:100%;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;padding:2px}
 .kdays-row::-webkit-scrollbar{display:none}
+/* Шаг 6: затухание по краю, где лента прокручивается дальше */
+.kdays-row.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+.kdays-row.fade-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent)}
+.kdays-row.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .karta .kday{flex:0 0 auto;min-width:32px;height:32px;padding:0 4px;font:400 12px/1 var(--f-mono);letter-spacing:0}
 /* Шаг 5: дни без пешего отрезка (1–4, 13, 15–17) выглядят как остальные — без пунктирных рамок-заглушек */
 .karta .kday[aria-pressed=true]{color:var(--paper);background:var(--accent);border-color:var(--accent);border-style:solid}
@@ -64,10 +68,12 @@ body{overflow:hidden;overscroll-behavior:none}
 /* Шаг 5: вуаль под верхними кнопками на телефоне при открытой шторке — подписи карты, срезанные краем, уходят под мягкий
    градиент цвета бумаги и не спорят с текстом кнопок Earth/KML. Только цвет фона, без рисунка. */
 .karta-veil{display:none}
+/* Шаг 6: на телефоне подложка под Earth/KML есть всегда — подписи карты под кнопками уходят в бумагу (высота — по низу кнопок + 18 px);
+   при открытой шторке вуаль выше, как в Шаге 5 */
 @media (max-width:899px){
-  .karta-veil{display:block;position:absolute;z-index:3;left:0;right:0;top:0;height:calc(150px + env(safe-area-inset-top));pointer-events:none;
-    background:linear-gradient(to bottom,rgba(244,240,230,.94) 0,rgba(244,240,230,.82) 55%,rgba(244,240,230,0) 100%);opacity:0;transition:opacity .3s ease}
-  .karta.has-card .karta-veil{opacity:1}
+  .karta-veil{display:block;position:absolute;z-index:3;left:0;right:0;top:0;height:calc(104px + env(safe-area-inset-top));pointer-events:none;
+    background:linear-gradient(to bottom,rgba(244,240,230,.94) 0,rgba(244,240,230,.86) 70%,rgba(244,240,230,0) 100%);transition:height .3s ease}
+  .karta.has-card .karta-veil{height:calc(150px + env(safe-area-inset-top))}
 }
 /* на телефоне Earth/KML уезжают наверх влево, низ — ленте дней */
 @media (max-width:899px){
@@ -136,3 +142,23 @@ body{overflow:hidden;overscroll-behavior:none}
   .karta .kcard-x{top:16px}
   .kc-cat{margin-top:2px}
 }
+
+/* ---------- Шаг 6: «Вид с тропы» ---------- */
+.karta .kc-trail{display:flex;align-items:center;gap:8px;margin-top:18px;height:40px;padding:0 14px;font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border-color:var(--accent)}
+.kc-trail::before{content:"";width:14px;height:14px;flex:0 0 auto;border:1px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 7px currentColor}
+.kc-trail+.kc-earth{margin-top:8px}
+.ktrail{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ktrail[hidden]{display:none}
+.karta .ktrail-back{pointer-events:auto;position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;height:40px;padding:0 14px;font:400 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase}
+.ktrail-note{pointer-events:auto;position:absolute;left:12px;bottom:max(14px,env(safe-area-inset-bottom));max-width:min(360px,calc(100% - 24px));display:flex;gap:12px;align-items:center;padding:10px 14px 10px 10px;
+  background-color:#F9F6EF;background-image:radial-gradient(rgba(27,26,24,.11) 1px,transparent 1px);background-size:16px 16px;border:1px solid var(--ink)}
+.ktrail-art{margin:0;flex:0 0 auto;width:72px;height:72px;background:#fff;display:flex;align-items:center;justify-content:center}
+.ktrail-art[hidden]{display:none}
+.ktrail-art img{width:100%;height:100%;object-fit:contain}
+.ktrail-k{margin:0;font:400 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ktrail-t{margin:2px 0 0;font:400 17px/1.2 var(--f-serif)}
+.ktrail-h{margin:4px 0 0;font:500 18px/1.1 var(--f-hand);color:rgba(27,26,24,.72);transition:opacity .6s ease}
+.ktrail.is-looked .ktrail-h{opacity:0}
+.karta.is-trail .karta-ctrl,.karta.is-trail .karta-out,.karta.is-trail .kdays,.karta.is-trail .karta-veil,.karta.is-trail .maplibregl-ctrl-bottom-right{display:none}
+.karta.is-trail .maplibregl-canvas-container{touch-action:none;cursor:grab}
+.karta.is-trail .maplibregl-canvas-container:active{cursor:grabbing}
