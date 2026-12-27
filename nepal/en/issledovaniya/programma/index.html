@@ -5,6 +5,7 @@
 <script>/* <base> points to the Russian folder: keep in-page anchors on this page */addEventListener("click",function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest("a[href^='#']");if(!a||(a.getAttribute("target")||"_self")!=="_self")return;e.preventDefault();var h=a.getAttribute("href");if(h==="#"){scrollTo(0,0);return;}if(location.hash===h){var el=document.getElementById(decodeURIComponent(h.slice(1)));if(el)el.scrollIntoView();}else location.hash=h.slice(1);});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script id="ed-loader">/* редактор: только по ?edit=1 */if(/[?&]edit=1(&|$)/.test(location.search)){(function(d){var s=d.createElement("script");s.src="/nepal/js/edit.js";d.head.appendChild(s);if(!/[?&]frame=1(&|$)/.test(location.search)||window.parent===window)d.write("<plaintext style=\"display:none\">")})(document)}</script>
 <title>Annapurna Circuit</title>
 <style>
 :root{
