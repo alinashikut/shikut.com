@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Карта Кольца Аннапурны</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.css">
+<link rel="stylesheet" href="karta.css">
+</head>
+<body>
+<main class="karta">
+  <div id="map" class="karta-map" aria-label="Карта"></div>
+  <div class="karta-paper" aria-hidden="true"></div>
+
+  <div class="karta-ctrl" role="group">
+    <button type="button" data-act="zin" aria-label="+">+</button>
+    <button type="button" data-act="zout" aria-label="–">–</button>
+    <button type="button" data-act="dim" class="is-txt">2D</button>
+    <button type="button" data-act="reset" class="is-txt" data-t="reset">Всё Кольцо</button>
+  </div>
+
+  <div class="karta-out">
+    <button type="button" data-act="earth" data-t="earth">Открыть в Google Earth</button>
+    <button type="button" data-act="kml" data-t="kml">Скачать трек (.kml)</button>
+  </div>
+
+  <p class="karta-err" hidden></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.1/dist/index.min.js"></script>
+<script src="karta.js"></script>
+</body>
+</html>
