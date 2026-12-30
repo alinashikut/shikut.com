@@ -504,12 +504,17 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 .ask{margin-bottom:8px}.askp{margin-top:16px;background:var(--white);padding:18px;max-width:560px}
 .askp p{margin:0 0 12px}.askp .contacts{display:flex;flex-wrap:wrap;gap:8px}.askp .btn{padding:.8rem 1.2rem}
 @media(max-width:860px){.cases2{grid-template-columns:1fr}}
+.doubts{background:var(--white)}
+.faq{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px clamp(24px,4vw,56px)}
+.faq dt{font-weight:500}.faq dd{margin:4px 0 0;color:var(--soft);font-size:1rem;line-height:1.45}
+.roots2 .pillars{margin-top:8px}
+@media(max-width:860px){.faq{grid-template-columns:1fr}.heroB{gap:0}}
 </style>
 </head>
 <body>
 <header class="nav" id="top"><div class="wrap">
 <a class="brand" href="#top">Alina Shikut<span>Hotels and Colivings · Worldwide</span></a>
-<ul id="links"><li><a href="#work">Projects</a></li><li><a href="#how">How I work</a></li><li><a href="#services">Services</a></li></ul>
+<ul id="links"><li><a href="#work">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#how">Steps</a></li></ul>
 <a class="btn" href="#get">3 free observations</a>
 </div></header>
 <main>
@@ -523,9 +528,6 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <p class="lead">Spatial Experience for Hotels and Colivings · Worldwide</p>
 <h1>Your hotel can feel better and book more</h1>
 </div>
-<div class="hside">
-<a class="btn" href="#get">Get 3 free observations</a>
-</div>
 </div>
 
 <div class="split feel">
@@ -535,20 +537,6 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <p>When every listing shows the same pool and the same white bed, guests compare price. A place with its own point of view gives them another reason to choose it, and to book it directly.</p>
 </div>
 </div>
-
-
-<section class="words" id="words"><div class="wrap">
-<h2>In my words</h2>
-<ul class="wlist">
-<li><p>I see your hotel the way a guest does, show you what costs you bookings, and what to fix first.</p></li>
-<li><p>I shape a place's point of view through space, light, objects and the story they tell together.</p></li>
-<li><p>I work on what guests notice and rate: comfort, clarity and feeling. Remote first, and I can travel to your property by agreement.</p></li>
-<li><p>Not a motel where you do your thing and leave. A place where you want to stay.</p><span>To the architects of Sense 8</span></li>
-<li><p>In person this house is far better than it looked in photos. Photos often fail because they do not show how people actually use a place.</p><span>About Vajra House</span></li>
-<li><p>I built these spaces and experiences from zero. The figures come from my own project records.</p></li>
-</ul>
-<p class="wsign">Alina Shikut</p>
-</div></section>
 
 <section class="why" id="why"><div class="wrap">
 <div class="whypic"><h2>Why me</h2><figure><img width="1466" height="2200" src="/img/u-1797156384941.jpg" alt="Alina smiling next to a mural of peony branches she painted" loading="lazy"></figure></div>
@@ -561,7 +549,6 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <li><b>Changes you can see</b><span>Marked on your own photos and plans</span></li>
 <li><b>A person to talk to</b><span>A call with your team to go through it</span></li>
 </ol>
-<a class="btn" href="#get">Get 3 free observations</a>
 </div>
 </div></section>
 
@@ -582,30 +569,6 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <li tabindex="0" data-pic="/img/help-12.jpg"><span class="pic" style="background-image:url(/img/help-12.jpg)" aria-hidden="true"></span><b>Colivings: shared spaces and community life</b><em>Shared rooms people really use</em></li>
 </ul>
 <div class="float" aria-hidden="true"></div>
-</div></section>
-
-<section id="payback" class="dark"><div class="wrap pay2">
-<div class="facts">
-<h2>A better rating lets you charge more</h2>
-<div class="stat"><div class="n">+11.2%</div><p>higher price for one extra rating point, with the same occupancy</p></div>
-<div class="stat"><div class="n">+0.89%</div><p>higher nightly rate for each 1% rise in the review index</p></div>
-<div class="stat"><div class="n">+1.42%</div><p>more revenue per available room for each 1% rise</p></div>
-<p class="src">Source: Cornell Center for Hospitality Research, online reviews and hotel performance (Anderson, 2012). Strongest for midscale and upper-midscale hotels. Results vary by hotel and market.</p>
-</div>
-<div class="calc" aria-label="Payback calculator">
-<p class="label tagc">Calculator · move the sliders</p>
-<h3>What could it mean for your hotel?</h3>
-<div class="field"><label for="rooms">Rooms <output id="o-rooms">20</output></label><input id="rooms" type="range" min="1" max="300" value="20"></div><div class="field"><label for="adr">Nightly rate, USD <output id="o-adr">120</output></label><input id="adr" type="range" min="20" max="800" step="5" value="120"></div><div class="field"><label for="occ">Occupancy <output id="o-occ">60%</output></label><input id="occ" type="range" min="20" max="95" value="60"></div><div class="field"><label for="lift">Rating improvement <output id="o-lift">+0.2</output></label><input id="lift" type="range" min="0.1" max="0.6" step="0.1" value="0.2"></div><div class="field"><label for="share">How much of the published effect to count <output id="o-share">50%</output></label><input id="share" type="range" min="10" max="100" step="10" value="50"></div>
-<div class="result" aria-live="polite">
-<p class="label">Extra revenue per year</p>
-<div class="big" id="gain">$0</div>
-<div class="row"><span>Nightly rate rises by</span><b id="adrUp">0%</b></div>
-<div class="row"><span>Extra per month</span><b id="perMonth">$0</b></div>
-<div class="row"><span>Room-by-Room Review pays back in</span><b id="pb1">0</b></div>
-<div class="row"><span>Audit ($1,500) pays back in</span><b id="pb2">0</b></div>
-<p class="fine">Rooms × 365 × occupancy × rate × 11.2% × rating lift × share counted. A planning estimate, not a promise.</p>
-</div>
-</div>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -745,31 +708,37 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 </div>
 </div></section>
 
-<section class="notes" id="notes">
-<div class="wrap"><div class="head"><h2>Field notes</h2><p>I collect ideas from nature, then bring what I notice into rooms.</p></div></div>
-<div class="strip"><button type="button" data-zoom="/tx/044.webp" aria-label="Enlarge"><img src="/tx/044s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/101.webp" aria-label="Enlarge"><img src="/tx/101s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/056.webp" aria-label="Enlarge"><img src="/tx/056s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/077.webp" aria-label="Enlarge"><img src="/tx/077s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/103.webp" aria-label="Enlarge"><img src="/tx/103s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/033.webp" aria-label="Enlarge"><img src="/tx/033s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/125.webp" aria-label="Enlarge"><img src="/tx/125s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/121.webp" aria-label="Enlarge"><img src="/tx/121s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/054.webp" aria-label="Enlarge"><img src="/tx/054s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/026.webp" aria-label="Enlarge"><img src="/tx/026s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/113.webp" aria-label="Enlarge"><img src="/tx/113s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/096.webp" aria-label="Enlarge"><img src="/tx/096s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/075.webp" aria-label="Enlarge"><img src="/tx/075s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="/tx/066.webp" aria-label="Enlarge"><img src="/tx/066s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/128.webp" aria-label="Enlarge"><img src="/tx/128s.webp" alt="Field note" loading="lazy" width="480" height="720"></button><button type="button" data-zoom="/tx/000.webp" aria-label="Enlarge"><img src="/tx/000s.webp" alt="Field note" loading="lazy" width="1000" height="718"></button><button type="button" data-zoom="/tx/052.webp" aria-label="Enlarge"><img src="/tx/052s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/037.webp" aria-label="Enlarge"><img src="/tx/037s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/087.webp" aria-label="Enlarge"><img src="/tx/087s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="/tx/067.webp" aria-label="Enlarge"><img src="/tx/067s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/102.webp" aria-label="Enlarge"><img src="/tx/102s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/040.webp" aria-label="Enlarge"><img src="/tx/040s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/084.webp" aria-label="Enlarge"><img src="/tx/084s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/111.webp" aria-label="Enlarge"><img src="/tx/111s.webp" alt="Field note" loading="lazy" width="540" height="720"></button></div>
-<div class="wrap"><a class="btn" href="/textures.html">See all field notes</a></div>
-</section>
+<section class="words" id="words"><div class="wrap">
+<h2>In my words</h2>
+<ul class="wlist">
+<li><p>I see your hotel the way a guest does, show you what costs you bookings, and what to fix first.</p></li>
+<li><p>Not a motel where you do your thing and leave. A place where you want to stay.</p><span>To the architects of Sense 8</span></li>
+<li><p>In person this house is far better than it looked in photos. Photos often fail because they do not show how people actually use a place.</p><span>About Vajra House</span></li>
+</ul>
+<p class="wsign">Alina Shikut</p>
+</div></section>
 
-<section id="how"><div class="wrap">
-<div class="head"><h2>How I work</h2></div>
-<div class="pillars">
-<div class="pillar"><div class="duo"><figure><img src="/tx/114s.webp" alt="Alina gathering in a pine forest" loading="lazy"></figure><figure><img src="/tx/115s.webp" alt="Alina in a pine forest with a basket" loading="lazy"></figure></div><h4>Nature</h4><p>I collect ideas from nature: forest textures, light, bark, moss, water.</p></div>
-<div class="pillar"><figure class="solo"><img src="/img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" loading="lazy"></figure><h4>People</h4><p>I study human behaviour and neurophysiology: how the body and the mind respond to a space.</p></div>
-<div class="pillar"><figure class="solo"><img src="/img/case-mt-map.jpg" alt="Illustrated venue map of an evening" loading="lazy"></figure><h4>Journey</h4><p>I map the guest journey with what I know about how physics and the psyche work.</p></div>
+<section id="payback" class="dark"><div class="wrap pay2">
+<div class="facts">
+<h2>A better rating lets you charge more</h2>
+<div class="stat"><div class="n">+11.2%</div><p>higher price for one extra rating point, with the same occupancy</p></div>
+<div class="stat"><div class="n">+0.89%</div><p>higher nightly rate for each 1% rise in the review index</p></div>
+<div class="stat"><div class="n">+1.42%</div><p>more revenue per available room for each 1% rise</p></div>
+<p class="src">Source: Cornell Center for Hospitality Research, online reviews and hotel performance (Anderson, 2012). Strongest for midscale and upper-midscale hotels. Results vary by hotel and market.</p>
 </div>
-<ol class="flow">
-<li><b>Find</b><p>I read your reviews and go through your photos, website and listings as a guest choosing where to stay.</p></li>
-<li><b>Fix</b><p>Layout, light, styling and details. I mark the changes on your own photos and plans.</p></li>
-<li><b>Agree</b><p>You get a ranked action list and a call with your team to go through it.</p></li>
-</ol>
-<figure class="howpic"><img src="/img/me.jpg" alt="Alina studying building plans by a window" loading="lazy"></figure>
-<div class="play" id="play">
-<a href="/game/" class="play-row">
-<span class="play-pic" aria-hidden="true"><img src="/img/game-hotel.jpg" alt="" width="300" height="463" loading="lazy"></span>
-<span class="play-t"><span class="label">A small game I made · 2 minutes</span><span class="play-h">One Day at the Hotel</span><span class="play-p">Be the owner for a day and keep four guests at five stars.</span></span>
-<span class="play-go">Play <span aria-hidden="true">→</span></span>
-</a>
+<div class="calc" aria-label="Payback calculator">
+<p class="label tagc">Calculator · move the sliders</p>
+<h3>What could it mean for your hotel?</h3>
+<div class="field"><label for="rooms">Rooms <output id="o-rooms">20</output></label><input id="rooms" type="range" min="1" max="300" value="20"></div><div class="field"><label for="adr">Nightly rate, USD <output id="o-adr">120</output></label><input id="adr" type="range" min="20" max="800" step="5" value="120"></div><div class="field"><label for="occ">Occupancy <output id="o-occ">60%</output></label><input id="occ" type="range" min="20" max="95" value="60"></div><div class="field"><label for="lift">Rating improvement <output id="o-lift">+0.2</output></label><input id="lift" type="range" min="0.1" max="0.6" step="0.1" value="0.2"></div><div class="field"><label for="share">How much of the published effect to count <output id="o-share">50%</output></label><input id="share" type="range" min="10" max="100" step="10" value="50"></div>
+<div class="result" aria-live="polite">
+<p class="label">Extra revenue per year</p>
+<div class="big" id="gain">$0</div>
+<div class="row"><span>Nightly rate rises by</span><b id="adrUp">0%</b></div>
+<div class="row"><span>Extra per month</span><b id="perMonth">$0</b></div>
+<div class="row"><span>Room-by-Room Review pays back in</span><b id="pb1">0</b></div>
+<div class="row"><span>Audit ($1,500) pays back in</span><b id="pb2">0</b></div>
+<p class="fine">Rooms × 365 × occupancy × rate × 11.2% × rating lift × share counted. A planning estimate, not a promise.</p>
+</div>
 </div>
 </div></section>
 
@@ -813,6 +782,32 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
       <p class="onsite"><b>Want me on site?</b> Styling days and short design residencies can be discussed on a call, where local rules allow.</p>
 </div></section>
 
+<section id="how"><div class="wrap">
+<div class="head"><h2>Steps</h2></div>
+<ol class="flow">
+<li><b>Find</b><p>I read your reviews and go through your photos, website and listings as a guest choosing where to stay.</p></li>
+<li><b>Fix</b><p>Layout, light, styling and details. I mark the changes on your own photos and plans.</p></li>
+<li><b>Agree</b><p>You get a ranked action list and a call with your team to go through it.</p></li>
+</ol>
+<figure class="howpic"><img src="/img/me.jpg" alt="Alina studying building plans by a window" loading="lazy"></figure>
+<div class="play" id="play">
+<a href="/game/" class="play-row">
+<span class="play-pic" aria-hidden="true"><img src="/img/game-hotel.jpg" alt="" width="300" height="463" loading="lazy"></span>
+<span class="play-t"><span class="label">A small game I made · 2 minutes</span><span class="play-h">One Day at the Hotel</span><span class="play-p">Be the owner for a day and keep four guests at five stars.</span></span>
+<span class="play-go">Play <span aria-hidden="true">→</span></span>
+</a>
+</div>
+</div></section>
+
+<section id="doubts" class="doubts"><div class="wrap">
+<div class="head"><h2>Not sure yet?</h2></div>
+<dl class="faq">
+<div><dt>No budget yet</dt><dd>Start free. The calculator, the game and my field notes are here. Try it yourselves, nobody has to pay me.</dd></div>
+<div><dt>What if it doesn’t work?</dt><dd>Begin with 3 free observations. If they don’t help, you lose nothing.</dd></div>
+<div><dt>You are far away</dt><dd>I work remotely first, and come on site by agreement.</dd></div>
+</dl>
+</div></section>
+
 <div class="dark" id="get">
 <section class="wrap close2">
 <figure class="ctapic"><img src="/tx/105.webp" alt="Alina looking closely at a leaf" loading="lazy"></figure>
@@ -837,6 +832,22 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 </div>
 </section>
 </div>
+
+<section class="notes" id="notes">
+<div class="wrap"><div class="head"><h2>Field notes</h2><p>I collect ideas from nature, then bring what I notice into rooms.</p></div></div>
+<div class="strip"><button type="button" data-zoom="/tx/044.webp" aria-label="Enlarge"><img src="/tx/044s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/101.webp" aria-label="Enlarge"><img src="/tx/101s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/056.webp" aria-label="Enlarge"><img src="/tx/056s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/077.webp" aria-label="Enlarge"><img src="/tx/077s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/103.webp" aria-label="Enlarge"><img src="/tx/103s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/033.webp" aria-label="Enlarge"><img src="/tx/033s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/125.webp" aria-label="Enlarge"><img src="/tx/125s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/121.webp" aria-label="Enlarge"><img src="/tx/121s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/054.webp" aria-label="Enlarge"><img src="/tx/054s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/026.webp" aria-label="Enlarge"><img src="/tx/026s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/113.webp" aria-label="Enlarge"><img src="/tx/113s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/096.webp" aria-label="Enlarge"><img src="/tx/096s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/075.webp" aria-label="Enlarge"><img src="/tx/075s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="/tx/066.webp" aria-label="Enlarge"><img src="/tx/066s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/128.webp" aria-label="Enlarge"><img src="/tx/128s.webp" alt="Field note" loading="lazy" width="480" height="720"></button><button type="button" data-zoom="/tx/000.webp" aria-label="Enlarge"><img src="/tx/000s.webp" alt="Field note" loading="lazy" width="1000" height="718"></button><button type="button" data-zoom="/tx/052.webp" aria-label="Enlarge"><img src="/tx/052s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/037.webp" aria-label="Enlarge"><img src="/tx/037s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/087.webp" aria-label="Enlarge"><img src="/tx/087s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="/tx/067.webp" aria-label="Enlarge"><img src="/tx/067s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/102.webp" aria-label="Enlarge"><img src="/tx/102s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/040.webp" aria-label="Enlarge"><img src="/tx/040s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/084.webp" aria-label="Enlarge"><img src="/tx/084s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/111.webp" aria-label="Enlarge"><img src="/tx/111s.webp" alt="Field note" loading="lazy" width="540" height="720"></button></div>
+<div class="wrap"><a class="btn" href="/textures.html">See all field notes</a></div>
+</section>
+
+<section id="roots" class="roots2"><div class="wrap">
+<div class="head"><h2>Where it comes from</h2></div>
+<div class="pillars">
+<div class="pillar"><div class="duo"><figure><img src="/tx/026s.webp" alt="Moss on tree bark" loading="lazy"></figure><figure><img src="/tx/033s.webp" alt="Close view of dark bark" loading="lazy"></figure></div><h4>Nature</h4><p>I collect ideas from nature: forest textures, light, bark, moss, water.</p></div>
+<div class="pillar"><figure class="solo"><img src="/img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" loading="lazy"></figure><h4>People</h4><p>I study human behaviour and neurophysiology: how the body and the mind respond to a space.</p></div>
+<div class="pillar"><figure class="solo"><img src="/img/case-mt-map.jpg" alt="Illustrated venue map of an evening" loading="lazy"></figure><h4>Journey</h4><p>I map the guest journey with what I know about how physics and the psyche work.</p></div>
+</div>
+</div></section>
+
 </main>
 <footer class="wrap"><p>Alina Shikut · Spatial Experience for Hotels · Worldwide, remote and on site by agreement · Prices in USD</p><nav class="legal" aria-label="Legal"><button type="button" data-doc="privacy">Privacy policy</button><button type="button" data-doc="cookies">Cookie policy</button><button type="button" data-doc="terms">Terms of use</button><button type="button" data-doc="copyright">Copyright</button></nav><p class="c">© 2026 Alina Shikut. All rights reserved.</p></footer>
 <dialog class="doc" id="doc-sample" aria-labelledby="h-sample"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-sample">Sample page</h2><p>An illustration of the format, based on a small guesthouse. Name removed.</p><h4>Shared kitchen</h4><p><em>Guest:</em> Sponges and cloths have no marked place, so guests doubt what is clean.<br><em>Fix:</em> Labels for clean and used, and a drying spot.<br><em>When:</em> This week · low cost</p><h4>Rooms at night</h4><p><em>Guest:</em> Cold light makes a room feel like an office.<br><em>Fix:</em> Warm bulbs in every room.<br><em>When:</em> This week · low cost</p><h4>Rooftop</h4><p><em>Guest:</em> The best spot for sunsets has no sign, so many guests never find it.<br><em>Fix:</em> One sign at the stairs.<br><em>When:</em> This month · low cost</p><h4>Kitchen storage</h4><p><em>Guest:</em> Bottles and boxes stand on the floor, and the room looks temporary.<br><em>Fix:</em> One cabinet that is also a prep surface, with a drawing.<br><em>When:</em> Later · medium cost</p><p class="upd">A full review runs 6–8 pages, with proof from your own reviews and photos.</p></dialog><dialog class="doc" id="doc-privacy" aria-labelledby="h-privacy"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-privacy">Privacy policy</h2><h4>Who is responsible</h4><p>Alina Shikut ("I"), working under the name Spatial Experience for hotels, is the controller of the data described here. To reach me about your data, write to shikutphoto@gmail.com.</p><h4>What this page collects</h4><p>I have not added any forms, accounts, analytics or advertising trackers to this page. The payback calculator runs in your browser, and the numbers you enter are not sent to me.</p><h4>Third parties</h4><p>This page is hosted on GitHub Pages, a service of GitHub, Inc., which may log technical data such as your IP address under its own privacy policy. Fonts are served from this site. If you contact me by email, Telegram or WhatsApp, that provider also processes your message under its own terms.</p><h4>When you write to me</h4><p>I use your name, contact details, messages and materials to answer you, prepare a proposal and do the work we agree on. The legal basis is taking steps at your request before a contract and performing it, and my legitimate interest in replying to business enquiries. I do not sell your data or share it for marketing. I use email, messaging and cloud service providers to do this work.</p><h4>International transfers</h4><p>I work remotely, and my service providers may process data in countries other than yours, including countries whose data protection rules differ from those where you are.</p><h4>Please do not send guest data</h4><p>Remove names, faces, booking details and other personal data of guests and staff from materials unless we have agreed otherwise in writing.</p><h4>How long I keep it</h4><p>Enquiries that do not become a project are deleted within 12 months. Project files and invoices are kept as long as the project and accounting or legal rules require.</p><h4>Your rights</h4><p>You can ask for access to your data, a copy of it, its correction or deletion, or limits on its use, and you can object to processing based on legitimate interest. Where processing is based on consent, you can withdraw it. You can also complain to your local data protection authority.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-cookies" aria-labelledby="h-cookies"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-cookies">Cookie policy</h2><h4>Cookies</h4><p>I have not added any cookies, tracking or advertising tools to this page.</p><h4>The hosting platform</h4><p>The platform that hosts the page may set its own cookies or similar technologies, governed by its own policy.</p><h4>Your control</h4><p>You can block or delete cookies in your browser settings. Blocking them may affect how the platform works.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-terms" aria-labelledby="h-terms"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-terms">Terms of use</h2><h4>Information only</h4><p>This page describes services and prices. It is not a contract or a binding offer. Scope, price, timing and payment are agreed in writing for each project. Prices are in US dollars and may change until agreed in writing. Taxes and bank fees are set out in the agreement.</p><h4>Estimates</h4><p>The payback calculator and the research figures are planning estimates. Results vary by hotel and market, and no increase in rating, rate or revenue is guaranteed. They are not financial or investment advice. Check the assumptions against your own data before making decisions.</p><h4>Scope of advice</h4><p>My reviews and designs concern design and guest experience. They are not architectural, engineering, fire safety, accessibility, legal or tax advice. The hotel is responsible for checking any change with qualified local professionals before carrying it out.</p><h4>Visualisations</h4><p>Some works are shown as visualisations of design proposals, not completed buildings. Some visualisations are created with the help of AI tools.</p><h4>On-site work</h4><p>On-site work is offered only by separate written agreement, and only where local law allows it and all required work authorizations are in place beforehand.</p><h4>Your materials</h4><p>Materials you send remain yours. You confirm that you have the right to share them. I treat non-public information as confidential, use it only for your project and do not publish it or show it in a portfolio without your written permission.</p><h4>Deliverables</h4><p>Rights to use the work I prepare for you are set out in our written agreement and pass after full payment.</p><h4>Liability</h4><p>This page is provided as is. To the extent the law allows, I am not liable for losses arising from reliance on it. Liability for paid work is set out in the written agreement.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-copyright" aria-labelledby="h-copyright"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-copyright">Copyright</h2><h4>Ownership</h4><p>© 2026 Alina Shikut. All rights reserved. Unless stated otherwise, the text, designs and original images on this page may not be copied, reused or published without written permission.</p><h4>Research books</h4><p>Historical and reference images reproduced inside the research books belong to their respective owners. If you are a rights holder and have a concern, write to shikutphoto@gmail.com and I will respond promptly.</p><p class="upd">Last updated: December 2026</p></dialog><script>document.querySelectorAll("[data-doc]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("doc-"+b.dataset.doc).showModal()})});document.querySelectorAll("dialog.doc").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});</script><dialog class="zoom" id="zoom"><form method="dialog"><button class="shut">Close</button></form><div><img alt=""></div></dialog><script>(function(){var d=document.getElementById("zoom"),i=d.querySelector("img");document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){i.src=b.getAttribute("data-zoom");i.alt=b.querySelector("img").alt;d.showModal()})});d.addEventListener("click",function(e){if(e.target===d||e.target===i)d.close()})})();</script><script>(function(){var d=document.getElementById("zoom"),b=d.querySelector("img");document.querySelectorAll(".row img").forEach(function(i){i.tabIndex=0;i.setAttribute("role","button");function o(){b.src=i.getAttribute("src");b.alt=i.alt;d.showModal()}i.addEventListener("click",o);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();o()}})})})();</script><script>(function(){[].forEach.call(document.querySelectorAll(".row.line"),function(r){var h=document.createElement("div");h.className="swipe";h.setAttribute("aria-hidden","true");h.innerHTML="<i></i>";r.parentNode.insertBefore(h,r.nextSibling);var i=h.firstChild;function u(){var max=r.scrollWidth-r.clientWidth;h.style.display=max>4?"block":"none";if(max>4){var w=Math.max(.2,r.clientWidth/r.scrollWidth)*64;i.style.width=w+"px";i.style.transform="translateX("+(r.scrollLeft/max)*(64-w)+"px)"}}r.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);window.addEventListener("load",u);[].forEach.call(r.querySelectorAll("img"),function(m){m.addEventListener("load",u)});u()})})();</script>
@@ -895,7 +906,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
   calc();
 })();
 </script>
-
 
 <!-- hotel game: inline block in "How I work" + modal player -->
 <style>
