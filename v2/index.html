@@ -590,8 +590,7 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 <div class="head"><h2>What I do</h2><p>One project, or an extra creative mind next to your team.<span class="hint"> Move over a line to see the place.</span></p></div>
 <div class="cx">
 <div class="cx-l"><a class="cx-f" href="#p-sense8" data-go="p-sense8" aria-label="See Sense 8"><img class="cx-p on" src="/img/s8-art.jpg" alt="" style="object-position:50% 60%"><img class="cx-p" src="/img/bar-table.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/vj-window.jpg" alt="" style="object-position:50% 70%" loading="lazy"><img class="cx-p cx-fit" src="/img/case-map.jpg" alt="" loading="lazy"><img class="cx-p" src="/img/sit-aud-3.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/ev-organ.jpg" alt="" style="object-position:50% 55%" loading="lazy"><img class="cx-p" src="/img/help-04.jpg" alt="" style="object-position:50% 22%" loading="lazy"><img class="cx-p" src="/img/porc-drink.jpg" alt="" style="object-position:50% 40%" loading="lazy"><img class="cx-p" src="/img/sit-mkt-3.jpg" alt="" style="object-position:50% 50%" loading="lazy"><img class="cx-p" src="/img/art-momo.jpg" alt="" style="object-position:50% 45%" loading="lazy"></a><p class="cx-g">Mistakes caught on paper, not in concrete</p></div>
-<p class="label cx-k" id="cx-k">Capabilities</p>
-<ol class="cxl" aria-labelledby="cx-k">
+<ol class="cxl" aria-label="What I do">
 <li class="on" data-go="p-sense8" data-g="Mistakes caught on paper, not in concrete" data-pj="Sense 8" tabindex="0" role="link" aria-label="Hotel concept, before it is built: see Sense 8">Hotel concept, before it is built</li>
 <li data-go="p-bar" data-g="Rooms that look as good as they feel" data-pj="Meyerhold Bar" tabindex="0" role="link" aria-label="Interiors, light and styling: see Meyerhold Bar">Interiors, light and styling</li>
 <li data-go="p-vajra" data-g="Guests know why to choose you" data-pj="Vajra House" tabindex="0" role="link" aria-label="Positioning and everyday comfort: see Vajra House">Positioning and everyday comfort</li>
@@ -1487,6 +1486,13 @@ footer .fcon a.cpy.copied{text-decoration:none;background:var(--ink);color:var(-
 }
 @media(hover:none) and (max-height:700px),(max-width:860px) and (max-height:700px){.work2 .cxl li{font-size:1em;padding:0;line-height:1.28}}
 @media(min-width:560px) and (max-width:860px),(hover:none) and (min-width:560px){.work2 .cx{grid-template-columns:calc(14em * .8) max-content;justify-content:start;column-gap:24px}}
+/* 31.12 04:31 Alina: no "Capabilities" label, list lines bigger, picture a little smaller */
+.work2 .cx{grid-template-columns:calc(12.2em * .72) max-content;grid-template-areas:"p l";font-size:clamp(1.2rem,1.75vw,1.6rem)}
+@media(hover:none),(max-width:860px){.work2 .cx{grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"p l";grid-template-rows:auto;font-size:clamp(14px,3.95vw,17.5px)}}
+@media(min-width:560px) and (max-width:860px),(hover:none) and (min-width:560px){.work2 .cx{grid-template-columns:calc(14em * .7) max-content}}
+/* 31.12 04:31 Alina: block headings one size - "Projects" same as "What I do" */
+h3.group{font-size:clamp(2.2rem,5.6vw,4.6rem);font-weight:200;line-height:1.04;letter-spacing:.01em}
+@media(hover:none),(max-width:860px){h3.group{font-size:2rem}}
 </style>
 <script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
 <script>(function(){
