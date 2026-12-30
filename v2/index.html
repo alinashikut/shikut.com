@@ -642,8 +642,10 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 </div>
 
 <div class="vfeat vj">
-<div class="vhead"><h4>Vajra House</h4><p>a family guesthouse in Nepal · in progress</p></div>
-<button type="button" class="open more" aria-expanded="false" aria-controls="p-vajra">The whole story</button>
+<div class="vcov" data-open="p-vajra"><figure><img src="/img/vj-window.jpg" alt="Tea and an open book on a wooden table by a window, an armchair with a red cushion" width="1400" height="1867" loading="lazy"></figure>
+<p class="when">family guesthouse · Nepal · in progress</p>
+<div class="vhead"><h4>Vajra House</h4><p class="tl">Small everyday comforts, a cleaner kitchen, a clear story for guests.</p></div>
+<button type="button" class="open more" aria-expanded="false" aria-controls="p-vajra">The whole story</button></div>
 <div class="pbody" id="p-vajra"><div class="ptop"><h4>Vajra House · what changed</h4><button type="button" class="shut" data-close>Close</button></div>
 <div class="bagrid">
 <div><b>Before</b><p>A small family guesthouse. The shared kitchen had no clear place for things, and guests missed small everyday comforts.</p></div>
@@ -763,41 +765,50 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 
 <section id="services"><div class="wrap">
 <div class="head"><h2>Services</h2><p>Three ways to start. Fixed scope, fixed price.</p></div>
-<div class="svcs">
-        <details class="svc" open>
-          <summary><div class="sname"><span class="label mode">Remote · Best first step</span><h3>Room-by-Room Review</h3></div><span class="price">from $490</span></summary>
-          <div class="body"><div>
-            <p class="lead">I go through your website, photos, listings and guest reviews, and show you what costs you bookings and what to fix first.</p>
-            <div class="cols">
-              <div><b>What I do</b><ul><li>Read your reviews for what guests say about the space</li><li>Check your photos, website, booking pages and Instagram as a guest would</li></ul></div>
-              <div><b>What you get</b><ul><li>A written review of 6–8 pages with proof from your own reviews and photos</li><li>Fixes ranked by cost: this week, this month, later</li></ul></div>
-            </div>
-            <p class="pay">5 working days · paid upfront</p><p><button type="button" class="sample" data-doc="sample">See a sample page</button></p>
-          </div></div>
-        </details>
-        <details class="svc">
-          <summary><div class="sname"><span class="label mode">Remote</span><h3>Design &amp; Experience Audit</h3></div><span class="price">$1,500–2,500</span></summary>
-          <div class="body"><div>
-            <p class="lead">A full analysis of your spaces, visuals and guest journey, for an open hotel or a project before opening.</p>
-            <div class="cols">
-              <div><b>What I do</b><ul><li>Study the materials your team sends: photos, a video walkthrough, floor plans, renders, guest feedback</li><li>Walk the guest journey from arrival to check-out</li></ul></div>
-              <div><b>What you get</b><ul><li>A written audit with changes ranked by cost and impact</li><li>A presentation and a call with your team</li></ul></div>
-            </div>
-            <p class="pay">7 working days · price by project size · paid upfront</p>
-          </div></div>
-        </details>
-        <details class="svc">
-          <summary><div class="sname"><span class="label mode">Remote</span><h3>Ongoing Advisory</h3></div><span class="price">$600–800 / mo</span></summary>
-          <div class="body"><div>
-            <p class="lead">A part-time design and marketing mind for your hotel, without a hire.</p>
-            <div class="cols">
-              <div><b>$600 a month</b><ul><li>2 calls a month</li><li>Written recommendations after each</li></ul></div>
-              <div><b>$800 a month</b><ul><li>4 calls a month</li><li>Written recommendations and chat answers on working days</li></ul></div>
-            </div>
-            <p class="pay">Paid monthly in advance</p>
-          </div></div>
-        </details>
-      </div>
+<div class="tix">
+<article class="tk best">
+<p class="tk-l"><span>Best first step</span><span>Remote</span></p>
+<h3>Room-by-Room Review</h3>
+<p class="tk-p">from $490</p>
+<p class="tk-g">What costs you bookings, and what to fix first.</p>
+<p class="tk-t">5 working days</p>
+<a class="tk-b" href="mailto:shikutphoto@gmail.com?subject=Room-by-Room%20Review">Book your review</a>
+<button type="button" class="sample" data-doc="sample">See a sample page</button>
+<details class="tk-m"><summary>What’s inside</summary><div>
+<p>I go through your website, photos, listings and guest reviews, and show you what costs you bookings and what to fix first.</p>
+<b>What I do</b><ul><li>Read your reviews for what guests say about the space</li><li>Check your photos, website, booking pages and Instagram as a guest would</li></ul>
+<b>What you get</b><ul><li>A written review of 6–8 pages with proof from your own reviews and photos</li><li>Fixes ranked by cost: this week, this month, later</li></ul>
+<p class="tk-t">Paid upfront</p>
+</div></details>
+</article>
+<article class="tk">
+<p class="tk-l"><span>Remote</span></p>
+<h3>Design &amp; Experience Audit</h3>
+<p class="tk-p">$1,500–2,500</p>
+<p class="tk-g">Spaces, visuals and the guest journey, fully audited.</p>
+<p class="tk-t">7 working days</p>
+<a class="tk-b" href="mailto:shikutphoto@gmail.com?subject=Design%20%26%20Experience%20Audit">Let’s begin</a>
+<details class="tk-m"><summary>What’s inside</summary><div>
+<p>A full analysis of your spaces, visuals and guest journey, for an open hotel or a project before opening.</p>
+<b>What I do</b><ul><li>Study the materials your team sends: photos, a video walkthrough, floor plans, renders, guest feedback</li><li>Walk the guest journey from arrival to check-out</li></ul>
+<b>What you get</b><ul><li>A written audit with changes ranked by cost and impact</li><li>A presentation and a call with your team</li></ul>
+<p class="tk-t">Price by project size · paid upfront</p>
+</div></details>
+</article>
+<article class="tk">
+<p class="tk-l"><span>Remote</span></p>
+<h3>Ongoing Advisory</h3>
+<p class="tk-p">$600–800 / mo</p>
+<p class="tk-g">A design and marketing mind for your hotel, without a hire.</p>
+<p class="tk-t">Month by month</p>
+<a class="tk-b" href="mailto:shikutphoto@gmail.com?subject=Ongoing%20Advisory">Let’s talk</a>
+<details class="tk-m"><summary>What’s inside</summary><div>
+<b>$600 a month</b><ul><li>2 calls a month</li><li>Written recommendations after each</li></ul>
+<b>$800 a month</b><ul><li>4 calls a month</li><li>Written recommendations and chat answers on working days</li></ul>
+<p class="tk-t">Paid monthly in advance</p>
+</div></details>
+</article>
+</div>
       <p class="onsite"><b>Want me on site?</b> Styling days and short design residencies can be discussed on a call, where local rules allow.</p>
 </div></section>
 
@@ -858,7 +869,7 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 
 </main>
 <footer class="wrap"><p class="fcon"><a href="mailto:shikutphoto@gmail.com">Email</a><a href="https://t.me/ashikut" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79056345608" target="_blank" rel="noopener">WhatsApp</a><a href="#top">Back to top ↑</a></p><p>Alina Shikut · Spatial Experience for Hotels and Colivings · Worldwide · Prices in USD</p><nav class="legal" aria-label="Legal"><button type="button" data-doc="privacy">Privacy policy</button><button type="button" data-doc="cookies">Cookie policy</button><button type="button" data-doc="terms">Terms of use</button><button type="button" data-doc="copyright">Copyright</button></nav><p class="c">© 2026 Alina Shikut. All rights reserved.</p></footer>
-<dialog class="doc" id="doc-sample" aria-labelledby="h-sample"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-sample">Sample page</h2><p>An illustration of the format, based on a small guesthouse. Name removed.</p><h4>Shared kitchen</h4><p><em>Guest:</em> Sponges and cloths have no marked place, so guests doubt what is clean.<br><em>Fix:</em> Labels for clean and used, and a drying spot.<br><em>When:</em> This week · low cost</p><h4>Rooms at night</h4><p><em>Guest:</em> Cold light makes a room feel like an office.<br><em>Fix:</em> Warm bulbs in every room.<br><em>When:</em> This week · low cost</p><h4>Rooftop</h4><p><em>Guest:</em> The best spot for sunsets has no sign, so many guests never find it.<br><em>Fix:</em> One sign at the stairs.<br><em>When:</em> This month · low cost</p><h4>Kitchen storage</h4><p><em>Guest:</em> Bottles and boxes stand on the floor, and the room looks temporary.<br><em>Fix:</em> One cabinet that is also a prep surface, with a drawing.<br><em>When:</em> Later · medium cost</p><p class="upd">A full review runs 6–8 pages, with proof from your own reviews and photos.</p></dialog><dialog class="doc" id="doc-privacy" aria-labelledby="h-privacy"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-privacy">Privacy policy</h2><h4>Who is responsible</h4><p>Alina Shikut ("I"), working under the name Spatial Experience for hotels, is the controller of the data described here. To reach me about your data, write to shikutphoto@gmail.com.</p><h4>What this page collects</h4><p>I have not added any forms, accounts, analytics or advertising trackers to this page. The payback calculator runs in your browser, and the numbers you enter are not sent to me.</p><h4>Third parties</h4><p>This page is hosted on GitHub Pages, a service of GitHub, Inc., which may log technical data such as your IP address under its own privacy policy. Fonts are served from this site. If you contact me by email, Telegram or WhatsApp, that provider also processes your message under its own terms.</p><h4>When you write to me</h4><p>I use your name, contact details, messages and materials to answer you, prepare a proposal and do the work we agree on. The legal basis is taking steps at your request before a contract and performing it, and my legitimate interest in replying to business enquiries. I do not sell your data or share it for marketing. I use email, messaging and cloud service providers to do this work.</p><h4>International transfers</h4><p>I work remotely, and my service providers may process data in countries other than yours, including countries whose data protection rules differ from those where you are.</p><h4>Please do not send guest data</h4><p>Remove names, faces, booking details and other personal data of guests and staff from materials unless we have agreed otherwise in writing.</p><h4>How long I keep it</h4><p>Enquiries that do not become a project are deleted within 12 months. Project files and invoices are kept as long as the project and accounting or legal rules require.</p><h4>Your rights</h4><p>You can ask for access to your data, a copy of it, its correction or deletion, or limits on its use, and you can object to processing based on legitimate interest. Where processing is based on consent, you can withdraw it. You can also complain to your local data protection authority.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-cookies" aria-labelledby="h-cookies"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-cookies">Cookie policy</h2><h4>Cookies</h4><p>I have not added any cookies, tracking or advertising tools to this page.</p><h4>The hosting platform</h4><p>The platform that hosts the page may set its own cookies or similar technologies, governed by its own policy.</p><h4>Your control</h4><p>You can block or delete cookies in your browser settings. Blocking them may affect how the platform works.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-terms" aria-labelledby="h-terms"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-terms">Terms of use</h2><h4>Information only</h4><p>This page describes services and prices. It is not a contract or a binding offer. Scope, price, timing and payment are agreed in writing for each project. Prices are in US dollars and may change until agreed in writing. Taxes and bank fees are set out in the agreement.</p><h4>Estimates</h4><p>The payback calculator and the research figures are planning estimates. Results vary by hotel and market, and no increase in rating, rate or revenue is guaranteed. They are not financial or investment advice. Check the assumptions against your own data before making decisions.</p><h4>Scope of advice</h4><p>My reviews and designs concern design and guest experience. They are not architectural, engineering, fire safety, accessibility, legal or tax advice. The hotel is responsible for checking any change with qualified local professionals before carrying it out.</p><h4>Visualisations</h4><p>Some works are shown as visualisations of design proposals, not completed buildings. Some visualisations are created with the help of AI tools.</p><h4>On-site work</h4><p>On-site work is offered only by separate written agreement, and only where local law allows it and all required work authorizations are in place beforehand.</p><h4>Your materials</h4><p>Materials you send remain yours. You confirm that you have the right to share them. I treat non-public information as confidential, use it only for your project and do not publish it or show it in a portfolio without your written permission.</p><h4>Deliverables</h4><p>Rights to use the work I prepare for you are set out in our written agreement and pass after full payment.</p><h4>Liability</h4><p>This page is provided as is. To the extent the law allows, I am not liable for losses arising from reliance on it. Liability for paid work is set out in the written agreement.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-copyright" aria-labelledby="h-copyright"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-copyright">Copyright</h2><h4>Ownership</h4><p>© 2026 Alina Shikut. All rights reserved. Unless stated otherwise, the text, designs and original images on this page may not be copied, reused or published without written permission.</p><h4>Research books</h4><p>Historical and reference images reproduced inside the research books belong to their respective owners. If you are a rights holder and have a concern, write to shikutphoto@gmail.com and I will respond promptly.</p><p class="upd">Last updated: December 2026</p></dialog><script>document.querySelectorAll("[data-doc]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("doc-"+b.dataset.doc).showModal()})});document.querySelectorAll("dialog.doc").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});</script><dialog class="zoom" id="zoom"><form method="dialog"><button class="shut">Close</button></form><div><img alt=""></div></dialog><script>(function(){var d=document.getElementById("zoom"),i=d.querySelector("img");document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){i.src=b.getAttribute("data-zoom");i.alt=b.querySelector("img").alt;d.showModal()})});d.addEventListener("click",function(e){if(e.target===d||e.target===i)d.close()})})();</script><script>(function(){var d=document.getElementById("zoom"),b=d.querySelector("img");document.querySelectorAll(".row img").forEach(function(i){i.tabIndex=0;i.setAttribute("role","button");function o(){b.src=i.getAttribute("src");b.alt=i.alt;d.showModal()}i.addEventListener("click",o);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();o()}})})})();</script><script>(function(){[].forEach.call(document.querySelectorAll(".row.line"),function(r){var h=document.createElement("div");h.className="swipe";h.setAttribute("aria-hidden","true");h.innerHTML="<i></i>";r.parentNode.insertBefore(h,r.nextSibling);var i=h.firstChild;function u(){var max=r.scrollWidth-r.clientWidth;h.style.display=max>4?"block":"none";if(max>4){var w=Math.max(.2,r.clientWidth/r.scrollWidth)*64;i.style.width=w+"px";i.style.transform="translateX("+(r.scrollLeft/max)*(64-w)+"px)"}}r.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);window.addEventListener("load",u);[].forEach.call(r.querySelectorAll("img"),function(m){m.addEventListener("load",u)});u()})})();</script>
+<dialog class="doc" id="doc-sample" aria-labelledby="h-sample"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-sample">Sample page</h2><p>An illustration of the format, based on a small guesthouse. Name removed.</p><h4>Shared kitchen</h4><p><em>Guest:</em> Sponges and cloths have no marked place, so guests doubt what is clean.<br><em>Fix:</em> Labels for clean and used, and a drying spot.<br><em>When:</em> This week · low cost</p><h4>Rooms at night</h4><p><em>Guest:</em> Cold light makes a room feel like an office.<br><em>Fix:</em> Warm bulbs in every room.<br><em>When:</em> This week · low cost</p><h4>Rooftop</h4><p><em>Guest:</em> The best spot for sunsets has no sign, so many guests never find it.<br><em>Fix:</em> One sign at the stairs.<br><em>When:</em> This month · low cost</p><h4>Kitchen storage</h4><p><em>Guest:</em> Bottles and boxes stand on the floor, and the room looks temporary.<br><em>Fix:</em> One cabinet that is also a prep surface, with a drawing.<br><em>When:</em> Later · medium cost</p><p class="upd">A full review runs 6–8 pages, with proof from your own reviews and photos.</p></dialog><dialog class="doc" id="doc-privacy" aria-labelledby="h-privacy"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-privacy">Privacy policy</h2><h4>Who is responsible</h4><p>Alina Shikut ("I"), working under the name Spatial Experience for hotels, is the controller of the data described here. To reach me about your data, write to shikutphoto@gmail.com.</p><h4>What this page collects</h4><p>I have not added any forms, accounts, analytics or advertising trackers to this page. The payback calculator runs in your browser, and the numbers you enter are not sent to me.</p><h4>Third parties</h4><p>This page is hosted on GitHub Pages, a service of GitHub, Inc., which may log technical data such as your IP address under its own privacy policy. Fonts are served from this site. If you contact me by email, Telegram or WhatsApp, that provider also processes your message under its own terms.</p><h4>When you write to me</h4><p>I use your name, contact details, messages and materials to answer you, prepare a proposal and do the work we agree on. The legal basis is taking steps at your request before a contract and performing it, and my legitimate interest in replying to business enquiries. I do not sell your data or share it for marketing. I use email, messaging and cloud service providers to do this work.</p><h4>International transfers</h4><p>I work remotely, and my service providers may process data in countries other than yours, including countries whose data protection rules differ from those where you are.</p><h4>Please do not send guest data</h4><p>Remove names, faces, booking details and other personal data of guests and staff from materials unless we have agreed otherwise in writing.</p><h4>How long I keep it</h4><p>Enquiries that do not become a project are deleted within 12 months. Project files and invoices are kept as long as the project and accounting or legal rules require.</p><h4>Your rights</h4><p>You can ask for access to your data, a copy of it, its correction or deletion, or limits on its use, and you can object to processing based on legitimate interest. Where processing is based on consent, you can withdraw it. You can also complain to your local data protection authority.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-cookies" aria-labelledby="h-cookies"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-cookies">Cookie policy</h2><h4>Cookies</h4><p>I have not added any cookies, tracking or advertising tools to this page.</p><h4>The hosting platform</h4><p>The platform that hosts the page may set its own cookies or similar technologies, governed by its own policy.</p><h4>Your control</h4><p>You can block or delete cookies in your browser settings. Blocking them may affect how the platform works.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-terms" aria-labelledby="h-terms"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-terms">Terms of use</h2><h4>Information only</h4><p>This page describes services and prices. It is not a contract or a binding offer. Scope, price, timing and payment are agreed in writing for each project. Prices are in US dollars and may change until agreed in writing. Taxes and bank fees are set out in the agreement.</p><h4>Estimates</h4><p>The payback calculator and the research figures are planning estimates. Results vary by hotel and market, and no increase in rating, rate or revenue is guaranteed. They are not financial or investment advice. Check the assumptions against your own data before making decisions.</p><h4>Scope of advice</h4><p>My reviews and designs concern design and guest experience. They are not architectural, engineering, fire safety, accessibility, legal or tax advice. The hotel is responsible for checking any change with qualified local professionals before carrying it out.</p><h4>Visualisations</h4><p>Some works are shown as visualisations of design proposals, not completed buildings. Some visualisations are created with the help of AI tools.</p><h4>On-site work</h4><p>On-site work is offered only by separate written agreement, and only where local law allows it and all required work authorizations are in place beforehand.</p><h4>Your materials</h4><p>Materials you send remain yours. You confirm that you have the right to share them. I treat non-public information as confidential, use it only for your project and do not publish it or show it in a portfolio without your written permission.</p><h4>Deliverables</h4><p>Rights to use the work I prepare for you are set out in our written agreement and pass after full payment.</p><h4>Liability</h4><p>This page is provided as is. To the extent the law allows, I am not liable for losses arising from reliance on it. Liability for paid work is set out in the written agreement.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-copyright" aria-labelledby="h-copyright"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-copyright">Copyright</h2><h4>Ownership</h4><p>© 2026 Alina Shikut. All rights reserved. Unless stated otherwise, the text, designs and original images on this page may not be copied, reused or published without written permission.</p><h4>Research books</h4><p>Historical and reference images reproduced inside the research books belong to their respective owners. If you are a rights holder and have a concern, write to shikutphoto@gmail.com and I will respond promptly.</p><p class="upd">Last updated: December 2026</p></dialog><script>document.querySelectorAll("[data-doc]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("doc-"+b.dataset.doc).showModal()})});document.querySelectorAll("dialog.doc").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});</script><dialog class="zoom" id="zoom"><form method="dialog"><button class="shut">Close</button></form><div><img alt=""></div></dialog><script>(function(){var d=document.getElementById("zoom"),i=d.querySelector("img");document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){i.src=b.getAttribute("data-zoom");i.alt=b.querySelector("img").alt;d.showModal()})});d.addEventListener("click",function(e){if(e.target===d||e.target===i)d.close()})})();</script><script>(function(){var d=document.getElementById("zoom"),b=d.querySelector("img");document.querySelectorAll(".row img").forEach(function(i){i.tabIndex=0;i.setAttribute("role","button");function o(){b.src=i.getAttribute("src");b.alt=i.alt;d.showModal()}i.addEventListener("click",o);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();o()}})})})();</script><script>(function(){[].forEach.call(document.querySelectorAll(".row.line,.tix"),function(r){var h=document.createElement("div");h.className="swipe";h.setAttribute("aria-hidden","true");h.innerHTML="<i></i>";r.parentNode.insertBefore(h,r.nextSibling);var i=h.firstChild;function u(){var max=r.scrollWidth-r.clientWidth;h.style.display=max>4?"block":"none";if(max>4){var w=Math.max(.2,r.clientWidth/r.scrollWidth)*64;i.style.width=w+"px";i.style.transform="translateX("+(r.scrollLeft/max)*(64-w)+"px)"}}r.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);window.addEventListener("load",u);[].forEach.call(r.querySelectorAll("img"),function(m){m.addEventListener("load",u)});u()})})();</script>
 <script>(function(){
 var editing=function(){return !!document.getElementById('ed-panel')};
 var v=new URLSearchParams(location.search).get('hero');if(v)document.body.setAttribute('data-hero',v);
@@ -867,7 +878,7 @@ function setOpen(id,on){var p=document.getElementById(id);p.classList.toggle('on
 window.openP=function(id){var p=document.getElementById(id);if(!p)return;[].forEach.call(document.querySelectorAll('.pbody.on'),function(o){if(o!==p)setOpen(o.id,false)});setOpen(id,true);setTimeout(function(){p.scrollIntoView({block:'start'})},30)};
 function toggle(id){var p=document.getElementById(id),on=!p.classList.contains('on');[].forEach.call(document.querySelectorAll('.pbody.on'),function(o){if(o!==p)setOpen(o.id,false)});setOpen(id,on)}
 [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('click',function(){toggle(c.dataset.open)})});
-[].forEach.call(document.querySelectorAll('.open.more'),function(m){m.addEventListener('click',function(){toggle(m.getAttribute('aria-controls'))})});
+[].forEach.call(document.querySelectorAll('.open.more'),function(m){m.addEventListener('click',function(e){e.stopPropagation();toggle(m.getAttribute('aria-controls'))})});[].forEach.call(document.querySelectorAll('.vcov'),function(c){c.addEventListener('click',function(){toggle(c.dataset.open)})});
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){setOpen(b.closest('.pbody').id,false)})});
 /* before / plan */
 [].forEach.call(document.querySelectorAll('.cmp input'),function(i){i.addEventListener('input',function(){i.parentNode.style.setProperty('--cut',i.value+'%')})});
@@ -1188,6 +1199,51 @@ var h=location.hash.slice(1);if(/^p-/.test(h)&&document.getElementById(h))setTim
 #payback .srcd .src{margin:6px 0 0}
 @media(min-width:861px){#payback .srcd{text-align:right}#payback .srcd .src{text-align:left}}
 @media(max-width:860px){#payback .pfoot{margin-top:14px;gap:6px 16px;align-items:center}#payback .gico{font-size:.8rem;gap:12px}#payback .gico svg{width:28px;height:33px}#payback .srcd{flex-basis:100%}}
+
+/* services as invitations (v2-fix-3112e) */
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.tk{--gold:#C2A878;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#FBF7EF;border:1px solid var(--gold);outline:1px solid rgba(194,168,120,.55);outline-offset:-8px;padding:30px 28px 22px;color:var(--ink)}
+.tk.best{--gold:#A8874F;background:#FAF3E4;outline-color:var(--gold)}
+.tk-l{display:flex;gap:10px;flex-wrap:wrap;margin:0;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.tk.best .tk-l span:first-child{color:#7A5F2E;font-weight:500}
+.tk h3{font-size:clamp(1.35rem,1.9vw,1.7rem);font-weight:400;text-transform:none;letter-spacing:-.01em;line-height:1.1;margin:6px 0 0}
+.tk-p{margin:0;font-weight:300;font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.15;letter-spacing:-.01em}
+.tk-g{margin:4px 0 0;font-size:1rem;line-height:1.4}
+.tk-t{margin:0;font-size:.85rem;color:var(--soft)}
+.tk-b{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:.8rem 1.5rem;font:400 1rem/1.2 var(--f);transition:background .2s}
+.tk-b:hover{background:#000}
+.tk .sample{border:0;padding:4px 0;text-transform:none;letter-spacing:0;font:400 .9rem var(--f);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.tk .sample:hover{background:none;color:var(--ink)}
+.tk-m{width:100%;margin-top:8px;border-top:1px solid rgba(194,168,120,.55)}
+.tk-m>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:10px 0 2px;font-size:.9rem}
+.tk-m>summary::-webkit-details-marker{display:none}
+.tk-m>summary::after{content:"+";font-weight:300;font-size:1.5rem;line-height:1}
+.tk-m[open]>summary::after{content:"–"}
+.tk-m>div{display:grid;gap:6px;padding-top:6px;font-size:.92rem;line-height:1.45}
+.tk-m p{margin:0}
+.tk-m b{font-weight:500;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
+.tk-m ul{margin:0;padding-left:1.05rem;color:var(--soft)}
+@media(max-width:860px){
+ .tix{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 0 6px;scrollbar-width:none}
+ .tix::-webkit-scrollbar{display:none}
+ .tk{flex:0 0 82%;scroll-snap-align:start;padding:24px 22px 16px;gap:4px}
+ #services .head{margin-bottom:18px}
+ #services .head h2{font-size:2rem}
+ .onsite{font-size:.85rem;margin-top:10px}
+}
+/* Vajra House cover */
+.vcov{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 28px;align-items:end;cursor:pointer}
+.vcov{grid-template-rows:1fr auto auto auto}
+.vcov figure{margin:0;grid-row:1/5;grid-column:1}
+.vcov .when{grid-row:2;grid-column:2}.vcov .vhead{grid-row:3;grid-column:2}.vcov .open.more{grid-row:4;grid-column:2}
+.vcov figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;transition:transform .5s}
+.vcov figure{overflow:hidden}
+.vcov:hover figure img{transform:scale(1.03)}
+.vcov .vhead{display:block}
+.vcov .vhead h4{margin-bottom:4px}
+.vcov .open.more{justify-self:start;margin:4px 0 0;padding:4px 0;width:auto}
+.vcov .tl{color:var(--soft);font-size:.98rem;line-height:1.4;margin:0}
+@media(max-width:860px){.vcov{grid-template-columns:1fr;grid-template-rows:none}.vcov>*,.vcov .when,.vcov .vhead,.vcov .open.more{grid-row:auto;grid-column:1}}
 </style>
 <script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
 </body>
