@@ -832,7 +832,7 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 
 <div class="dark" id="get">
 <section class="wrap close2">
-<figure class="ctapic"><img src="/tx/105.webp" alt="Alina looking closely at a leaf" loading="lazy"></figure>
+<figure class="ctapic"><img src="/nepal/en/dnevnik/photo/2026-12-03_01.jpg" alt="Alina smiling on a stone stairway in Ghandruk, Nepal" width="1016" height="1354" loading="lazy"></figure>
 <div class="close">
 <h2>Send me your hotel’s link.<br>I send back<br>3&nbsp;observations.</h2>
 <p>Free, short and honest.</p>
@@ -1282,6 +1282,38 @@ var h=location.hash.slice(1);if(/^p-/.test(h)&&document.getElementById(h))setTim
 .cpy:active{outline:1px solid currentColor;outline-offset:3px}
 .btn.cpy.copied{background:transparent;color:var(--white);border-color:var(--white)}
 footer .fcon a.cpy.copied{text-decoration:none;background:var(--ink);color:var(--white);padding:0 .45em;margin:0 -.45em}
+
+/* ===== contacts-fit: "Send me your hotel's link" block, compact, thin lines (ref. Services stack) ===== */
+#get .close2{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding-block:clamp(56px,7vw,96px)}
+#get .ctapic{margin:0;overflow:hidden}
+#get .ctapic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--op,42% 22%);transform:scale(var(--z,1.8));transform-origin:var(--op,42% 22%)}
+#get .close{gap:22px;max-width:700px}
+#get .close h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.02}
+#get .close>p{margin:0;color:#C9CEDD}
+#get .obs{gap:0;border-top:1px solid rgba(255,255,255,.32)}
+#get .obs li{background:none;border-bottom:1px solid rgba(255,255,255,.32);padding:12px 0 12px 44px}
+#get .obs li::before{left:0;top:12px;font-size:1rem;font-weight:300;line-height:1.6;color:#C9CEDD}
+#get .obs span{color:#C9CEDD;font-size:.95rem}
+#get .contacts{gap:10px;width:100%;flex-wrap:wrap}
+#get .contacts .btn{white-space:nowrap;align-items:center;padding:.85rem 1.3rem;font-size:.9rem;letter-spacing:.04em;background:transparent;color:var(--white);border-color:rgba(255,255,255,.85);transition:background .2s,color .2s}
+#get .contacts .btn:hover,#get .contacts .btn:focus-visible{background:var(--white);color:var(--ink)}
+#get .contacts .btn:first-child{background:var(--white);color:var(--ink);border-color:var(--white)}
+#get .contacts .btn:first-child:hover{background:transparent;color:var(--white)}
+#get .contacts .btn.cpy.copied{background:transparent;color:var(--white);border-color:var(--white)}
+@media(max-width:860px){
+ #get .close2{grid-template-columns:minmax(0,1fr) clamp(88px,26vw,118px);gap:0 16px;padding-block:28px 32px}
+ #get .close{display:contents}
+ #get .ctapic{grid-column:2;grid-row:1/3;align-self:start}
+ #get .close h2{grid-column:1;grid-row:1;font-size:clamp(1.45rem,6.4vw,1.85rem);line-height:1.04}
+ #get .close>p{grid-column:1;grid-row:2;align-self:start;margin-top:8px;font-size:.95rem}
+ #get .obs{grid-column:1/-1;margin-top:18px}
+ #get .obs li{padding:9px 0 9px 30px}
+ #get .obs li::before{top:9px;font-size:.95rem}
+ #get .obs b{font-size:.95rem;line-height:1.35}
+ #get .obs span{font-size:.85rem;line-height:1.35}
+ #get .contacts{grid-column:1/-1;flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:18px}
+ #get .contacts .btn{padding:.72rem 1rem;font-size:.88rem;min-height:44px;align-items:center;box-sizing:border-box}
+}
 </style>
 <script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
 <script>(function(){
