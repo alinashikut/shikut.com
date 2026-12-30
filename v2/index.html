@@ -509,6 +509,25 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 .faq dt{font-weight:500}.faq dd{margin:4px 0 0;color:var(--soft);font-size:1rem;line-height:1.45}
 .roots2 .pillars{margin-top:8px}
 @media(max-width:860px){.faq{grid-template-columns:1fr}.heroB{gap:0}}
+#payback{padding-block:clamp(28px,6vw,96px)}
+#payback .calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,56px);align-items:end;padding:clamp(16px,3vw,40px)}
+#payback .calc h2{font-size:clamp(1.45rem,3.2vw,2.6rem);line-height:1.1;margin:0 0 6px;max-width:20ch}
+#payback .calc h2::after{display:none}
+#payback .fact{margin:0 0 14px;font-size:.95rem;line-height:1.35;color:#C9CED4}
+#payback .field{gap:0;margin-bottom:6px}
+#payback .field label{font-size:.92rem;line-height:1.3;align-items:baseline}
+#payback .calc .field output{font-size:1rem}
+#payback .calc input[type=range]{height:6px;margin:8px 0}
+#payback .calc input[type=range]::-webkit-slider-thumb{width:22px;height:22px;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+#payback .result{margin:0;padding:14px 16px}
+#payback .result .label{font-size:.66rem;margin:0}
+#payback .result .big{font-size:clamp(2.2rem,5vw,4rem);margin:0 0 8px;line-height:1.05}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-variant-numeric:tabular-nums}
+.rgrid div{border-top:1px solid var(--line);padding-top:6px;display:grid}
+.rgrid span{font-size:.74rem;line-height:1.25;color:var(--soft)}.rgrid b{font-weight:500;font-size:.98rem}
+#payback .src{margin-top:14px;font-size:.74rem;line-height:1.45;color:#9AA1A7}
+@media(max-width:860px){#payback .calc{grid-template-columns:1fr;gap:12px}}
+@media(max-width:860px){#payback .calc{padding:14px 16px;gap:10px;border-radius:12px}#payback .calc h2{font-size:1.3rem;margin-bottom:4px}#payback .fact{font-size:.88rem;margin-bottom:8px}#payback .field{margin-bottom:2px}#payback .calc input[type=range]{margin:7px 0 6px}#payback .result{padding:10px 14px}#payback .result .big{font-size:2.1rem;margin-bottom:4px}.rgrid{gap:4px 12px}.rgrid div{padding-top:4px}.rgrid b{font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -718,28 +737,20 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <p class="wsign">Alina Shikut</p>
 </div></section>
 
-<section id="payback" class="dark"><div class="wrap pay2">
-<div class="facts">
-<h2>A better rating lets you charge more</h2>
-<div class="stat"><div class="n">+11.2%</div><p>higher price for one extra rating point, with the same occupancy</p></div>
-<div class="stat"><div class="n">+0.89%</div><p>higher nightly rate for each 1% rise in the review index</p></div>
-<div class="stat"><div class="n">+1.42%</div><p>more revenue per available room for each 1% rise</p></div>
-<p class="src">Source: Cornell Center for Hospitality Research, online reviews and hotel performance (Anderson, 2012). Strongest for midscale and upper-midscale hotels. Results vary by hotel and market.</p>
-</div>
+<section id="payback" class="dark"><div class="wrap">
 <div class="calc" aria-label="Payback calculator">
-<p class="label tagc">Calculator · move the sliders</p>
-<h3>What could it mean for your hotel?</h3>
-<div class="field"><label for="rooms">Rooms <output id="o-rooms">20</output></label><input id="rooms" type="range" min="1" max="300" value="20"></div><div class="field"><label for="adr">Nightly rate, USD <output id="o-adr">120</output></label><input id="adr" type="range" min="20" max="800" step="5" value="120"></div><div class="field"><label for="occ">Occupancy <output id="o-occ">60%</output></label><input id="occ" type="range" min="20" max="95" value="60"></div><div class="field"><label for="lift">Rating improvement <output id="o-lift">+0.2</output></label><input id="lift" type="range" min="0.1" max="0.6" step="0.1" value="0.2"></div><div class="field"><label for="share">How much of the published effect to count <output id="o-share">50%</output></label><input id="share" type="range" min="10" max="100" step="10" value="50"></div>
+<div class="cin">
+<h2>A better rating lets you charge more</h2>
+<p class="fact">One extra rating point: about 11.2% higher price at the same occupancy.</p>
+<div class="field"><label for="rooms">Rooms <output id="o-rooms">20</output></label><input id="rooms" type="range" min="1" max="300" value="20"></div><div class="field"><label for="adr">Nightly rate, USD <output id="o-adr">120</output></label><input id="adr" type="range" min="20" max="800" step="5" value="120"></div><div class="field"><label for="occ">Occupancy <output id="o-occ">60%</output></label><input id="occ" type="range" min="20" max="95" value="60"></div><div class="field"><label for="lift">Rating improvement <output id="o-lift">+0.2</output></label><input id="lift" type="range" min="0.1" max="0.6" step="0.1" value="0.2"></div><div class="field"><label for="share">Share of the effect counted <output id="o-share">50%</output></label><input id="share" type="range" min="10" max="100" step="10" value="50"></div>
+</div>
 <div class="result" aria-live="polite">
 <p class="label">Extra revenue per year</p>
 <div class="big" id="gain">$0</div>
-<div class="row"><span>Nightly rate rises by</span><b id="adrUp">0%</b></div>
-<div class="row"><span>Extra per month</span><b id="perMonth">$0</b></div>
-<div class="row"><span>Room-by-Room Review pays back in</span><b id="pb1">0</b></div>
-<div class="row"><span>Audit ($1,500) pays back in</span><b id="pb2">0</b></div>
-<p class="fine">Rooms × 365 × occupancy × rate × 11.2% × rating lift × share counted. A planning estimate, not a promise.</p>
+<div class="rgrid"><div><span>Rate rises by</span><b id="adrUp">0%</b></div><div><span>Extra per month</span><b id="perMonth">$0</b></div><div><span>Review ($490) pays back</span><b id="pb1">0</b></div><div><span>Audit ($1,500) pays back</span><b id="pb2">0</b></div></div>
 </div>
 </div>
+<p class="src">Source: Cornell Center for Hospitality Research, online reviews and hotel performance (Anderson, 2012): +11.2% price per rating point, +0.89% nightly rate and +1.42% RevPAR per 1% rise in the review index. Strongest for midscale and upper-midscale hotels. Rooms × 365 × occupancy × rate × 11.2% × rating lift × share counted. A planning estimate, not a promise.</p>
 </div></section>
 
 <section id="services"><div class="wrap">
