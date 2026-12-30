@@ -778,7 +778,7 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 </div>
 </div>
 <div class="one-free" id="get">
-<div class="one-fh"><h3>Send me your hotel’s link. I send back 3&nbsp;observations.</h3><p>Free, short and honest.</p></div>
+<div class="one-fh"><h3>Send me your hotel’s link. I&nbsp;send back 3&nbsp;observations.</h3></div>
 <ol class="one-obs">
 <li><b>Why guests scroll past</b> <span>Your photos and listing through a guest’s eyes</span></li>
 <li><b>Where guests get lost or annoyed</b> <span>The way from booking to check-out</span></li>
@@ -1437,6 +1437,26 @@ footer .fcon a.cpy.copied{text-decoration:none;background:var(--ink);color:var(-
 .one .onsite b{font-weight:400;color:var(--ink)}
 @media(min-width:861px){.one .onsite{margin-top:calc(var(--g)*20);margin-bottom:calc(var(--g)*6)}}
 @media(max-height:700px) and (max-width:860px){.one .onsite{margin-top:calc(var(--g)*12);margin-bottom:calc(var(--g)*2)}}
+/* ===== base-buttons: кнопки 1:1 как Base Design (basedesign.com, компонент Button, замер 31.12.2026) =====
+   рамка 1px #121212, углы 0, фон белый, 12px / 300 у Base (у нас Jost 400 — оптически = их baseGrotesk 300) / капс / трекинг .01em / line-height 1,
+   высота 36 (<1024) и 32 (>=1024), поля 12 / 10 px, ховер и фокус — фон #e0e0e0 за .15s ease-out, активное — чёрный.
+   #_bb в :is() — только для веса селектора (перебивает старые правила .btn/.tk-b/.cts a), такого id нет. */
+:is(.btn,.tk-b,.cts a,.shut,#_bb){display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:0;box-sizing:border-box;height:36px;min-height:0;width:auto;padding:0 12px;margin:0;border:1px solid #121212;border-radius:0;background:#fff;color:#121212;font-family:var(--f);font-size:12px;font-weight:400;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease-out,color .15s ease-out}
+@media(hover:hover){:is(.btn,.tk-b,.cts a,.shut,#_bb):hover{background:#e0e0e0;color:#121212}}
+:is(.btn,.tk-b,.cts a,.shut,#_bb):focus-visible{background:#e0e0e0;color:#121212;outline:1px solid #121212;outline-offset:2px}
+:is(.btn,.tk-b,.cts a,.shut,#_bb):is(:active,.copied,[aria-expanded="true"]){background:#121212;color:#fff}
+@media(min-width:1024px){:is(.btn,.tk-b,.cts a,.shut,#_bb){height:32px;padding:0 10px}}
+/* подписи в контактах — в одну строку с названием, серым, без капса (тексты те же) */
+:is(.cts a,#_bb) small{display:inline;margin-left:8px;font-size:12px;letter-spacing:.01em;color:var(--soft);text-transform:none}
+:is(.cts a,#_bb):is(:active,.copied) small{color:#C3C8CB}
+:is(.cts,#_bb){display:grid;grid-template-columns:1fr;gap:8px;justify-items:start}
+:is(.cts,#_bb) a.cpy{grid-column:auto}
+@media(min-width:861px){:is(.cts,#_bb){display:flex;flex-wrap:wrap;gap:8px}}
+:is(.tk-a,#_bb){display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+@media(max-width:860px){:is(.nav .btn,#_bb){display:none}}
+:is(.askp .contacts,#_bb){gap:8px}
+:is(.zoom .shut,#_bb){background:#121212;color:#fff;border-color:#fff}
+@media(hover:hover){:is(.zoom .shut,#_bb):hover{background:#515151;color:#fff}}
 </style>
 <script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
 <script>(function(){
