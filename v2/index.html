@@ -1391,6 +1391,51 @@ footer .fcon a.cpy.copied{text-decoration:none;background:var(--ink);color:var(-
  .cts a{min-height:46px}
  .cts a.cpy{min-height:42px}
 }
+/* ===== one-air: conscious white space (ref. Base Design / magazine layout). One 8px grid; frames only on buttons; hairlines only between rows ===== */
+.one{--g:8px;padding-block:calc(var(--g)*18) calc(var(--g)*20)}
+.one>.wrap{padding-left:max(clamp(28px,6vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(28px,6vw,96px),env(safe-area-inset-right,0px));max-width:1336px}
+.one h2.one-h{margin-bottom:calc(var(--g)*8)}
+.one-top{gap:calc(var(--g)*8)}
+.one-pic{border:0}
+.one-line{margin-bottom:calc(var(--g)*4)}
+.one-steps{border-top:0}
+.one-steps li{border-bottom:1px solid var(--line);padding:calc(var(--g)*2) 0}
+.one-steps li:last-child{border-bottom:0}
+.one-free{margin-top:calc(var(--g)*16);border:0;padding:0;gap:calc(var(--g)*6)}
+.one-fh p{margin-top:calc(var(--g)*2)}
+.one-obs{border-top:0}
+.one-obs li{border-bottom:0;padding:0 0 calc(var(--g)*2)}
+.one-obs li:last-child{padding-bottom:0}
+.one-svc{margin-top:calc(var(--g)*18)}
+.one-sh{margin-bottom:calc(var(--g)*5)}
+.one .tix{gap:0}
+.one .tk{border:0;border-top:1px solid var(--line);padding:calc(var(--g)*5) 0 calc(var(--g)*3)}
+.one .tk.best .tk-l span:first-child{border:0;padding:0}
+.one .tk-m{border-top:0;margin-top:calc(var(--g)*1)}
+.one .onsite{margin-top:calc(var(--g)*4)}
+.one-faq{margin-top:calc(var(--g)*16);border-top:0;padding-top:0}
+@media(max-width:860px){
+ .one{padding-block:calc(var(--g)*8) calc(var(--g)*10)}
+ .one h2.one-h{margin-bottom:calc(var(--g)*4)}
+ .one-top{gap:calc(var(--g)*3)}
+ .one-line{margin-bottom:calc(var(--g)*2)}
+ .one-steps li{padding:calc(var(--g)*1.5) 0}
+ .one-free{margin-top:calc(var(--g)*8);padding:0;gap:calc(var(--g)*3)}
+ .one-fh p{margin-top:var(--g)}
+ .one-obs li{padding:0 0 calc(var(--g)*1.5)}
+ .one-svc{margin-top:calc(var(--g)*12)}
+ .one-sh{margin-bottom:calc(var(--g)*3)}
+ .one .tk{padding:calc(var(--g)*4) 0 calc(var(--g)*2)}
+ .one-faq{margin-top:calc(var(--g)*12)}
+}
+@media(max-width:860px) and (max-height:700px){
+ .one{padding-top:calc(var(--g)*5)}
+ .one h2.one-h{margin-bottom:calc(var(--g)*3)}
+ .one-top{gap:calc(var(--g)*2)}
+ .one-steps li{padding:var(--g) 0}
+ .one-free{margin-top:calc(var(--g)*5);padding:0;gap:calc(var(--g)*2)}
+ .one-obs li{padding:0 0 var(--g)}
+}
 </style>
 <script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
 <script>(function(){
