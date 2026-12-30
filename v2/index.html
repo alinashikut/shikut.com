@@ -313,6 +313,8 @@ section{padding-block:clamp(56px,7vw,100px)}
 .dark .head h2::after,.facts h2::after{background:#fff}
 .say{display:flex;gap:18px;align-items:flex-start;max-width:62ch;margin:8px 0}
 .say .face{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover}
+.say{border-left:1px solid var(--soft);padding-left:18px}
+.say p{font-style:italic}
 .say p{font-weight:300;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.45;color:var(--ink)}
 .split .txt .say p{color:var(--ink)}
 .say span{display:block;margin-top:6px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -323,7 +325,7 @@ section{padding-block:clamp(56px,7vw,100px)}
 .heroB h1{max-width:12ch;margin:0 0 0 -.045em;font-size:clamp(2.7rem,6.2vw,5.6rem)}
 .heroB .lead{font-size:clamp(1rem,1.5vw,1.25rem);margin-bottom:22px}
 .hside{display:grid;gap:22px;justify-items:start}
-.hside .say{background:var(--white);padding:24px;margin:0}
+.hside .say{background:none;padding:0;margin:0}
 [data-hero="2"] .heroB{grid-template-columns:1fr;gap:28px}
 [data-hero="3"] .heroB{grid-template-columns:1fr;justify-items:center;text-align:center;gap:28px}
 [data-hero="3"] .heroB h1{max-width:16ch;margin:0 auto}
@@ -499,7 +501,7 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <h1>Your hotel can feel better and book more</h1>
 </div>
 <div class="hside">
-<div class="say big"><img class="face" src="/img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I see your hotel the way a guest does, show you what costs you bookings, and what to fix first.</p><span>Alina Shikut</span></div></div>
+<div class="say big"><div><p>I see your hotel the way a guest does, show you what costs you bookings, and what to fix first.</p><span>Alina Shikut</span></div></div>
 <a class="btn" href="#get">Get 3 free observations</a>
 </div>
 </div>
@@ -509,7 +511,7 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <div class="txt">
 <h2>Guests book a feeling, not a list of amenities</h2>
 <p>When every listing shows the same pool and the same white bed, guests compare price. A place with its own point of view gives them another reason to choose it, and to book it directly.</p>
-<div class="say"><img class="face" src="/img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I shape that point of view through space, light, objects and the story they tell together.</p><span>Alina Shikut</span></div></div>
+<div class="say"><div><p>I shape that point of view through space, light, objects and the story they tell together.</p><span>Alina Shikut</span></div></div>
 </div>
 </div>
 
@@ -524,7 +526,7 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <li><b>Changes you can see</b><span>Marked on your own photos and plans</span></li>
 <li><b>A person to talk to</b><span>A call with your team to go through it</span></li>
 </ol>
-<div class="say"><img class="face" src="/img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I work on what guests notice and rate: comfort, clarity and feeling. Remote first, and I can travel to your property by agreement.</p><span>Alina Shikut</span></div></div>
+<div class="say"><div><p>I work on what guests notice and rate: comfort, clarity and feeling. Remote first, and I can travel to your property by agreement.</p><span>Alina Shikut</span></div></div>
 <a class="btn" href="#get">Get 3 free observations</a>
 </div>
 </div></section>
@@ -574,7 +576,7 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 
 <section id="work"><div class="wrap">
 <div class="head"><h2>Projects</h2></div>
-<div class="say"><img class="face" src="/img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I built these spaces and experiences from zero. The figures come from my own project records.</p><span>Alina Shikut</span></div></div>
+<div class="say"><div><p>I built these spaces and experiences from zero. The figures come from my own project records.</p><span>Alina Shikut</span></div></div>
 
 <h3 class="group">Hotels and hospitality</h3>
 <div class="cards two">
@@ -582,7 +584,7 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 <div class="pbody s8p" id="p-sense8"><div class="ptop"><h4>Sense 8 · a sensory hotel by the hour</h4><button type="button" class="shut" data-close>Close</button></div>
 <p class="when">2024 · my concept and creative direction · not built</p>
 <p class="what">A developer had an empty wing on the 32nd floor and wanted an hourly hotel. I turned the format people are shy about into a place for intimacy that guests want to stay in: seven rooms, each with its own mood. The pictures are the architects’ visualisation of my concept.</p>
-<div class="say"><img class="face" src="/img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>Not a motel where you do your thing and leave. A place where you want to stay.</p><span>Alina Shikut, to the architects</span></div></div>
+<div class="say"><div><p>Not a motel where you do your thing and leave. A place where you want to stay.</p><span>Alina Shikut, to the architects</span></div></div>
 <div class="rooms">
 <figure class="room"><button type="button" data-zoom="/img/s8-art.jpg"><img src="/img/s8-art.jpg" alt="Art room with round ceiling lights, pink glass block wall and a curved lounge chair" width="1427" height="1600" loading="lazy"></button><figcaption><span>Room 1 · 30 m²</span><b>Art room</b>1980s pop. Glass block, a heart-shaped hot tub, blue art. Surfaces that wipe clean.</figcaption></figure>
 <figure class="room"><button type="button" data-zoom="/img/s8-burgundy-a.jpg"><img src="/img/s8-burgundy-a.jpg" alt="Dark red room with a black four-poster frame bed and a clear bathtub" width="1600" height="899" loading="lazy"></button><figcaption><span>Room 2 · 41 m²</span><b>Burgundy</b>The bold one. A black 2 × 2 m steel bed frame for restraint play, a clear bathtub, devices in open lit storage.</figcaption></figure>
@@ -614,7 +616,7 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 
 <div class="vfeat vj">
 <div class="vhead"><h4>Vajra House</h4><p>a family guesthouse in Nepal · in progress</p></div>
-<div class="say"><img class="face" src="/img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>In person this house is far better than it looked in photos. Photos often fail because they do not show how people actually use a place.</p><span>Alina Shikut</span></div></div>
+<div class="say"><div><p>In person this house is far better than it looked in photos. Photos often fail because they do not show how people actually use a place.</p><span>Alina Shikut</span></div></div>
 <button type="button" class="open more" aria-expanded="false" aria-controls="p-vajra">The whole story</button>
 <div class="pbody" id="p-vajra"><div class="ptop"><h4>Vajra House · what changed</h4><button type="button" class="shut" data-close>Close</button></div>
 <div class="bagrid">
