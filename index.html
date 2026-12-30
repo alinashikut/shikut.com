@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head>
+<meta charset="utf-8">
 <title>Alina Shikut Spatial Experience</title>
 <meta name="claude:search" content="Portfolio and services page for spatial experience design for hotels. Shows interiors, porcelain, installations and books, service prices and a payback calculator. Light page with thin uppercase headings.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Spatial Experience for Hotels. Design and guest-experience reviews, design and advisory, worldwide.">
 <meta property="og:title" content="Alina Shikut · Spatial Experience for hotels">
 <meta property="og:image" content="https://shikut.ru/img/porc-window.jpg">
 <meta property="og:url" content="https://shikut.ru/">
 
 <style>
-@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(fonts/jost-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(/fonts/jost-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(/fonts/jost-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:200 500;font-display:swap;src:url(/fonts/jost-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 
 :root{--paper:#F4F5F5;--white:#fff;--ink:#23272A;--soft:#565D62;--line:#D3D7D9;--f:'Jost','Futura','Century Gothic',sans-serif;color-scheme:light}
 *{box-sizing:border-box}
@@ -150,8 +152,6 @@ footer{padding-block:28px 40px;font-size:.85rem;color:var(--soft)}
 input[type=range]{accent-color:var(--accent)}
 .work h3{color:var(--accent)}
 .dark .work h3{color:var(--white)}
-.head h2::after,.split h2::after{content:"";display:block;width:72px;height:3px;background:var(--accent);margin-top:18px}
-.dark .head h2::after{background:var(--white)}
 #get{background:var(--accent)}
 .close .btn:hover{color:var(--white);background:transparent}
 .terms div{border-top-color:rgba(255,255,255,.55)}
@@ -308,21 +308,39 @@ h4{margin-block:0;font-weight:300;font-size:1.45rem;line-height:1.15;text-transf
 h1{line-height:.96}
 section{padding-block:clamp(56px,7vw,100px)}
 .head{margin-bottom:28px}
-.head h2::after,.split h2::after,.whypic h2::after,.facts h2::after{content:"";display:block;width:72px;height:3px;background:var(--accent);margin-top:18px}
-.dark .head h2::after,.facts h2::after{background:#fff}
+.sits{margin:8px 0 48px}
+.schips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.sc{font:inherit;font-size:.95rem;padding:10px 16px;min-height:44px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
+.sc[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.spain{font-style:italic;font-weight:300;font-size:clamp(1.1rem,1.6vw,1.35rem);margin:0 0 14px;color:var(--ink)}
+.stri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stri figure{margin:0;position:relative}
+.stri img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.stri figcaption{position:absolute;left:6px;bottom:6px;background:var(--white);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 7px}
+.sres{margin:16px 0 4px;max-width:60ch}
+.sres b{display:block;font-weight:300;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;color:var(--accent)}
+.slay{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin:6px 0 16px}
+.words{padding-block:clamp(48px,7vw,96px)}
+.wlist{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
+.wlist li{border-left:1px solid var(--soft);padding-left:18px}
+.wlist p{margin:0;font-weight:300;font-style:italic;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.5;color:var(--ink)}
+.wlist span,.wsign{display:block;margin-top:8px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.wsign{margin-top:28px}
 .say{display:flex;gap:18px;align-items:flex-start;max-width:62ch;margin:8px 0}
 .say .face{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover}
-.say p{font-weight:300;font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.45;color:var(--ink)}
+.say{border-left:1px solid var(--soft);padding-left:18px}
+.say p{font-style:italic}
+.say p{font-weight:300;font-size:clamp(1rem,1.25vw,1.12rem);line-height:1.45;color:var(--ink)}
 .split .txt .say p{color:var(--ink)}
 .say span{display:block;margin-top:6px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
 .say.big .face{width:96px;height:96px}
-.say.big p{font-size:clamp(1.3rem,2vw,1.7rem)}
+.say.big p{font-size:clamp(1.05rem,1.4vw,1.22rem)}
 /* hero */
 .heroB{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;text-align:left}
 .heroB h1{max-width:12ch;margin:0 0 0 -.045em;font-size:clamp(2.7rem,6.2vw,5.6rem)}
 .heroB .lead{font-size:clamp(1rem,1.5vw,1.25rem);margin-bottom:22px}
 .hside{display:grid;gap:22px;justify-items:start}
-.hside .say{background:var(--white);padding:24px;margin:0}
+.hside .say{background:none;padding:0;margin:0}
 [data-hero="2"] .heroB{grid-template-columns:1fr;gap:28px}
 [data-hero="3"] .heroB{grid-template-columns:1fr;justify-items:center;text-align:center;gap:28px}
 [data-hero="3"] .heroB h1{max-width:16ch;margin:0 auto}
@@ -378,7 +396,7 @@ ul.nums{list-style:none;margin:0;padding:0;display:flex;gap:clamp(24px,4vw,56px)
 /* projects */
 .group{margin:64px 0 22px;color:var(--accent)}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;grid-auto-flow:row dense;align-items:start}
-.cards.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cards.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .card{display:flex;flex-direction:column;gap:8px;cursor:pointer;align-self:stretch}
 .card figure,.nda{aspect-ratio:4/5;overflow:hidden;background:#dfe2e3}
@@ -421,7 +439,9 @@ ul.nums{list-style:none;margin:0;padding:0;display:flex;gap:clamp(24px,4vw,56px)
 .bagrid b{color:var(--accent)}
 /* field notes strip */
 .notes{background:var(--white)}
-.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:28px;height:clamp(220px,32vw,400px)}
+.strip{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin-bottom:28px;height:clamp(220px,32vw,400px)}
+.strip button{scroll-snap-align:start}
+.strip.drift{scroll-snap-type:none}
 .strip::-webkit-scrollbar{display:none}
 .strip button{flex:none;height:100%;padding:0;border:0;background:#ddd;cursor:zoom-in}
 .strip img{height:100%;width:auto;max-width:none}
@@ -468,9 +488,8 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
  .hside .say{padding:18px}
  .ctapic img{aspect-ratio:4/3}
 }
-.s8{margin-bottom:64px}.s8 .pbody .row.line{max-width:760px}
-.s8-cover{margin:0;aspect-ratio:2/1;overflow:hidden}.s8-cover img{width:100%;height:100%;object-fit:cover}
-.s8 .what{max-width:66ch;color:var(--soft)}
+.s8p.on{display:grid;gap:22px}.s8p .what{margin:0}.s8p .row.line{max-width:760px}
+.vj{margin-top:56px}
 .rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
 .room{margin:0}.room button{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;background:#dfe2e3;overflow:hidden;cursor:zoom-in}
 .room img{width:100%;height:100%;object-fit:cover;display:block}
@@ -478,140 +497,152 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 .room figcaption{font-size:.95rem;line-height:1.4;color:var(--soft);padding-top:10px}
 .room figcaption span{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
 .room figcaption b{display:block;font-weight:500;font-size:1.1rem;color:var(--ink);margin:2px 0 4px}
-@media(max-width:860px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.s8-cover{aspect-ratio:4/3}}
+@media(max-width:860px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+.cases2{display:grid;grid-template-columns:3fr 2fr;gap:clamp(28px,5vw,64px);margin:8px 0 28px;align-items:start}
+.case .cone{margin:0}.case .cone img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ask{margin-bottom:8px}.askp{margin-top:16px;background:var(--white);padding:18px;max-width:560px}
+.askp p{margin:0 0 12px}.askp .contacts{display:flex;flex-wrap:wrap;gap:8px}.askp .btn{padding:.8rem 1.2rem}
+@media(max-width:860px){.cases2{grid-template-columns:1fr}}
+.doubts{background:var(--white)}
+.faq{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px clamp(24px,4vw,56px)}
+.faq dt{font-weight:500}.faq dd{margin:4px 0 0;color:var(--soft);font-size:1rem;line-height:1.45}
+.roots2 .pillars{margin-top:8px}
+@media(max-width:860px){.faq{grid-template-columns:1fr}.heroB{gap:0}}
+#payback{padding-block:clamp(28px,6vw,96px)}
+#payback .calc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,56px);align-items:end;padding:clamp(16px,3vw,40px)}
+#payback .calc h2{font-size:clamp(1.45rem,3.2vw,2.6rem);line-height:1.1;margin:0 0 6px;max-width:20ch}
+#payback .fact{margin:0 0 14px;font-size:.95rem;line-height:1.35;color:#C9CED4}
+#payback .field{gap:0;margin-bottom:6px}
+#payback .field label{font-size:.92rem;line-height:1.3;align-items:baseline}
+#payback .calc .field output{font-size:1rem}
+#payback .calc input[type=range]{height:6px;margin:8px 0}
+#payback .calc input[type=range]::-webkit-slider-thumb{width:22px;height:22px;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+#payback .result{margin:0;padding:14px 16px}
+#payback .result .label{font-size:.66rem;margin:0}
+#payback .result .big{font-size:clamp(2.2rem,5vw,4rem);margin:0 0 8px;line-height:1.05}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-variant-numeric:tabular-nums}
+.rgrid div{border-top:1px solid var(--line);padding-top:6px;display:grid}
+.rgrid span{font-size:.74rem;line-height:1.25;color:var(--soft)}.rgrid b{font-weight:500;font-size:.98rem}
+#payback .src{margin-top:14px;font-size:.74rem;line-height:1.45;color:#9AA1A7}
+@media(max-width:860px){#payback .calc{grid-template-columns:1fr;gap:12px}}
+@media(max-width:860px){#payback .calc{padding:14px 16px;gap:10px;border-radius:12px}#payback .calc h2{font-size:1.3rem;margin-bottom:4px}#payback .fact{font-size:.88rem;margin-bottom:8px}#payback .field{margin-bottom:2px}#payback .calc input[type=range]{margin:7px 0 6px}#payback .result{padding:10px 14px}#payback .result .big{font-size:2.1rem;margin-bottom:4px}.rgrid{gap:4px 12px}.rgrid div{padding-top:4px}.rgrid b{font-size:.92rem}}
+@media(hover:none),(max-width:860px){
+ .help li{grid-template-columns:minmax(0,1fr) 24px;align-items:baseline;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .help li b{grid-row:1;grid-column:1}
+ .help li::after{content:"+";grid-row:1;grid-column:2;justify-self:end;color:var(--accent);font-weight:300;font-size:1.5rem;line-height:1}
+ .help li.on::after{content:"–"}
+ .help li .pic,.help li em{display:none}
+ .help li.on .pic{display:block;grid-row:2;grid-column:1/-1;width:100%;height:auto;aspect-ratio:4/3;border-radius:0;margin-top:14px}
+ .help li.on em{display:block;grid-row:3;grid-column:1/-1;margin-top:8px;max-height:none;opacity:1}
+ .help ul:has(li.hot) li:not(.hot){opacity:1}
+ .help li.hot b{font-weight:300;color:inherit}.help li.on b{font-weight:500;color:var(--accent)}
+}
+footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer .fcon a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 <header class="nav" id="top"><div class="wrap">
-<a class="brand" href="#top">Alina Shikut<span>Hotels and Colivings · Worldwide</span></a>
-<ul id="links"><li><a href="#work">Projects</a></li><li><a href="#how">How I work</a></li><li><a href="#services">Services</a></li></ul>
+<a class="brand" href="#top">Alina Shikut<span>Hotels, retreats, spa</span></a>
+<ul id="links"><li><a href="#work">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#how">Steps</a></li></ul>
 <a class="btn" href="#get">3 free observations</a>
 </div></header>
 <main>
-<div class="trio">
-<figure><img src="img/wave-hero.jpg" alt="Mirror and light installation in water"></figure>
-<figure class="c"><img src="img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps"></figure>
-<figure><img src="img/porc-bowl.jpg" alt="White porcelain bowl with cobalt glaze"></figure>
+<div class="trio" id="trio">
+<figure data-pool="/img/bar-hall.jpg;Brass bar counter, red chairs and hanging lamps;p-bar;Meyerhold|/img/wave-hero.jpg;Mirror and light installation in water;p-mirrors;Mirrors|/img/s8-den-a.jpg;Dark lounge with candles, a fire line and a red artwork;p-sense8;Sense 8"><a aria-label="Meyerhold" href="#p-bar" data-go="p-bar"><img src="/img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps"><img class="nx" alt="" aria-hidden="true"></a></figure>
+<figure class="c" data-pool="/img/sit-aud-3.jpg;Guests at a candlelit table;p-evenings;Evenings|/img/vj-roof.jpg;Guests at a table on the rooftop terrace in evening light;p-vajra;Vajra House|/img/art-momo.jpg;Alina painting a stencil mural;p-painting;Murals"><a aria-label="Evenings" href="#p-evenings" data-go="p-evenings"><img src="/img/sit-aud-3.jpg" alt="Guests at a candlelit table"><img class="nx" alt="" aria-hidden="true"></a></figure>
+<figure data-pool="/img/porc-bowl.jpg;White porcelain bowl with cobalt glaze;p-porcelain;Porcelain|/img/pendant.jpg;Pendant lamp made of three open frames;p-light;Light|/img/china-hand.jpg;Hand holding a dark blue spiral-bound book;p-books;Books"><a aria-label="Porcelain" href="#p-porcelain" data-go="p-porcelain"><img src="/img/porc-bowl.jpg" alt="White porcelain bowl with cobalt glaze"><img class="nx" alt="" aria-hidden="true"></a></figure>
 </div>
 <div class="wrap heroB">
 <div class="htitle">
-<p class="lead">Spatial Experience for Hotels and Colivings · Worldwide</p>
 <h1>Your hotel can feel better and book more</h1>
-</div>
-<div class="hside">
-<div class="say big"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I see your hotel the way a guest does, show you what costs you bookings, and what to fix first.</p><span>Alina Shikut</span></div></div>
-<a class="btn" href="#get">Get 3 free observations</a>
+<p class="hsub">I find what guests feel but can’t name — and fix it.</p>
 </div>
 </div>
 
 <div class="split feel">
-<figure><img src="img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" loading="lazy"></figure>
 <div class="txt">
 <h2>Guests book a feeling, not a list of amenities</h2>
-<p>When every listing shows the same pool and the same white bed, guests compare price. A place with its own point of view gives them another reason to choose it, and to book it directly.</p>
-<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I shape that point of view through space, light, objects and the story they tell together.</p><span>Alina Shikut</span></div></div>
+<p>Same pool, same white bed: guests compare price. A place with its own point of view gets chosen, and booked directly.</p>
 </div>
+<figure><img src="/img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" width="1000" height="1777" loading="lazy"></figure>
 </div>
 
-<section class="why" id="why"><div class="wrap">
-<div class="whypic"><h2>Why me</h2><figure><img width="1466" height="2200" src="img/u-1797156384941.jpg" alt="Alina smiling next to a mural of peony branches she painted" loading="lazy"></figure></div>
+<section class="why why2" id="why"><div class="wrap">
+<h2>Why me</h2>
+<div class="whyrow">
+<figure class="whyph"><img width="1466" height="2200" src="/img/u-1797156384941.jpg" alt="Alina with a paintbrush at work" loading="lazy"></figure>
 <div class="whytxt">
-<ul class="nums"><li><b>10</b><span>years as an art director</span></li><li><b>7</b><span>years designing spaces</span></li></ul>
-<p>Curator and designer, trained at HSE Art and Design School. I also paint: murals, art and street art.</p>
+<p class="who">10 years as an art director, 7 designing spaces: <a class="mw" href="#p-sense8" data-go="p-sense8">Sense 8<span class="mw-i" aria-hidden="true"><img src="/img/s8-wabi.jpg" alt="" loading="lazy" title="Sense 8"></span></a>, <a class="mw" href="#p-bar" data-go="p-bar">Meyerhold<span class="mw-i" aria-hidden="true"><img src="/img/bar-hall.jpg" alt="" loading="lazy" title="Meyerhold Bar"></span></a>, <a class="mw" href="#p-vajra" data-go="p-vajra">Vajra House<span class="mw-i" aria-hidden="true"><img src="/img/vj-window.jpg" alt="" loading="lazy" title="Vajra House"></span></a>. Studied at HSE Art and Design School. I also paint <a class="mw" href="#p-painting" data-go="p-painting">murals<span class="mw-i" aria-hidden="true"><img src="/img/art-momo.jpg" alt="" loading="lazy" title="Murals"></span></a> and street art.</p>
 <p class="label">What you get</p>
 <ol class="get3">
-<li><b>A clear order of work</b><span>What to fix first, by cost and effect</span></li>
-<li><b>Changes you can see</b><span>Marked on your own photos and plans</span></li>
-<li><b>A person to talk to</b><span>A call with your team to go through it</span></li>
+<li><b>A clear order of work</b><span>What to fix first, by cost and effect</span></li>
+<li><b>Changes you can see</b><span>Marked on your own photos and plans</span></li>
+<li><b>A person to talk to</b><span>A call with your team to go through it</span></li>
 </ol>
-<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I work on what guests notice and rate: comfort, clarity and feeling. Remote first, and I can travel to your property by agreement.</p><span>Alina Shikut</span></div></div>
-<a class="btn" href="#get">Get 3 free observations</a>
-</div>
-</div></section>
-
-<section class="help" id="help"><div class="wrap">
-<div class="head"><h2>What I can help with</h2><p>One project, or an extra creative mind next to your team.<span class="hint"> Move over a line to see it.</span></p></div>
-<ul>
-<li tabindex="0" data-pic="img/help-01.jpg"><span class="pic" style="background-image:url(img/help-01.jpg)" aria-hidden="true"></span><b>Positioning and story of the place</b><em>Guests know why to choose you</em></li>
-<li tabindex="0" data-pic="img/help-02.jpg"><span class="pic" style="background-image:url(img/help-02.jpg)" aria-hidden="true"></span><b>Interiors, light and styling</b><em>Rooms that look as good as they feel</em></li>
-<li tabindex="0" data-pic="img/help-03.jpg"><span class="pic" style="background-image:url(img/help-03.jpg)" aria-hidden="true"></span><b>Tableware, objects and printed pieces</b><em>Details people remember and photograph</em></li>
-<li tabindex="0" data-pic="img/help-04.jpg"><span class="pic" style="background-image:url(img/help-04.jpg)" aria-hidden="true"></span><b>Art installations and guest moments</b><em>A spot guests want to share</em></li>
-<li tabindex="0" data-pic="img/help-05.jpg"><span class="pic" style="background-image:url(img/help-05.jpg)" aria-hidden="true"></span><b>Photo and video direction</b><em>Pictures that show the real place</em></li>
-<li tabindex="0" data-pic="img/help-06.jpg"><span class="pic" style="background-image:url(img/help-06.jpg)" aria-hidden="true"></span><b>Website and listing review</b><em>Fewer reasons to close the tab</em></li>
-<li tabindex="0" data-pic="img/help-07.jpg"><span class="pic" style="background-image:url(img/help-07.jpg)" aria-hidden="true"></span><b>Guest journey, arrival to check-out</b><em>Nobody gets lost or stuck</em></li>
-<li tabindex="0" data-pic="img/help-08.jpg"><span class="pic" style="background-image:url(img/help-08.jpg)" aria-hidden="true"></span><b>Opening a new property</b><em>Mistakes caught before they are built</em></li>
-<li tabindex="0" data-pic="img/help-09.jpg"><span class="pic" style="background-image:url(img/help-09.jpg)" aria-hidden="true"></span><b>Sound, noise and acoustics</b><em>Quieter nights, softer rooms</em></li>
-<li tabindex="0" data-pic="img/help-10.jpg"><span class="pic" style="background-image:url(img/help-10.jpg)" aria-hidden="true"></span><b>Scent, touch and materials</b><em>A place the body remembers</em></li>
-<li tabindex="0" data-pic="img/help-11.jpg"><span class="pic" style="background-image:url(img/help-11.jpg)" aria-hidden="true"></span><b>Online training for your team</b><em>A team that keeps the standard</em></li>
-<li tabindex="0" data-pic="img/help-12.jpg"><span class="pic" style="background-image:url(img/help-12.jpg)" aria-hidden="true"></span><b>Colivings: shared spaces and community life</b><em>Shared rooms people really use</em></li>
-</ul>
-<div class="float" aria-hidden="true"></div>
-</div></section>
-
-<section id="payback" class="dark"><div class="wrap pay2">
-<div class="facts">
-<h2>A better rating lets you charge more</h2>
-<div class="stat"><div class="n">+11.2%</div><p>higher price for one extra rating point, with the same occupancy</p></div>
-<div class="stat"><div class="n">+0.89%</div><p>higher nightly rate for each 1% rise in the review index</p></div>
-<div class="stat"><div class="n">+1.42%</div><p>more revenue per available room for each 1% rise</p></div>
-<p class="src">Source: Cornell Center for Hospitality Research, online reviews and hotel performance (Anderson, 2012). Strongest for midscale and upper-midscale hotels. Results vary by hotel and market.</p>
-</div>
-<div class="calc" aria-label="Payback calculator">
-<p class="label tagc">Calculator · move the sliders</p>
-<h3>What could it mean for your hotel?</h3>
-<div class="field"><label for="rooms">Rooms <output id="o-rooms">20</output></label><input id="rooms" type="range" min="1" max="300" value="20"></div><div class="field"><label for="adr">Nightly rate, USD <output id="o-adr">120</output></label><input id="adr" type="range" min="20" max="800" step="5" value="120"></div><div class="field"><label for="occ">Occupancy <output id="o-occ">60%</output></label><input id="occ" type="range" min="20" max="95" value="60"></div><div class="field"><label for="lift">Rating improvement <output id="o-lift">+0.2</output></label><input id="lift" type="range" min="0.1" max="0.6" step="0.1" value="0.2"></div><div class="field"><label for="share">How much of the published effect to count <output id="o-share">50%</output></label><input id="share" type="range" min="10" max="100" step="10" value="50"></div>
-<div class="result" aria-live="polite">
-<p class="label">Extra revenue per year</p>
-<div class="big" id="gain">$0</div>
-<div class="row"><span>Nightly rate rises by</span><b id="adrUp">0%</b></div>
-<div class="row"><span>Extra per month</span><b id="perMonth">$0</b></div>
-<div class="row"><span>Room-by-Room Review pays back in</span><b id="pb1">0</b></div>
-<div class="row"><span>Audit ($1,500) pays back in</span><b id="pb2">0</b></div>
-<p class="fine">Rooms × 365 × occupancy × rate × 11.2% × rating lift × share counted. A planning estimate, not a promise.</p>
 </div>
 </div>
 </div></section>
 
-<section id="work"><div class="wrap">
-<div class="head"><h2>Projects</h2></div>
-<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>I built these spaces and experiences from zero. The figures come from my own project records.</p><span>Alina Shikut</span></div></div>
+<section id="work" class="work2"><div class="wrap">
+<div class="head"><h2>What I do</h2><p>One project, or an extra creative mind next to your team.<span class="hint"> Move over a line to see the place.</span></p></div>
+<div class="cx">
+<div class="cx-l"><a class="cx-f" href="#p-sense8" data-go="p-sense8" aria-label="See Sense 8"><img class="cx-p on" src="/img/s8-art.jpg" alt="" style="object-position:50% 60%"><img class="cx-p" src="/img/bar-table.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/vj-window.jpg" alt="" style="object-position:50% 70%" loading="lazy"><img class="cx-p cx-fit" src="/img/case-map.jpg" alt="" loading="lazy"><img class="cx-p" src="/img/sit-aud-3.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/ev-organ.jpg" alt="" style="object-position:50% 55%" loading="lazy"><img class="cx-p" src="/img/help-04.jpg" alt="" style="object-position:50% 22%" loading="lazy"><img class="cx-p" src="/img/porc-drink.jpg" alt="" style="object-position:50% 40%" loading="lazy"><img class="cx-p" src="/img/sit-mkt-3.jpg" alt="" style="object-position:50% 50%" loading="lazy"><img class="cx-p" src="/img/art-momo.jpg" alt="" style="object-position:50% 45%" loading="lazy"></a><p class="cx-g">Mistakes caught on paper, not in concrete</p><a class="cx-more" href="#p-sense8">See the project →</a></div>
+<ol class="cxl" aria-label="What I do">
+<li class="on" data-go="p-sense8" data-g="Mistakes caught on paper, not in concrete" data-pj="Sense 8" tabindex="0" role="link" aria-label="Hotel concept, before it is built: see Sense 8">Hotel concept, before it is built</li>
+<li data-go="p-bar" data-g="Rooms that look as good as they feel" data-pj="Meyerhold Bar" tabindex="0" role="link" aria-label="Interiors, light and styling: see Meyerhold Bar">Interiors, light and styling</li>
+<li data-go="p-vajra" data-g="Guests know why to choose you" data-pj="Vajra House" tabindex="0" role="link" aria-label="Positioning and everyday comfort: see Vajra House">Positioning and everyday comfort</li>
+<li data-go="p-community" data-g="×2 fewer guests lost on site" data-pj="Wellness event community" tabindex="0" role="link" aria-label="Guest journey, maps and signs: see Wellness event community">Guest journey, maps and signs</li>
+<li data-go="p-evenings" data-g="Evenings people come back to" data-pj="Wellness evenings" tabindex="0" role="link" aria-label="Gatherings and guest moments: see Wellness evenings">Gatherings and guest moments</li>
+<li data-go="p-spaces" data-g="One room, many moods" data-pj="Event spaces" tabindex="0" role="link" aria-label="Light and sound for a room: see Event spaces">Light and sound for a room</li>
+<li data-go="p-mirrors" data-g="A spot guests want to share" data-pj="Mirrors in landscape" tabindex="0" role="link" aria-label="Art installations: see Mirrors in landscape">Art installations</li>
+<li data-go="p-porcelain" data-g="Details people remember and photograph" data-pj="Porcelain" tabindex="0" role="link" aria-label="Tableware, lamps and furniture: see Porcelain">Tableware, lamps and furniture</li>
+<li data-go="p-brand" data-g="Guests find you and bring friends" data-pj="Street brand" tabindex="0" role="link" aria-label="Story, brand and community: see Street brand">Story, brand and community</li>
+<li data-go="p-painting" data-g="Walls with your own story" data-pj="Painting and murals" tabindex="0" role="link" aria-label="Murals and art for walls: see Painting and murals">Murals and art for walls</li>
+</ol>
+</div>
+<p class="also"><span class="label">Also</span> Photo and video direction · Website and listing review · Sound and acoustics · Scent, touch and materials · Online training for your team · Colivings and shared spaces</p>
+<div class="wfree" id="ask1"><p>Send me your hotel’s link. I reply with 3 short observations, free.</p><div class="contacts"><a class="btn" href="mailto:shikutphoto@gmail.com?subject=3%20observations&amp;body=Hi%20Alina%2C%20here%20is%20our%20place%3A%20">Email</a><a class="btn" href="https://t.me/ashikut" target="_blank" rel="noopener">Telegram</a><a class="btn" href="https://wa.me/79056345608?text=Hi%20Alina%2C%20here%20is%20our%20place%3A%20" target="_blank" rel="noopener">WhatsApp</a></div></div>
 
-<h3 class="group">Hotels and hospitality</h3>
-<div class="vfeat s8">
-<div class="vhead"><h4>Sense 8 · a sensory hotel by the hour</h4><p>2024 · my concept and creative direction · not built</p></div>
-<figure class="s8-cover"><img src="img/s8-terrace.jpg" alt="Glass terrace with string lights, a hot tub and a city view at dusk" width="1600" height="1420" loading="lazy"></figure>
+<h3 class="group" id="projects">Projects · hotels and hospitality</h3>
+<div class="cards two">
+<div class="card" data-open="p-sense8"><figure><img src="/img/s8-wabi.jpg" alt="Copper bathtub under a large painting of two women, white mosaic tiles and three woven pendant lamps" width="1600" height="1144" loading="lazy"></figure><p class="when">hotel concept · 2024</p><h4>Sense 8</h4><p class="tl">A sensory hotel by the hour: seven rooms, seven moods.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-sense8">See the project</button></div>
+<div class="pbody s8p" id="p-sense8"><div class="ptop"><h4>Sense 8 · a sensory hotel by the hour</h4><button type="button" class="shut" data-close>Close</button></div>
+<p class="when">2024 · my concept and creative direction · not built</p>
 <p class="what">A developer had an empty wing on the 32nd floor and wanted an hourly hotel. I turned the format people are shy about into a place for intimacy that guests want to stay in: seven rooms, each with its own mood. The pictures are the architects’ visualisation of my concept.</p>
-<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>Not a motel where you do your thing and leave. A place where you want to stay.</p><span>Alina Shikut, to the architects</span></div></div>
 <div class="rooms">
-<figure class="room"><button type="button" data-zoom="img/s8-art.jpg"><img src="img/s8-art.jpg" alt="Art room with round ceiling lights, pink glass block wall and a curved lounge chair" width="1427" height="1600" loading="lazy"></button><figcaption><span>Room 1 · 30 m²</span><b>Art room</b>1980s pop. Glass block, a heart-shaped hot tub, blue art. Surfaces that wipe clean.</figcaption></figure>
-<figure class="room"><button type="button" data-zoom="img/s8-burgundy-a.jpg"><img src="img/s8-burgundy-a.jpg" alt="Dark red room with a black four-poster frame bed and a clear bathtub" width="1600" height="899" loading="lazy"></button><figcaption><span>Room 2 · 41 m²</span><b>Burgundy</b>The bold one. A black 2 × 2 m steel bed frame for restraint play, a clear bathtub, devices in open lit storage.</figcaption></figure>
-<figure class="room"><button type="button" data-zoom="img/s8-wabi.jpg"><img src="img/s8-wabi.jpg" alt="Light room with white curtains, a copper bathtub and hanging lamps" width="1600" height="1144" loading="lazy"></button><figcaption><span>Room 3 · 25 m²</span><b>Wabi-sabi</b>Japan meets Bali. Linen, wood, a tea ceremony instead of a desk, devices in a hidden cupboard.</figcaption></figure>
-<figure class="room"><button type="button" data-zoom="img/s8-blue.jpg"><img src="img/s8-blue.jpg" alt="Blue and white room with a drawn mural above the bed" width="1360" height="1600" loading="lazy"></button><figcaption><span>Room 4 · 20 m²</span><b>Ultramarine</b>Deep blue after Yves Klein, soft curves, brass and a golden cage with a swing.</figcaption></figure>
-<figure class="room"><button type="button" data-zoom="img/s8-sensory.jpg"><img src="img/s8-sensory.jpg" alt="Pale pink room with a round bed and soft rounded furniture" width="1386" height="1600" loading="lazy"></button><figcaption><span>Room 5 · 31 m²</span><b>Sensory</b>For learning touch. Soft forms after Ernesto Neto, hammocks, and a sound piece that plays when two people kiss.</figcaption></figure>
-<figure class="room"><button type="button" data-zoom="img/s8-girls.jpg"><img src="img/s8-girls.jpg" alt="Pink and teal boudoir with a carved bed, a chandelier and a dance pole" width="1121" height="1600" loading="lazy"></button><figcaption><span>Room 6 · 48 m²</span><b>Girls’ night</b>To feel like a queen, alone or with friends. Rose and gold, stained-glass bath light, a dance pole.</figcaption></figure>
-<figure class="room"><button type="button" data-zoom="img/s8-den-a.jpg"><img src="img/s8-den-a.jpg" alt="Dark lounge with candles, a fire line and a red artwork" width="1182" height="1600" loading="lazy"></button><figcaption><span>Room 7 · 63 m²</span><b>Terrace suite</b>The most expensive. Dark and calm: fire, sauna, a rain shower with a city view and its own terrace.</figcaption></figure>
-<figure class="room plan"><button type="button" data-zoom="img/s8-plan.jpg"><img src="img/s8-plan.jpg" alt="Floor plan with seven rooms, a restaurant and a kitchen" width="1600" height="1315" loading="lazy"></button><figcaption><span>The floor</span><b>Seven rooms and a restaurant</b>The numbers on the plan match the rooms.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="/img/s8-art.jpg"><img src="/img/s8-art.jpg" alt="Art room with round ceiling lights, pink glass block wall and a curved lounge chair" width="1427" height="1600" loading="lazy"></button><figcaption><span>Room 1 · 30 m²</span><b>Art room</b>1980s pop. Glass block, a heart-shaped hot tub, blue art. Surfaces that wipe clean.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="/img/s8-burgundy-a.jpg"><img src="/img/s8-burgundy-a.jpg" alt="Dark red room with a black four-poster frame bed and a clear bathtub" width="1600" height="899" loading="lazy"></button><figcaption><span>Room 2 · 41 m²</span><b>Burgundy</b>The bold one. A black 2 × 2 m steel bed frame for restraint play, a clear bathtub, devices in open lit storage.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="/img/s8-wabi.jpg"><img src="/img/s8-wabi.jpg" alt="Light room with white curtains, a copper bathtub and hanging lamps" width="1600" height="1144" loading="lazy"></button><figcaption><span>Room 3 · 25 m²</span><b>Wabi-sabi</b>Japan meets Bali. Linen, wood, a tea ceremony instead of a desk, devices in a hidden cupboard.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="/img/s8-blue.jpg"><img src="/img/s8-blue.jpg" alt="Blue and white room with a drawn mural above the bed" width="1360" height="1600" loading="lazy"></button><figcaption><span>Room 4 · 20 m²</span><b>Ultramarine</b>Deep blue after Yves Klein, soft curves, brass and a golden cage with a swing.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="/img/s8-sensory.jpg"><img src="/img/s8-sensory.jpg" alt="Pale pink room with a round bed and soft rounded furniture" width="1386" height="1600" loading="lazy"></button><figcaption><span>Room 5 · 31 m²</span><b>Sensory</b>For learning touch. Soft forms after Ernesto Neto, hammocks, and a sound piece that plays when two people kiss.</figcaption></figure>
+<figure class="room"><button type="button" data-zoom="/img/s8-girls.jpg"><img src="/img/s8-girls.jpg" alt="Pink and teal boudoir with a carved bed, a chandelier and a dance pole" width="1121" height="1600" loading="lazy"></button><figcaption><span>Room 6 · 48 m²</span><b>Girls’ night</b>To feel like a queen, alone or with friends. Rose and gold, stained-glass bath light, a dance pole.</figcaption></figure>
+<figure class="room duo"><div class="duo-v"><button type="button" data-zoom="/img/s8-den-a.jpg"><img src="/img/s8-den-a.jpg" alt="Dark lounge with candles, a fire line and a red artwork" width="1182" height="1600" loading="lazy"><img src="/img/s8-terrace.jpg" alt="Glass terrace with string lights, a hot tub and a city view at dusk" width="1600" height="1420" loading="lazy" class="off"></button><div class="duo-t" role="group" aria-label="Show the room or its terrace"><button type="button" aria-pressed="true" data-i="0">Room</button><button type="button" aria-pressed="false" data-i="1">Terrace</button></div></div><figcaption><span>Room 7 · 63 m²</span><b>Terrace suite</b>The most expensive. Dark and calm: fire, sauna, a rain shower with a city view and its own terrace.</figcaption></figure>
+<figure class="room plan"><button type="button" data-zoom="/img/s8-plan.jpg"><img src="/img/s8-plan.jpg" alt="Floor plan with seven rooms, a restaurant and a kitchen" width="1600" height="1315" loading="lazy"></button><figcaption><span>The floor</span><b>Seven rooms and a restaurant</b>The numbers on the plan match the rooms.</figcaption></figure>
 </div>
-<figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:1600/899"><img src="img/s8-burgundy-a.jpg" alt="Burgundy room, calm light" width="1600" height="899" loading="lazy"><img src="img/s8-burgundy-b.jpg" alt="Burgundy room, red night light" width="1600" height="899" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Calm</span><span class="t2">Night</span><input type="range" min="0" max="100" value="50" aria-label="Compare two lighting scenes of the burgundy room"></div><figcaption><b>Light is part of the room.</b> Drag the line: the guest changes the mood, the room stays the same.</figcaption></figure>
-<button type="button" class="open more" aria-expanded="false" aria-controls="p-sense8">How it works</button>
-<div class="pbody" id="p-sense8"><div class="ptop"><h4>Sense 8 · how it works</h4><button type="button" class="shut" data-close>Close</button></div>
+<figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:1600/899"><img src="/img/s8-burgundy-a.jpg" alt="Burgundy room, calm light" width="1600" height="899" loading="lazy"><img src="/img/s8-burgundy-b.jpg" alt="Burgundy room, red night light" width="1600" height="899" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Calm</span><span class="t2">Night</span><input type="range" min="0" max="100" value="50" aria-label="Compare two lighting scenes of the burgundy room"></div><figcaption><b>Light is part of the room.</b> Drag the line: the guest changes the mood, the room stays the same.</figcaption></figure>
 <div class="bagrid">
 <div><b>In every room</b><p>Three layers of light the guest can tune, sound in the room and the bathroom, a projector, blackout curtains, mirrors, a wide bed, and a call button designed as care, not alarm.</p></div>
 <div><b>Behind the pictures</b><p>Surfaces that can be steamed, wiped or swapped between guests. Safety and space for intimate practices written out for the architects. Rooms good enough to book for a photo shoot or tea, not only for sex.</p></div>
 <div><b>My part</b><p>Concept, seven room scenarios, guest experience, references and a live presentation to the client and architects. Visualisations and drawings: the architects’ team.</p></div>
 </div>
 <div class="row line">
-<figure style="--r:0.701"><img src="img/s8-girls-bath.jpg" alt="Bath in a candle-lit niche with statues, in the girls’ night room" width="1120" height="1600" loading="lazy"></figure>
-<figure style="--r:0.739"><img src="img/s8-den-b.jpg" alt="Terrace suite lounge with the evening light turned down" width="1182" height="1600" loading="lazy"></figure>
+<figure style="--r:0.701"><img src="/img/s8-girls-bath.jpg" alt="Bath in a candle-lit niche with statues, in the girls’ night room" width="1120" height="1600" loading="lazy"></figure>
+<figure style="--r:0.739"><img src="/img/s8-den-b.jpg" alt="Terrace suite lounge with the evening light turned down" width="1182" height="1600" loading="lazy"></figure>
+</div></div>
+<div class="card" data-open="p-bar"><figure><img src="/img/bar-counter.jpg" alt="Brass bar counter with stools and bottle shelves" width="1600" height="1247" loading="lazy"></figure><p class="when">interior</p><h4>Meyerhold Bar</h4><p class="tl">Brass, red velvet and low light.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-bar">See the project</button></div>
+<div class="pbody" id="p-bar"><div class="ptop"><h4>Meyerhold Bar · interior</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
+<figure style="--r:1.283"><img src="/img/bar-counter.jpg" alt="Brass bar counter with stools and bottle shelves" width="1600" height="1247" loading="lazy"></figure>
+<figure style="--r:0.552"><img src="/img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps" width="953" height="1728" loading="lazy"></figure>
+<figure style="--r:0.743"><img src="/img/bar-door.jpg" alt="Opening into the bar hall with red chairs" width="1142" height="1536" loading="lazy"></figure>
+<figure style="--r:1.928"><img src="/img/bar-table.jpg" alt="Two glasses of wine and a brass lamp" width="1184" height="614" loading="lazy"></figure>
 </div></div>
 </div>
-<div class="vfeat">
-<div class="vhead"><h4>Vajra House · before and plan</h4><p>Drag the line across the photo.</p></div>
-<div class="cmps">
-<figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:900/1008"><img src="img/vh-kitchen-before.jpg" alt="Kitchen corner, before" width="900" height="1008" loading="lazy"><img src="img/vh-kitchen-plan.jpg" alt="Kitchen corner, drawn plan" width="900" height="1008" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Before</span><span class="t2">Plan</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and plan: Kitchen storage."></div><figcaption><b>Kitchen storage.</b> Water and boxes on the floor become one cabinet and open shelves.</figcaption></figure><figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:900/972"><img src="img/vh-tea-before.jpg" alt="Tea corner, before" width="900" height="972" loading="lazy"><img src="img/vh-tea-plan.jpg" alt="Tea corner, drawn plan" width="900" height="972" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Before</span><span class="t2">Plan</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and plan: Tea corner."></div><figcaption><b>Tea corner.</b> A paper note on the wall becomes shelves a guest can use.</figcaption></figure>
-</div>
-<div class="say"><img class="face" src="img/alina-face.jpg" alt="Alina Shikut" width="240" height="240"><div><p>In person this house is far better than it looked in photos. Photos often fail because they do not show how people actually use a place.</p><span>Alina Shikut</span></div></div>
-<button type="button" class="open more" aria-expanded="false" aria-controls="p-vajra">The whole story</button>
+
+<div class="vfeat vj">
+<div class="vcov" data-open="p-vajra"><figure><img src="/img/vj-window.jpg" alt="Tea and an open book on a wooden table by a window, an armchair with a red cushion" width="1400" height="1867" loading="lazy"></figure>
+<p class="when">family guesthouse · Nepal · in progress</p>
+<div class="vhead"><h4>Vajra House</h4><p class="tl">Small everyday comforts, a cleaner kitchen, a clear story for guests.</p></div>
+<button type="button" class="open more" aria-expanded="false" aria-controls="p-vajra">The whole story</button></div>
 <div class="pbody" id="p-vajra"><div class="ptop"><h4>Vajra House · what changed</h4><button type="button" class="shut" data-close>Close</button></div>
 <div class="bagrid">
 <div><b>Before</b><p>A small family guesthouse. The shared kitchen had no clear place for things, and guests missed small everyday comforts.</p></div>
@@ -620,220 +651,227 @@ details.svc>summary{grid-template-columns:minmax(0,1fr) auto 24px;align-items:en
 </div>
 <p class="sub">Staging and hospitality</p>
 <div class="row line">
-<figure style="--r:0.563"><img src="img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" width="1000" height="1777" loading="lazy"></figure>
-<figure style="--r:0.750"><img src="img/vj-window.jpg" alt="Tea and an open book on a wooden table by a window" width="1400" height="1867" loading="lazy"></figure>
-<figure style="--r:0.750"><img src="img/vj-floor.jpg" alt="Low table with a cup and a book on a green carpet" width="1400" height="1867" loading="lazy"></figure>
-<figure style="--r:1.333"><img src="img/vj-shelf.jpg" alt="Books, a small statue and objects on a wooden ledge" width="1400" height="1050" loading="lazy"></figure>
-<figure style="--r:0.750"><img src="img/vj-snack.jpg" alt="Bowl of apples with a handwritten card" width="1400" height="1867" loading="lazy"></figure>
-</div></div>
-</div>
-<div class="cards two">
-<div class="card" data-open="p-bar"><figure><img src="img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps" width="953" height="1728" loading="lazy"></figure><p class="when">interior</p><h4>Meyerhold Bar</h4><p class="tl">Brass, red velvet and low light.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-bar">See the project</button></div>
-<div class="pbody" id="p-bar"><div class="ptop"><h4>Meyerhold Bar · interior</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
-<figure style="--r:1.283"><img src="img/bar-counter.jpg" alt="Brass bar counter with stools and bottle shelves" width="1600" height="1247" loading="lazy"></figure>
-<figure class="c"><img src="img/bar-hall.jpg" alt="Brass bar counter, red chairs and hanging lamps"></figure>
-<figure style="--r:0.743"><img src="img/bar-door.jpg" alt="Opening into the bar hall with red chairs" width="1142" height="1536" loading="lazy"></figure>
-<figure style="--r:1.928"><img src="img/bar-table.jpg" alt="Two glasses of wine and a brass lamp" width="1184" height="614" loading="lazy"></figure>
+<figure style="--r:0.563"><img src="/img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" width="1000" height="1777" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="/img/vj-window.jpg" alt="Tea and an open book on a wooden table by a window" width="1400" height="1867" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="/img/vj-floor.jpg" alt="Low table with a cup and a book on a green carpet" width="1400" height="1867" loading="lazy"></figure>
+<figure style="--r:1.333"><img src="/img/vj-shelf.jpg" alt="Books, a small statue and objects on a wooden ledge" width="1400" height="1050" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="/img/vj-snack.jpg" alt="Bowl of apples with a handwritten card" width="1400" height="1867" loading="lazy"></figure>
 </div></div>
 </div>
 
 <h3 class="group">Events and installations</h3>
 <div class="cards">
-<div class="card" data-open="p-community"><figure><img src="img/case-map.jpg" alt="Illustrated venue map with zones for guests" width="2400" height="1083" loading="lazy"></figure><p class="when">2019–2023 · visual communication director</p><h4>Wellness event community</h4><p class="tl">Identity, maps and routes for large events.</p><p class="peek">6,000+ guests · ×2 fewer of them lost on site</p><button type="button" class="open" aria-expanded="false" aria-controls="p-community">See the project</button></div>
-<div class="pbody" id="p-community"><div class="ptop"><h4>Wellness event community</h4><button type="button" class="shut" data-close>Close</button></div><p class="what">Name and identity, venue zoning, guest routes, maps, art installations and the build of large wellness events.</p><ul class="nums"><li><b>6,000+</b><span>unique guests</span></li><li><b>×20</b><span>average VIP ticket</span></li><li><b>×2</b><span>fewer guests lost on site after I designed the maps</span></li></ul><div class="thumbs"><button style="--r:2.216" type="button" data-zoom="img/case-map.jpg" aria-label="Enlarge the venue map"><img src="img/case-map.jpg" width="2400" height="1083" alt="Illustrated venue map with zones for guests" loading="lazy"></button></div></div>
-<div class="card" data-open="p-evenings"><figure><img src="img/case-mt-coin.jpg" alt="Copper token with an engraved eye" width="1400" height="1273" loading="lazy"></figure><p class="when">2022–2025 · CEO and design lead</p><h4>Premium wellness evenings</h4><p class="tl">From an idea to a brand in 21 days.</p><p class="peek">95% guest satisfaction · ×3 average ticket</p><button type="button" class="open" aria-expanded="false" aria-controls="p-evenings">See the project</button></div>
-<div class="pbody" id="p-evenings"><div class="ptop"><h4>Premium wellness evenings</h4><button type="button" class="shut" data-close>Close</button></div><p class="what">Small-format evenings for entrepreneurs: idea, brand, service design, pricing and a team of 70.</p><ul class="nums"><li><b>95%</b><span>guest satisfaction</span></li><li><b>21</b><span>days from idea to a launched brand and first event</span></li><li><b>×3</b><span>average ticket, 2023 to 2025</span></li></ul><div class="thumbs"><button style="--r:1.100" type="button" data-zoom="img/case-mt-coin.jpg" aria-label="Enlarge the token"><img src="img/case-mt-coin.jpg" width="1400" height="1273" alt="Copper token with an engraved eye, made as the event currency" loading="lazy"></button><button style="--r:1.414" type="button" data-zoom="img/case-mt-map.jpg" aria-label="Enlarge the venue map"><img src="img/case-mt-map.jpg" width="2000" height="1414" alt="Illustrated venue map of the evening" loading="lazy"></button></div></div>
-<div class="card" data-open="p-spaces"><figure><img src="img/ev-vault.jpg" alt="Vaulted brick hall with green light projections" width="1400" height="933" loading="lazy"></figure><p class="when">spaces</p><h4>Event spaces</h4><p class="tl">Light and sound that change a room.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-spaces">See the project</button></div>
+<div class="card" data-open="p-community"><figure><img src="/img/case-map.jpg" alt="Illustrated venue map with zones for guests" width="2400" height="1083" loading="lazy"></figure><p class="when">2019–2023 · visual communication director</p><h4>Wellness event community</h4><p class="tl">Identity, maps and routes for large events.</p><p class="peek">6,000+ guests · ×2 fewer of them lost on site</p><button type="button" class="open" aria-expanded="false" aria-controls="p-community">See the project</button></div>
+<div class="pbody" id="p-community"><div class="ptop"><h4>Wellness event community</h4><button type="button" class="shut" data-close>Close</button></div><p class="what">Name and identity, venue zoning, guest routes, maps, art installations and the build of large wellness events.</p><ul class="nums"><li><b>6,000+</b><span>unique guests</span></li><li><b>×20</b><span>average VIP ticket</span></li><li><b>×2</b><span>fewer guests lost on site after I designed the maps</span></li></ul><div class="thumbs"><button style="--r:2.216" type="button" data-zoom="/img/case-map.jpg" aria-label="Enlarge the venue map"><img src="/img/case-map.jpg" width="2400" height="1083" alt="Illustrated venue map with zones for guests" loading="lazy"></button></div></div>
+<div class="card" data-open="p-evenings"><figure><img src="/img/case-mt-coin.jpg" alt="Copper token with an engraved eye" width="1400" height="1273" loading="lazy"></figure><p class="when">2022–2025 · CEO and design lead</p><h4>Premium wellness evenings</h4><p class="tl">From an idea to a brand in 21 days.</p><p class="peek">95% guest satisfaction · ×3 average ticket</p><button type="button" class="open" aria-expanded="false" aria-controls="p-evenings">See the project</button></div>
+<div class="pbody" id="p-evenings"><div class="ptop"><h4>Premium wellness evenings</h4><button type="button" class="shut" data-close>Close</button></div><p class="what">Small-format evenings for entrepreneurs: idea, brand, service design, pricing and a team of 70. I turned a greenhouse and old halls into evenings people return to.</p><div class="row line trip"><figure style="--r:0.750"><img src="/img/sit-aud-1.jpg" alt="A greenhouse set up for an evening gathering" width="900" height="1200" loading="lazy"><figcaption>Setup</figcaption></figure><figure style="--r:1.502"><img src="/img/sit-aud-2.jpg" alt="The hall in green evening light" width="1200" height="799" loading="lazy"><figcaption>Evening</figcaption></figure><figure style="--r:0.657"><img src="/img/sit-aud-3.jpg" alt="Guests at a candlelit table" width="788" height="1200" loading="lazy"><figcaption>People</figcaption></figure></div><ul class="nums"><li><b>95%</b><span>guest satisfaction</span></li><li><b>21</b><span>days from idea to a launched brand and first event</span></li><li><b>×3</b><span>average ticket, 2023 to 2025</span></li></ul><div class="thumbs"><button style="--r:1.100" type="button" data-zoom="/img/case-mt-coin.jpg" aria-label="Enlarge the token"><img src="/img/case-mt-coin.jpg" width="1400" height="1273" alt="Copper token with an engraved eye, made as the event currency" loading="lazy"></button><button style="--r:1.414" type="button" data-zoom="/img/case-mt-map.jpg" aria-label="Enlarge the venue map"><img src="/img/case-mt-map.jpg" width="2000" height="1414" alt="Illustrated venue map of the evening" loading="lazy"></button></div></div>
+<div class="card" data-open="p-spaces"><figure><img src="/img/ev-vault.jpg" alt="Vaulted brick hall with green light projections" width="1400" height="933" loading="lazy"></figure><p class="when">spaces</p><h4>Event spaces</h4><p class="tl">Light and sound that change a room.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-spaces">See the project</button></div>
 <div class="pbody" id="p-spaces"><div class="ptop"><h4>Event spaces and installations</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
-<figure style="--r:1.501"><img src="img/ev-vault.jpg" alt="Vaulted brick hall with green light projections" width="1400" height="933" loading="lazy"></figure>
-<figure style="--r:1.501"><img src="img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" width="1400" height="933" loading="lazy"></figure>
-<figure style="--r:1.392"><img src="img/ev-tea.jpg" alt="Tea ceremony under a white canopy" width="1400" height="1006" loading="lazy"></figure>
-<figure style="--r:1.478"><img src="img/ev-organ.jpg" alt="Installation of metal pipes like an organ" width="1280" height="866" loading="lazy"></figure>
-<figure style="--r:0.750"><img src="img/case-hall.jpg" alt="Candlelit table in a tall hall with stained-glass windows" width="900" height="1200" loading="lazy"></figure>
-<figure style="--r:0.666"><img src="img/ev-table.jpg" alt="Fruit and candle table among plants" width="1333" height="2000" loading="lazy"></figure>
+<figure style="--r:1.501"><img src="/img/ev-vault.jpg" alt="Vaulted brick hall with green light projections" width="1400" height="933" loading="lazy"></figure>
+<figure style="--r:1.501"><img src="/img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" width="1400" height="933" loading="lazy"></figure>
+<figure style="--r:1.392"><img src="/img/ev-tea.jpg" alt="Tea ceremony under a white canopy" width="1400" height="1006" loading="lazy"></figure>
+<figure style="--r:1.478"><img src="/img/ev-organ.jpg" alt="Installation of metal pipes like an organ" width="1280" height="866" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="/img/case-hall.jpg" alt="Candlelit table in a tall hall with stained-glass windows" width="900" height="1200" loading="lazy"></figure>
+<figure style="--r:0.666"><img src="/img/ev-table.jpg" alt="Fruit and candle table among plants" width="1333" height="2000" loading="lazy"></figure>
 </div></div>
-<div class="card" data-open="p-mirrors"><figure><img src="img/mirror-path.jpg" alt="Mirror columns along a park path, visualisation" width="1067" height="800" loading="lazy"></figure><p class="when">installations</p><h4>Mirrors in landscape</h4><p class="tl">Water, forest and reflection.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-mirrors">See the project</button></div>
+<div class="card" data-open="p-mirrors"><figure><img src="/img/mirror-path.jpg" alt="Mirror columns along a park path, visualisation" width="1067" height="800" loading="lazy"></figure><p class="when">installations</p><h4>Mirrors in landscape</h4><p class="tl">Water, forest and reflection.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-mirrors">See the project</button></div>
 <div class="pbody" id="p-mirrors"><div class="ptop"><h4>Installations</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
-<figure style="--r:2.732"><img src="img/wave-wide.jpg" alt="Rows of mirrors on rods in the water by a sandy shore" width="1123" height="411" loading="lazy"></figure>
-<figure style="--r:1.485"><img src="img/wave-mid.jpg" alt="Rows of mirrors against the water" width="554" height="373" loading="lazy"></figure>
-<figure style="--r:1.504"><img src="img/wave-close.jpg" alt="Close view of one mirror and light" width="561" height="373" loading="lazy"></figure>
+<figure style="--r:2.732"><img src="/img/wave-wide.jpg" alt="Rows of mirrors on rods in the water by a sandy shore" width="1123" height="411" loading="lazy"></figure>
+<figure style="--r:1.485"><img src="/img/wave-mid.jpg" alt="Rows of mirrors against the water" width="554" height="373" loading="lazy"></figure>
+<figure style="--r:1.504"><img src="/img/wave-close.jpg" alt="Close view of one mirror and light" width="561" height="373" loading="lazy"></figure>
 </div>
 <div class="row line">
-<figure style="--r:1.334"><img src="img/mirror-path.jpg" alt="Mirror columns along a park path, visualisation" width="1067" height="800" loading="lazy"></figure>
-<figure style="--r:1.334"><img src="img/mirror-close.jpg" alt="Mirror columns reflecting a forest, visualisation" width="1067" height="800" loading="lazy"></figure>
+<figure style="--r:1.334"><img src="/img/mirror-path.jpg" alt="Mirror columns along a park path, visualisation" width="1067" height="800" loading="lazy"></figure>
+<figure style="--r:1.334"><img src="/img/mirror-close.jpg" alt="Mirror columns reflecting a forest, visualisation" width="1067" height="800" loading="lazy"></figure>
 </div></div>
+<div class="card" data-open="p-brand"><figure><img src="/img/sit-mkt-3.jpg" alt="A hand on a pink street poster" width="900" height="1200" loading="lazy"></figure><p class="when">co-founder · brand and community</p><h4>Street brand</h4><p class="tl">Posters, merch, street art, series.</p><p class="peek">25k people in the community</p><button type="button" class="open" aria-expanded="false" aria-controls="p-brand">See the project</button></div>
+<div class="pbody" id="p-brand"><div class="ptop"><h4>Street brand · community</h4><button type="button" class="shut" data-close>Close</button></div><p class="what">A brand I co-founded and ran: posters, merch, street art and series. People found us through the things we made.</p><ul class="nums"><li><b>25k</b><span>people in the community</span></li></ul><div class="row line"><figure style="--r:0.750"><img src="/img/sit-mkt-3.jpg" alt="A hand on a pink street poster" width="900" height="1200" loading="lazy"></figure><figure style="--r:1.472"><img src="/img/sit-mkt-1.jpg" alt="Graffiti print blanket on grass" width="1200" height="815" loading="lazy"></figure><figure style="--r:1.778"><img src="/img/sit-mkt-2.jpg" alt="Jigsaw puzzle with a street art print" width="1200" height="675" loading="lazy"></figure></div></div>
 </div>
 
 <h3 class="group">Objects and art</h3>
 <div class="cards five">
-<div class="card" data-open="p-porcelain"><figure><img src="img/porc-shadow.jpg" alt="Porcelain plate under a palm leaf shadow" width="337" height="313" loading="lazy"></figure><p class="when">objects</p><h4>Porcelain</h4><p class="tl">Cobalt glaze on white.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-porcelain">See the project</button></div>
+<div class="card" data-open="p-porcelain"><figure><img src="/img/porc-shadow.jpg" alt="Porcelain plate under a palm leaf shadow" width="337" height="313" loading="lazy"></figure><p class="when">objects</p><h4>Porcelain</h4><p class="tl">Cobalt glaze on white.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-porcelain">See the project</button></div>
 <div class="pbody" id="p-porcelain"><div class="ptop"><h4>Porcelain</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
-<figure style="--r:1.676"><img src="img/porc-window.jpg" alt="Porcelain bowls with irises on yellow" width="1123" height="670" loading="lazy"></figure>
-<figure style="--r:1.077"><img src="img/porc-shadow.jpg" alt="Porcelain plate under a palm leaf shadow" width="337" height="313" loading="lazy"></figure>
-<figure style="--r:0.824"><img src="img/porc-drink.jpg" alt="A woman drinking from a porcelain bowl" width="552" height="670" loading="lazy"></figure>
-<figure><img src="img/porc-bowl.jpg" alt="White porcelain bowl with cobalt glaze"></figure>
-<figure style="--r:0.813"><img src="img/porc-stack.jpg" alt="Stack of white porcelain bowls on blue" width="514" height="632" loading="lazy"></figure>
+<figure style="--r:1.676"><img src="/img/porc-window.jpg" alt="Porcelain bowls with irises on yellow" width="1123" height="670" loading="lazy"></figure>
+<figure style="--r:1.077"><img src="/img/porc-shadow.jpg" alt="Porcelain plate under a palm leaf shadow" width="337" height="313" loading="lazy"></figure>
+<figure style="--r:0.824"><img src="/img/porc-drink.jpg" alt="A woman drinking from a porcelain bowl" width="552" height="670" loading="lazy"></figure>
+<figure style="--r:0.824"><img src="/img/porc-bowl.jpg" alt="White porcelain bowl with cobalt glaze" width="552" height="670" loading="lazy"></figure>
+<figure style="--r:0.813"><img src="/img/porc-stack.jpg" alt="Stack of white porcelain bowls on blue" width="514" height="632" loading="lazy"></figure>
 </div></div>
-<div class="card" data-open="p-light"><figure><img src="img/pendant.jpg" alt="Pendant lamp made of three open frames" width="560" height="794" loading="lazy"></figure><p class="when">objects</p><h4>Light</h4><p class="tl">Lamps that draw with shadow.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-light">See the project</button></div>
+<div class="card" data-open="p-light"><figure><img src="/img/pendant.jpg" alt="Pendant lamp made of three open frames" width="560" height="794" loading="lazy"></figure><p class="when">objects</p><h4>Light</h4><p class="tl">Lamps that draw with shadow.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-light">See the project</button></div>
 <div class="pbody" id="p-light"><div class="ptop"><h4>Light</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
-<figure style="--r:0.705"><img src="img/pendant.jpg" alt="Pendant lamp made of three open frames" width="560" height="794" loading="lazy"><figcaption>Frame pendant · after Sol LeWitt</figcaption></figure>
-<figure><img src="img/pendant-room.jpg" alt="Living room with a pendant light made of open frames" loading="lazy"></figure>
-<figure style="--r:0.986"><img src="img/lamp.jpg" alt="Cut-out lantern lit from inside" width="1588" height="1610" loading="lazy"><figcaption>Cut-out lantern · interlocking panels</figcaption></figure>
-<figure style="--r:1.441"><img src="img/lamp-drawing.jpg" alt="Technical drawing of the lantern panels" width="850" height="590" loading="lazy"><figcaption>Lantern · drawing of the panels</figcaption></figure>
+<figure style="--r:0.705"><img src="/img/pendant.jpg" alt="Pendant lamp made of three open frames" width="560" height="794" loading="lazy"><figcaption>Frame pendant · after Sol LeWitt</figcaption></figure>
+<figure style="--r:0.705"><img src="/img/pendant-room.jpg" alt="Living room with a pendant light made of open frames" width="560" height="794" loading="lazy"></figure>
+<figure style="--r:0.986"><img src="/img/lamp.jpg" alt="Cut-out lantern lit from inside" width="1588" height="1610" loading="lazy"><figcaption>Cut-out lantern · interlocking panels</figcaption></figure>
+<figure style="--r:1.441"><img src="/img/lamp-drawing.jpg" alt="Technical drawing of the lantern panels" width="850" height="590" loading="lazy"><figcaption>Lantern · drawing of the panels</figcaption></figure>
 </div></div>
-<div class="card" data-open="p-furniture"><figure><img src="img/chair-girl.jpg" alt="Alina sitting in the folded cardboard chair" width="1600" height="969" loading="lazy"></figure><p class="when">objects</p><h4>Furniture</h4><p class="tl">One sheet of cardboard becomes a chair.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-furniture">See the project</button></div>
+<div class="card" data-open="p-furniture"><figure><img src="/img/chair-expo.jpg" alt="Cardboard furniture shown at an exhibition, with the hexahedron chair in front" width="1400" height="1050" loading="lazy"></figure><p class="when">objects</p><h4>Furniture</h4><p class="tl">One sheet of cardboard becomes a chair.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-furniture">See the project</button></div>
 <div class="pbody" id="p-furniture"><div class="ptop"><h4>Furniture</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
-<figure style="--r:1.333"><img src="img/chair-expo.jpg" alt="Cardboard furniture shown at an exhibition, with the hexahedron chair in front" width="1400" height="1050" loading="lazy"><figcaption>Cardboard lounge chair · exhibition, 2016</figcaption></figure>
-<figure style="--r:1.651"><img src="img/chair-girl.jpg" alt="Alina sitting in the folded cardboard chair" width="1600" height="969" loading="lazy"><figcaption>Cardboard lounge chair · in use</figcaption></figure>
-<figure style="--r:1.186"><img src="img/chair-drawing.jpg" alt="Unfolded drawing of a cardboard chair" width="670" height="565" loading="lazy"><figcaption>Cardboard lounge chair · unfolded drawing</figcaption></figure>
+<figure style="--r:1.333"><img src="/img/chair-expo.jpg" alt="Cardboard furniture shown at an exhibition, with the hexahedron chair in front" width="1400" height="1050" loading="lazy"><figcaption>Cardboard lounge chair · exhibition, 2016</figcaption></figure>
+<figure style="--r:1.186"><img src="/img/chair-drawing.jpg" alt="Unfolded drawing of a cardboard chair" width="670" height="565" loading="lazy"><figcaption>Cardboard lounge chair · unfolded drawing</figcaption></figure>
 </div>
 <div class="row line">
-<figure style="--r:2.829"><img src="img/tetra-render.jpg" alt="Black pyramid with four built-in seats" width="1123" height="397" loading="lazy"><figcaption>Tetra · four-seat street object</figcaption></figure>
-<figure style="--r:1.414"><img src="img/tetra-detail.jpg" alt="One seat of the pyramid beside its drawing" width="1123" height="794" loading="lazy"><figcaption>Tetra · seat and its drawing</figcaption></figure>
+<figure style="--r:2.829"><img src="/img/tetra-render.jpg" alt="Black pyramid with four built-in seats" width="1123" height="397" loading="lazy"><figcaption>Tetra · four-seat street object</figcaption></figure>
+<figure style="--r:1.414"><img src="/img/tetra-detail.jpg" alt="One seat of the pyramid beside its drawing" width="1123" height="794" loading="lazy"><figcaption>Tetra · seat and its drawing</figcaption></figure>
 </div></div>
-<div class="card" data-open="p-books"><figure><img src="img/china-hand.jpg" alt="Hand holding a dark blue spiral-bound book" width="1120" height="1580" loading="lazy"></figure><p class="when">research</p><h4>Books</h4><p class="tl">Visual studies you can leaf through.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-books">See the project</button></div>
+<div class="card" data-open="p-books"><figure><img src="/img/china-hand.jpg" alt="Hand holding a dark blue spiral-bound book" width="1120" height="1580" loading="lazy"></figure><p class="when">research</p><h4>Books</h4><p class="tl">Visual studies you can leaf through.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-books">See the project</button></div>
 <div class="pbody" id="p-books"><div class="ptop"><h4>Books</h4><button type="button" class="shut" data-close>Close</button></div><div class="book">
- <div class="row line"><figure style="--r:1.414"><img src="img/china-flip.jpg" alt="Hands leafing through a book about blue and white ceramics" width="1123" height="794" loading="lazy"></figure><figure style="--r:1.414"><img src="img/china-pages.jpg" alt="Spread with blue floral tile paintings" width="1123" height="794" loading="lazy"></figure><figure style="--r:0.709"><img src="img/china-hand.jpg" alt="Hand holding a dark blue spiral-bound book" width="1120" height="1580" loading="lazy"></figure><figure style="--r:1.414"><img src="img/china-tabs.jpg" alt="Close view of the section pages" width="1123" height="794" loading="lazy"></figure></div>
+ <div class="row line"><figure style="--r:1.414"><img src="/img/china-flip.jpg" alt="Hands leafing through a book about blue and white ceramics" width="1123" height="794" loading="lazy"></figure><figure style="--r:1.414"><img src="/img/china-pages.jpg" alt="Spread with blue floral tile paintings" width="1123" height="794" loading="lazy"></figure><figure style="--r:0.709"><img src="/img/china-hand.jpg" alt="Hand holding a dark blue spiral-bound book" width="1120" height="1580" loading="lazy"></figure><figure style="--r:1.414"><img src="/img/china-tabs.jpg" alt="Close view of the section pages" width="1123" height="794" loading="lazy"></figure></div>
  <p class="cap"><b>Made in China.</b> A visual study of how China shaped cobalt-blue ceramics around the world. Book design.</p>
  </div><div class="book">
- <div class="row line"><figure style="--r:1.500"><img src="img/luk-cover.jpg" alt="White book with a circle on the cover" width="1600" height="1067" loading="lazy"></figure><figure style="--r:1.500"><img src="img/luk-hands.jpg" alt="Hands leafing through a book of painted manhole covers" width="1600" height="1067" loading="lazy"></figure><figure style="--r:1.500"><img src="img/luk-detail.jpg" alt="Close-up of the cover and screws" width="1600" height="1067" loading="lazy"></figure></div>
+ <div class="row line"><figure style="--r:1.500"><img src="/img/luk-cover.jpg" alt="White book with a circle on the cover" width="1600" height="1067" loading="lazy"></figure><figure style="--r:1.500"><img src="/img/luk-hands.jpg" alt="Hands leafing through a book of painted manhole covers" width="1600" height="1067" loading="lazy"></figure><figure style="--r:1.500"><img src="/img/luk-detail.jpg" alt="Close-up of the cover and screws" width="1600" height="1067" loading="lazy"></figure></div>
  <p class="cap"><b>Manhole (Люк).</b> A visual study of manhole covers in Japan and beyond. Book design.</p>
  </div></div>
-<div class="card" data-open="p-painting"><figure><img src="img/art-canvas2.jpg" alt="A blue figure being painted in the studio" width="1080" height="1620" loading="lazy"></figure><p class="when">art</p><h4>Painting and murals</h4><p class="tl">Canvas, walls and city benches.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-painting">See the project</button></div>
+<div class="card" data-open="p-painting"><figure><img src="/img/art-canvas2.jpg" alt="A blue figure being painted in the studio" width="1080" height="1620" loading="lazy"></figure><p class="when">art</p><h4>Painting and murals</h4><p class="tl">Canvas, walls and city benches.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-painting">See the project</button></div>
 <div class="pbody" id="p-painting"><div class="ptop"><h4>Painting and murals</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
-<figure style="--r:0.750"><img src="img/art-canvas1.jpg" alt="Alina painting a canvas with a blue figure" width="1080" height="1440" loading="lazy"></figure>
-<figure style="--r:0.667"><img src="img/art-canvas2.jpg" alt="A blue figure framed by leaves being painted in the studio" width="1080" height="1620" loading="lazy"></figure>
-<figure style="--r:0.562"><img src="img/art-momo.jpg" alt="Alina painting a stencil mural" width="1080" height="1920" loading="lazy"></figure>
-<figure style="--r:1.501"><img src="img/art-paint.jpg" alt="Alina priming a park bench with a brush" width="1400" height="933" loading="lazy"></figure>
-<figure style="--r:1.499"><img src="img/art-yard.jpg" alt="Painting a bench in a courtyard with residents nearby" width="1300" height="867" loading="lazy"></figure>
-<figure style="--r:1.335"><img src="img/art-detail.jpg" alt="Close-up of the painted bench" width="1400" height="1049" loading="lazy"></figure>
+<figure style="--r:0.750"><img src="/img/art-canvas1.jpg" alt="Alina painting a canvas with a blue figure" width="1080" height="1440" loading="lazy"></figure>
+<figure style="--r:0.667"><img src="/img/art-canvas2.jpg" alt="A blue figure framed by leaves being painted in the studio" width="1080" height="1620" loading="lazy"></figure>
+<figure style="--r:0.562"><img src="/img/art-momo.jpg" alt="Alina painting a stencil mural" width="1080" height="1920" loading="lazy"></figure>
+<figure style="--r:1.501"><img src="/img/art-paint.jpg" alt="Alina priming a park bench with a brush" width="1400" height="933" loading="lazy"></figure>
+<figure style="--r:1.499"><img src="/img/art-yard.jpg" alt="Painting a bench in a courtyard with residents nearby" width="1300" height="867" loading="lazy"></figure>
+<figure style="--r:1.335"><img src="/img/art-detail.jpg" alt="Close-up of the painted bench" width="1400" height="1049" loading="lazy"></figure>
 </div></div>
+</div>
+</div></section>
+
+<section class="words" id="words"><div class="wrap">
+<h2>In my words</h2>
+<ul class="wlist">
+<li><p>Not a motel where you do your thing and leave. A place where you want to stay.</p><span>To the architects of Sense 8</span></li>
+<li><p>In person this house is far better than in photos. Photos rarely show how people actually use a place.</p><span>About Vajra House</span></li>
+</ul>
+<p class="wsign">Alina Shikut</p>
+</div></section>
+
+<section id="payback" class="dark"><div class="wrap">
+<div class="calc" aria-label="Payback calculator">
+<div class="cin">
+<h2>A better rating lets you charge more</h2>
+<p class="fact">One extra rating point: about 11.2% higher price at the same occupancy.</p>
+<div class="field"><label for="rooms">Rooms <output id="o-rooms">20</output></label><input id="rooms" type="range" min="1" max="300" value="20"></div><div class="field"><label for="adr">Nightly rate, USD <output id="o-adr">120</output></label><input id="adr" type="range" min="20" max="800" step="5" value="120"></div><div class="field"><label for="occ">Occupancy <output id="o-occ">60%</output></label><input id="occ" type="range" min="20" max="95" value="60"></div><div class="field"><label for="lift">Rating improvement <output id="o-lift">+0.2</output></label><input id="lift" type="range" min="0.1" max="0.6" step="0.1" value="0.2"></div><div class="field"><label for="share">Share of the effect counted <output id="o-share">50%</output></label><input id="share" type="range" min="10" max="100" step="10" value="50"></div>
+</div>
+<div class="result" aria-live="polite">
+<p class="label">Extra revenue per year</p>
+<div class="big" id="gain">$0</div>
+<div class="rgrid"><div><span>Rate rises by</span><b id="adrUp">0%</b></div><div><span>Extra per month</span><b id="perMonth">$0</b></div><div><span>Review ($490) pays back</span><b id="pb1">0</b></div><div><span>Audit ($1,500) pays back</span><b id="pb2">0</b></div></div>
+</div>
+</div>
+<div class="pfoot"><a href="/game/" class="gico" id="gico" aria-label="One Day at the Hotel: play a 2-minute game"><span class="gic"><svg viewBox="0 0 48 56" aria-hidden="true"><path fill-rule="evenodd" d="M24 3l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.1-4 2.1.8-4.5-3.3-3.1 4.5-.6zM8 22L24 14l16 8v31H8zM14 27h6v6h-6zm14 0h6v6h-6zM14 37h6v6h-6zm14 0h6v6h-6zM20 53v-6a4 4 0 0 1 8 0v6z"/></svg></span><span class="gtx">One Day at the Hotel</span><span class="gpl">Play</span></a><details class="srcd"><summary>Source</summary><p class="src">Cornell Center for Hospitality Research, online reviews and hotel performance (Anderson, 2012): +11.2% price per rating point, strongest for midscale and upper-midscale hotels. Rooms × 365 × occupancy × rate × 11.2% × lift × share. An estimate, not a promise.</p></details></div>
+</div></section>
+
+<section id="services" class="one"><div class="wrap">
+<h2 class="one-h">How I work</h2>
+<div class="one-top">
+<figure class="one-pic"><img src="/img/me.jpg" width="1600" height="900" alt="Alina studying building plans by a window" loading="lazy"></figure>
+<div class="one-how" id="how">
+<p class="one-line">I work remotely, from your own reviews, photos and plans, in three steps.</p>
+<ol class="one-steps">
+<li><b>Find</b><p>I read your reviews, photos, website and listings as a guest choosing where to stay.</p></li>
+<li><b>Fix</b><p>Layout, light, styling and details, marked on your own photos and plans.</p></li>
+<li><b>Agree</b><p>A ranked action list and a call with your team to go through it.</p></li>
+</ol>
+</div>
+</div>
+<div class="one-free" id="get">
+<div class="one-fh"><h3>Send me your hotel’s link. I&nbsp;send back 3&nbsp;observations.</h3></div>
+<ol class="one-obs">
+<li><b>Why guests scroll past</b> <span>Your photos and listing through a guest’s eyes</span></li>
+<li><b>Where guests get lost or annoyed</b> <span>The way from booking to check-out</span></li>
+<li><b>What reviews keep repeating</b> <span>About the rooms, noise, light and comfort</span></li>
+</ol>
+<div class="cts">
+<a class="cpy" href="mailto:shikutphoto@gmail.com" data-mail="shikutphoto@gmail.com">shikutphoto@gmail.com</a>
+<a href="https://t.me/ashikut" target="_blank" rel="noopener">Telegram <small>@ashikut</small></a>
+<a href="https://wa.me/79056345608" target="_blank" rel="noopener">WhatsApp <small>+7 905 634 56 08</small></a>
+</div>
+</div>
+<div class="one-svc">
+<div class="one-sh"><h3>Services</h3><p>Three ways to start. Fixed scope, fixed price.</p></div>
+<div class="tix">
+<article class="tk best">
+<div class="tk-n"><p class="tk-l"><span>Best first step</span><span>Remote</span></p>
+<h3>Room-by-Room Review</h3></div>
+<div class="tk-pt"><p class="tk-p">from $490</p><p class="tk-t">5 working days</p></div>
+<p class="tk-g">What costs you bookings, and what to fix first.</p>
+<div class="tk-a"><a class="tk-b" href="mailto:shikutphoto@gmail.com?subject=Room-by-Room%20Review">Book your review</a>
+<button type="button" class="sample" data-doc="sample">See a sample page</button></div>
+<details class="tk-m"><summary>What’s inside</summary><div>
+<p>I go through your website, photos, listings and guest reviews, and show you what costs you bookings and what to fix first.</p>
+<b>What I do</b><ul><li>Read your reviews for what guests say about the space</li><li>Check your photos, website, booking pages and Instagram as a guest would</li></ul>
+<b>What you get</b><ul><li>A written review of 6–8 pages with proof from your own reviews and photos</li><li>Fixes ranked by cost: this week, this month, later</li></ul>
+<p class="tk-t">Paid upfront</p>
+</div></details>
+</article>
+<article class="tk">
+<div class="tk-n"><p class="tk-l"><span>Remote</span></p>
+<h3>Design &amp; Experience Audit</h3></div>
+<div class="tk-pt"><p class="tk-p">$1,500–2,500</p><p class="tk-t">7 working days</p></div>
+<p class="tk-g">Spaces, visuals and the guest journey, fully audited.</p>
+<div class="tk-a"><a class="tk-b" href="mailto:shikutphoto@gmail.com?subject=Design%20%26%20Experience%20Audit">Let’s begin</a></div>
+<details class="tk-m"><summary>What’s inside</summary><div>
+<p>A full analysis of your spaces, visuals and guest journey, for an open hotel or a project before opening.</p>
+<b>What I do</b><ul><li>Study the materials your team sends: photos, a video walkthrough, floor plans, renders, guest feedback</li><li>Walk the guest journey from arrival to check-out</li></ul>
+<b>What you get</b><ul><li>A written audit with changes ranked by cost and impact</li><li>A presentation and a call with your team</li></ul>
+<p class="tk-t">Price by project size · paid upfront</p>
+</div></details>
+</article>
+<article class="tk">
+<div class="tk-n"><p class="tk-l"><span>Remote</span></p>
+<h3>Ongoing Advisory</h3></div>
+<div class="tk-pt"><p class="tk-p">$600–800 / mo</p><p class="tk-t">Month by month</p></div>
+<p class="tk-g">A design and marketing mind for your hotel, without a hire.</p>
+<div class="tk-a"><a class="tk-b" href="mailto:shikutphoto@gmail.com?subject=Ongoing%20Advisory">Let’s talk</a></div>
+<details class="tk-m"><summary>What’s inside</summary><div>
+<b>$600 a month</b><ul><li>2 calls a month</li><li>Written recommendations after each</li></ul>
+<b>$800 a month</b><ul><li>4 calls a month</li><li>Written recommendations and chat answers on working days</li></ul>
+<p class="tk-t">Paid monthly in advance</p>
+</div></details>
+</article>
+</div>
+<p class="onsite"><b>Want me on site?</b> Styling days and short design residencies can be discussed on a call.</p>
 </div>
 </div></section>
 
 <section class="notes" id="notes">
-<div class="wrap"><div class="head"><h2>Field notes</h2><p>I collect ideas from nature, then bring what I notice into rooms.</p></div></div>
-<div class="strip"><button type="button" data-zoom="tx/044.webp" aria-label="Enlarge"><img src="tx/044s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/101.webp" aria-label="Enlarge"><img src="tx/101s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/056.webp" aria-label="Enlarge"><img src="tx/056s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="tx/077.webp" aria-label="Enlarge"><img src="tx/077s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="tx/103.webp" aria-label="Enlarge"><img src="tx/103s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/033.webp" aria-label="Enlarge"><img src="tx/033s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/125.webp" aria-label="Enlarge"><img src="tx/125s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/121.webp" aria-label="Enlarge"><img src="tx/121s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/054.webp" aria-label="Enlarge"><img src="tx/054s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/026.webp" aria-label="Enlarge"><img src="tx/026s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/113.webp" aria-label="Enlarge"><img src="tx/113s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/096.webp" aria-label="Enlarge"><img src="tx/096s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/075.webp" aria-label="Enlarge"><img src="tx/075s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="tx/066.webp" aria-label="Enlarge"><img src="tx/066s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="tx/128.webp" aria-label="Enlarge"><img src="tx/128s.webp" alt="Field note" loading="lazy" width="480" height="720"></button><button type="button" data-zoom="tx/000.webp" aria-label="Enlarge"><img src="tx/000s.webp" alt="Field note" loading="lazy" width="1000" height="718"></button><button type="button" data-zoom="tx/052.webp" aria-label="Enlarge"><img src="tx/052s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/037.webp" aria-label="Enlarge"><img src="tx/037s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/087.webp" aria-label="Enlarge"><img src="tx/087s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="tx/067.webp" aria-label="Enlarge"><img src="tx/067s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/102.webp" aria-label="Enlarge"><img src="tx/102s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/040.webp" aria-label="Enlarge"><img src="tx/040s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="tx/084.webp" aria-label="Enlarge"><img src="tx/084s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="tx/111.webp" aria-label="Enlarge"><img src="tx/111s.webp" alt="Field note" loading="lazy" width="540" height="720"></button></div>
-<div class="wrap"><a class="btn" href="textures.html">See all field notes</a></div>
+<div class="wrap"><div class="head"><h2>Field notes</h2></div></div>
+<div class="strip"><button type="button" data-zoom="/tx/044.webp" aria-label="Enlarge"><img src="/tx/044s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/101.webp" aria-label="Enlarge"><img src="/tx/101s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/056.webp" aria-label="Enlarge"><img src="/tx/056s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/077.webp" aria-label="Enlarge"><img src="/tx/077s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/103.webp" aria-label="Enlarge"><img src="/tx/103s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/033.webp" aria-label="Enlarge"><img src="/tx/033s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/125.webp" aria-label="Enlarge"><img src="/tx/125s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/121.webp" aria-label="Enlarge"><img src="/tx/121s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/054.webp" aria-label="Enlarge"><img src="/tx/054s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/026.webp" aria-label="Enlarge"><img src="/tx/026s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/113.webp" aria-label="Enlarge"><img src="/tx/113s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/096.webp" aria-label="Enlarge"><img src="/tx/096s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/075.webp" aria-label="Enlarge"><img src="/tx/075s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="/tx/066.webp" aria-label="Enlarge"><img src="/tx/066s.webp" alt="Field note" loading="lazy" width="1000" height="562"></button><button type="button" data-zoom="/tx/128.webp" aria-label="Enlarge"><img src="/tx/128s.webp" alt="Field note" loading="lazy" width="480" height="720"></button><button type="button" data-zoom="/tx/000.webp" aria-label="Enlarge"><img src="/tx/000s.webp" alt="Field note" loading="lazy" width="1000" height="718"></button><button type="button" data-zoom="/tx/052.webp" aria-label="Enlarge"><img src="/tx/052s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/037.webp" aria-label="Enlarge"><img src="/tx/037s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/087.webp" aria-label="Enlarge"><img src="/tx/087s.webp" alt="Field note" loading="lazy" width="1000" height="666"></button><button type="button" data-zoom="/tx/067.webp" aria-label="Enlarge"><img src="/tx/067s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/102.webp" aria-label="Enlarge"><img src="/tx/102s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/040.webp" aria-label="Enlarge"><img src="/tx/040s.webp" alt="Field note" loading="lazy" width="405" height="720"></button><button type="button" data-zoom="/tx/084.webp" aria-label="Enlarge"><img src="/tx/084s.webp" alt="Field note" loading="lazy" width="540" height="720"></button><button type="button" data-zoom="/tx/111.webp" aria-label="Enlarge"><img src="/tx/111s.webp" alt="Field note" loading="lazy" width="540" height="720"></button></div>
+<div class="wrap"><a class="btn" href="/textures.html">See all field notes</a></div>
 </section>
 
-<section id="how"><div class="wrap">
-<div class="head"><h2>How I work</h2></div>
+<section id="roots" class="roots2"><div class="wrap">
+<div class="head"><h2>Where it comes from</h2></div>
 <div class="pillars">
-<div class="pillar"><div class="duo"><figure><img src="tx/114s.webp" alt="Alina gathering in a pine forest" loading="lazy"></figure><figure><img src="tx/115s.webp" alt="Alina in a pine forest with a basket" loading="lazy"></figure></div><h4>Nature</h4><p>I collect ideas from nature: forest textures, light, bark, moss, water.</p></div>
-<div class="pillar"><figure class="solo"><img src="img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" loading="lazy"></figure><h4>People</h4><p>I study human behaviour and neurophysiology: how the body and the mind respond to a space.</p></div>
-<div class="pillar"><figure class="solo"><img src="img/case-mt-map.jpg" alt="Illustrated venue map of an evening" loading="lazy"></figure><h4>Journey</h4><p>I map the guest journey with what I know about how physics and the psyche work.</p></div>
+<div class="pillar"><div class="duo"><figure><img src="/tx/026s.webp" alt="Moss on tree bark" loading="lazy"></figure><figure><img src="/tx/033s.webp" alt="Close view of dark bark" loading="lazy"></figure></div><h4>Nature</h4><p>Textures, light, bark, moss, water.</p></div>
+<div class="pillar"><figure class="solo"><img src="/img/ev-drums.jpg" alt="Sound circle with drums and singing bowls" loading="lazy"></figure><h4>People</h4><p>How the body and mind respond to a space.</p></div>
+<div class="pillar"><figure class="solo fit"><img src="/img/case-mt-map.jpg" alt="Illustrated venue map of an evening" loading="lazy"></figure><h4>Journey</h4><p>The guest’s way, from arrival to check-out.</p></div>
 </div>
-<ol class="flow">
-<li><b>Find</b><p>I read your reviews and go through your photos, website and listings as a guest choosing where to stay.</p></li>
-<li><b>Fix</b><p>Layout, light, styling and details. I mark the changes on your own photos and plans.</p></li>
-<li><b>Agree</b><p>You get a ranked action list and a call with your team to go through it.</p></li>
-</ol>
-<figure class="howpic"><img src="img/me.jpg" alt="Alina studying building plans by a window" loading="lazy"></figure>
 </div></section>
 
-<section id="services"><div class="wrap">
-<div class="head"><h2>Services</h2><p>Three ways to start. Fixed scope, fixed price.</p></div>
-<div class="svcs">
-        <details class="svc" open>
-          <summary><div class="sname"><span class="label mode">Remote · Best first step</span><h3>Room-by-Room Review</h3></div><span class="price">from $490</span></summary>
-          <div class="body"><div>
-            <p class="lead">I go through your website, photos, listings and guest reviews, and show you what costs you bookings and what to fix first.</p>
-            <div class="cols">
-              <div><b>What I do</b><ul><li>Read your reviews for what guests say about the space</li><li>Check your photos, website, booking pages and Instagram as a guest would</li></ul></div>
-              <div><b>What you get</b><ul><li>A written review of 6–8 pages with proof from your own reviews and photos</li><li>Fixes ranked by cost: this week, this month, later</li></ul></div>
-            </div>
-            <p class="pay">5 working days · paid upfront</p><p><button type="button" class="sample" data-doc="sample">See a sample page</button></p>
-          </div></div>
-        </details>
-        <details class="svc">
-          <summary><div class="sname"><span class="label mode">Remote</span><h3>Design &amp; Experience Audit</h3></div><span class="price">$1,500–2,500</span></summary>
-          <div class="body"><div>
-            <p class="lead">A full analysis of your spaces, visuals and guest journey, for an open hotel or a project before opening.</p>
-            <div class="cols">
-              <div><b>What I do</b><ul><li>Study the materials your team sends: photos, a video walkthrough, floor plans, renders, guest feedback</li><li>Walk the guest journey from arrival to check-out</li></ul></div>
-              <div><b>What you get</b><ul><li>A written audit with changes ranked by cost and impact</li><li>A presentation and a call with your team</li></ul></div>
-            </div>
-            <p class="pay">7 working days · price by project size · paid upfront</p>
-          </div></div>
-        </details>
-        <details class="svc">
-          <summary><div class="sname"><span class="label mode">Remote</span><h3>Ongoing Advisory</h3></div><span class="price">$600–800 / mo</span></summary>
-          <div class="body"><div>
-            <p class="lead">A part-time design and marketing mind for your hotel, without a hire.</p>
-            <div class="cols">
-              <div><b>$600 a month</b><ul><li>2 calls a month</li><li>Written recommendations after each</li></ul></div>
-              <div><b>$800 a month</b><ul><li>4 calls a month</li><li>Written recommendations and chat answers on working days</li></ul></div>
-            </div>
-            <p class="pay">Paid monthly in advance</p>
-          </div></div>
-        </details>
-      </div>
-      <p class="onsite"><b>Want me on site?</b> Styling days and short design residencies can be discussed on a call.</p>
-</div></section>
-
-<div class="dark" id="get">
-<section class="wrap close2">
-<figure class="ctapic"><img src="tx/105.webp" alt="Alina looking closely at a leaf" loading="lazy"></figure>
-<div class="close">
-<h2>Send me your hotel’s link.<br>I send back<br>3&nbsp;observations.</h2>
-<p>Free, short and honest. This is what they look at:</p>
-<ol class="obs">
-<li><b>Why guests scroll past</b><span>Your photos and listing through a guest’s eyes</span></li>
-<li><b>Where guests get lost or annoyed</b><span>The way from booking to check-out</span></li>
-<li><b>What reviews keep repeating</b><span>About the rooms, noise, light and comfort</span></li>
-</ol>
-<div class="contacts">
-<a class="btn" href="mailto:shikutphoto@gmail.com">shikutphoto@gmail.com</a>
-<a class="btn" href="https://t.me/ashikut" target="_blank" rel="noopener">Telegram @ashikut</a>
-<a class="btn" href="https://wa.me/79056345608" target="_blank" rel="noopener">WhatsApp +7 905 634 56 08</a>
-</div>
-</div>
-<div class="terms">
-<div><b>1. You send</b>Materials and context about your hotel.</div>
-<div><b>2. I deliver</b>The review or audit remotely, in the agreed time.</div>
-<div><b>3. We talk</b>Next steps on a call. Payment by bank transfer.</div>
-</div>
-</section>
-</div>
 </main>
-<footer class="wrap"><p>Alina Shikut · Spatial Experience for Hotels · Worldwide, remote and on site by agreement · Prices in USD</p><nav class="legal" aria-label="Legal"><button type="button" data-doc="privacy">Privacy policy</button><button type="button" data-doc="cookies">Cookie policy</button><button type="button" data-doc="terms">Terms of use</button><button type="button" data-doc="copyright">Copyright</button></nav><p class="c">© 2026 Alina Shikut. All rights reserved.</p></footer>
+<footer class="wrap"><p class="fcon"><a class="cpy" href="mailto:shikutphoto@gmail.com" data-mail="shikutphoto@gmail.com">Contact</a><a href="https://t.me/ashikut" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79056345608" target="_blank" rel="noopener">WhatsApp</a><a href="#top">Back to top ↑</a></p><p>Alina Shikut · Hotels, retreats, spa · Worldwide · Prices in USD</p><nav class="legal" aria-label="Legal"><button type="button" data-doc="privacy">Privacy policy</button><button type="button" data-doc="cookies">Cookie policy</button><button type="button" data-doc="terms">Terms of use</button><button type="button" data-doc="copyright">Copyright</button></nav><p class="c">© 2026 Alina Shikut. All rights reserved.</p></footer>
 <dialog class="doc" id="doc-sample" aria-labelledby="h-sample"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-sample">Sample page</h2><p>An illustration of the format, based on a small guesthouse. Name removed.</p><h4>Shared kitchen</h4><p><em>Guest:</em> Sponges and cloths have no marked place, so guests doubt what is clean.<br><em>Fix:</em> Labels for clean and used, and a drying spot.<br><em>When:</em> This week · low cost</p><h4>Rooms at night</h4><p><em>Guest:</em> Cold light makes a room feel like an office.<br><em>Fix:</em> Warm bulbs in every room.<br><em>When:</em> This week · low cost</p><h4>Rooftop</h4><p><em>Guest:</em> The best spot for sunsets has no sign, so many guests never find it.<br><em>Fix:</em> One sign at the stairs.<br><em>When:</em> This month · low cost</p><h4>Kitchen storage</h4><p><em>Guest:</em> Bottles and boxes stand on the floor, and the room looks temporary.<br><em>Fix:</em> One cabinet that is also a prep surface, with a drawing.<br><em>When:</em> Later · medium cost</p><p class="upd">A full review runs 6–8 pages, with proof from your own reviews and photos.</p></dialog><dialog class="doc" id="doc-privacy" aria-labelledby="h-privacy"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-privacy">Privacy policy</h2><h4>Who is responsible</h4><p>Alina Shikut ("I"), working under the name Spatial Experience for hotels, is the controller of the data described here. To reach me about your data, write to shikutphoto@gmail.com.</p><h4>What this page collects</h4><p>I have not added any forms, accounts, analytics or advertising trackers to this page. The payback calculator runs in your browser, and the numbers you enter are not sent to me.</p><h4>Third parties</h4><p>This page is hosted on GitHub Pages, a service of GitHub, Inc., which may log technical data such as your IP address under its own privacy policy. Fonts are served from this site. If you contact me by email, Telegram or WhatsApp, that provider also processes your message under its own terms.</p><h4>When you write to me</h4><p>I use your name, contact details, messages and materials to answer you, prepare a proposal and do the work we agree on. The legal basis is taking steps at your request before a contract and performing it, and my legitimate interest in replying to business enquiries. I do not sell your data or share it for marketing. I use email, messaging and cloud service providers to do this work.</p><h4>International transfers</h4><p>I work remotely, and my service providers may process data in countries other than yours, including countries whose data protection rules differ from those where you are.</p><h4>Please do not send guest data</h4><p>Remove names, faces, booking details and other personal data of guests and staff from materials unless we have agreed otherwise in writing.</p><h4>How long I keep it</h4><p>Enquiries that do not become a project are deleted within 12 months. Project files and invoices are kept as long as the project and accounting or legal rules require.</p><h4>Your rights</h4><p>You can ask for access to your data, a copy of it, its correction or deletion, or limits on its use, and you can object to processing based on legitimate interest. Where processing is based on consent, you can withdraw it. You can also complain to your local data protection authority.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-cookies" aria-labelledby="h-cookies"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-cookies">Cookie policy</h2><h4>Cookies</h4><p>I have not added any cookies, tracking or advertising tools to this page.</p><h4>The hosting platform</h4><p>The platform that hosts the page may set its own cookies or similar technologies, governed by its own policy.</p><h4>Your control</h4><p>You can block or delete cookies in your browser settings. Blocking them may affect how the platform works.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-terms" aria-labelledby="h-terms"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-terms">Terms of use</h2><h4>Information only</h4><p>This page describes services and prices. It is not a contract or a binding offer. Scope, price, timing and payment are agreed in writing for each project. Prices are in US dollars and may change until agreed in writing. Taxes and bank fees are set out in the agreement.</p><h4>Estimates</h4><p>The payback calculator and the research figures are planning estimates. Results vary by hotel and market, and no increase in rating, rate or revenue is guaranteed. They are not financial or investment advice. Check the assumptions against your own data before making decisions.</p><h4>Scope of advice</h4><p>My reviews and designs concern design and guest experience. They are not architectural, engineering, fire safety, accessibility, legal or tax advice. The hotel is responsible for checking any change with qualified local professionals before carrying it out.</p><h4>Visualisations</h4><p>Some works are shown as visualisations of design proposals, not completed buildings. Some visualisations are created with the help of AI tools.</p><h4>On-site work</h4><p>On-site work is offered only by separate written agreement, and only where local law allows it and all required work authorizations are in place beforehand.</p><h4>Your materials</h4><p>Materials you send remain yours. You confirm that you have the right to share them. I treat non-public information as confidential, use it only for your project and do not publish it or show it in a portfolio without your written permission.</p><h4>Deliverables</h4><p>Rights to use the work I prepare for you are set out in our written agreement and pass after full payment.</p><h4>Liability</h4><p>This page is provided as is. To the extent the law allows, I am not liable for losses arising from reliance on it. Liability for paid work is set out in the written agreement.</p><p class="upd">Last updated: December 2026</p></dialog><dialog class="doc" id="doc-copyright" aria-labelledby="h-copyright"><form method="dialog"><button class="shut">Close</button></form><h2 id="h-copyright">Copyright</h2><h4>Ownership</h4><p>© 2026 Alina Shikut. All rights reserved. Unless stated otherwise, the text, designs and original images on this page may not be copied, reused or published without written permission.</p><h4>Research books</h4><p>Historical and reference images reproduced inside the research books belong to their respective owners. If you are a rights holder and have a concern, write to shikutphoto@gmail.com and I will respond promptly.</p><p class="upd">Last updated: December 2026</p></dialog><script>document.querySelectorAll("[data-doc]").forEach(function(b){b.addEventListener("click",function(){document.getElementById("doc-"+b.dataset.doc).showModal()})});document.querySelectorAll("dialog.doc").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});</script><dialog class="zoom" id="zoom"><form method="dialog"><button class="shut">Close</button></form><div><img alt=""></div></dialog><script>(function(){var d=document.getElementById("zoom"),i=d.querySelector("img");document.querySelectorAll("[data-zoom]").forEach(function(b){b.addEventListener("click",function(){i.src=b.getAttribute("data-zoom");i.alt=b.querySelector("img").alt;d.showModal()})});d.addEventListener("click",function(e){if(e.target===d||e.target===i)d.close()})})();</script><script>(function(){var d=document.getElementById("zoom"),b=d.querySelector("img");document.querySelectorAll(".row img").forEach(function(i){i.tabIndex=0;i.setAttribute("role","button");function o(){b.src=i.getAttribute("src");b.alt=i.alt;d.showModal()}i.addEventListener("click",o);i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();o()}})})})();</script><script>(function(){[].forEach.call(document.querySelectorAll(".row.line"),function(r){var h=document.createElement("div");h.className="swipe";h.setAttribute("aria-hidden","true");h.innerHTML="<i></i>";r.parentNode.insertBefore(h,r.nextSibling);var i=h.firstChild;function u(){var max=r.scrollWidth-r.clientWidth;h.style.display=max>4?"block":"none";if(max>4){var w=Math.max(.2,r.clientWidth/r.scrollWidth)*64;i.style.width=w+"px";i.style.transform="translateX("+(r.scrollLeft/max)*(64-w)+"px)"}}r.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);window.addEventListener("load",u);[].forEach.call(r.querySelectorAll("img"),function(m){m.addEventListener("load",u)});u()})})();</script>
 <script>(function(){
 var editing=function(){return !!document.getElementById('ed-panel')};
 var v=new URLSearchParams(location.search).get('hero');if(v)document.body.setAttribute('data-hero',v);
 /* project panels */
 function setOpen(id,on){var p=document.getElementById(id);p.classList.toggle('on',on);[].forEach.call(document.querySelectorAll('[aria-controls="'+id+'"]'),function(b){b.setAttribute('aria-expanded',on);var c=b.closest('.card');if(c)c.classList.toggle('is-open',on)});if(on){window.dispatchEvent(new Event('resize'));p.scrollIntoView({block:'nearest'})}}
+window.openP=function(id){var p=document.getElementById(id);if(!p)return;[].forEach.call(document.querySelectorAll('.pbody.on'),function(o){if(o!==p)setOpen(o.id,false)});setOpen(id,true);setTimeout(function(){p.scrollIntoView({block:'start'})},30)};
 function toggle(id){var p=document.getElementById(id),on=!p.classList.contains('on');[].forEach.call(document.querySelectorAll('.pbody.on'),function(o){if(o!==p)setOpen(o.id,false)});setOpen(id,on)}
 [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('click',function(){toggle(c.dataset.open)})});
-[].forEach.call(document.querySelectorAll('.open.more'),function(m){m.addEventListener('click',function(){toggle(m.getAttribute('aria-controls'))})});
+[].forEach.call(document.querySelectorAll('.open.more'),function(m){m.addEventListener('click',function(e){e.stopPropagation();toggle(m.getAttribute('aria-controls'))})});[].forEach.call(document.querySelectorAll('.vcov'),function(c){c.addEventListener('click',function(){toggle(c.dataset.open)})});
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){setOpen(b.closest('.pbody').id,false)})});
 /* before / plan */
 [].forEach.call(document.querySelectorAll('.cmp input'),function(i){i.addEventListener('input',function(){i.parentNode.style.setProperty('--cut',i.value+'%')})});
-/* help list */
-var items=[].slice.call(document.querySelectorAll('.help li')),fl=document.querySelector('.float'),fine=matchMedia('(hover:hover) and (min-width:861px)').matches,touched=false;
-function hot(li,x,y){items.forEach(function(o){o.classList.toggle('hot',o===li)});if(!li||!fine){fl.classList.remove('on');return}fl.style.backgroundImage='url('+li.dataset.pic+')';fl.classList.toggle('alt',items.indexOf(li)%2===1);place(x,y);fl.classList.add('on')}
-function place(x,y){var w=270;fl.style.left=Math.min(innerWidth-w-12,Math.max(12,x+36))+'px';fl.style.top=Math.min(innerHeight-w-12,Math.max(80,y-w/2))+'px'}
-function near(li){var r=li.getBoundingClientRect();return[r.left+r.width*.55,r.top+r.height/2]}
-items.forEach(function(li){
- li.addEventListener('mouseenter',function(e){touched=true;hot(li,e.clientX,e.clientY)});
- li.addEventListener('mousemove',function(e){if(fine)place(e.clientX,e.clientY)});
- li.addEventListener('mouseleave',function(){hot(null)});
- li.addEventListener('focus',function(){var p=near(li);hot(li,p[0],p[1])});li.addEventListener('blur',function(){hot(null)});
-});
-if(fine&&'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- var shown=false,io=new IntersectionObserver(function(es){if(shown||!es[0].isIntersecting)return;shown=true;[0,3,4,7].forEach(function(n,k){setTimeout(function(){var b=items[n].getBoundingClientRect();if(touched||editing()||b.top<80||b.bottom>innerHeight){hot(null);return}var p=near(items[n]);hot(items[n],p[0],p[1])},500+k*700)});setTimeout(function(){if(!touched)hot(null)},3400)},{threshold:.6});io.observe(document.querySelector('.help ul'));
- window.addEventListener('scroll',function(){if(fl.classList.contains('on'))hot(null)},{passive:true});
-}
-/* field notes strip: drifts by itself and moves with page scroll */
-var s=document.querySelector('.strip'),dir=1,hold=false,pos=0,lastY=scrollY,seen=false;
-if(s&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- ['pointerenter','touchstart','focusin'].forEach(function(n){s.addEventListener(n,function(){hold=true},{passive:true})});
- ['pointerleave','touchend','focusout'].forEach(function(n){s.addEventListener(n,function(){hold=false;pos=s.scrollLeft},{passive:true})});
+/* field notes strip: on touch screens it is plain native scrolling (no JS).
+   With a mouse it drifts slowly and stops for good once the visitor scrolls it. */
+var s=document.querySelector('.strip'),hold=false,pos=0,dir=1,seen=false;
+if(s&&!('ontouchstart'in window)&&!(navigator.maxTouchPoints>0)&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ s.classList.add('drift');
+ s.addEventListener('pointerenter',function(){hold=true});
+ s.addEventListener('pointerleave',function(){hold=false;pos=s.scrollLeft});
+ ['wheel','pointerdown','focusin','keydown'].forEach(function(n){s.addEventListener(n,function(){hold=true;s.dataset.user=1;s.classList.remove('drift')},{passive:true})});
  if('IntersectionObserver'in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(s);else seen=true;
- var move=function(d){var max=s.scrollWidth-s.clientWidth;pos+=d*dir;if(pos>=max){pos=max;dir=-1}if(pos<=0){pos=0;dir=1}s.scrollLeft=pos};
- window.addEventListener('scroll',function(){var d=Math.abs(scrollY-lastY);lastY=scrollY;if(seen&&!hold&&!editing())move(d*.6)},{passive:true});
- (function tick(){if(seen&&!hold&&!editing())move(.5);requestAnimationFrame(tick)})();
+ (function tick(){if(seen&&!hold&&!s.dataset.user&&!editing()){var max=s.scrollWidth-s.clientWidth;pos+=.4*dir;if(pos>=max){pos=max;dir=-1}if(pos<=0){pos=0;dir=1}s.scrollLeft=pos}requestAnimationFrame(tick)})();
 }
 })();</script>
 <script>(function(){
@@ -855,43 +893,674 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 })();
 </script>
 
-
-<!-- mini game window -->
+<!-- hotel game: small cut-out icon next to the calculator + modal player -->
 <style>
-#gmw{position:fixed;left:16px;bottom:16px;z-index:60;width:250px;background:#2a1a24;color:#f8efe2;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);overflow:hidden;font-family:var(--f);transform:translateY(140%);transition:transform .5s cubic-bezier(.2,.9,.3,1.1);cursor:pointer}
-#gmw.on{transform:none}
-#gmw .gmw-img{height:118px;background:#2a1a24 url(img/game-hotel.jpg) center 8%/100% auto no-repeat;image-rendering:pixelated}
-#gmw .gmw-t{padding:10px 14px 12px}
-#gmw b{display:block;font-size:16px;line-height:1.2}
-#gmw small{display:block;font-size:13px;color:#d9c3b0;margin-top:2px}
-#gmw .gmw-play{display:inline-block;margin-top:8px;background:#d6a84a;color:#2a1a24;font-weight:600;font-size:14px;padding:6px 14px;border-radius:20px}
-#gmw .gmw-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(42,26,36,.75);color:#fff;font-size:16px;line-height:28px;cursor:pointer}
 #gmm{position:fixed;inset:0;z-index:100;background:rgba(20,10,16,.75);display:none;align-items:center;justify-content:center;padding:16px}
 #gmm.on{display:flex}
 #gmm .gmm-box{position:relative;width:min(430px,100%);height:min(880px,100%);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#2a1a24}
 #gmm iframe{width:100%;height:100%;border:0;display:block}
 #gmm .gmm-x{position:absolute;top:10px;left:10px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(42,26,36,.8);color:#fff;font-size:18px;cursor:pointer}
-@media (max-width:600px){#gmw{left:10px;right:10px;width:auto;display:flex;align-items:stretch}#gmw .gmw-img{width:96px;height:auto;flex:none;background-size:cover;background-position:center 10%}#gmm{padding:0}#gmm .gmm-box{width:100%;height:100%;border-radius:0}}
+@media (max-width:600px){#gmm{padding:0}#gmm .gmm-box{width:100%;height:100%;border-radius:0}}
 </style>
-<div id="gmw" role="button" tabindex="0" aria-label="Play the hotel game">
-  <div class="gmw-img"></div>
-  <div class="gmw-t"><b>One Day at the Hotel</b><small>A 2-minute game: keep 4 guests at 5★</small><span class="gmw-play">▶ Play</span></div>
-  <button class="gmw-x" aria-label="Close">×</button>
-</div>
 <div id="gmm" aria-modal="true" role="dialog"><div class="gmm-box"><button class="gmm-x" aria-label="Close game">×</button></div></div>
 <script>
 (function(){
-  var w=document.getElementById('gmw'), m=document.getElementById('gmm'), box=m.querySelector('.gmm-box');
-  if(sessionStorage.getItem('gmwHide')!=='1') setTimeout(function(){ w.classList.add('on'); }, 2500);
-  function open(){ if(!box.querySelector('iframe')){ var f=document.createElement('iframe'); f.src='game/'; f.title='One Day at the Hotel'; f.allow='autoplay'; box.appendChild(f); } m.classList.add('on'); document.documentElement.style.overflow='hidden'; }
+  var m=document.getElementById('gmm'), box=m.querySelector('.gmm-box'), row=document.getElementById('gico');
+  function open(){ if(!box.querySelector('iframe')){ var f=document.createElement('iframe'); f.src='/game/'; f.title='One Day at the Hotel'; f.allow='autoplay'; box.appendChild(f); } m.classList.add('on'); document.documentElement.style.overflow='hidden'; }
   function close(){ m.classList.remove('on'); document.documentElement.style.overflow=''; var f=box.querySelector('iframe'); if(f) f.remove(); }
-  w.addEventListener('click', function(e){ if(e.target.classList.contains('gmw-x')){ e.stopPropagation(); w.classList.remove('on'); sessionStorage.setItem('gmwHide','1'); return; } open(); });
-  w.addEventListener('keydown', function(e){ if(e.key==='Enter') open(); });
+  if(row) row.addEventListener('click', function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey) return; e.preventDefault(); open(); });
   m.querySelector('.gmm-x').addEventListener('click', close);
   m.addEventListener('click', function(e){ if(e.target===m) close(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m.classList.contains('on')) close(); });
   if(location.hash==='#game') open();
 })();
 </script>
+<style>
+/* ===== shift 31.12: one block, hero trio, frames, Safari ===== */
+
+/* Safari (iPhone): header glued to the very top, nothing shows above it */
+html{background:var(--white)}
+.nav{top:0;padding-top:env(safe-area-inset-top,0px)}
+.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--white);pointer-events:none}
+
+/* hero trio: one slot changes softly, tap opens the project */
+.trio figure{position:relative;margin:0}
+.trio a{position:absolute;inset:0;display:block;overflow:hidden}
+.trio img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.6s ease,transform 6s ease}
+.trio img.nx{opacity:0}
+.trio a:hover img{transform:scale(1.03)}
+.trio figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:var(--white);color:var(--ink);font-size:.66rem;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;pointer-events:none;transition:opacity .6s}
+.trio figure.sw figcaption{opacity:0}
+@media(max-width:860px){.trio figcaption{left:4px;bottom:4px;max-width:calc(100% - 8px);font-size:.54rem;letter-spacing:.08em;padding:2px 5px}}
+
+/* "Guests book a feeling": the tall photo stays whole, unexpectedly small */
+.split.feel>figure{min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,72px) 20px}
+.split.feel>figure img{position:static;width:min(100%,360px);height:auto;aspect-ratio:1000/1777;object-fit:cover}
+@media(max-width:860px){.split.feel>figure{justify-content:flex-start;padding:32px 20px 0}.split.feel>figure img{width:56%}}
+
+/* ===== What I do · where I did it · what it gives you ===== */
+.work2 .head p{color:var(--soft);max-width:44ch;margin:0}
+.capk,.caps li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr) minmax(0,1fr);column-gap:28px;align-items:baseline}
+.capk{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--accent)}
+.caps{list-style:none;margin:0;padding:0;counter-reset:c}
+.caps li{padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:opacity .25s}
+.caps li .pic{display:none}
+.caps li b{font-weight:300;font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.3;justify-self:start;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .5s ease,color .25s}
+.caps li .pj{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.caps li .pj i{font-style:normal;display:inline-block;transition:transform .25s;color:var(--accent)}
+.caps li em{font-style:normal;color:var(--soft);font-size:1rem;line-height:1.4}
+.caps li.hot b,.caps li:focus-visible b{color:var(--accent);background-size:100% 2px}
+.caps li.hot .pj i{transform:translateX(5px)}
+.caps:has(li.hot) li:not(.hot){opacity:.5}
+.caps li:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.also{margin:22px 0 40px;color:var(--soft);font-size:.98rem;line-height:1.6;max-width:80ch}
+.also .label{color:var(--ink);margin-right:10px}
+.work2 .ask{margin-bottom:0}
+#projects{margin-top:clamp(56px,7vw,96px)}
+
+/* rows appear one by one when the list comes into view */
+@media(prefers-reduced-motion:no-preference){
+ .caps.wait li{opacity:0;transform:translateY(14px)}
+ .caps li{transition:opacity .5s ease,transform .5s ease}
+}
+
+@media(hover:none),(max-width:860px){
+ .work2 .hint,.capk{display:none}
+ .caps{border-top:1px solid var(--accent)}
+ .caps li{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:14px;row-gap:2px;align-items:start;padding:14px 0}
+ .caps li .pic{display:block;width:64px;height:64px;grid-row:1/4;background-size:cover;background-position:center}
+ .caps li b{font-size:1.12rem;background:none}
+ .caps li .pj{font-size:.66rem;letter-spacing:.14em;color:var(--accent)}
+ .caps li em{font-size:.92rem}
+ .caps:has(li.hot) li:not(.hot){opacity:1}
+}
+
+/* project cards: the photo keeps its own shape (no blind crop) */
+.cards{align-items:start}
+.card{align-self:start}
+.card figure,.cards.two .card figure{aspect-ratio:auto;background:none}
+.card figure img{height:auto;display:block}
+.cards.two{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+@media(max-width:860px){.cards.two{grid-template-columns:1fr}}
+/* gathering triple inside the evenings project */
+.trip figure{position:relative}
+.trip figcaption{position:absolute;left:6px;bottom:6px;background:var(--white);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 7px}
+.pbody .trip{margin:4px 0 22px}
+
+/* panel lands right under the header */
+.pbody{scroll-margin-top:12px}
+
+</style>
+<script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(id,e){if(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault()}if(window.openP)openP(id);if(history.replaceState)history.replaceState(null,'','#'+id)}
+
+/* tap on a hero photo or a line of the list -> its project */
+[].forEach.call(document.querySelectorAll('.trio a[data-go]'),function(a){a.addEventListener('click',function(e){go(a.dataset.go,e)})});
+
+/* hero: every 6 s one of the three photos changes (space -> people -> object) */
+var figs=[].slice.call(document.querySelectorAll('.trio figure[data-pool]'));
+var pools=figs.map(function(f){return f.dataset.pool.split('|').map(function(s){s=s.split(';');return{src:s[0],alt:s[1],id:s[2],name:s[3]}})});
+var at=figs.map(function(){return 0}),turn=0,seen=true,timer=null;
+function swap(){
+ var k=turn%figs.length;turn++;
+ var f=figs[k],pool=pools[k];if(pool.length<2)return;
+ at[k]=(at[k]+1)%pool.length;var it=pool[at[k]];
+ var a=f.querySelector('a'),imgs=a.querySelectorAll('img'),cur=imgs[0].classList.contains('nx')?imgs[1]:imgs[0],nxt=cur===imgs[0]?imgs[1]:imgs[0];
+ var pre=new Image();pre.onload=function(){
+  nxt.src=it.src;nxt.alt=it.alt;nxt.removeAttribute('aria-hidden');
+  f.classList.add('sw');
+  requestAnimationFrame(function(){nxt.classList.remove('nx');cur.classList.add('nx');cur.setAttribute('aria-hidden','true');cur.alt=''});
+  a.href='#'+it.id;a.dataset.go=it.id;
+  setTimeout(function(){f.classList.remove('sw')},700);a.setAttribute('aria-label',it.name);
+ };pre.src=it.src;
+}
+function run(){clearInterval(timer);timer=null;if(!still&&seen&&!document.hidden)timer=setInterval(swap,6000)}
+if(figs.length&&!still){
+ if('IntersectionObserver'in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;run()},{threshold:.2}).observe(document.getElementById('trio'));
+ document.addEventListener('visibilitychange',run);run();
+}
+
+/* What I do: capabilities list - hover (desktop) / tap (phone) swaps the picture */
+(function(){
+ var box=document.querySelector('.cx');if(!box)return;
+ var rows=[].slice.call(box.querySelectorAll('.cxl li')),pics=[].slice.call(box.querySelectorAll('.cx-p')),f=box.querySelector('.cx-f'),g=box.querySelector('.cx-g');
+ var fine=matchMedia('(hover:hover) and (min-width:861px)').matches,cur=0,user=false,req=0;
+ function set(i){cur=i;rows.forEach(function(r,k){r.classList.toggle('on',k===i)});pics.forEach(function(p,k){p.classList.toggle('on',k===i)});var r=rows[i];f.href='#'+r.dataset.go;f.dataset.go=r.dataset.go;f.setAttribute('aria-label','See '+r.dataset.pj);g.textContent=r.dataset.g}
+ function stop(){user=true}
+ /* phone: the active line follows the scroll - all ten pass while the block top moves from 80% to 35% of the screen; a tap stops it */
+ function follow(){req=0;if(fine||user)return;var r=box.getBoundingClientRect(),vh=innerHeight,p=(vh*.8-r.top)/(vh*.45),i=Math.floor(p*rows.length);i=i<0?0:i>rows.length-1?rows.length-1:i;if(i!==cur)set(i)}
+ rows.forEach(function(r,i){
+  r.addEventListener('mouseenter',function(){if(fine)set(i)});
+  r.addEventListener('focus',function(){set(i)});
+  r.addEventListener('click',function(e){if(fine){go(r.dataset.go,e);return}stop();set(i)});/* phone: a tap only swaps the picture, never jumps (Alina 31.12) */
+  r.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')go(r.dataset.go,e)});
+ });
+ f.addEventListener('click',function(e){stop();go(f.dataset.go,e)});
+ var more=box.querySelector('.cx-more');if(more)more.addEventListener('click',function(e){stop();go(f.dataset.go,e)});
+ /* no auto-follow on scroll: nothing moves by itself (Alina 31.12) */
+})();
+
+/* link straight to a project: /#p-sense8 */
+var h=location.hash.slice(1);if(/^p-/.test(h)&&document.getElementById(h))setTimeout(function(){openP(h)},300);
+})();
+
+</script>
+<style>
+/* ===== Alina edits 31.12: hero, why me, objects, steps, game icon ===== */
+.trio figcaption{display:none}
+/* why me: one screen */
+.why2{padding-block:clamp(28px,6vw,96px)}
+.why2 .wrap{display:block}
+.why2 h2{margin-bottom:clamp(16px,3vw,32px)}
+.whyrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(14px,4vw,64px);align-items:stretch}
+.whyph{margin:0;position:relative;min-height:0;overflow:hidden}
+.whyph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.why2 .whytxt{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,20px);padding:0;justify-content:center}
+.why2 .who{margin:0;font-size:clamp(.95rem,1.4vw,1.25rem);line-height:1.45}
+.why2 .label{margin:0}
+.why2 .get3{gap:clamp(8px,1.2vw,14px)}
+.why2 .get3 b{font-size:clamp(.92rem,1.3vw,1.1rem);line-height:1.3}
+.why2 .get3 span{font-size:clamp(.82rem,1.1vw,1rem);line-height:1.35}
+@media(min-width:861px){.whyph{aspect-ratio:2/3;max-height:72vh}}
+@media(max-width:860px){
+ .why2 h2{font-size:2rem}
+ .whyrow{grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
+ .whyph{min-height:250px}
+ .why2 .whytxt{justify-content:space-between;gap:12px}
+ .why2 .who{font-size:.95rem;line-height:1.42}
+ .why2 .label{font-size:.62rem}
+ .why2 .get3{gap:9px}
+ .why2 .get3 b{font-size:.9rem}
+ .why2 .get3 span{font-size:.8rem;line-height:1.3}
+}
+@media(max-width:380px){.why2 .who{font-size:.86rem}.why2 .get3 b{font-size:.84rem}.why2 .get3 span{font-size:.76rem}}
+/* objects and art: even grid, more air */
+.cards.five{gap:clamp(36px,4vw,56px) clamp(16px,2.4vw,32px);margin-top:8px}
+.cards.five .card figure{aspect-ratio:4/5;overflow:hidden}
+.cards.five .card figure img{height:100%;object-fit:cover}
+.cards.five .card .tl{font-size:.92rem}
+#work h3.group:not(#projects){margin-top:clamp(80px,10vw,128px);margin-bottom:clamp(24px,3vw,36px)}
+@media(max-width:1100px){.cards.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:860px){
+ .cards.five{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}
+ .cards.five .card[data-open="p-furniture"]{grid-column:span 2}
+ .cards.five .card[data-open="p-furniture"] figure{aspect-ratio:16/10}
+}
+/* steps: smaller, photo edge to edge */
+.how2{padding-bottom:0}
+.how2 .head{align-items:flex-end;margin-bottom:clamp(18px,3vw,36px)}
+.how2 .flow{margin:0 0 clamp(28px,4vw,56px);gap:clamp(14px,3vw,40px)}
+.how2 .flow li::before{font-size:clamp(1.7rem,3vw,2.6rem)}
+.how2 .flow b{font-size:.78rem;margin:4px 0 2px}
+.how2 .flow p{font-size:.95rem;line-height:1.4}
+.how2 .howpic.bleed{margin:0;max-width:none;width:100%}
+.how2 .howpic.bleed img{width:100%;height:auto;max-height:56vh;object-fit:cover;object-position:50% 40%}
+@media(max-width:860px){
+ .how2{padding-top:24px}
+ .how2 h2{font-size:2rem}
+ .how2 .head{margin-bottom:16px}
+ .how2 .flow{gap:10px;margin-bottom:22px}
+ .how2 .howpic.bleed img{max-height:max(30vh,180px)}
+ .how2 .flow li{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:baseline}
+ .how2 .flow li::before{grid-row:span 2;font-size:1.7rem}
+ .how2 .flow b{margin:0}
+ .how2 .flow p{font-size:.84rem;line-height:1.35}
+}
+/* game: small cut-out icon next to the calculator, a light "made for fun" line */
+#payback .gico{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:#C9CED4;text-decoration:none;font-size:.86rem;line-height:1.3;-webkit-tap-highlight-color:transparent}
+#payback .gico svg{flex:none;width:26px;height:30px;padding:5px 6px 4px;box-sizing:content-box;background:#fff;border-radius:9px;fill:var(--accent);box-shadow:1.5px 2px 0 rgba(0,0,0,.35);transform:rotate(-5deg);transition:transform .3s}
+#payback .gico i{font-style:normal;color:#fff}
+#payback .gico:hover .gtx,#payback .gico:focus-visible .gtx{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#payback .gico:hover svg,#payback .gico:focus-visible svg{transform:rotate(4deg) translateY(-2px)}
+@media(prefers-reduced-motion:no-preference){#payback .gico svg{animation:gnod 6s ease-in-out 3s infinite}}
+@keyframes gnod{0%,88%,100%{transform:rotate(-5deg)}92%{transform:rotate(6deg) translateY(-3px)}96%{transform:rotate(-2deg)}}
+@media(max-width:860px){#payback .gico{margin-top:10px;font-size:.8rem;gap:8px}#payback .gico svg{width:22px;height:26px}}
+/* Sense 8 room 7: room <-> terrace switch */
+.duo-v{position:relative}
+.room.duo .duo-v>button{position:relative}
+.room.duo .duo-v>button img{position:absolute;inset:0;transition:opacity .45s ease}
+.room.duo .duo-v>button img.off{opacity:0;pointer-events:none}
+.room .duo-t{position:absolute;left:8px;top:8px;display:flex;background:rgba(255,255,255,.92);padding:2px}
+.room .duo-t button{all:unset;cursor:pointer;font-family:var(--f);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.room .duo-t button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.room .duo-t button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:860px){.room .duo-t{left:6px;top:6px}.room .duo-t button{font-size:.58rem;letter-spacing:.12em;padding:6px 8px}}
+/* "Guests book a feeling": text left, whole tall photo right, text fills the photo height */
+.split.feel{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.split.feel>figure{min-height:0;padding:0;margin:0;display:block;align-self:stretch}
+.split.feel>figure img{position:static;display:block;height:min(78vh,680px);width:auto;aspect-ratio:1000/1777;object-fit:cover}
+.split.feel .txt{padding:clamp(32px,5vw,80px);gap:18px}
+@media(max-width:860px){
+ .split.feel{grid-template-columns:minmax(0,1fr) 44%}
+ .split.feel>figure img{width:100%;height:auto}
+ .split.feel .txt{padding:16px 14px 16px 20px;gap:12px}
+ .split.feel h2{font-size:clamp(1.35rem,6.4vw,1.75rem);line-height:1.12}
+ .split.feel .txt p{font-size:.9rem;line-height:1.45}
+}
+/* ===== 31.12 d: What I do = 2-col cards on phone; game icon cut-out; Source folds ===== */
+@media(hover:none),(max-width:860px){
+ .work2 .head{margin-bottom:12px}
+ .work2 .head h2{font-size:2rem}
+ .work2 .head p{font-size:.9rem;line-height:1.4;margin-top:8px}
+ .caps{border-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+ .caps li{display:flex;flex-direction:column;gap:0;padding:0;border-bottom:0;min-width:0}
+ .caps li .pic{width:100%;height:clamp(40px,calc((100svh - 560px) / 3),60px);grid-row:auto;margin-bottom:6px;background-size:cover}
+ .caps li .pj{display:none}
+ .caps li b{font-size:.86rem;line-height:1.2;font-weight:400}
+ .caps li em{font-size:.74rem;line-height:1.3;margin-top:2px}
+ .also{margin:14px 0 16px;font-size:.78rem;line-height:1.45}
+ .also .label{margin-right:6px}
+}
+@media(hover:none) and (max-height:700px),(max-width:860px) and (max-height:700px){.caps{row-gap:8px}.caps li .pic{height:36px;margin-bottom:5px}.caps li b{font-size:.82rem}.caps li em{font-size:.7rem}}
+/* ===== 31.12 g: What I do = capabilities list (one picture left, grey list right) ===== */
+.cx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(20px,3vw,40px)}
+.cx-l{min-width:0}
+.cx-f{position:relative;display:block;width:min(100%,400px);aspect-ratio:4/5;overflow:hidden;background:var(--line);-webkit-tap-highlight-color:transparent}
+.cx-p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.cx-p.on{opacity:1}
+.cx-g{margin:10px 0 0;max-width:400px;font-size:.9rem;line-height:1.35;color:var(--soft)}
+.cxl{list-style:none;margin:0;padding:0}
+.cxl li{font-size:clamp(1.5rem,2.5vw,2.45rem);line-height:1.1;font-weight:400;letter-spacing:-.015em;color:#C3C8CB;cursor:pointer;transition:color .2s;-webkit-tap-highlight-color:transparent;padding:.04em 0}
+.cxl li.on{color:var(--ink)}
+.cxl li:focus{outline:0}
+.cxl li:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.cx-f:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(hover:none),(max-width:860px){
+ .work2 .hint{display:none}
+ .work2 .head{margin-bottom:12px}
+ .cx{grid-template-columns:minmax(0,36%) minmax(0,1fr);column-gap:14px;margin-top:4px}
+ .cx-g{margin-top:7px;font-size:.72rem;line-height:1.3}
+ .cxl li{font-size:clamp(1rem,4.6vw,1.2rem);line-height:1.12;padding:0 0 .2em}
+ .also{margin:14px 0 14px}
+}
+@media(hover:none) and (max-height:700px),(max-width:860px) and (max-height:700px){.cxl li{font-size:clamp(.95rem,4.3vw,1.08rem);padding-bottom:.14em}}
+#payback .pfoot{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:22px}
+#payback .gico{display:inline-flex;align-items:center;gap:16px;margin:0;padding:2px 4px 2px 6px;color:#C9CED4;text-decoration:none;font-size:.86rem;line-height:1.3;-webkit-tap-highlight-color:transparent}
+#payback .gico .gic{display:inline-flex;flex-direction:column;align-items:center;gap:5px;color:#fff}
+#payback .gico svg{flex:none;width:32px;height:38px;padding:0;background:none;border-radius:0;box-shadow:none;fill:currentColor;filter:drop-shadow(1.5px 2px 0 rgba(0,0,0,.45));transform:rotate(-4deg);transition:transform .3s}
+#payback .gico .gpl{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;line-height:1;padding-left:.22em}
+#payback .gico .gtx{max-width:26ch}
+#payback .srcd{flex:1 1 260px;max-width:90ch;color:#9AA1A7}
+#payback .srcd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#C9CED4;padding:6px 0}
+#payback .srcd>summary::-webkit-details-marker{display:none}
+#payback .srcd>summary::after{content:"+";font-size:1.1rem;font-weight:200;letter-spacing:0;line-height:1}
+#payback .srcd[open]>summary::after{content:"–"}
+#payback .srcd>summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#payback .srcd .src{margin:6px 0 0}
+@media(min-width:861px){#payback .srcd{text-align:right}#payback .srcd .src{text-align:left}}
+@media(max-width:860px){#payback .pfoot{margin-top:14px;gap:6px 16px;align-items:center}#payback .gico{font-size:.8rem;gap:12px}#payback .gico svg{width:28px;height:33px}#payback .srcd{flex-basis:100%}}
+
+/* services as a plain stack (services-redesign, ref basedesign.com) */
+.tix{display:grid;gap:12px}
+.tk{display:grid;grid-template-columns:minmax(0,1.5fr) 14em minmax(0,1fr) 230px;gap:8px 32px;align-items:start;background:#fff;border:1px solid var(--ink);padding:28px 28px 18px;color:var(--ink)}
+.tk-n,.tk-pt,.tk-a{display:grid;gap:6px;min-width:0}
+.tk-l{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.tk.best .tk-l span:first-child{color:var(--ink);border:1px solid var(--ink);padding:3px 7px}
+.tk h3{font-size:clamp(1.45rem,2vw,1.85rem);font-weight:400;text-transform:none;letter-spacing:-.01em;line-height:1.1;margin:2px 0 0}
+.tk-p{margin:0;white-space:nowrap;font-weight:400;font-size:clamp(1.45rem,2vw,1.85rem);line-height:1.1;letter-spacing:-.01em}
+.tk-t{margin:0;font-size:.88rem;color:var(--soft)}
+.tk-g{margin:0;font-size:1.05rem;line-height:1.4}
+.tk-b{display:flex;align-items:center;justify-content:center;min-height:52px;padding:.6rem 1rem;border:1px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;text-transform:uppercase;letter-spacing:.04em;font:400 1.05rem/1.2 var(--f);text-align:center;transition:background .2s,color .2s}
+.tk-b:hover,.tk-b:focus-visible,.tk.best .tk-b{background:var(--ink);color:#fff}
+.tk.best .tk-b:hover{background:#000}
+.tk .sample{justify-self:center;border:0;padding:4px 0;background:none;text-transform:none;letter-spacing:0;font:400 .9rem var(--f);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.tk .sample:hover{background:none;color:var(--ink)}
+.tk-m{grid-column:1/-1;border-top:1px solid var(--line);margin-top:10px}
+.tk-m>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 0 0;font-size:.9rem}
+.tk-m>summary::-webkit-details-marker{display:none}
+.tk-m>summary::after{content:"+";font-weight:300;font-size:1.5rem;line-height:1}
+.tk-m[open]>summary::after{content:"–"}
+.tk-m>div{display:grid;gap:6px;padding:8px 0 6px;font-size:.92rem;line-height:1.45;max-width:70ch}
+.tk-m p{margin:0}
+.tk-m b{font-weight:500;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;margin-top:6px}
+.tk-m ul{margin:0;padding-left:1.05rem;color:var(--soft)}
+@media(min-width:861px) and (max-width:1100px){
+ .tk{grid-template-columns:minmax(0,1fr) 230px}
+ .tk-n,.tk-pt,.tk-g{grid-column:1}
+ .tk-a{grid-column:2;grid-row:1/4}
+}
+@media(max-width:860px){
+ .tk{grid-template-columns:1fr;gap:6px;padding:20px 18px 12px}
+ .tk-pt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+ .tk h3,.tk-p{font-size:1.5rem}
+ .tk-g{font-size:1rem}
+ .tk-a{margin-top:10px}
+ .tk-m{margin-top:6px}
+ #services .head{margin-bottom:18px}
+ #services .head h2{font-size:2rem}
+ .onsite{font-size:.85rem;margin-top:14px}
+}
+/* Vajra House cover */
+.vcov{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 28px;align-items:end;cursor:pointer}
+.vcov{grid-template-rows:1fr auto auto auto}
+.vcov figure{margin:0;grid-row:1/5;grid-column:1}
+.vcov .when{grid-row:2;grid-column:2}.vcov .vhead{grid-row:3;grid-column:2}.vcov .open.more{grid-row:4;grid-column:2}
+.vcov figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;transition:transform .5s}
+.vcov figure{overflow:hidden}
+.vcov:hover figure img{transform:scale(1.03)}
+.vcov .vhead{display:block}
+.vcov .vhead h4{margin-bottom:4px}
+.vcov .open.more{justify-self:start;margin:4px 0 0;padding:4px 0;width:auto}
+.vcov .tl{color:var(--soft);font-size:.98rem;line-height:1.4;margin:0}
+@media(max-width:860px){.vcov{grid-template-columns:1fr;grid-template-rows:none}.vcov>*,.vcov .when,.vcov .vhead,.vcov .open.more{grid-row:auto;grid-column:1}}
+
+/* ===== 3112f: quote fill, why-me thumbnails, copy contact ===== */
+.wlist p span{display:inline;margin:0;font-size:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
+.why2 .who .mw{color:#A7ADB1;text-decoration:none;cursor:pointer;transition:color .25s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.why2 .who .mw.on,.why2 .who .mw:focus-visible{color:var(--ink)}
+.why2 .who .mw:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.mw-i{display:inline-block;vertical-align:middle;width:0;height:1.9em;margin:-.42em 0;overflow:hidden;position:relative;z-index:2;transition:width .32s cubic-bezier(.2,.7,.2,1),margin .32s cubic-bezier(.2,.7,.2,1)}
+.mw-i img{display:block;width:1.9em;height:1.9em;object-fit:cover;transform:scale(.6);opacity:0;transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.mw.on .mw-i{width:1.9em;margin:-.42em .25em}
+.mw.on .mw-i img{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.mw-i,.mw-i img{transition:none}}
+.cpy{position:relative}
+.cpy:active{outline:1px solid currentColor;outline-offset:3px}
+.btn.cpy.copied{background:transparent;color:var(--white);border-color:var(--white)}
+footer .fcon a.cpy.copied{text-decoration:none;background:var(--ink);color:var(--white);padding:0 .45em;margin:0 -.45em}
+
+/* ===== contacts-fit: "Send me your hotel's link" block, compact, thin lines (ref. Services stack) ===== */
+#get .close2{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding-block:clamp(56px,7vw,96px)}
+#get .ctapic{margin:0;overflow:hidden}
+#get .ctapic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:var(--op,42% 22%);transform:scale(var(--z,1.8));transform-origin:var(--op,42% 22%)}
+#get .close{gap:22px;max-width:700px}
+#get .close h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.02}
+#get .close>p{margin:0;color:#C9CEDD}
+#get .obs{gap:0;border-top:1px solid rgba(255,255,255,.32)}
+#get .obs li{background:none;border-bottom:1px solid rgba(255,255,255,.32);padding:12px 0 12px 44px}
+#get .obs li::before{left:0;top:12px;font-size:1rem;font-weight:300;line-height:1.6;color:#C9CEDD}
+#get .obs span{color:#C9CEDD;font-size:.95rem}
+#get .contacts{gap:10px;width:100%;flex-wrap:wrap}
+#get .contacts .btn{white-space:nowrap;align-items:center;padding:.85rem 1.3rem;font-size:.9rem;letter-spacing:.04em;background:transparent;color:var(--white);border-color:rgba(255,255,255,.85);transition:background .2s,color .2s}
+#get .contacts .btn:hover,#get .contacts .btn:focus-visible{background:var(--white);color:var(--ink)}
+#get .contacts .btn:first-child{background:var(--white);color:var(--ink);border-color:var(--white)}
+#get .contacts .btn:first-child:hover{background:transparent;color:var(--white)}
+#get .contacts .btn.cpy.copied{background:transparent;color:var(--white);border-color:var(--white)}
+@media(max-width:860px){
+ #get .close2{grid-template-columns:minmax(0,1fr) clamp(88px,26vw,118px);gap:0 16px;padding-block:28px 32px}
+ #get .close{display:contents}
+ #get .ctapic{grid-column:2;grid-row:1/3;align-self:start}
+ #get .close h2{grid-column:1;grid-row:1;font-size:clamp(1.45rem,6.4vw,1.85rem);line-height:1.04}
+ #get .close>p{grid-column:1;grid-row:2;align-self:start;margin-top:8px;font-size:.95rem}
+ #get .obs{grid-column:1/-1;margin-top:18px}
+ #get .obs li{padding:9px 0 9px 30px}
+ #get .obs li::before{top:9px;font-size:.95rem}
+ #get .obs b{font-size:.95rem;line-height:1.35}
+ #get .obs span{font-size:.85rem;line-height:1.35}
+ #get .contacts{grid-column:1/-1;flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:18px}
+ #get .contacts .btn{padding:.72rem 1rem;font-size:.88rem;min-height:44px;align-items:center;box-sizing:border-box}
+}
+
+/* ===== one-block: photo + Steps + 3 free observations + Services + Not sure yet in one white block (ref. basedesign.com) ===== */
+.one{background:#fff;color:var(--ink);padding-block:clamp(28px,6vw,96px)}
+.one h2.one-h{font-size:clamp(2rem,4.4vw,3.6rem);font-weight:300;margin:0 0 clamp(12px,2.4vw,32px)}
+.one h3{margin:0;font-weight:300;text-transform:uppercase;letter-spacing:.01em;line-height:1.06}
+.one-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(12px,3vw,48px);align-items:end}
+.one-pic{margin:0;border:1px solid var(--ink)}
+.one-pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.one-line{margin:0 0 clamp(10px,2vw,22px);font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.4}
+.one-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:s}
+.one-steps li{counter-increment:s;display:grid;grid-template-columns:1.6em 4.6em minmax(0,1fr);gap:0 10px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ink)}
+.one-steps li::before{content:counter(s);font-weight:300;font-size:1.05rem;color:var(--soft)}
+.one-steps b{font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:1rem}
+.one-steps p{margin:0;font-size:.95rem;line-height:1.4;color:var(--soft)}
+.one #get{background:#fff;color:var(--ink)}
+.one-free{margin-top:clamp(16px,3vw,40px);border:1px solid var(--ink);padding:clamp(16px,2.6vw,36px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:clamp(12px,3vw,40px);align-items:start;scroll-margin-top:80px}
+.one-free h3{font-size:clamp(1.5rem,2.5vw,2.25rem)}
+.one-fh p{margin:10px 0 0;color:var(--soft)}
+.one-obs{list-style:none;margin:0;padding:0;counter-reset:o;border-top:1px solid var(--line)}
+.one-obs li{counter-increment:o;display:grid;grid-template-columns:1.5em minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.38}
+.one-obs li::before{content:counter(o);color:var(--soft);grid-row:span 3}
+.one-obs b{font-weight:500}
+.one-obs span{color:var(--soft)}
+.cts{display:grid;gap:8px}
+.cts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:.45rem .7rem;border:1px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;text-transform:uppercase;font-size:.86rem;letter-spacing:.08em;line-height:1.25;text-align:center;transition:background .2s,color .2s}
+.cts a small{font-size:.74rem;letter-spacing:.04em;color:var(--soft);text-transform:none;white-space:nowrap}
+.cts a.cpy{text-transform:none;letter-spacing:.03em;font-size:.95rem}
+.cts a:hover,.cts a:focus-visible,.cts a.copied{background:var(--ink);color:#fff}
+.cts a:hover small,.cts a:focus-visible small{color:#C3C8CB}
+.one-svc{margin-top:clamp(40px,6vw,88px)}
+.one-sh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:clamp(12px,2vw,20px)}
+.one-sh h3{font-size:clamp(1.5rem,2.5vw,2.25rem)}
+.one-sh p{margin:0;color:var(--soft);font-size:.95rem}
+.one .tk h3{text-transform:uppercase;font-weight:300;letter-spacing:.01em}
+.one .tk-p{font-weight:300}
+.one .tk.best .tk-b{background:#fff;color:var(--ink)}
+.one .tk .tk-b:hover,.one .tk .tk-b:focus-visible{background:var(--ink);color:#fff}
+.one .onsite{margin-top:14px;color:var(--soft);font-size:.92rem}
+.one .onsite b{color:var(--ink)}
+.one-faq{margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 40px}
+.one-faq h3{font-size:.9rem;font-weight:400;letter-spacing:.1em;line-height:1.5}
+.one-faq dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 32px;font-size:.86rem;line-height:1.42}
+.one-faq dt{font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:.74rem}
+.one-faq dd{margin:2px 0 0;color:var(--soft)}
+@media(min-width:861px) and (max-width:1100px){
+ .one-free{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .one-fh{grid-column:1/-1}
+}
+@media(max-width:860px){
+ .one{padding-block:24px 40px}
+ .one h2.one-h{font-size:2rem;margin-bottom:12px}
+ .one-top{grid-template-columns:1fr;gap:12px}
+ .one-line{font-size:.98rem;margin-bottom:10px}
+ .one-steps li{grid-template-columns:1.2em 4.2em minmax(0,1fr);gap:0 8px;padding:8px 0}
+ .one-steps li::before{font-size:.9rem}
+ .one-steps b{font-size:.84rem}
+ .one-steps p{font-size:.86rem;line-height:1.35}
+ .one-free{grid-template-columns:1fr;gap:12px;padding:16px;margin-top:16px}
+ .one-free h3{font-size:1.45rem}
+ .one-fh p{margin-top:4px;font-size:.92rem}
+ .one-obs li{font-size:.86rem;padding:7px 0;line-height:1.35}
+ .cts{grid-template-columns:1fr 1fr}
+ .cts a.cpy{grid-column:1/-1;min-height:48px}
+ .one-sh h3{font-size:1.5rem}
+ .one-faq{grid-template-columns:1fr;gap:8px}
+ .one-faq dl{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:860px) and (max-height:700px){
+ .one{padding-top:16px}
+ .one h2.one-h{font-size:1.7rem;margin-bottom:10px}
+ .one-top{gap:8px}
+ .one-line{font-size:.9rem;margin-bottom:6px}
+ .one-steps li{padding:6px 0}
+ .one-steps p{font-size:.8rem;line-height:1.3}
+ .one-free{padding:12px 14px;gap:10px;margin-top:12px}
+ .one-free h3{font-size:1.25rem}
+ .one-fh p{font-size:.84rem;margin-top:2px}
+ .one-obs li{font-size:.8rem;padding:5px 0;line-height:1.3}
+ .cts{gap:6px}
+ .cts a{min-height:46px}
+ .cts a.cpy{min-height:42px}
+}
+/* ===== one-air: conscious white space (ref. Base Design / magazine layout). One 8px grid; frames only on buttons; hairlines only between rows ===== */
+.one{--g:8px;padding-block:calc(var(--g)*18) calc(var(--g)*20)}
+.one>.wrap{padding-left:max(clamp(28px,6vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(28px,6vw,96px),env(safe-area-inset-right,0px));max-width:1336px}
+.one h2.one-h{margin-bottom:calc(var(--g)*8)}
+.one-top{gap:calc(var(--g)*8)}
+.one-pic{border:0}
+.one-line{margin-bottom:calc(var(--g)*4)}
+.one-steps{border-top:0}
+.one-steps li{border-bottom:1px solid var(--line);padding:calc(var(--g)*2) 0}
+.one-steps li:last-child{border-bottom:0}
+.one-free{margin-top:calc(var(--g)*16);border:0;padding:0;gap:calc(var(--g)*6)}
+.one-fh p{margin-top:calc(var(--g)*2)}
+.one-obs{border-top:0}
+.one-obs li{border-bottom:0;padding:0 0 calc(var(--g)*2)}
+.one-obs li:last-child{padding-bottom:0}
+.one-svc{margin-top:calc(var(--g)*18)}
+.one-sh{margin-bottom:calc(var(--g)*5)}
+.one .tix{gap:0}
+.one .tk{border:0;border-top:1px solid var(--line);padding:calc(var(--g)*5) 0 calc(var(--g)*3)}
+.one .tk.best .tk-l span:first-child{border:0;padding:0}
+.one .tk-m{border-top:0;margin-top:calc(var(--g)*1)}
+.one .onsite{margin-top:calc(var(--g)*4)}
+.one-faq{margin-top:calc(var(--g)*16);border-top:0;padding-top:0}
+@media(max-width:860px){
+ .one{padding-block:calc(var(--g)*8) calc(var(--g)*10)}
+ .one h2.one-h{margin-bottom:calc(var(--g)*4)}
+ .one-top{gap:calc(var(--g)*3)}
+ .one-line{margin-bottom:calc(var(--g)*2)}
+ .one-steps li{padding:calc(var(--g)*1.5) 0}
+ .one-free{margin-top:calc(var(--g)*8);padding:0;gap:calc(var(--g)*3)}
+ .one-fh p{margin-top:var(--g)}
+ .one-obs li{padding:0 0 calc(var(--g)*1.5)}
+ .one-svc{margin-top:calc(var(--g)*12)}
+ .one-sh{margin-bottom:calc(var(--g)*3)}
+ .one .tk{padding:calc(var(--g)*4) 0 calc(var(--g)*2)}
+ .one-faq{margin-top:calc(var(--g)*12)}
+}
+@media(max-width:860px) and (max-height:700px){
+ .one{padding-top:calc(var(--g)*5)}
+ .one h2.one-h{margin-bottom:calc(var(--g)*3)}
+ .one-top{gap:calc(var(--g)*2)}
+ .one-steps li{padding:var(--g) 0}
+ .one-free{margin-top:calc(var(--g)*5);padding:0;gap:calc(var(--g)*2)}
+ .one-obs li{padding:0 0 var(--g)}
+}
+
+/* ===== fill-collins: scroll fill like wearecollins.com (quotes + Want me on site) ===== */
+.fx .tf{-webkit-background-clip:text;background-clip:text;color:transparent;background-color:#CCCCCC;background-image:linear-gradient(90deg,var(--ink) 50%,#CCCCCC 60%);background-position:0 0;background-repeat:no-repeat;background-size:0 100%;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.wlist p.fx .tf,.one .onsite.fx .tf b{color:transparent}
+.fx .tf::selection,.fx .tf *::selection{color:var(--ink);background:#D3D7D9}
+@media(forced-colors:active){.fx .tf{background:none;color:CanvasText}.one .onsite.fx .tf b{color:CanvasText}}
+/* Want me on site: one quiet paragraph under Services, lots of air around */
+.one .onsite{margin:calc(var(--g)*16) 0 calc(var(--g)*4);max-width:26em;font-size:clamp(1.25rem,2.1vw,1.75rem);font-weight:300;line-height:1.35;letter-spacing:-.005em;color:var(--ink)}
+.one .onsite b{font-weight:400;color:var(--ink)}
+@media(min-width:861px){.one .onsite{margin-top:calc(var(--g)*20);margin-bottom:calc(var(--g)*6)}}
+@media(max-height:700px) and (max-width:860px){.one .onsite{margin-top:calc(var(--g)*12);margin-bottom:calc(var(--g)*2)}}
+/* ===== base-buttons: кнопки 1:1 как Base Design (basedesign.com, компонент Button, замер 31.12.2026) =====
+   рамка 1px #121212, углы 0, фон белый, 12px / 300 у Base (у нас Jost 400 — оптически = их baseGrotesk 300) / капс / трекинг .01em / line-height 1,
+   высота 36 (<1024) и 32 (>=1024), поля 12 / 10 px, ховер и фокус — фон #e0e0e0 за .15s ease-out, активное — чёрный.
+   #_bb в :is() — только для веса селектора (перебивает старые правила .btn/.tk-b/.cts a), такого id нет. */
+:is(.btn,.tk-b,.cts a,.shut,#_bb){display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:0;box-sizing:border-box;height:36px;min-height:0;width:auto;padding:0 12px;margin:0;border:1px solid #121212;border-radius:0;background:#fff;color:#121212;font-family:var(--f);font-size:12px;font-weight:400;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease-out,color .15s ease-out}
+@media(hover:hover){:is(.btn,.tk-b,.cts a,.shut,#_bb):hover{background:#e0e0e0;color:#121212}}
+:is(.btn,.tk-b,.cts a,.shut,#_bb):focus-visible{background:#e0e0e0;color:#121212;outline:1px solid #121212;outline-offset:2px}
+:is(.btn,.tk-b,.cts a,.shut,#_bb):is(:active,.copied,[aria-expanded="true"]){background:#121212;color:#fff}
+@media(min-width:1024px){:is(.btn,.tk-b,.cts a,.shut,#_bb){height:32px;padding:0 10px}}
+/* подписи в контактах — в одну строку с названием, серым, без капса (тексты те же) */
+:is(.cts a,#_bb) small{display:inline;margin-left:8px;font-size:12px;letter-spacing:.01em;color:var(--soft);text-transform:none}
+:is(.cts a,#_bb):is(:active,.copied) small{color:#C3C8CB}
+:is(.cts,#_bb){display:grid;grid-template-columns:1fr;gap:8px;justify-items:start}
+:is(.cts,#_bb) a.cpy{grid-column:auto}
+@media(min-width:861px){:is(.cts,#_bb){display:flex;flex-wrap:wrap;gap:8px}}
+:is(.tk-a,#_bb){display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+@media(max-width:860px){:is(.nav .btn,#_bb){display:none}}
+:is(.askp .contacts,#_bb){gap:8px}
+:is(.zoom .shut,#_bb){background:#121212;color:#fff;border-color:#fff}
+@media(hover:hover){:is(.zoom .shut,#_bb):hover{background:#515151;color:#fff}}
+
+/* ===== uslugi 31.12: What I do — compact Capabilities list (ref. telegram 1798665037132):
+   picture | label | list in one row; list small, one line per row, active ink, rest grey;
+   picture column is as tall as the list (no empty space under it); phone: label above the list.
+   Card "Send me your hotel's link" always visible right after Also (button removed). ===== */
+.work2 .cx{display:grid;grid-template-columns:calc(12.2em * .8) max-content max-content;grid-template-areas:"p k l";column-gap:clamp(24px,3vw,48px);align-items:stretch;justify-content:start;margin-top:clamp(24px,3vw,40px);font-size:clamp(1.05rem,1.5vw,1.375rem)}
+.work2 .cx-l{grid-area:p;display:flex;flex-direction:column;min-width:0;min-height:0}
+.work2 .cx-f{flex:1 1 0;width:100%;max-width:none;aspect-ratio:auto;min-height:0;height:auto}
+.work2 .cx-g{flex:none;margin:8px 0 0;max-width:none;min-height:2.6em;font-size:.8rem;line-height:1.3;color:var(--soft)}
+.work2 .cx-k{grid-area:k;margin:0;color:var(--ink);line-height:1.6rem;align-self:start;padding-top:.1em}
+.work2 .cxl{grid-area:l;align-self:start}
+.work2 .cxl li{font-size:1em;line-height:1.2;padding:0;letter-spacing:-.005em;white-space:nowrap;color:#A7ADB1}
+.work2 .cxl li.on{color:var(--ink)}
+/* 31.12 Alina: graphics are never cropped - whole picture inside the frame */
+.cx-p.cx-fit{object-fit:contain;object-position:50% 50%;background:#000}
+.work2 .cxl li:focus-visible{color:var(--ink)}
+.work2 .also{margin:clamp(28px,3vw,40px) 0 0}
+.wfree{margin:clamp(20px,2.4vw,28px) 0 clamp(40px,5vw,64px);background:var(--white);padding:20px;max-width:560px;box-sizing:border-box}
+.wfree p{margin:0 0 14px;font-size:1rem;line-height:1.45;color:var(--ink)}
+:is(.wfree .contacts,#_bb){display:flex;flex-wrap:wrap;gap:8px}
+@media(hover:none),(max-width:860px){
+ .work2 .cx{grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"p k" "p l";grid-template-rows:auto 1fr;column-gap:14px;margin-top:6px;font-size:clamp(12.5px,3.55vw,15.5px)}
+ .work2 .cx-k{font-size:.66rem;line-height:1;padding:0 0 8px}
+ .work2 .cxl li{line-height:1.32}
+ .work2 .cx-g{margin-top:6px;font-size:.68rem;min-height:2.6em}
+ .work2 .also{margin:22px 0 0}
+ .wfree{margin:14px 0 40px;padding:16px}
+ .wfree p{font-size:.92rem;margin-bottom:12px}
+}
+@media(hover:none) and (max-height:700px),(max-width:860px) and (max-height:700px){.work2 .cxl li{font-size:1em;padding:0;line-height:1.28}}
+@media(min-width:560px) and (max-width:860px),(hover:none) and (min-width:560px){.work2 .cx{grid-template-columns:calc(14em * .8) max-content;justify-content:start;column-gap:24px}}
+/* 31.12 04:31 Alina: no "Capabilities" label, list lines bigger, picture a little smaller */
+.work2 .cx{grid-template-columns:calc(12.2em * .72) max-content;grid-template-areas:"p l";font-size:clamp(1.2rem,1.75vw,1.6rem)}
+@media(hover:none),(max-width:860px){.work2 .cx{grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"p l";grid-template-rows:auto;font-size:clamp(14px,3.95vw,17.5px)}}
+@media(min-width:560px) and (max-width:860px),(hover:none) and (min-width:560px){.work2 .cx{grid-template-columns:calc(14em * .7) max-content}}
+/* 31.12 04:31 Alina: block headings one size - "Projects" same as "What I do" */
+h3.group{font-size:clamp(2.2rem,5.6vw,4.6rem);font-weight:200;line-height:1.04;letter-spacing:.01em}
+@media(hover:none),(max-width:860px){h3.group{font-size:2rem}}
+/* 31.12 04:5x Alina video notes */
+.pillar .solo.fit{height:auto}.pillar .solo.fit img{height:auto;object-fit:contain}
+#payback .pfoot{flex-direction:column;align-items:center;justify-content:flex-start;gap:22px;margin-top:22px}
+#payback .gico{flex-direction:row;align-items:center;justify-content:center;gap:12px;white-space:nowrap;color:#fff;font-size:.95rem}
+#payback .gico .gtx{max-width:none}
+#payback .gico .gpl{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid currentColor;padding:.45em .7em .4em .9em;line-height:1}
+#payback .srcd{flex:none;width:100%;max-width:none;text-align:left;margin-top:4px}
+#payback .calc input[type=range]::-webkit-slider-thumb{width:16px;height:16px;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+#payback .calc input[type=range]::-moz-range-thumb{width:16px;height:16px}
+footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:.68rem;line-height:1.4;padding-block:20px 24px}
+footer>*,footer .legal button,footer a{margin:0;font-size:inherit}
+footer .fcon{display:flex;gap:4px 14px;margin:0}
+footer .legal{display:flex;flex-wrap:wrap;gap:4px 14px}
+footer .legal button{font-size:inherit;letter-spacing:.06em}
+footer .c{margin-left:auto}
+@media(hover:none),(max-width:860px){
+ .cards,.cards.two,.cards.five{gap:48px 22px}
+ .work2 .also{margin-top:34px}
+ .mw-i{height:2.8em;margin:-.9em 0}
+ .mw-i img{width:2.8em;height:2.8em}
+ .mw.on .mw-i{width:2.8em;margin:-.9em .3em}
+ footer{gap:4px 12px;font-size:.62rem}
+ footer .c{margin-left:0}
+}
+.hsub{margin:14px 0 0;max-width:34ch;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.4;color:var(--soft)}
+.cx-more{display:none;margin-top:6px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+@media(hover:none),(max-width:860px){.cx-more{display:inline-block}}
+</style>
+<script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
+<script>(function(){
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 1. Scroll fill as on wearecollins.com (TextScrollFill): the whole text is ONE inline span,
+   background-clip:text, gradient ink 0-50% -> grey 60%; background-size 0% -> 200% while the
+   text top moves from 80% to 20% of the screen; linear, follows the scroll both ways.
+   The text itself is not split: screen readers read it as is. Reduced motion: plain ink. */
+var fx=[].slice.call(document.querySelectorAll('.wlist p, .one .onsite'));
+var clip=window.CSS&&CSS.supports&&(CSS.supports('-webkit-background-clip','text')||CSS.supports('background-clip','text'));
+if(!still&&clip&&fx.length){
+ var items=fx.map(function(p){var sp=document.createElement('span');sp.className='tf';
+  while(p.firstChild)sp.appendChild(p.firstChild);p.appendChild(sp);p.classList.add('fx');return {p:p,sp:sp,last:-1}});
+ var req=0;
+ function paint(){req=0;var vh=innerHeight;items.forEach(function(it){
+  var t=it.p.getBoundingClientRect().top,pr=(vh*.8-t)/(vh*.6);pr=pr<0?0:pr>1?1:pr;
+  if(pr===it.last)return;it.last=pr;it.sp.style.backgroundSize=(pr*200).toFixed(3)+'% 100%'})}
+ function ask(){if(!req)req=requestAnimationFrame(paint)}
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+ paint();
+}
+/* 2. Why me: grey project names, thumbnail pops up in the line (hover on desktop, tap on phone) */
+var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+var mws=[].slice.call(document.querySelectorAll('.why2 .mw'));
+function open(id,e){e.preventDefault();if(window.openP)openP(id);if(history.replaceState)history.replaceState(null,'','#'+id)}
+function off(x){mws.forEach(function(m){if(m!==x)m.classList.remove('on')})}
+mws.forEach(function(m){
+ m.addEventListener('mouseenter',function(){if(fine){off(m);m.classList.add('on')}});
+ m.addEventListener('mouseleave',function(){if(fine)m.classList.remove('on')});
+ m.addEventListener('focus',function(){try{if(!m.matches(':focus-visible'))return}catch(_){return}off(m);m.classList.add('on')});
+ m.addEventListener('blur',function(){if(!fine)return;m.classList.remove('on')});
+ m.addEventListener('click',function(e){
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(fine||e.target.closest('.mw-i')){open(m.dataset.go,e);return}
+  e.preventDefault();var was=m.classList.contains('on');off(m);m.classList.toggle('on',!was);if(was)m.blur()});
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.why2 .mw'))off(null)});
+/* 3. Contact: tap copies the e-mail, the button says Copied for 1.5 s; no clipboard -> mailto */
+[].forEach.call(document.querySelectorAll('a.cpy[data-mail]'),function(a){var lab=a.textContent,tm=0;
+ a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(!(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext))return; /* default mailto */
+  e.preventDefault();
+  navigator.clipboard.writeText(a.dataset.mail).then(function(){a.textContent='Copied';a.classList.add('copied');clearTimeout(tm);
+   tm=setTimeout(function(){a.textContent=lab;a.classList.remove('copied')},1500)},function(){location.href=a.href})});
+});
+})();</script>
 </body>
 </html>
