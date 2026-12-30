@@ -589,7 +589,7 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 <section id="work" class="work2"><div class="wrap">
 <div class="head"><h2>What I do</h2><p>One project, or an extra creative mind next to your team.<span class="hint"> Move over a line to see the place.</span></p></div>
 <div class="cx">
-<div class="cx-l"><a class="cx-f" href="#p-sense8" data-go="p-sense8" aria-label="See Sense 8"><img class="cx-p on" src="/img/s8-art.jpg" alt="" style="object-position:50% 60%"><img class="cx-p" src="/img/bar-table.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/vj-window.jpg" alt="" style="object-position:50% 70%" loading="lazy"><img class="cx-p" src="/img/case-map.jpg" alt="" style="object-position:50% 50%" loading="lazy"><img class="cx-p" src="/img/sit-aud-3.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/ev-organ.jpg" alt="" style="object-position:50% 55%" loading="lazy"><img class="cx-p" src="/img/help-04.jpg" alt="" style="object-position:50% 22%" loading="lazy"><img class="cx-p" src="/img/porc-drink.jpg" alt="" style="object-position:50% 40%" loading="lazy"><img class="cx-p" src="/img/sit-mkt-3.jpg" alt="" style="object-position:50% 50%" loading="lazy"><img class="cx-p" src="/img/art-momo.jpg" alt="" style="object-position:50% 45%" loading="lazy"></a><p class="cx-g">Mistakes caught on paper, not in concrete</p></div>
+<div class="cx-l"><a class="cx-f" href="#p-sense8" data-go="p-sense8" aria-label="See Sense 8"><img class="cx-p on" src="/img/s8-art.jpg" alt="" style="object-position:50% 60%"><img class="cx-p" src="/img/bar-table.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/vj-window.jpg" alt="" style="object-position:50% 70%" loading="lazy"><img class="cx-p cx-fit" src="/img/case-map.jpg" alt="" loading="lazy"><img class="cx-p" src="/img/sit-aud-3.jpg" alt="" style="object-position:50% 60%" loading="lazy"><img class="cx-p" src="/img/ev-organ.jpg" alt="" style="object-position:50% 55%" loading="lazy"><img class="cx-p" src="/img/help-04.jpg" alt="" style="object-position:50% 22%" loading="lazy"><img class="cx-p" src="/img/porc-drink.jpg" alt="" style="object-position:50% 40%" loading="lazy"><img class="cx-p" src="/img/sit-mkt-3.jpg" alt="" style="object-position:50% 50%" loading="lazy"><img class="cx-p" src="/img/art-momo.jpg" alt="" style="object-position:50% 45%" loading="lazy"></a><p class="cx-g">Mistakes caught on paper, not in concrete</p></div>
 <p class="label cx-k" id="cx-k">Capabilities</p>
 <ol class="cxl" aria-labelledby="cx-k">
 <li class="on" data-go="p-sense8" data-g="Mistakes caught on paper, not in concrete" data-pj="Sense 8" tabindex="0" role="link" aria-label="Hotel concept, before it is built: see Sense 8">Hotel concept, before it is built</li>
@@ -1469,6 +1469,8 @@ footer .fcon a.cpy.copied{text-decoration:none;background:var(--ink);color:var(-
 .work2 .cxl{grid-area:l;align-self:start}
 .work2 .cxl li{font-size:1em;line-height:1.2;padding:0;letter-spacing:-.005em;white-space:nowrap;color:#A7ADB1}
 .work2 .cxl li.on{color:var(--ink)}
+/* 31.12 Alina: graphics are never cropped - whole picture inside the frame */
+.cx-p.cx-fit{object-fit:contain;object-position:50% 50%;background:#000}
 .work2 .cxl li:focus-visible{color:var(--ink)}
 .work2 .also{margin:clamp(28px,3vw,40px) 0 0}
 .wfree{margin:clamp(20px,2.4vw,28px) 0 clamp(40px,5vw,64px);background:var(--white);padding:20px;max-width:560px;box-sizing:border-box}
