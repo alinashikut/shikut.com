@@ -835,14 +835,6 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 </div>
 <p class="onsite"><b>Want me on site?</b> Styling days and short design residencies can be discussed on a call, where local rules allow.</p>
 </div>
-<div class="one-faq" id="doubts">
-<h3>Not sure yet?</h3>
-<dl>
-<div><dt>No budget yet</dt><dd>Start free. The calculator, the game and my field notes are here. Try it yourselves, nobody has to pay me.</dd></div>
-<div><dt>What if it doesn’t work?</dt><dd>Begin with 3 free observations. If they don’t help, you lose nothing.</dd></div>
-<div><dt>You are far away</dt><dd>I work remotely first, and come on site by agreement.</dd></div>
-</dl>
-</div>
 </div></section>
 
 <section class="notes" id="notes">
@@ -1263,8 +1255,6 @@ var h=location.hash.slice(1);if(/^p-/.test(h)&&document.getElementById(h))setTim
 
 /* ===== 3112f: quote fill, why-me thumbnails, copy contact ===== */
 .wlist p span{display:inline;margin:0;font-size:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
-.wlist p .qs{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wlist p .qw{white-space:nowrap}
 .why2 .who .mw{color:#A7ADB1;text-decoration:none;cursor:pointer;transition:color .25s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .why2 .who .mw.on,.why2 .who .mw:focus-visible{color:var(--ink)}
 .why2 .who .mw:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
@@ -1436,34 +1426,38 @@ footer .fcon a.cpy.copied{text-decoration:none;background:var(--ink);color:var(-
  .one-free{margin-top:calc(var(--g)*5);padding:0;gap:calc(var(--g)*2)}
  .one-obs li{padding:0 0 var(--g)}
 }
+
+/* ===== fill-collins: scroll fill like wearecollins.com (quotes + Want me on site) ===== */
+.fx .tf{-webkit-background-clip:text;background-clip:text;color:transparent;background-color:#CCCCCC;background-image:linear-gradient(90deg,var(--ink) 50%,#CCCCCC 60%);background-position:0 0;background-repeat:no-repeat;background-size:0 100%;-webkit-box-decoration-break:slice;box-decoration-break:slice}
+.wlist p.fx .tf,.one .onsite.fx .tf b{color:transparent}
+.fx .tf::selection,.fx .tf *::selection{color:var(--ink);background:#D3D7D9}
+@media(forced-colors:active){.fx .tf{background:none;color:CanvasText}.one .onsite.fx .tf b{color:CanvasText}}
+/* Want me on site: one quiet paragraph under Services, lots of air around */
+.one .onsite{margin:calc(var(--g)*16) 0 calc(var(--g)*4);max-width:26em;font-size:clamp(1.25rem,2.1vw,1.75rem);font-weight:300;line-height:1.35;letter-spacing:-.005em;color:var(--ink)}
+.one .onsite b{font-weight:400;color:var(--ink)}
+@media(min-width:861px){.one .onsite{margin-top:calc(var(--g)*20);margin-bottom:calc(var(--g)*6)}}
+@media(max-height:700px) and (max-width:860px){.one .onsite{margin-top:calc(var(--g)*12);margin-bottom:calc(var(--g)*2)}}
 </style>
 <script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
 <script>(function(){
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* 1. "In my words": each letter fills from light grey to ink with scroll */
-var qs=[].slice.call(document.querySelectorAll('.wlist p'));
-if(!still&&qs.length){
- var G=[203,207,210],K=[35,39,42],W=7,items=[];
- qs.forEach(function(p){
-  var t=p.textContent,sr=document.createElement('span');sr.className='qs';sr.textContent=t;
-  var vis=document.createElement('span');vis.setAttribute('aria-hidden','true');var ch=[];
-  t.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){vis.appendChild(document.createTextNode(w));return}
-   var ws=document.createElement('span');ws.className='qw';
-   for(var k=0;k<w.length;k++){var c=document.createElement('span');c.textContent=w[k];ws.appendChild(c);ch.push(c)}vis.appendChild(ws)});
-  p.textContent='';p.appendChild(sr);p.appendChild(vis);items.push({p:p,ch:ch,last:-1});
- });
- var live=new Set(),req=0;
- function paint(){req=0;var vh=innerHeight;items.forEach(function(it){if(!live.has(it.p)&&it.last>=0)return;
-  var r=it.p.getBoundingClientRect(),a=vh*.88,b=vh*.42; /* start: top at 88% of screen, end: bottom at 42% */
-  var pr=(a-r.top)/((a-b)+r.height);pr=Math.max(0,Math.min(1,pr));
-  var n=it.ch.length,f=pr*(n+W);if(Math.abs(f-it.last)<.05)return;it.last=f;
-  for(var i=0;i<n;i++){var x=Math.max(0,Math.min(1,(f-i)/W));
-   it.ch[i].style.color='rgb('+Math.round(G[0]+(K[0]-G[0])*x)+','+Math.round(G[1]+(K[1]-G[1])*x)+','+Math.round(G[2]+(K[2]-G[2])*x)+')'}
- })}
+/* 1. Scroll fill as on wearecollins.com (TextScrollFill): the whole text is ONE inline span,
+   background-clip:text, gradient ink 0-50% -> grey 60%; background-size 0% -> 200% while the
+   text top moves from 80% to 20% of the screen; linear, follows the scroll both ways.
+   The text itself is not split: screen readers read it as is. Reduced motion: plain ink. */
+var fx=[].slice.call(document.querySelectorAll('.wlist p, .one .onsite'));
+var clip=window.CSS&&CSS.supports&&(CSS.supports('-webkit-background-clip','text')||CSS.supports('background-clip','text'));
+if(!still&&clip&&fx.length){
+ var items=fx.map(function(p){var sp=document.createElement('span');sp.className='tf';
+  while(p.firstChild)sp.appendChild(p.firstChild);p.appendChild(sp);p.classList.add('fx');return {p:p,sp:sp,last:-1}});
+ var req=0;
+ function paint(){req=0;var vh=innerHeight;items.forEach(function(it){
+  var t=it.p.getBoundingClientRect().top,pr=(vh*.8-t)/(vh*.6);pr=pr<0?0:pr>1?1:pr;
+  if(pr===it.last)return;it.last=pr;it.sp.style.backgroundSize=(pr*200).toFixed(3)+'% 100%'})}
  function ask(){if(!req)req=requestAnimationFrame(paint)}
- if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)live.add(e.target);else live.delete(e.target)});ask()},{rootMargin:'20% 0px'});items.forEach(function(it){io.observe(it.p)})}else items.forEach(function(it){live.add(it.p)});
- addEventListener('scroll',function(){ask()},{passive:true});addEventListener('resize',function(){items.forEach(function(it){it.last=-2});ask()});
- items.forEach(function(it){it.last=-2});paint();
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+ paint();
 }
 /* 2. Why me: grey project names, thumbnail pops up in the line (hover on desktop, tap on phone) */
 var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
