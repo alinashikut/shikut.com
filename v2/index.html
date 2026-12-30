@@ -563,11 +563,11 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 </div>
 
 <div class="split feel">
-<figure><img src="/img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" loading="lazy"></figure>
 <div class="txt">
 <h2>Guests book a feeling, not a list of amenities</h2>
 <p>Same pool, same white bed: guests compare price. A place with its own point of view gets chosen, and booked directly.</p>
 </div>
+<figure><img src="/img/vj-roof.jpg" alt="Guests at a table on the rooftop terrace in evening light" width="1000" height="1777" loading="lazy"></figure>
 </div>
 
 <section class="why why2" id="why"><div class="wrap">
@@ -619,7 +619,7 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 <figure class="room"><button type="button" data-zoom="/img/s8-blue.jpg"><img src="/img/s8-blue.jpg" alt="Blue and white room with a drawn mural above the bed" width="1360" height="1600" loading="lazy"></button><figcaption><span>Room 4 · 20 m²</span><b>Ultramarine</b>Deep blue after Yves Klein, soft curves, brass and a golden cage with a swing.</figcaption></figure>
 <figure class="room"><button type="button" data-zoom="/img/s8-sensory.jpg"><img src="/img/s8-sensory.jpg" alt="Pale pink room with a round bed and soft rounded furniture" width="1386" height="1600" loading="lazy"></button><figcaption><span>Room 5 · 31 m²</span><b>Sensory</b>For learning touch. Soft forms after Ernesto Neto, hammocks, and a sound piece that plays when two people kiss.</figcaption></figure>
 <figure class="room"><button type="button" data-zoom="/img/s8-girls.jpg"><img src="/img/s8-girls.jpg" alt="Pink and teal boudoir with a carved bed, a chandelier and a dance pole" width="1121" height="1600" loading="lazy"></button><figcaption><span>Room 6 · 48 m²</span><b>Girls’ night</b>To feel like a queen, alone or with friends. Rose and gold, stained-glass bath light, a dance pole.</figcaption></figure>
-<figure class="room"><button type="button" data-zoom="/img/s8-den-a.jpg"><img src="/img/s8-den-a.jpg" alt="Dark lounge with candles, a fire line and a red artwork" width="1182" height="1600" loading="lazy"></button><figcaption><span>Room 7 · 63 m²</span><b>Terrace suite</b>The most expensive. Dark and calm: fire, sauna, a rain shower with a city view and its own terrace.</figcaption></figure>
+<figure class="room duo"><div class="duo-v"><button type="button" data-zoom="/img/s8-den-a.jpg"><img src="/img/s8-den-a.jpg" alt="Dark lounge with candles, a fire line and a red artwork" width="1182" height="1600" loading="lazy"><img src="/img/s8-terrace.jpg" alt="Glass terrace with string lights, a hot tub and a city view at dusk" width="1600" height="1420" loading="lazy" class="off"></button><div class="duo-t" role="group" aria-label="Show the room or its terrace"><button type="button" aria-pressed="true" data-i="0">Room</button><button type="button" aria-pressed="false" data-i="1">Terrace</button></div></div><figcaption><span>Room 7 · 63 m²</span><b>Terrace suite</b>The most expensive. Dark and calm: fire, sauna, a rain shower with a city view and its own terrace.</figcaption></figure>
 <figure class="room plan"><button type="button" data-zoom="/img/s8-plan.jpg"><img src="/img/s8-plan.jpg" alt="Floor plan with seven rooms, a restaurant and a kitchen" width="1600" height="1315" loading="lazy"></button><figcaption><span>The floor</span><b>Seven rooms and a restaurant</b>The numbers on the plan match the rooms.</figcaption></figure>
 </div>
 <figure class="ba-one"><div class="cmp" style="--cut:50%;aspect-ratio:1600/899"><img src="/img/s8-burgundy-a.jpg" alt="Burgundy room, calm light" width="1600" height="899" loading="lazy"><img src="/img/s8-burgundy-b.jpg" alt="Burgundy room, red night light" width="1600" height="899" loading="lazy" class="top"><i class="bar" aria-hidden="true"></i><span class="t1">Calm</span><span class="t2">Night</span><input type="range" min="0" max="100" value="50" aria-label="Compare two lighting scenes of the burgundy room"></div><figcaption><b>Light is part of the room.</b> Drag the line: the guest changes the mood, the room stays the same.</figcaption></figure>
@@ -631,7 +631,6 @@ footer .fcon{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:10px}footer 
 <div class="row line">
 <figure style="--r:0.701"><img src="/img/s8-girls-bath.jpg" alt="Bath in a candle-lit niche with statues, in the girls’ night room" width="1120" height="1600" loading="lazy"></figure>
 <figure style="--r:0.739"><img src="/img/s8-den-b.jpg" alt="Terrace suite lounge with the evening light turned down" width="1182" height="1600" loading="lazy"></figure>
-<figure style="--r:1.127"><img src="/img/s8-terrace.jpg" alt="Glass terrace with string lights, a hot tub and a city view at dusk" width="1600" height="1420" loading="lazy"></figure>
 </div></div>
 <div class="card" data-open="p-bar"><figure><img src="/img/bar-counter.jpg" alt="Brass bar counter with stools and bottle shelves" width="1600" height="1247" loading="lazy"></figure><p class="when">interior</p><h4>Meyerhold Bar</h4><p class="tl">Brass, red velvet and low light.</p><button type="button" class="open" aria-expanded="false" aria-controls="p-bar">See the project</button></div>
 <div class="pbody" id="p-bar"><div class="ptop"><h4>Meyerhold Bar · interior</h4><button type="button" class="shut" data-close>Close</button></div><div class="row line">
@@ -1138,6 +1137,30 @@ var h=location.hash.slice(1);if(/^p-/.test(h)&&document.getElementById(h))setTim
 @media(prefers-reduced-motion:no-preference){#payback .gico svg{animation:gnod 6s ease-in-out 3s infinite}}
 @keyframes gnod{0%,88%,100%{transform:rotate(-5deg)}92%{transform:rotate(6deg) translateY(-3px)}96%{transform:rotate(-2deg)}}
 @media(max-width:860px){#payback .gico{margin-top:10px;font-size:.8rem;gap:8px}#payback .gico svg{width:22px;height:26px}}
+/* Sense 8 room 7: room <-> terrace switch */
+.duo-v{position:relative}
+.room.duo .duo-v>button{position:relative}
+.room.duo .duo-v>button img{position:absolute;inset:0;transition:opacity .45s ease}
+.room.duo .duo-v>button img.off{opacity:0;pointer-events:none}
+.room .duo-t{position:absolute;left:8px;top:8px;display:flex;background:rgba(255,255,255,.92);padding:2px}
+.room .duo-t button{all:unset;cursor:pointer;font-family:var(--f);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.room .duo-t button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.room .duo-t button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:860px){.room .duo-t{left:6px;top:6px}.room .duo-t button{font-size:.58rem;letter-spacing:.12em;padding:6px 8px}}
+/* "Guests book a feeling": text left, whole tall photo right, text fills the photo height */
+.split.feel{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.split.feel>figure{min-height:0;padding:0;margin:0;display:block;align-self:stretch}
+.split.feel>figure img{position:static;display:block;height:min(78vh,680px);width:auto;aspect-ratio:1000/1777;object-fit:cover}
+.split.feel .txt{padding:clamp(32px,5vw,80px);gap:18px}
+@media(max-width:860px){
+ .split.feel{grid-template-columns:minmax(0,1fr) 44%}
+ .split.feel>figure img{width:100%;height:auto}
+ .split.feel .txt{padding:16px 14px 16px 20px;gap:12px}
+ .split.feel h2{font-size:clamp(1.35rem,6.4vw,1.75rem);line-height:1.12}
+ .split.feel h2::after{width:48px;margin-top:12px}
+ .split.feel .txt p{font-size:.9rem;line-height:1.45}
+}
 </style>
+<script>(function(){document.querySelectorAll(".room.duo").forEach(function(f){var z=f.querySelector(".duo-v>button"),im=[].slice.call(z.querySelectorAll("img")),t=f.querySelectorAll(".duo-t button");t.forEach(function(b){b.addEventListener("click",function(){var k=+b.dataset.i,a=im[k];t.forEach(function(x){x.setAttribute("aria-pressed",x===b)});im.forEach(function(x){x.classList.toggle("off",x!==a)});z.insertBefore(a,z.firstChild);z.setAttribute("data-zoom",a.getAttribute("src"))})})})})();</script>
 </body>
 </html>
